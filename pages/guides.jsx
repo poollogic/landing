@@ -17,6 +17,7 @@ import { ALK_GUIDE_PATH, ALK_GUIDE_H1, ALK_GUIDE_LEDE } from '../landing/guides/
 import { GREEN_GUIDE_PATH, GREEN_GUIDE_H1, GREEN_GUIDE_LEDE } from '../landing/guides/greenPoolMeta.js';
 import { SHOCK_GUIDE_PATH, SHOCK_GUIDE_H1, SHOCK_GUIDE_LEDE } from '../landing/guides/shockMeta.js';
 import { CLOUDY_GUIDE_PATH, CLOUDY_GUIDE_H1, CLOUDY_GUIDE_LEDE } from '../landing/guides/cloudyPoolMeta.js';
+import { MUSTARD_GUIDE_PATH, MUSTARD_GUIDE_H1, MUSTARD_GUIDE_BLURB } from '../landing/guides/mustardMeta.js';
 import { GUIDE_H1, GUIDE_LEDE } from '../landing/guides/raisePricesMeta.js';
 
 // /guides: the guides' index. Redesigned from the owner's brief of 2026-11-28 (guides-redesign-prompt.md,
@@ -42,11 +43,13 @@ const ALK = { href: ALK_GUIDE_PATH, title: ALK_GUIDE_H1, lede: ALK_GUIDE_LEDE };
 const GREEN = { href: GREEN_GUIDE_PATH, title: GREEN_GUIDE_H1, lede: GREEN_GUIDE_LEDE };
 const SHOCK = { href: SHOCK_GUIDE_PATH, title: SHOCK_GUIDE_H1, lede: SHOCK_GUIDE_LEDE };
 const CLOUDY = { href: CLOUDY_GUIDE_PATH, title: CLOUDY_GUIDE_H1, lede: CLOUDY_GUIDE_LEDE };
+// Its row uses the owner's own blurb, shorter than the page's lede.
+const MUSTARD = { href: MUSTARD_GUIDE_PATH, title: MUSTARD_GUIDE_H1, lede: MUSTARD_GUIDE_BLURB };
 const PRICES = { href: '/guides/how-to-raise-prices', title: GUIDE_H1, lede: GUIDE_LEDE };
 
 export const SECTIONS = [
   { id: 'business', title: 'Running your pool business', blurb: 'Starting out, choosing software and keeping your crew honest.', Icon: Briefcase, guides: [START, CHOOSE, CHEM, ROUTE] },
-  { id: 'water', title: 'Water chemistry', blurb: 'Explained for the people who balance pools every day.', Icon: Droplet, guides: [STAB, PHOS, PH, ALK, GREEN, SHOCK, CLOUDY] },
+  { id: 'water', title: 'Water chemistry', blurb: 'Explained for the people who balance pools every day.', Icon: Droplet, guides: [STAB, PHOS, PH, ALK, GREEN, SHOCK, CLOUDY, MUSTARD] },
   { id: 'customers', title: 'Customers', blurb: 'Winning, keeping and communicating with the people who pay you.', Icon: Users, guides: [PRICES] },
 ].filter((s) => s.guides.length > 0);
 

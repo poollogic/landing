@@ -20,6 +20,7 @@ import { SHARE_IMAGES } from '../shareImages.js';
 import { NAME, NAME_PATH, TM_PATH, COLORS } from '../components/brandName.js';
 import { greenPoolStill } from '../landing/guides/greenPoolSvg.js';
 import { CLOUDY_POOL_SVG } from '../landing/guides/cloudyPoolSvg.js';
+import { MUSTARD_SVG } from '../landing/guides/mustardSvg.js';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { Milk, ShoppingBag } from 'lucide-react';
@@ -98,6 +99,10 @@ html,body{margin:0;background:#08090c}
 .og.is-cloudy .og-h{font-size:80px}
 .og.is-cloudy .og-pool{left:806px}
 .og.is-cloudy .og-pool-glow{left:706px;background:radial-gradient(closest-side,rgba(160,210,225,.24),rgba(160,210,225,0))}
+.og.is-mustard .og-copy{top:250px}
+.og.is-mustard .og-h{font-size:66px}
+.og.is-mustard .og-pool{left:742px;top:95px;width:402px;height:440px}
+.og.is-mustard .og-pool-glow{left:643px;top:70px;width:600px;height:490px;background:radial-gradient(closest-side,rgba(203,184,94,.2),rgba(203,184,94,0))}
 .og.is-calc .og-copy{top:232px;width:540px}
 .og.is-calc .og-h{font-size:80px}
 .og.is-calc .og-s{margin-top:34px;font-size:30px;line-height:1.38;white-space:pre-line;text-wrap:wrap}
@@ -215,10 +220,10 @@ function calcHtml({ gallons, stab, product }) {
 
 /** One image's markup: the reference's .og block. */
 export function imageHtml(img) {
-  const cls = ['og', img.label ? 'is-text' : '', img.long ? 'is-long' : '', img.kit || img.big || img.pool || img.calc ? 'is-big' : '', img.pool ? 'is-pool' : '', img.pool === 'cloudy' ? 'is-cloudy' : '', img.calc ? 'is-calc' : ''].filter(Boolean).join(' ');
+  const cls = ['og', img.label ? 'is-text' : '', img.long ? 'is-long' : '', img.kit || img.big || img.pool || img.calc ? 'is-big' : '', img.pool ? 'is-pool' : '', img.pool === 'cloudy' ? 'is-cloudy' : '', img.pool === 'mustard' ? 'is-mustard' : '', img.calc ? 'is-calc' : ''].filter(Boolean).join(' ');
   const copy = `${img.label ? `<p class="og-label">${esc(img.label)}</p>` : ''}<p class="og-h">${esc(img.headline)}</p>${img.sub ? `<p class="og-s">${esc(img.sub)}</p>` : ''}`;
   const card = img.card ? `<div class="og-card">${img.card.map(part).join('')}</div>` : '';
-  const kit = img.kit ? kitHtml(img.kit) : img.pool ? `<span class="og-pool-glow"></span><div class="og-pool">${img.pool === 'cloudy' ? CLOUDY_POOL_SVG : greenPoolStill()}</div>` : img.calc ? `<div class="og-calc">${calcHtml(img.calc)}</div>` : '';
+  const kit = img.kit ? kitHtml(img.kit) : img.pool ? `<span class="og-pool-glow"></span><div class="og-pool">${img.pool === 'cloudy' ? CLOUDY_POOL_SVG : img.pool === 'mustard' ? MUSTARD_SVG : greenPoolStill()}</div>` : img.calc ? `<div class="og-calc">${calcHtml(img.calc)}</div>` : '';
   return `<div class="${cls}" data-file="${esc(img.file)}"><div class="og-logo">${LOGO}</div><div class="og-copy">${copy}</div>${card}${kit}</div>`;
 }
 

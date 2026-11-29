@@ -817,21 +817,27 @@
 :is(.guide-ph, .guide-alk) .gd-two :is(.is-low, .is-high) h3 i { background: var(--ph-red); }
 
 /* Jump links: full labels, and on phones the short ones in one row (the full label stays for screen readers) */
-:is(.guide-ph, .guide-alk, .guide-green, .guide-shock, .guide-cloudy) .ph-in-short { display: none; }
+:is(.guide-ph, .guide-alk, .guide-green, .guide-shock, .guide-cloudy, .guide-mustard) .ph-in-short { display: none; }
 @media (max-width: 600px) {
-  .guide-page :is(.gd-hero--ph, .gd-hero--alk, .gd-hero--green, .gd-hero--shock, .gd-hero--cloudy) { padding-top: 88px; }
-  .guide-page :is(.gd-hero--ph, .gd-hero--alk, .gd-hero--green, .gd-hero--shock, .gd-hero--cloudy) .gd-in { flex-direction: row; flex-wrap: nowrap; gap: 8px; }
-  .guide-page :is(.gd-hero--ph, .gd-hero--alk, .gd-hero--green, .gd-hero--shock, .gd-hero--cloudy) .gd-in li { flex: 0 1 auto; min-width: 0; }
-  .guide-page :is(.gd-hero--ph, .gd-hero--alk, .gd-hero--green, .gd-hero--shock, .gd-hero--cloudy) .gd-in a { gap: 6px; padding: 8px 11px 8px 9px; white-space: nowrap; }
-  :is(.guide-ph, .guide-alk, .guide-green, .guide-shock, .guide-cloudy) .ph-in-short { display: inline; }
-  :is(.guide-ph, .guide-alk, .guide-green, .guide-shock, .guide-cloudy) .ph-in-full { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .guide-page :is(.gd-hero--ph, .gd-hero--alk, .gd-hero--green, .gd-hero--shock, .gd-hero--cloudy, .gd-hero--mustard) { padding-top: 88px; }
+  .guide-page :is(.gd-hero--ph, .gd-hero--alk, .gd-hero--green, .gd-hero--shock, .gd-hero--cloudy, .gd-hero--mustard) .gd-in { flex-direction: row; flex-wrap: nowrap; gap: 8px; }
+  .guide-page :is(.gd-hero--ph, .gd-hero--alk, .gd-hero--green, .gd-hero--shock, .gd-hero--cloudy, .gd-hero--mustard) .gd-in li { flex: 0 1 auto; min-width: 0; }
+  .guide-page :is(.gd-hero--ph, .gd-hero--alk, .gd-hero--green, .gd-hero--shock, .gd-hero--cloudy, .gd-hero--mustard) .gd-in a { gap: 6px; padding: 8px 11px 8px 9px; white-space: nowrap; }
+  :is(.guide-ph, .guide-alk, .guide-green, .guide-shock, .guide-cloudy, .guide-mustard) .ph-in-short { display: inline; }
+  :is(.guide-ph, .guide-alk, .guide-green, .guide-shock, .guide-cloudy, .guide-mustard) .ph-in-full { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 }
 /* The narrowest phones: a little less padding, gap and icon, so the three short labels stay inside the page's
    margins (at 360px the cloudy pool guide's ran 10px into the right margin, the pH guide's 2px). */
 @media (max-width: 400px) {
-  .guide-page :is(.gd-hero--ph, .gd-hero--alk, .gd-hero--green, .gd-hero--shock, .gd-hero--cloudy) .gd-in { gap: 6px; }
-  .guide-page :is(.gd-hero--ph, .gd-hero--alk, .gd-hero--green, .gd-hero--shock, .gd-hero--cloudy) .gd-in a { gap: 5px; padding: 7px 9px 7px 8px; font-size: 13px; }
-  .guide-page :is(.gd-hero--ph, .gd-hero--alk, .gd-hero--green, .gd-hero--shock, .gd-hero--cloudy) .gd-in svg { width: 14px; height: 14px; }
+  .guide-page :is(.gd-hero--ph, .gd-hero--alk, .gd-hero--green, .gd-hero--shock, .gd-hero--cloudy, .gd-hero--mustard) .gd-in { gap: 6px; }
+  .guide-page :is(.gd-hero--ph, .gd-hero--alk, .gd-hero--green, .gd-hero--shock, .gd-hero--cloudy, .gd-hero--mustard) .gd-in a { gap: 5px; padding: 7px 9px 7px 8px; font-size: 13px; }
+  .guide-page :is(.gd-hero--ph, .gd-hero--alk, .gd-hero--green, .gd-hero--shock, .gd-hero--cloudy, .gd-hero--mustard) .gd-in svg { width: 14px; height: 14px; }
+}
+/* And at 380px and under, tighter still: the mustard algae guide's labels ("Is it algae?", "Get rid of it",
+   "Comes back") are the longest set. */
+@media (max-width: 380px) {
+  .guide-page :is(.gd-hero--ph, .gd-hero--alk, .gd-hero--green, .gd-hero--shock, .gd-hero--cloudy, .gd-hero--mustard) .gd-in { gap: 4px; }
+  .guide-page :is(.gd-hero--ph, .gd-hero--alk, .gd-hero--green, .gd-hero--shock, .gd-hero--cloudy, .gd-hero--mustard) .gd-in a { gap: 4px; padding: 7px 7px 7px 6px; }
 }
 
 
@@ -1064,3 +1070,24 @@
   .guide-cloudy .gd-art .gd-table.is-stack.is-labelled td:nth-child(2),
   .guide-cloudy .gd-art .gd-table.is-stack.is-labelled td:nth-child(3) { font-size: 15px; font-weight: 400; color: #0f172a; }
 }
+
+/* ---------- The thirteenth guide (/guides/mustard-algae, pages/guide-mustard.jsx), from the owner's brief of
+   2026-11-29: its hero illustration (.mpx, landing/guides/MustardCorner.jsx, the SVG in mustardSvg.js), a close-up
+   of one pool corner, and its very subtle ambient motion. The phone jump labels are the pH guide's, above. ---------- */
+.gd-hero--mustard .gd-hero-grid { align-items: center; }
+.gd-hero--mustard h1 { text-wrap: balance; }
+.guide-page .gd-hero--mustard .gd-lede { margin-top: 22px; }
+.mpx { width: 100%; max-width: 400px; margin-left: auto; filter: drop-shadow(0 28px 30px rgba(14,19,34,.24)); }
+.mpx svg { display: block; width: 100%; height: auto; pointer-events: none; }
+.mpx #mpl-c1move { animation: mplC1 14s ease-in-out infinite; }
+.mpx #mpl-c2move { animation: mplC2 11s ease-in-out infinite; }
+.mpx #mpl-rmove { animation: mplRip 20s ease-in-out infinite; }
+@keyframes mplC1 { 33% { transform: translate(-18px, 10px); } 66% { transform: translate(-6px, 20px); } }
+@keyframes mplC2 { 33% { transform: translate(14px, -8px); } 66% { transform: translate(4px, -16px); } }
+@keyframes mplRip { 50% { transform: translate(-24px, 6px); } }
+.mpx.is-lite :is(#mpl-c1move, #mpl-c2move, #mpl-rmove) { animation: none; }
+@media (prefers-reduced-motion: reduce) { .mpx :is(#mpl-c1move, #mpl-c2move, #mpl-rmove) { animation: none; } }
+@media (max-width: 1020px) { .mpx { max-width: 360px; margin: 22px auto 0; } }
+@media (max-width: 600px) { .mpx { max-width: none; } }
+/* Phones: the three-column shock table's cells wrap, so it fits without scrolling. */
+@media (max-width: 640px) { .guide-mustard #shock .gd-table :is(td, td.num) { white-space: normal; } }

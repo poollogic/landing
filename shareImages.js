@@ -332,6 +332,16 @@ export const SHARE_IMAGES = {
     sub: 'Find the cause, fix it,\nand get the water clear.',
     alt: 'Cloudy pool: how to clear it. Find the cause, fix it, and get the water clear. A cloudy pool seen from above with an alligator float.',
   },
+  // The thirteenth guide (/guides/mustard-algae, Nov 29, 2026), set with the green and cloudy pool images: the
+  // page's pool corner illustration as a still (landing/guides/mustardSvg.js), a smaller headline for the longer
+  // phrase. No labels.
+  guideMustard: {
+    file: 'mustard-algae',
+    pool: 'mustard',
+    headline: 'Mustard algae:\nhow to get rid of it.',
+    sub: 'Tell it from pollen, kill it,\nand stop it coming back.',
+    alt: 'Mustard algae: how to get rid of it. Tell it from pollen, kill it, and stop it coming back. The corner of a pool with yellow algae on the steps.',
+  },
   // The guides' index (/guides, Nov 27, 2026): text only, like the legal pages'.
   guides: {
     file: 'guides',

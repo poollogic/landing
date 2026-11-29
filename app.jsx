@@ -20,6 +20,7 @@ import { ALK_GUIDE_PATH, ALK_GUIDE_TITLE, ALK_GUIDE_DESCRIPTION, ALK_GUIDE_OG_TI
 import { GREEN_GUIDE_PATH, GREEN_GUIDE_TITLE, GREEN_GUIDE_DESCRIPTION, GREEN_GUIDE_OG_TITLE } from './landing/guides/greenPoolMeta.js';
 import { SHOCK_GUIDE_PATH, SHOCK_GUIDE_TITLE, SHOCK_GUIDE_DESCRIPTION, SHOCK_GUIDE_OG_TITLE } from './landing/guides/shockMeta.js';
 import { CLOUDY_GUIDE_PATH, CLOUDY_GUIDE_TITLE, CLOUDY_GUIDE_DESCRIPTION, CLOUDY_GUIDE_OG_TITLE } from './landing/guides/cloudyPoolMeta.js';
+import { MUSTARD_GUIDE_PATH, MUSTARD_GUIDE_TITLE, MUSTARD_GUIDE_DESCRIPTION, MUSTARD_GUIDE_OG_TITLE } from './landing/guides/mustardMeta.js';
 import { GUIDES_PATH, GUIDES_TITLE, GUIDES_DESCRIPTION, GUIDES_OG_TITLE } from './landing/guides/guidesMeta.js';
 import { SWITCH_PATH, SWITCH_TITLE, SWITCH_DESCRIPTION, SWITCH_OG_TITLE, SWITCH_OG_DESCRIPTION } from './landing/switch-page/switchMeta.js';
 import { PRICE_TITLE, PRICE_DESCRIPTION, PRICE_OG_TITLE, PRICE_OG_IMAGE_ALT } from './landing/price-page/priceMeta.js';
@@ -57,6 +58,7 @@ const GuideAlkalinityPage = lazy(() => import('./pages/guide-alkalinity.jsx'));
 const GuideGreenPoolPage = lazy(() => import('./pages/guide-green-pool.jsx'));
 const GuideShockPage = lazy(() => import('./pages/guide-shock.jsx'));
 const GuideCloudyPoolPage = lazy(() => import('./pages/guide-cloudy-pool.jsx'));
+const GuideMustardPage = lazy(() => import('./pages/guide-mustard.jsx'));
 const GuidesPage = lazy(() => import('./pages/guides.jsx'));
 const SwitchSoftwarePage = lazy(() => import('./pages/switch-software.jsx'));
 const LandingPage = lazy(() => import('./pages/landing.jsx'));
@@ -111,6 +113,7 @@ const isGuideAlkalinityPath = (p) => p === ALK_GUIDE_PATH;
 const isGuideGreenPoolPath = (p) => p === GREEN_GUIDE_PATH;
 const isGuideShockPath = (p) => p === SHOCK_GUIDE_PATH;
 const isGuideCloudyPath = (p) => p === CLOUDY_GUIDE_PATH;
+const isGuideMustardPath = (p) => p === MUSTARD_GUIDE_PATH;
 const isGuidesPath = (p) => p === GUIDES_PATH;
 const isSwitchPath = (p) => p === SWITCH_PATH;
 const isReviewsPath = (p) => REVIEWS_ON && (p === '/reviews' || p === '/reviews/');
@@ -388,6 +391,16 @@ export const ROUTE_META = {
     ...shareImage('guideCloudy'),
     path: CLOUDY_GUIDE_PATH,
   },
+  // Pre-rendered at build time (entry-server.jsx). The thirteenth guide, from Nov 29, 2026: an article (og:type),
+  // its own share title (the page's title without the brand) and image (shareImages.js).
+  guideMustard: {
+    title: MUSTARD_GUIDE_TITLE, // landing/guides/mustardMeta.js, shared with the page's Article JSON-LD
+    description: MUSTARD_GUIDE_DESCRIPTION,
+    ogTitle: MUSTARD_GUIDE_OG_TITLE,
+    ogType: 'article',
+    ...shareImage('guideMustard'),
+    path: MUSTARD_GUIDE_PATH,
+  },
   // Pre-rendered at build time (entry-server.jsx). The guides' index, from Nov 27, 2026: its own share
   // title (the page's title without the brand) and image (shareImages.js).
   guides: {
@@ -490,6 +503,7 @@ const App = ({ path: pathProp }) => {
     else if (isGuideGreenPoolPath(path)) meta = ROUTE_META.guideGreenPool;
     else if (isGuideShockPath(path)) meta = ROUTE_META.guideShock;
     else if (isGuideCloudyPath(path)) meta = ROUTE_META.guideCloudy;
+    else if (isGuideMustardPath(path)) meta = ROUTE_META.guideMustard;
     else if (isGuidesPath(path)) meta = ROUTE_META.guides;
     else if (isSwitchPath(path)) meta = ROUTE_META.switchSoftware;
     else if (isReviewsPath(path)) meta = ROUTE_META.reviews;
@@ -792,6 +806,17 @@ const App = ({ path: pathProp }) => {
       <ErrorBoundary>
         <Suspense fallback={<div style={{ minHeight: '100vh', background: '#F8FAFC' }} />}>
           <GuideCloudyPoolPage />
+        </Suspense>
+      </ErrorBoundary>
+    );
+  }
+
+  // The thirteenth guide: mustard algae, with a pool corner illustration in its hero. Pre-rendered.
+  if (isGuideMustardPath(path)) {
+    return (
+      <ErrorBoundary>
+        <Suspense fallback={<div style={{ minHeight: '100vh', background: '#F8FAFC' }} />}>
+          <GuideMustardPage />
         </Suspense>
       </ErrorBoundary>
     );

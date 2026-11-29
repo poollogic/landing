@@ -23,6 +23,7 @@ import { structuredData as guideAlkalinityData } from './pages/guide-alkalinity.
 import { structuredData as guideGreenPoolData } from './pages/guide-green-pool.jsx';
 import { structuredData as guideShockData } from './pages/guide-shock.jsx';
 import { structuredData as guideCloudyData } from './pages/guide-cloudy-pool.jsx';
+import { structuredData as guideMustardData } from './pages/guide-mustard.jsx';
 import { structuredData as guidesData } from './pages/guides.jsx';
 import { structuredData as switchSoftwareData } from './pages/switch-software.jsx';
 import { structuredData as techAppData, appBanner } from './pages/tech-app.jsx';
@@ -106,6 +107,10 @@ export const PRERENDERED = {
   '/guides/cloudy-pool-water': {
     meta: ROUTE_META.guideCloudy,
     jsonLd: guideCloudyData.map((d) => (d['@type'] === 'Article' ? { ...d, image: `https://getpoolnautics.com${ROUTE_META.guideCloudy.ogImage}` } : d)),
+  },
+  '/guides/mustard-algae': {
+    meta: ROUTE_META.guideMustard,
+    jsonLd: guideMustardData.map((d) => (d['@type'] === 'Article' ? { ...d, image: `https://getpoolnautics.com${ROUTE_META.guideMustard.ogImage}` } : d)),
   },
   '/guides': { meta: ROUTE_META.guides, jsonLd: guidesData },
   '/switch-pool-service-software': { meta: ROUTE_META.switchSoftware, jsonLd: switchSoftwareData },
