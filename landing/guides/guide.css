@@ -491,7 +491,9 @@
               0 50px 90px -40px rgba(8,12,24,.7), 0 20px 40px -24px rgba(8,12,24,.45);
   overflow: hidden; isolation: isolate; -webkit-font-smoothing: antialiased; }
 .hx::before { content: ""; position: absolute; z-index: -1; right: -120px; top: -140px; width: 380px; height: 380px;
-  border-radius: 50%; background: radial-gradient(circle, var(--acc), transparent 65%); opacity: .16; transition: background .6s; }
+  border-radius: 50%; background: radial-gradient(circle, var(--acc), transparent 65%); opacity: .16; transition: background .6s, opacity .6s; }
+/* Too low is the app's red (2026-11-28, owner): at full strength its glow is heavier than the other states', so it's halved. */
+.hx.is-red::before { opacity: .08; }
 .hx::after { content: ""; position: absolute; top: 0; left: 14%; right: 14%; height: 1px;
   background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent); }
 .hx-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
@@ -512,7 +514,7 @@
 .hx-range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; z-index: 3; touch-action: pan-y; }
 .hx-grid { stroke: rgba(255,255,255,.06); stroke-width: 1; }
 .hx-ylbl { font-size: 9.5px; font-weight: 600; letter-spacing: .04em; fill: #55617a; }
-.hx-hi { fill: rgba(255,92,122,.07); }
+.hx-hi { fill: rgba(220,38,38,.12); }  /* the app's red; .12 lifts the dark panel as much as the old pink at .07 did */
 .hx-okband { fill: rgba(52,211,153,.035); }
 .hx-band { fill: rgba(52,211,153,.08); }
 .hx-bandline { stroke: rgba(52,211,153,.35); stroke-width: 1; stroke-dasharray: 2 4; }

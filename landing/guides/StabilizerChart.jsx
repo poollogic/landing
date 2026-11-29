@@ -17,6 +17,8 @@ const X = (v) => (v / 120) * W; // ppm -> x
 const F = (v) => 98.3 - 33.3 * Math.exp(-v / 8.2); // % chlorine left after 1 hour
 const Y = (f) => B - ((f - 60) / 40) * (B - T); // 60%..100% -> y
 const START = 40;
+// The app's red (2026-11-28, owner): the Too low accent. The site has no red token, so it's written here.
+const RED = 'rgb(220, 38, 38)';
 
 const curTransform = (v) => `translateX(${X(v)}px)`;
 const dotTransform = (v) => `translate(${X(v)}px,${Y(F(v))}px)`;
@@ -50,7 +52,7 @@ function chartSvg() {
 const SVG = { __html: chartSvg() };
 
 function state(v) {
-  if (v < 30) return ['#f4b740', 'Too low', 'More chlorine is lost to the sun than needs to be.'];
+  if (v < 30) return [RED, 'Too low', 'The sun is burning off chlorine faster than it should.'];
   if (v < 40) return ['#9ad7b8', 'Acceptable', 'This works. A little more gives you a bigger cushion between visits.'];
   if (v <= 50) return ['#34d399', 'Ideal', 'Nearly all the chlorine survives the sun. This is the target.'];
   if (v <= 100) return (v >= 60 && v <= 80)
@@ -90,6 +92,7 @@ export default function StabilizerChart() {
       rng.value = v;
       const s = state(v);
       hx.style.setProperty('--acc', s[0]);
+      hx.classList.toggle('is-red', s[0] === RED); // the corner glow dims for red (guide.css .hx.is-red::before)
       status.textContent = s[1];
       say.textContent = s[2];
       cur.style.transform = curTransform(v);
