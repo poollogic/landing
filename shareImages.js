@@ -247,6 +247,20 @@ export const SHARE_IMAGES = {
     ],
     alt: 'Phosphates in pools: when they matter. What level is worth treating, and how to remove them. The usual target: under 500 ppb of phosphate. 1,000 ppb equals 1 ppm; over 1,000 ppb is high.',
   },
+  // The seventh guide (/guides/buying-a-pool-route, Nov 28, 2026), laid out as the other guides': its topic and
+  // the published range (Part 1).
+  guideRoute: {
+    file: 'buying-a-pool-route',
+    headline: "Buying a pool route: what it's worth.",
+    sub: 'How routes are priced, and what to check first.',
+    card: [
+      { k: 'Published range' },
+      { n: '6 to 12 times', mid: true },
+      { sub: 'monthly service billing.' },
+      { foot: ['At $7,000 a month', '$42k to $84k'] },
+    ],
+    alt: "Buying a pool route: what it's worth. How routes are priced, and what to check first. Published range: 6 to 12 times monthly service billing. A route billing $7,000 a month: $42,000 to $84,000.",
+  },
   // The guides' index (/guides, Nov 27, 2026): text only, like the legal pages'.
   guides: {
     file: 'guides',

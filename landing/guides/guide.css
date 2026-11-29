@@ -403,13 +403,13 @@
 .gd-warn { margin: 28px 0; padding: 26px 28px; border: 1px solid #fecdd3; border-left: 5px solid #e60031; border-radius: 16px; background: #fff1f2; }
 .gd-warn-k { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #e60031; }
 .gd-warn-k svg { width: 16px; height: 16px; }
-:is(.guide-chem, .guide-stab, .guide-phos) .gd-art p.gd-warn-h { margin: 10px 0 8px; font-size: 26px; line-height: 1.2; font-weight: 600; letter-spacing: -.02em; color: #0f172a; }
-:is(.guide-chem, .guide-stab, .guide-phos) .gd-art .gd-warn p:last-child { margin: 0; color: #334155; }
+:is(.guide-chem, .guide-stab, .guide-phos, .guide-route) .gd-art p.gd-warn-h { margin: 10px 0 8px; font-size: 26px; line-height: 1.2; font-weight: 600; letter-spacing: -.02em; color: #0f172a; }
+:is(.guide-chem, .guide-stab, .guide-phos, .guide-route) .gd-art .gd-warn p:last-child { margin: 0; color: #334155; }
 
 /* Poolnautics panel: optional questions */
-:is(.guide-chem, .guide-stab, .guide-phos) .gd-art .gd-proof { margin-top: 56px; margin-bottom: 8px; }
+:is(.guide-chem, .guide-stab, .guide-phos, .guide-route) .gd-art .gd-proof { margin-top: 56px; margin-bottom: 8px; }
 .gd-ask-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 36px 0 0; }
-:is(.guide-chem, .guide-stab, .guide-phos) .gd-proof p.gd-ask-h { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #94a3b8; }
+:is(.guide-chem, .guide-stab, .guide-phos, .guide-route) .gd-proof p.gd-ask-h { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #94a3b8; }
 .gd-ask-all { display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: none; color: #8ab8ff;
   font-family: inherit; font-size: 13px; font-weight: 600; line-height: 1; cursor: pointer; }
 .gd-ask-all:hover { color: #fff; }
@@ -437,13 +437,13 @@
 .gd-ask-copy.is-done { border-color: rgba(16,185,129,.5); color: #6ee7b7; }
 .is-done .ic-copy { display: none; }
 .is-done .ic-ok { display: inline; }
-:is(.guide-chem, .guide-stab, .guide-phos) .gd-proof p.gd-ask-note { margin: 16px 0 0; font-size: 14px; line-height: 1.5; color: #94a3b8; }
-:is(.guide-chem, .guide-stab, .guide-phos) :is(.gd-ask-copy, .gd-ask-all):focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 8px; }
+:is(.guide-chem, .guide-stab, .guide-phos, .guide-route) .gd-proof p.gd-ask-note { margin: 16px 0 0; font-size: 14px; line-height: 1.5; color: #94a3b8; }
+:is(.guide-chem, .guide-stab, .guide-phos, .guide-route) :is(.gd-ask-copy, .gd-ask-all):focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 8px; }
 
 /* Phone and tablet */
 @media (max-width: 640px) {
   .gd-warn { margin: 22px 0; padding: 20px 20px 20px 18px; border-radius: 14px; }
-  :is(.guide-chem, .guide-stab, .guide-phos) .gd-art p.gd-warn-h { font-size: 22px; }
+  :is(.guide-chem, .guide-stab, .guide-phos, .guide-route) .gd-art p.gd-warn-h { font-size: 22px; }
   .gd-ask-head { flex-wrap: wrap; row-gap: 10px; }
   .gd-ask li { align-items: flex-start; gap: 12px; padding: 16px 14px 16px 16px; }
   .gd-ask-q { font-size: 16px; }
@@ -451,7 +451,7 @@
   .gd-ask-copy span { display: none; }
   .gd-ask-copy svg { width: 16px; height: 16px; }
   .gd-ask-all { min-height: 40px; }
-  :is(.guide-chem, .guide-stab, .guide-phos) .gd-proof .gd-proof-row { row-gap: 14px; }
+  :is(.guide-chem, .guide-stab, .guide-phos, .guide-route) .gd-proof .gd-proof-row { row-gap: 14px; }
 }
 @media (min-width: 641px) and (max-width: 1023px) {
   .gd-ask li { padding: 18px 20px 18px 22px; }
@@ -721,4 +721,80 @@
   /* The dose table's product names wrap on narrow phones ("Natural Chemistry PHOSfree" alone is wider than
      half of a 360px screen), so the table fits without scrolling. */
   .guide-phos #dose .gd-table td:first-child { white-space: normal; }
+}
+
+/* ---------- The seventh guide (/guides/buying-a-pool-route, pages/guide-route.jsx), from the owner's brief of
+   2026-11-28 (route-guide-ide-prompt.md): its hero price card (.rx, landing/guides/RoutePriceCard.jsx), the
+   math strip and its own table rules, as written there. The tables, warning box, sub-headings and FAQ are the
+   other guides', above. Where a brief rule styles a paragraph it is raised over the site's and the article's
+   own; the table rules go through the page's article (.gd-art--route). ---------- */
+
+/* Hero card */
+.rx { position: relative; overflow: hidden; width: 100%; max-width: 372px; justify-self: end; padding: 22px 22px 18px;
+  color: #fff; border: 1px solid rgba(255,255,255,.08); border-radius: 22px;
+  background: linear-gradient(165deg, #101b30 0%, #0a1222 60%, #080e1b 100%);
+  box-shadow: 0 40px 90px -40px rgba(8,18,45,.6), inset 0 1px 0 rgba(255,255,255,.06); }
+.rx::before { content: ""; position: absolute; right: -120px; top: -140px; width: 380px; height: 380px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(46,133,255,.28), rgba(46,133,255,0) 65%); pointer-events: none; }
+.rx > * { position: relative; }
+.rx-top { display: flex; justify-content: space-between; align-items: center; margin: 0 0 14px; }
+.rx-k { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.55); }
+.rx-tag { font-size: 10px; font-weight: 600; letter-spacing: .04em; color: rgba(255,255,255,.6); border: 1px solid rgba(255,255,255,.14); border-radius: 99px; padding: 4px 9px; }
+.guide-page p.rx-price { margin: 0; font-size: 44px; line-height: 1; font-weight: 700; letter-spacing: -.03em; font-variant-numeric: tabular-nums; color: #fff; }
+.guide-page p.rx-sub { margin: 6px 0 0; font-size: 14px; color: rgba(255,255,255,.62); }
+.rx-sub b { color: #8dbcff; font-weight: 700; }
+.rx-track { position: relative; height: 6px; margin: 22px 11px 0; border-radius: 99px; background: linear-gradient(90deg, rgba(90,162,255,.14), rgba(90,162,255,.6)); }
+.rx-track i { position: absolute; top: 50%; width: 2px; height: 10px; margin: -5px 0 0 -1px; border-radius: 2px; background: rgba(255,255,255,.16); }
+.rx-dot { position: absolute; top: 50%; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: #fff;
+  box-shadow: 0 0 0 4px rgba(90,162,255,.35), 0 4px 14px rgba(46,133,255,.6); transition: left .45s cubic-bezier(.2,.8,.2,1); }
+.rx-ends { display: flex; justify-content: space-between; margin: 10px 0 0; font-size: 12px; color: rgba(255,255,255,.5); font-variant-numeric: tabular-nums; }
+.rx-ends b { display: block; margin-top: 2px; font-size: 14px; font-weight: 600; color: #fff; }
+.rx-ends span:last-child { text-align: right; }
+.rx-bill { margin: 16px 0 0; padding: 14px 0 0; border-top: 1px solid rgba(255,255,255,.08); }
+.rx-bill-h { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; color: rgba(255,255,255,.62); }
+.rx-bill-h b { font-size: 15px; font-weight: 700; color: #fff; font-variant-numeric: tabular-nums; }
+.rx input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 24px; margin: 4px 0 0; background: transparent; cursor: pointer; touch-action: pan-y; }
+.rx input[type=range]::-webkit-slider-runnable-track { height: 4px; border-radius: 9px; background: linear-gradient(90deg, #5aa2ff var(--p, 36%), rgba(255,255,255,.14) var(--p, 36%)); }
+.rx input[type=range]::-moz-range-track { height: 4px; border-radius: 9px; background: rgba(255,255,255,.14); }
+.rx input[type=range]::-moz-range-progress { height: 4px; border-radius: 9px; background: #5aa2ff; }
+.rx input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; margin-top: -7px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.4); }
+.rx input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border: 0; border-radius: 50%; background: #fff; }
+.guide-page p.rx-fh { margin: 12px 0 8px; font-size: 12px; color: rgba(255,255,255,.55); }
+.rx-f { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.rx-f button { display: flex; align-items: center; gap: 8px; padding: 8px 9px; text-align: left; font-family: inherit; font-size: 12.5px; font-weight: 500; line-height: 1.2;
+  color: rgba(255,255,255,.6); background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); border-radius: 10px; cursor: pointer;
+  transition: background .2s, border-color .2s, color .2s; }
+.rx-f button s { flex: none; position: relative; width: 26px; height: 16px; border-radius: 99px; background: rgba(255,255,255,.14); text-decoration: none; transition: background .2s; }
+.rx-f button s::after { content: ""; position: absolute; left: 2px; top: 2px; width: 12px; height: 12px; border-radius: 50%; background: #fff; transition: transform .2s; }
+.rx-f button.is-on { color: #fff; background: rgba(90,162,255,.12); border-color: rgba(90,162,255,.4); }
+.rx-f button.is-on s { background: #2e85ff; }
+.rx-f button.is-on s::after { transform: translateX(10px); }
+.rx-f button:focus-visible, .rx input:focus-visible { outline: 2px solid #5aa2ff; outline-offset: 2px; }
+.guide-page p.rx-note { margin: 12px 0 0; font-size: 11px; line-height: 1.5; color: rgba(255,255,255,.42); }
+@media (max-width: 1023px) { .rx { max-width: 440px; justify-self: center; margin-inline: auto; } }
+@media (max-width: 640px)  { .rx { max-width: none; padding: 20px 16px 16px; } .guide-page p.rx-price { font-size: 40px; } }
+@media (prefers-reduced-motion: reduce) { .rx-dot, .rx-f button, .rx-f button s, .rx-f button s::after { transition: none; } }
+
+/* Math strip */
+.guide-page .rx-math { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: center; gap: 14px; margin: 26px 0; padding: 22px;
+  border: 1px solid #e6ebf2; border-radius: 18px; background: #f7f9fc; }
+.guide-page .rx-math div { text-align: center; }
+.guide-page .rx-math b { display: block; font-size: 28px; font-weight: 700; letter-spacing: -.02em; color: #0d1626; }
+.guide-page .rx-math div:last-child b { color: #2e85ff; }
+.guide-page .rx-math span { font-size: 13px; color: #667085; }
+.guide-page .rx-math em { font-style: normal; font-size: 22px; text-align: center; color: #98a2b3; }
+@media (max-width: 640px) { .guide-page .rx-math { grid-template-columns: 1fr; gap: 6px; } }
+
+/* This page's tables */
+@media (min-width: 641px) {
+  .guide-page .gd-art--route #price .gd-table.is-stack th:nth-child(1) { width: 45%; }
+  .guide-page .gd-art--route #price .gd-table.is-stack th:nth-child(2) { width: auto; }
+  .guide-page .gd-art--route #deal .gd-table.is-stack th:nth-child(1) { width: 24%; }
+  .guide-page .gd-art--route #deal .gd-table.is-stack th:nth-child(2) { width: 46%; }
+}
+@media (max-width: 640px) {
+  /* stacked cards show the column name in front of each value */
+  .guide-page .gd-art--route .gd-table.is-stack td:not(:first-child)::before { content: attr(data-l) ": "; font-weight: 600; font-size: 13px; color: #64748b; }
+  .guide-page .gd-art--route .gd-table.is-stack td:nth-child(2),
+  .guide-page .gd-art--route .gd-table.is-stack td:nth-child(3) { font-size: 15px; font-weight: 400; color: #0f172a; }
 }

@@ -79,6 +79,8 @@ const ROUTES = [
   { path: '/guides/pool-stabilizer-cyanuric-acid', html: 'guides/pool-stabilizer-cyanuric-acid.html', strictStatic: true, jsonLd: ['Article', 'BreadcrumbList'], hero: 'header.gd-hero', stable: ['.gd-eyebrow', 'h1', '.gd-lede', '.gd-in', '.hx'] },
   // The sixth guide (pages/guide-phosphates.jsx): the same template, a dial panel (.px) in place of the hero cards.
   { path: '/guides/phosphates-in-pool', html: 'guides/phosphates-in-pool.html', strictStatic: true, jsonLd: ['Article', 'BreadcrumbList'], hero: 'header.gd-hero', stable: ['.gd-eyebrow', 'h1', '.gd-lede', '.gd-in', '.px'] },
+  // The seventh guide (pages/guide-route.jsx): the same template, a price range card (.rx) in place of the hero cards.
+  { path: '/guides/buying-a-pool-route', html: 'guides/buying-a-pool-route.html', strictStatic: true, jsonLd: ['Article', 'BreadcrumbList'], hero: 'header.gd-hero', stable: ['.gd-eyebrow', 'h1', '.gd-lede', '.gd-in', '.rx'] },
   // Raising prices (pages/price-increases.jsx): pre-rendered, the billing page's dark hero without buttons.
   { path: '/pool-service-price-increases', html: 'pool-service-price-increases.html', strictStatic: true, jsonLd: ['WebPage', 'BreadcrumbList'], stable: ['.hero-eyebrow', '.hero-title', '.hero-sub', '.pr-open', '.pr-stage'] },
   { path: '/pool-service-fleet-management', html: 'pool-service-fleet-management.html', strictStatic: true, jsonLd: ['WebPage', 'BreadcrumbList'], stable: ['.hero-title', '.hero-sub', '.fp-hero-cta', '.fp-notes', '.flt-fo'] },
