@@ -261,6 +261,32 @@ export const SHARE_IMAGES = {
     ],
     alt: "Buying a pool route: what it's worth. How routes are priced, and what to check first. Published range: 6 to 12 times monthly service billing. A route billing $7,000 a month: $42,000 to $84,000.",
   },
+  // The eighth guide (/guides/pool-ph, Nov 28, 2026), drawn as the owner's brief describes it: the page's hero
+  // kit (scripts/share-images.mjs kitHtml) with the ideal pair ringed and three tags. TODO-COLORS: the swatch
+  // colours are the page's (landing/guides/PhScale.jsx), sampled from a photo and still to check against a kit.
+  guidePh: {
+    file: 'pool-ph',
+    headline: 'Pool pH:\nthe right level.',
+    sub: 'How to test it, raise it and lower it.',
+    kit: {
+      x: 728,
+      swatches: [
+        { v: '8.0', c: 'rgb(229,104,147)' },
+        { v: '7.8', c: 'rgb(230,108,135)' },
+        { v: '7.6', c: 'rgb(231,133,137)' },
+        { v: '7.4', c: 'rgb(231,149,129)' },
+        { v: '7.2', c: 'rgb(229,159,114)' },
+        { v: '7.0', c: 'rgb(221,167,118)' },
+      ],
+      ring: [2, 3],
+      tags: [
+        { at: 0, label: 'Too high', tone: 'red' },
+        { at: 2.5, label: 'Ideal', tone: 'green' },
+        { at: 5, label: 'Too low', tone: 'red' },
+      ],
+    },
+    alt: 'Pool pH: the right level. How to test it, raise it and lower it. Ideal is 7.4 to 7.6, and 7.2 to 7.8 is acceptable.',
+  },
   // The guides' index (/guides, Nov 27, 2026): text only, like the legal pages'.
   guides: {
     file: 'guides',

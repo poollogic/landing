@@ -12,6 +12,7 @@ import { CHEM_GUIDE_PATH, CHEM_GUIDE_H1, CHEM_GUIDE_LEDE } from '../landing/guid
 import { STAB_GUIDE_PATH, STAB_GUIDE_H1, STAB_GUIDE_LEDE } from '../landing/guides/stabilizerMeta.js';
 import { PHOS_GUIDE_PATH, PHOS_GUIDE_H1, PHOS_GUIDE_LEDE } from '../landing/guides/phosphatesMeta.js';
 import { ROUTE_GUIDE_PATH, ROUTE_GUIDE_H1, ROUTE_GUIDE_LEDE } from '../landing/guides/routeMeta.js';
+import { PH_GUIDE_PATH, PH_GUIDE_H1, PH_GUIDE_LEDE } from '../landing/guides/phMeta.js';
 import { GUIDE_H1, GUIDE_LEDE } from '../landing/guides/raisePricesMeta.js';
 
 // /guides: the guides' index. Redesigned from the owner's brief of 2026-11-28 (guides-redesign-prompt.md,
@@ -32,11 +33,12 @@ const CHEM = { href: CHEM_GUIDE_PATH, title: CHEM_GUIDE_H1, lede: CHEM_GUIDE_LED
 const STAB = { href: STAB_GUIDE_PATH, title: STAB_GUIDE_H1, lede: STAB_GUIDE_LEDE };
 const PHOS = { href: PHOS_GUIDE_PATH, title: PHOS_GUIDE_H1, lede: PHOS_GUIDE_LEDE };
 const ROUTE = { href: ROUTE_GUIDE_PATH, title: ROUTE_GUIDE_H1, lede: ROUTE_GUIDE_LEDE };
+const PH = { href: PH_GUIDE_PATH, title: PH_GUIDE_H1, lede: PH_GUIDE_LEDE };
 const PRICES = { href: '/guides/how-to-raise-prices', title: GUIDE_H1, lede: GUIDE_LEDE };
 
 export const SECTIONS = [
   { id: 'business', title: 'Running your pool business', blurb: 'Starting out, choosing software and keeping your crew honest.', Icon: Briefcase, guides: [START, CHOOSE, CHEM, ROUTE] },
-  { id: 'water', title: 'Water chemistry', blurb: 'Explained for the people who balance pools every day.', Icon: Droplet, guides: [STAB, PHOS] },
+  { id: 'water', title: 'Water chemistry', blurb: 'Explained for the people who balance pools every day.', Icon: Droplet, guides: [STAB, PHOS, PH] },
   { id: 'customers', title: 'Customers', blurb: 'Winning, keeping and communicating with the people who pay you.', Icon: Users, guides: [PRICES] },
 ].filter((s) => s.guides.length > 0);
 

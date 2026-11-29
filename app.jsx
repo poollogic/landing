@@ -15,6 +15,7 @@ import { CHEM_GUIDE_PATH, CHEM_GUIDE_TITLE, CHEM_GUIDE_DESCRIPTION, CHEM_GUIDE_O
 import { STAB_GUIDE_PATH, STAB_GUIDE_TITLE, STAB_GUIDE_DESCRIPTION, STAB_GUIDE_OG_TITLE } from './landing/guides/stabilizerMeta.js';
 import { PHOS_GUIDE_PATH, PHOS_GUIDE_TITLE, PHOS_GUIDE_DESCRIPTION, PHOS_GUIDE_OG_TITLE } from './landing/guides/phosphatesMeta.js';
 import { ROUTE_GUIDE_PATH, ROUTE_GUIDE_TITLE, ROUTE_GUIDE_DESCRIPTION, ROUTE_GUIDE_OG_TITLE } from './landing/guides/routeMeta.js';
+import { PH_GUIDE_PATH, PH_GUIDE_TITLE, PH_GUIDE_DESCRIPTION, PH_GUIDE_OG_TITLE } from './landing/guides/phMeta.js';
 import { GUIDES_PATH, GUIDES_TITLE, GUIDES_DESCRIPTION, GUIDES_OG_TITLE } from './landing/guides/guidesMeta.js';
 import { SWITCH_PATH, SWITCH_TITLE, SWITCH_DESCRIPTION, SWITCH_OG_TITLE, SWITCH_OG_DESCRIPTION } from './landing/switch-page/switchMeta.js';
 import { PRICE_TITLE, PRICE_DESCRIPTION, PRICE_OG_TITLE, PRICE_OG_IMAGE_ALT } from './landing/price-page/priceMeta.js';
@@ -47,6 +48,7 @@ const GuideChemicalsPage = lazy(() => import('./pages/guide-chemicals.jsx'));
 const GuideStabilizerPage = lazy(() => import('./pages/guide-stabilizer.jsx'));
 const GuidePhosphatesPage = lazy(() => import('./pages/guide-phosphates.jsx'));
 const GuideRoutePage = lazy(() => import('./pages/guide-route.jsx'));
+const GuidePhPage = lazy(() => import('./pages/guide-ph.jsx'));
 const GuidesPage = lazy(() => import('./pages/guides.jsx'));
 const SwitchSoftwarePage = lazy(() => import('./pages/switch-software.jsx'));
 const LandingPage = lazy(() => import('./pages/landing.jsx'));
@@ -96,6 +98,7 @@ const isGuideChemicalsPath = (p) => p === CHEM_GUIDE_PATH;
 const isGuideStabilizerPath = (p) => p === STAB_GUIDE_PATH;
 const isGuidePhosphatesPath = (p) => p === PHOS_GUIDE_PATH;
 const isGuideRoutePath = (p) => p === ROUTE_GUIDE_PATH;
+const isGuidePhPath = (p) => p === PH_GUIDE_PATH;
 const isGuidesPath = (p) => p === GUIDES_PATH;
 const isSwitchPath = (p) => p === SWITCH_PATH;
 const isReviewsPath = (p) => REVIEWS_ON && (p === '/reviews' || p === '/reviews/');
@@ -323,6 +326,16 @@ export const ROUTE_META = {
     ...shareImage('guideRoute'),
     path: ROUTE_GUIDE_PATH,
   },
+  // Pre-rendered at build time (entry-server.jsx). The eighth guide, from Nov 28, 2026: an article (og:type),
+  // its own share title (the page's title without the brand) and image (shareImages.js).
+  guidePh: {
+    title: PH_GUIDE_TITLE, // landing/guides/phMeta.js, shared with the page's Article JSON-LD
+    description: PH_GUIDE_DESCRIPTION,
+    ogTitle: PH_GUIDE_OG_TITLE,
+    ogType: 'article',
+    ...shareImage('guidePh'),
+    path: PH_GUIDE_PATH,
+  },
   // Pre-rendered at build time (entry-server.jsx). The guides' index, from Nov 27, 2026: its own share
   // title (the page's title without the brand) and image (shareImages.js).
   guides: {
@@ -420,6 +433,7 @@ const App = ({ path: pathProp }) => {
     else if (isGuideStabilizerPath(path)) meta = ROUTE_META.guideStabilizer;
     else if (isGuidePhosphatesPath(path)) meta = ROUTE_META.guidePhosphates;
     else if (isGuideRoutePath(path)) meta = ROUTE_META.guideRoute;
+    else if (isGuidePhPath(path)) meta = ROUTE_META.guidePh;
     else if (isGuidesPath(path)) meta = ROUTE_META.guides;
     else if (isSwitchPath(path)) meta = ROUTE_META.switchSoftware;
     else if (isReviewsPath(path)) meta = ROUTE_META.reviews;
@@ -667,6 +681,17 @@ const App = ({ path: pathProp }) => {
       <ErrorBoundary>
         <Suspense fallback={<div style={{ minHeight: '100vh', background: '#F8FAFC' }} />}>
           <GuideRoutePage />
+        </Suspense>
+      </ErrorBoundary>
+    );
+  }
+
+  // The eighth guide: the stabilizer guide's template, with a pH colour scale in its hero. Pre-rendered.
+  if (isGuidePhPath(path)) {
+    return (
+      <ErrorBoundary>
+        <Suspense fallback={<div style={{ minHeight: '100vh', background: '#F8FAFC' }} />}>
+          <GuidePhPage />
         </Suspense>
       </ErrorBoundary>
     );

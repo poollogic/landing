@@ -68,7 +68,26 @@ html,body{margin:0;background:#08090c}
 .og-who.is-r{text-align:right}
 .og-bub{width:fit-content;max-width:100%;padding:16px 20px;border-radius:22px;font-size:26px;line-height:1.35;font-weight:500}
 .og-bub.is-you{margin:0 0 20px auto;border-bottom-right-radius:8px;background:#0e1117;color:#fff}
-.og-bub.is-ai{border-bottom-left-radius:8px;background:#f1f4f8;color:#0e1117}`;
+.og-bub.is-ai{border-bottom-left-radius:8px;background:#f1f4f8;color:#0e1117}
+.og.is-kit{background:radial-gradient(760px 520px at 66% 50%,rgba(46,133,255,.26),rgba(46,133,255,0) 70%),#0b0f1a}
+.og.is-kit .og-logo{top:86px}
+.og.is-kit .og-logo svg{width:228px;height:auto}
+.og.is-kit .og-copy{top:250px;bottom:auto;width:600px;justify-content:flex-start;padding-top:12px}
+.og.is-kit .og-h{font-size:78px;line-height:1.02;white-space:pre-line;text-wrap:wrap}
+.og.is-kit .og-s{margin-top:36px;font-size:31px;color:#9aa5bb}
+.og-kit-glow{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(231,133,137,.34),rgba(231,133,137,0))}
+.og-lid{position:absolute;z-index:2;height:30px;border-radius:11px;background:linear-gradient(180deg,#1a2236,#0e1322);box-shadow:0 5px 12px -5px rgba(0,0,0,.6)}
+.og-case{position:absolute;padding:34px 13px 26px;border:1px solid rgba(14,19,34,.16);border-radius:13px 13px 18px 18px;background:linear-gradient(100deg,rgba(255,255,255,.98),rgba(232,239,248,.9) 55%,rgba(214,225,238,.95));box-shadow:0 30px 50px -24px rgba(0,0,0,.6)}
+.og-case:after{content:"";position:absolute;left:5px;right:5px;bottom:13px;height:1px;background:rgba(14,19,34,.12)}
+.og-face{padding:13px 20px 20px;border-radius:8px;background:#16181f}
+.og-ph{display:block;height:26px;margin-bottom:10px;text-align:center;font-size:20px;line-height:26px;font-weight:500;color:#e9ecf2}
+.og-sws{display:grid;gap:9px}
+.og-sw{display:grid;place-items:center;height:55px;border-radius:3px;font-size:19px;font-weight:500;color:rgba(52,20,30,.88);font-variant-numeric:tabular-nums}
+.og-ring{position:absolute;z-index:3;border:3px solid #fff;border-radius:8px}
+.og-line{position:absolute;height:2px;background:rgba(255,255,255,.45)}
+.og-tag{position:absolute;transform:translateY(-50%);padding:8px 16px;border-radius:999px;font-size:19px;line-height:1.2;font-weight:700;color:#fff;white-space:nowrap}
+.og-tag.is-red{background:rgb(220,38,38)}
+.og-tag.is-green{background:#10b981}`;
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -96,12 +115,46 @@ function part(p) {
   throw new Error(`share-images: unknown card part ${JSON.stringify(p)}`);
 }
 
+/** A pH test kit (the /guides/pool-ph image): the page's hero kit drawn larger, its swatches top to bottom, a
+ *  white ring round a group of rows and pill tags beside rows. Every piece is placed on the image itself
+ *  (not inside the kit), so the overflow check below sees no box spilling out of another. kit: { x, swatches:
+ *  [{ v, c }], ring: [first, last], tags: [{ at (row, or half rows for a group), label, tone: 'red' | 'green' }] } */
+function kitHtml(kit) {
+  const W = 214, SW = 55, GAP = 9, LID = 13; // case width, swatch height and gap, lid above the case
+  const H = LID + 1 + 34 + 13 + 36 + kit.swatches.length * SW + (kit.swatches.length - 1) * GAP + 20 + 26 + 1;
+  const top = Math.round((HEIGHT - H) / 2);
+  const x = kit.x;
+  const swTop = top + LID + 1 + 34 + 13 + 36; // first swatch
+  const swLeft = x + 1 + 13 + 20, swW = W - 2 - 26 - 40;
+  const rowMid = (r) => swTop + r * (SW + GAP) + SW / 2;
+  const px = (n) => `${Math.round(n * 10) / 10}px`;
+  const box = (l, t, w, h) => `left:${px(l)};top:${px(t)};width:${px(w)};height:${px(h)}`;
+  const sws = kit.swatches.map((s) => `<span class="og-sw" style="background:${s.c}">${esc(s.v)}</span>`).join('');
+  const parts = [
+    `<span class="og-kit-glow" style="${box(x - 90, top + 30, W + 180, H - 60)}"></span>`,
+    `<span class="og-lid" style="${box(x - 9, top, W + 18, 30)}"></span>`,
+    `<div class="og-case" style="left:${px(x)};top:${px(top + LID)};width:${px(W)}"><div class="og-face"><span class="og-ph">pH</span><div class="og-sws">${sws}</div></div></div>`,
+  ];
+  if (kit.ring) {
+    const [a, b] = kit.ring;
+    parts.push(`<span class="og-ring" style="${box(swLeft - 6, swTop + a * (SW + GAP) - 6, swW + 12, (b - a + 1) * SW + (b - a) * GAP + 12)}"></span>`);
+  }
+  const tagLeft = swLeft + swW + 76;
+  for (const t of kit.tags) {
+    const from = swLeft + swW + (Number.isInteger(t.at) ? 8 : 12);
+    parts.push(`<span class="og-line" style="${box(from, rowMid(t.at) - 1, tagLeft - from, 2)}"></span>`);
+    parts.push(`<span class="og-tag is-${t.tone}" style="left:${px(tagLeft)};top:${px(rowMid(t.at))}">${esc(t.label)}</span>`);
+  }
+  return parts.join('');
+}
+
 /** One image's markup: the reference's .og block. */
 export function imageHtml(img) {
-  const cls = ['og', img.label ? 'is-text' : '', img.long ? 'is-long' : ''].filter(Boolean).join(' ');
+  const cls = ['og', img.label ? 'is-text' : '', img.long ? 'is-long' : '', img.kit ? 'is-kit' : ''].filter(Boolean).join(' ');
   const copy = `${img.label ? `<p class="og-label">${esc(img.label)}</p>` : ''}<p class="og-h">${esc(img.headline)}</p>${img.sub ? `<p class="og-s">${esc(img.sub)}</p>` : ''}`;
   const card = img.card ? `<div class="og-card">${img.card.map(part).join('')}</div>` : '';
-  return `<div class="${cls}" data-file="${esc(img.file)}"><div class="og-logo">${LOGO}</div><div class="og-copy">${copy}</div>${card}</div>`;
+  const kit = img.kit ? kitHtml(img.kit) : '';
+  return `<div class="${cls}" data-file="${esc(img.file)}"><div class="og-logo">${LOGO}</div><div class="og-copy">${copy}</div>${card}${kit}</div>`;
 }
 
 const page = (body) => `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><style>${CSS}</style></head><body>${body}</body></html>`;
