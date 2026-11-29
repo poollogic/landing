@@ -82,3 +82,8 @@
   .shk p.shk-amt.is-in { animation: none; }
   .shk-top, .shk-prod button, .shk-range::-webkit-slider-thumb { transition: none; }
 }
+/* "Don't know your gallons?" beside the pool size label: the pool volume calculator (/tools/pool-volume-calculator). */
+.shk-lab { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px; row-gap: 2px; min-width: 0; }
+.shk-help { font-size: 12.5px; font-weight: 500; color: #4a5470; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(74, 84, 112, .45); }
+.shk-help:hover { color: var(--shk-ink); text-decoration-color: currentColor; }
+.shk-help:focus-visible { outline: 2px solid var(--shk-ink); outline-offset: 2px; border-radius: 4px; }

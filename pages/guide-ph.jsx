@@ -216,7 +216,7 @@ export default function GuidePhPage() {
                 <p><b>To raise pH, use soda ash.</b> It is the standard way to bring pH up, and it is what most products sold as pH increaser contain.</p>
                 <h3 className="gd-sub">How much soda ash to raise pH</h3>
                 {/* TODO-DOSE: the soda ash dose (this sentence and the table) is an unverified draft. */}
-                <p>About 12 ounces per 10,000 gallons increases pH by roughly 0.2 at normal alkalinity.</p>
+                <p>About 12 ounces per <a className="gd-a" href="/tools/pool-volume-calculator">10,000 gallons</a> increases pH by roughly 0.2 at normal alkalinity.</p>
                 <Table
                   num={[1]}
                   cols={['Pool size', 'To raise pH by about 0.2']}

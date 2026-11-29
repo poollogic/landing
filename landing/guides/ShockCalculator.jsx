@@ -1,4 +1,4 @@
-import React, { useId, useRef, useState } from 'react';
+import React, { useEffect, useId, useRef, useState } from 'react';
 import { Milk, ShoppingBag } from 'lucide-react';
 import './ShockCalculator.css';
 import { PRODUCTS, STAB_MAX, dose, formatAmount, iconsHtml, stabTag } from './shockMath.js';
@@ -21,6 +21,14 @@ export default function ShockCalculator({ id = 'calculator' }) {
   const [product, setProduct] = useState('liquid');
   const [changed, setChanged] = useState(false);
   const btns = useRef([]);
+
+  // ?gallons=N (from the pool volume calculator, /tools/pool-volume-calculator) sets the pool size, read once the
+  // page has loaded so the first render matches the pre-rendered one. The exact figure is used for the dose and
+  // shown; the slider's thumb stops at its ends for pools outside 5,000 to 40,000 gallons.
+  useEffect(() => {
+    const g = Math.round(Number(new URLSearchParams(window.location.search).get('gallons')));
+    if (g >= 100 && g <= 1000000) setGallons(g);
+  }, []);
 
   const d = dose(gallons, stab, product);
   const [tag, tone] = stabTag(stab);
@@ -61,7 +69,10 @@ export default function ShockCalculator({ id = 'calculator' }) {
       </div>
       <div className="shk-bot">
         <div className="shk-row">
-          <label htmlFor={`${uid}-g`}>Pool size</label>
+          <span className="shk-lab">
+            <label htmlFor={`${uid}-g`}>Pool size</label>
+            <a className="shk-help" href="/tools/pool-volume-calculator">Don&apos;t know your gallons?</a>
+          </span>
           <b>{gallons.toLocaleString('en-US')} gallons</b>
         </div>
         <input

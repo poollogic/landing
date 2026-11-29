@@ -74,6 +74,7 @@ const FOOTER_COLUMNS = [
   ['Resources', [
     ['Switch to Poolnautics', '/switch-pool-service-software'],
     ['Guides', '/guides'],
+    ['Tools', '/tools'],
     ['Partners', '/partners'],
     ['Questions', '/#faq'],
   ]],

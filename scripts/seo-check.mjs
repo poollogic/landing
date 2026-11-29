@@ -95,6 +95,12 @@ const ROUTES = [
   { path: '/guides/mustard-algae', html: 'guides/mustard-algae.html', strictStatic: true, jsonLd: ['Article', 'BreadcrumbList', 'FAQPage'], hero: 'header.gd-hero', stable: ['.gd-eyebrow', 'h1', '.gd-lede', '.gd-in', '.mpx'] },
   // The fourteenth guide (pages/guide-cpo.jsx): the same template, the "How you get certified" card (.cpo-card) in the hero, and an FAQPage.
   { path: '/guides/cpo-certification', html: 'guides/cpo-certification.html', strictStatic: true, jsonLd: ['Article', 'BreadcrumbList', 'FAQPage'], hero: 'header.gd-hero', stable: ['.gd-eyebrow', 'h1', '.gd-lede', '.gd-in', '.cpo-card'] },
+  // The tools (pages/tools.jsx, pages/tool-pool-volume.jsx): the page top is the back link, h1, one line and, on the
+  // calculator, the calculator itself; a WebApplication and an FAQPage.
+  { path: '/tools', html: 'tools.html', h1Min: 4, strictStatic: true, jsonLd: ['CollectionPage', 'BreadcrumbList'], hero: 'main > section.tl-top', stable: ['h1', '.tl-cards'] },
+  { path: '/tools/pool-volume-calculator', html: 'tools/pool-volume-calculator.html', strictStatic: true, jsonLd: ['WebApplication', 'FAQPage', 'BreadcrumbList'], hero: 'main > section.tl-top', stable: ['.tl-back', 'h1', '.pv-card'] },
+  // The stabilizer calculator (pages/tool-stabilizer.jsx): written apart from the volume calculator, the same checks.
+  { path: '/tools/pool-stabilizer-calculator', html: 'tools/pool-stabilizer-calculator.html', strictStatic: true, jsonLd: ['WebApplication', 'FAQPage', 'BreadcrumbList'], hero: 'main > section.cy-top', stable: ['.cy-back', 'h1', '.cy-card'] },
   // Raising prices (pages/price-increases.jsx): pre-rendered, the billing page's dark hero without buttons.
   { path: '/pool-service-price-increases', html: 'pool-service-price-increases.html', strictStatic: true, jsonLd: ['WebPage', 'BreadcrumbList'], stable: ['.hero-eyebrow', '.hero-title', '.hero-sub', '.pr-open', '.pr-stage'] },
   { path: '/pool-service-fleet-management', html: 'pool-service-fleet-management.html', strictStatic: true, jsonLd: ['WebPage', 'BreadcrumbList'], stable: ['.hero-title', '.hero-sub', '.fp-hero-cta', '.fp-notes', '.flt-fo'] },

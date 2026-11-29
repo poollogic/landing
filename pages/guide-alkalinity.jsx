@@ -221,7 +221,7 @@ export default function GuideAlkalinityPage() {
                 <h2 id="raise-title">How to raise alkalinity in a pool</h2>
                 <p><b>To raise alkalinity, use baking soda.</b> It increases alkalinity with only a small effect on pH, which is what you want.</p>
                 <h3 className="gd-sub">How much baking soda to raise alkalinity</h3>
-                <p>About 1.5 pounds per 10,000 gallons raises alkalinity by 10 ppm.</p>
+                <p>About 1.5 pounds per <a className="gd-a" href="/tools/pool-volume-calculator">10,000 gallons</a> raises alkalinity by 10 ppm.</p>
                 <Table
                   num={[1, 2]}
                   cols={['Pool size', 'To add 10 ppm', 'To add 30 ppm']}

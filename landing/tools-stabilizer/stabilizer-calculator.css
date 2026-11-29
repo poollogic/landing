@@ -1,0 +1,224 @@
+/* /tools/pool-stabilizer-calculator (pages/tool-stabilizer.jsx, ./StabilizerCalculator.jsx), from the owner's brief
+   of 2026-11-29. Its own stylesheet and classes (cy-): it shares nothing with the pool volume calculator's. The
+   site's nav, footer and Satoshi only. Navy rgb(11,18,32) buttons, the brand green for the level bar's band, the
+   app's reds for a reading outside it; no orange. Phones are 700px and under. */
+
+.cy-page { --cy-ink: #0e1322; --cy-navy: rgb(11, 18, 32); --cy-muted: #4a5470; --cy-faint: #7c8aa3; --cy-rule: rgba(14, 19, 34, .1); --cy-panel: #f6f8fb;
+  --cy-green: var(--brand-green, rgb(16, 185, 129)); --cy-green-ink: rgb(4, 120, 87); --cy-red: rgb(220, 38, 38); --cy-red-ink: rgb(185, 28, 28);
+  background: #fff; color: var(--cy-ink); }
+@media (prefers-reduced-motion: reduce) { html:has(.cy-page) { scroll-behavior: auto; } }
+.cy-page :is(a, button, input, summary):focus-visible { outline: 2px solid var(--cy-ink); outline-offset: 2px; }
+
+/* Top: back link, h1 */
+.cy-page .cy-top { box-sizing: border-box; max-width: 1080px; margin: 0 auto; padding: 96px 24px 0; }
+.cy-page .cy-back { display: inline-flex; align-items: center; gap: 2px; margin-left: -4px; font-size: 14px; line-height: 1.4; font-weight: 500; color: var(--cy-muted); text-decoration: none; }
+.cy-page .cy-back:hover { color: var(--cy-ink); }
+.cy-page .cy-top h1 { margin: 14px 0 32px; font-size: 30px; line-height: 1.2; font-weight: 700; letter-spacing: -.02em; color: var(--cy-ink); }
+
+/* ---------- The card: form left, answer right ---------- */
+.cy-page .cy-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; overflow: clip; border: 1px solid rgba(14, 19, 34, .12); border-radius: 16px;
+  background: #fff; box-shadow: 0 24px 50px -40px rgba(14, 19, 34, .35); }
+.cy-page .cy-form { min-width: 0; padding: 30px; }
+.cy-page .cy-group + .cy-group { margin-top: 26px; }
+.cy-page .cy-label-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: 12px; row-gap: 2px; margin-bottom: 8px; }
+.cy-page .cy-label-row label, .cy-page .cy-label { display: block; font-size: 15.5px; line-height: 1.4; font-weight: 600; color: var(--cy-ink); }
+.cy-page p.cy-label, .cy-page .cy-pair .cy-label { margin: 0 0 8px; }
+.cy-page .cy-label-row a { font-size: 14px; font-weight: 500; color: var(--cy-muted); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(74, 84, 112, .4); }
+.cy-page .cy-label-row a:hover { color: var(--cy-ink); text-decoration-color: currentColor; }
+.cy-page .cy-form input { box-sizing: border-box; width: 100%; height: 58px; padding: 0 16px; border: 1px solid rgba(14, 19, 34, .2); border-radius: 12px; background: #fff;
+  font: 500 19px Satoshi, ui-sans-serif, system-ui, sans-serif; font-variant-numeric: tabular-nums; color: var(--cy-ink); -moz-appearance: textfield; appearance: textfield; }
+.cy-page .cy-form input::-webkit-outer-spin-button, .cy-page .cy-form input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.cy-page .cy-form input:focus { outline: none; border-color: var(--cy-ink); box-shadow: 0 0 0 3px rgba(14, 19, 34, .08); }
+
+/* Pool size, with its gal | liters switch inside the field */
+.cy-page .cy-size { position: relative; }
+.cy-page .cy-size input { padding-right: 132px; }
+.cy-page .cy-unit { position: absolute; right: 9px; top: 50%; transform: translateY(-50%); display: flex; gap: 2px; padding: 3px; border-radius: 9px; background: #eef1f5; }
+.cy-page .cy-unit button { height: 34px; padding: 0 11px; border: 0; border-radius: 7px; background: none; font: 600 14px Satoshi, ui-sans-serif, system-ui, sans-serif; color: #5b6680; cursor: pointer; }
+.cy-page .cy-unit button.is-on { background: #fff; color: var(--cy-ink); box-shadow: 0 1px 2px rgba(14, 19, 34, .14), 0 0 0 1px rgba(14, 19, 34, .05); }
+
+/* Now and target, ppm inside the field */
+.cy-page .cy-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+.cy-page .cy-ppm { position: relative; }
+.cy-page .cy-ppm input { padding-right: 54px; }
+.cy-page .cy-ppm span { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font-size: 15px; color: var(--cy-faint); pointer-events: none; }
+.cy-page .cy-cap { margin: 8px 0 0; font-size: 13px; line-height: 1.45; font-weight: 500; color: var(--cy-red-ink); }
+
+/* Common targets */
+.cy-page .cy-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.cy-page .cy-pills button { height: 38px; padding: 0 16px; border: 1px solid rgba(14, 19, 34, .18); border-radius: 999px; background: #fff; font: 600 14.5px Satoshi, ui-sans-serif, system-ui, sans-serif;
+  color: var(--cy-ink); cursor: pointer; transition: background-color .15s, color .15s, border-color .15s; }
+.cy-page .cy-pills button:hover { border-color: rgba(14, 19, 34, .4); }
+.cy-page .cy-pills button.is-on { border-color: var(--cy-navy); background: var(--cy-navy); color: #fff; }
+.cy-page .cy-help { margin: 12px 0 0; font-size: 14px; line-height: 1.5; color: var(--cy-faint); }
+.cy-page .cy-help a { color: var(--cy-ink); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(14, 19, 34, .35); }
+
+/* ---------- The answer ---------- */
+.cy-page .cy-answer { align-self: stretch; min-width: 0; padding: 26px 28px; border-left: 1px solid rgba(14, 19, 34, .08); background: var(--cy-panel); scroll-margin-top: 16px; }
+.cy-page .cy-state { position: relative; display: flex; align-items: center; gap: 8px; min-height: 20px; font-size: 11px; line-height: 1.4; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--cy-faint); }
+.cy-page .cy-dot { flex: none; width: 7px; height: 7px; border-radius: 50%; }
+.cy-page .is-high .cy-state { color: var(--cy-red-ink); }
+.cy-page .is-high .cy-dot { background: var(--cy-red); }
+.cy-page .is-on .cy-state { color: var(--cy-green-ink); }
+.cy-page .is-on .cy-dot { background: var(--cy-green); }
+.cy-page .cy-i { display: grid; place-items: center; width: 18px; height: 18px; padding: 0; border: 1.5px solid #a7b0c0; border-radius: 50%; background: none;
+  font: 700 11px/1 Satoshi, ui-sans-serif, system-ui, sans-serif; letter-spacing: 0; text-transform: none; color: var(--cy-faint); cursor: pointer; }
+.cy-page .cy-i:hover, .cy-page .cy-i[aria-expanded="true"] { border-color: var(--cy-ink); color: var(--cy-ink); }
+/* The bubble hangs from the label's start, so it stays inside the panel on phones too. */
+.cy-page .cy-bubble { position: absolute; z-index: 20; left: 0; top: calc(100% + 10px); box-sizing: border-box; width: max-content; max-width: min(270px, 100%); padding: 10px 12px;
+  border-radius: 10px; background: var(--cy-navy); box-shadow: 0 12px 30px -10px rgba(11, 18, 32, .5); font-size: 13px; line-height: 1.5; font-weight: 500; letter-spacing: 0;
+  text-transform: none; color: #fff; opacity: 0; visibility: hidden; transition: opacity .15s, visibility .15s; }
+.cy-page .cy-bubble.is-open { opacity: 1; visibility: visible; }
+
+.cy-page .cy-out { display: block; }
+.cy-page .cy-amount { display: flex; flex-wrap: wrap; align-items: baseline; margin-top: 10px; color: var(--cy-ink); }
+.cy-page .cy-part { display: inline-flex; align-items: baseline; }
+.cy-page .cy-part + .cy-part { margin-left: 26px; }
+.cy-page .cy-n { font-size: 50px; line-height: 1.05; font-weight: 700; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.cy-page .cy-n.is-sm { font-size: 34px; line-height: 1.2; letter-spacing: -.02em; }
+.cy-page .cy-u { margin-left: 9px; font-size: 31px; font-weight: 600; letter-spacing: -.01em; color: var(--cy-muted); }
+.cy-page .cy-of { margin-left: 10px; font-size: 19px; font-weight: 600; color: var(--cy-muted); }
+.cy-page .cy-say { display: block; margin-top: 14px; font-size: 14px; line-height: 1.5; color: var(--cy-muted); }
+
+/* The level bar, 0 to 100 ppm, and the target control */
+.cy-page .cy-level { position: relative; height: 84px; margin-top: 24px; user-select: none; -webkit-user-select: none; }
+.cy-page .cy-track { position: absolute; left: 0; right: 0; top: 30px; height: 10px; overflow: hidden; border-radius: 999px; background: #e3e8ef; }
+.cy-page .cy-band { position: absolute; top: 0; bottom: 0; border-radius: 999px; background: var(--cy-green); transition: left .25s ease, width .25s ease; }
+.cy-page .cy-now { position: absolute; z-index: 1; top: 28px; transform: translateX(-50%); transition: left .25s ease; }
+.cy-page .cy-now i { display: block; width: 14px; height: 14px; border-radius: 50%; box-shadow: 0 0 0 3px var(--cy-panel); }
+.cy-page .cy-now em { position: absolute; left: 50%; top: 19px; transform: translateX(-50%); font-size: 11.5px; line-height: 1.3; font-style: normal; font-weight: 700; white-space: nowrap; }
+.cy-page .cy-now.is-ok i { background: var(--cy-green); }
+.cy-page .cy-now.is-ok em { color: var(--cy-green-ink); }
+.cy-page .cy-now.is-out i { background: var(--cy-red); }
+.cy-page .cy-now.is-out em { color: var(--cy-red-ink); }
+.cy-page .cy-handle { position: absolute; z-index: 2; top: 22px; transform: translateX(-50%); transition: left .25s ease; pointer-events: none; }
+.cy-page .cy-handle i { position: relative; display: block; box-sizing: border-box; width: 16px; height: 26px; border: 2px solid var(--cy-navy); border-radius: 999px; background: #fff;
+  box-shadow: 0 2px 6px rgba(11, 18, 32, .18); }
+.cy-page .cy-handle i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 1.5px; height: 10px; transform: translate(-50%, -50%); border-radius: 1px; background: rgba(11, 18, 32, .3); }
+.cy-page .cy-handle em { position: absolute; left: 50%; bottom: calc(100% + 3px); transform: translateX(-50%); font-size: 11.5px; line-height: 1.3; font-style: normal; font-weight: 700; color: var(--cy-ink); white-space: nowrap; }
+.cy-page .cy-level:has(.cy-range:focus-visible) .cy-handle i { box-shadow: 0 0 0 3px rgba(14, 19, 34, .22); }
+/* The range input covers 20 to 80 ppm of the track, widened by its (invisible) thumb so the thumb's centre lands on
+   the right value. pan-y: a sideways drag moves the target, an up-and-down one still scrolls the page. */
+.cy-page .cy-range { position: absolute; z-index: 3; top: 16px; left: calc(20% - 8px); width: calc(60% + 16px); height: 38px; margin: 0; padding: 0; opacity: 0; cursor: pointer;
+  -webkit-appearance: none; appearance: none; background: transparent; touch-action: pan-y; }
+.cy-page .cy-range::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 38px; }
+.cy-page .cy-range::-moz-range-thumb { width: 16px; height: 38px; border: 0; }
+.cy-page .cy-ticks { position: absolute; left: 0; right: 0; top: 64px; height: 16px; }
+.cy-page .cy-ticks span { position: absolute; top: 0; transform: translateX(-50%); font-size: 12px; line-height: 1.3; color: var(--cy-faint); font-variant-numeric: tabular-nums; white-space: nowrap; transition: left .25s ease; }
+.cy-page .cy-ticks span:first-child { transform: none; }
+.cy-page .cy-ticks span:last-child { transform: translateX(-100%); }
+
+.cy-page .cy-facts { margin: 22px 0 0; border-bottom: 1px solid var(--cy-rule); }
+.cy-page .cy-facts div { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 11px 0; border-top: 1px solid var(--cy-rule); font-size: 14.5px; line-height: 1.4; }
+.cy-page .cy-facts dt { color: var(--cy-muted); }
+.cy-page .cy-facts dd { margin: 0; font-weight: 600; color: var(--cy-ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cy-page .cy-tipline { margin: 16px 0 0; font-size: 14px; line-height: 1.55; color: var(--cy-muted); }
+.cy-page .cy-tipline b { font-weight: 600; color: var(--cy-ink); }
+.cy-page .cy-go { display: flex; align-items: center; justify-content: center; gap: 6px; height: 46px; margin-top: 22px; border-radius: 10px; background: var(--cy-navy); color: #fff;
+  font-size: 15px; font-weight: 600; text-decoration: none; transition: background-color .15s; }
+.cy-page .cy-go:hover { background: #1d2740; }
+.cy-page .cy-go svg { transition: transform .2s; }
+.cy-page .cy-go:hover svg { transform: translateX(3px); }
+
+.cy-page .cy-bar { display: none; }
+
+/* ---------- Below the calculator ---------- */
+.cy-page .cy-more { box-sizing: border-box; max-width: calc(760px + 48px); margin: 0 auto; padding: 56px 24px 0; }
+.cy-page .cy-more h2 { margin: 48px 0 10px; font-size: 24px; line-height: 1.25; font-weight: 700; letter-spacing: -.01em; color: var(--cy-ink); }
+.cy-page .cy-more h2:first-child { margin-top: 0; }
+.cy-page .cy-more > p { margin: 0 0 16px; font-size: 16.5px; line-height: 1.65; color: #3a4460; }
+.cy-page .cy-table { width: 100%; margin-top: 18px; border-collapse: separate; border-spacing: 0; overflow: hidden; border: 1px solid rgba(14, 19, 34, .12); border-radius: 12px; font-size: 15px; line-height: 1.4; }
+.cy-page .cy-table thead th { padding: 10px 16px; background: var(--cy-panel); text-align: right; font-size: 13px; font-weight: 700; color: var(--cy-muted); white-space: nowrap; }
+.cy-page .cy-table thead th:first-child, .cy-page .cy-table tbody th { text-align: left; }
+.cy-page .cy-table tbody th { padding: 10px 16px; border-top: 1px solid rgba(14, 19, 34, .08); font-weight: 500; color: #3a4460; white-space: nowrap; }
+.cy-page .cy-table td { padding: 10px 16px; border-top: 1px solid rgba(14, 19, 34, .08); text-align: right; font-weight: 600; color: var(--cy-ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cy-page .cy-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 18px 0 0; padding: 0; list-style: none; counter-reset: cys; }
+.cy-page .cy-steps li { padding: 18px 18px 20px; border: 1px solid rgba(14, 19, 34, .12); border-radius: 12px; background: #fff; counter-increment: cys; }
+.cy-page .cy-steps li::before { content: counter(cys); display: grid; place-items: center; width: 28px; height: 28px; margin-bottom: 12px; border-radius: 50%; background: var(--cy-navy);
+  font-size: 13.5px; font-weight: 700; color: #fff; }
+.cy-page .cy-steps b { display: block; font-size: 16px; line-height: 1.35; font-weight: 700; color: var(--cy-ink); }
+.cy-page .cy-steps span { display: block; margin-top: 4px; font-size: 14.5px; line-height: 1.5; color: #5b6680; }
+.cy-page .cy-faq { margin-top: 14px; border-bottom: 1px solid var(--cy-rule); }
+.cy-page .cy-faq details { border-top: 1px solid var(--cy-rule); }
+.cy-page .cy-faq summary { position: relative; display: block; padding: 18px 40px 18px 0; list-style: none; font-size: 17px; line-height: 1.4; font-weight: 600; color: var(--cy-ink); cursor: pointer; }
+.cy-page .cy-faq summary::-webkit-details-marker { display: none; }
+.cy-page .cy-faq summary::before, .cy-page .cy-faq summary::after { content: ""; position: absolute; right: 6px; top: 50%; width: 14px; height: 2px; margin-top: -1px; border-radius: 1px; background: var(--cy-ink); transition: transform .2s; }
+.cy-page .cy-faq summary::after { transform: rotate(90deg); }
+.cy-page .cy-faq details[open] summary::after { transform: rotate(0deg); }
+.cy-page .cy-faq p { margin: 0; padding: 0 0 20px; font-size: 16.5px; line-height: 1.65; color: #3a4460; }
+.cy-page .cy-next { margin: 14px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--cy-rule); }
+.cy-page .cy-next a { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 4px 16px 0; border-bottom: 1px solid var(--cy-rule); text-decoration: none; }
+.cy-page .cy-next b { display: block; font-size: 16px; line-height: 1.35; font-weight: 700; color: var(--cy-ink); }
+.cy-page .cy-next a > span > span { display: block; margin-top: 2px; font-size: 14.5px; line-height: 1.45; color: #5b6680; }
+.cy-page .cy-next svg { flex: none; color: var(--cy-faint); transition: transform .2s, color .2s; }
+.cy-page .cy-next a:hover svg { transform: translateX(3px); color: var(--cy-ink); }
+
+/* ---------- The pool pro band, above the footer ---------- */
+.cy-page .cy-pro-wrap { box-sizing: border-box; max-width: 1080px; margin: 72px auto 0; padding: 0 24px 80px; }
+.cy-page .cy-pro { display: flex; align-items: center; justify-content: space-between; gap: 28px; padding: 30px 34px; border-radius: 16px; background: var(--cy-navy); }
+.cy-page .cy-pro-k { margin: 0 0 8px; font-size: 11.5px; line-height: 1.4; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--cy-green); }
+.cy-page .cy-pro-line { max-width: 34em; margin: 0; font-size: 22px; line-height: 1.35; font-weight: 600; letter-spacing: -.01em; color: #fff; text-wrap: balance; }
+.cy-page .cy-pro-act { display: flex; flex: none; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
+.cy-page .cy-pro-btn { display: inline-flex; align-items: center; gap: 6px; height: 46px; padding: 0 20px; border-radius: 10px; background: #fff; color: var(--cy-navy); font-size: 15px; font-weight: 600; text-decoration: none; }
+.cy-page .cy-pro-btn svg { transition: transform .2s; }
+.cy-page .cy-pro-btn:hover svg { transform: translateX(3px); }
+.cy-page .cy-pro-link { font-size: 15px; font-weight: 600; color: #fff; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(255, 255, 255, .5); }
+.cy-page .cy-pro-link:hover { text-decoration-color: #fff; }
+.cy-page .cy-pro :is(a):focus-visible { outline-color: #fff; }
+@media (max-width: 860px) {
+  .cy-page .cy-pro { flex-direction: column; align-items: flex-start; }
+}
+
+/* ---------- Phones: 700px and under ---------- */
+@media (max-width: 700px) {
+  .cy-page .cy-top { padding: 84px 16px 0; }
+  .cy-page .cy-top h1 { margin-bottom: 22px; font-size: 26px; }
+  .cy-page .cy-card { grid-template-columns: minmax(0, 1fr); }
+  .cy-page :is(.cy-form, .cy-answer) { padding: 20px; }
+  .cy-page .cy-answer { border-left: 0; border-top: 1px solid rgba(14, 19, 34, .08); }
+  .cy-page .cy-form input { height: 48px; font-size: 16px; border-radius: 10px; }
+  .cy-page .cy-size input { padding-right: 124px; }
+  .cy-page .cy-unit { right: 7px; }
+  .cy-page .cy-unit button { height: 30px; }
+  .cy-page .cy-label-row label, .cy-page .cy-label { font-size: 13.5px; }
+  .cy-page .cy-label-row a { font-size: 13px; }
+  .cy-page .cy-u { font-size: 27px; }
+  .cy-page .cy-handle { top: 20px; }
+  .cy-page .cy-handle i { width: 20px; height: 30px; }
+  .cy-page .cy-range { top: 12px; height: 46px; left: calc(20% - 10px); width: calc(60% + 20px); }
+  .cy-page .cy-range::-webkit-slider-thumb { width: 20px; height: 46px; }
+  .cy-page .cy-range::-moz-range-thumb { width: 20px; height: 46px; }
+  .cy-page .cy-more { padding: 48px 16px 0; }
+  .cy-page .cy-pro-wrap { margin-top: 56px; padding: 0 16px 64px; }
+  .cy-page .cy-pro { padding: 24px 22px; }
+  .cy-page .cy-pro-line { font-size: 19px; }
+  .cy-page .cy-bar { position: fixed; z-index: 40; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px)); background: var(--cy-navy); color: #fff; box-shadow: 0 -10px 30px -12px rgba(11, 18, 32, .5);
+    transition: transform .28s cubic-bezier(.3, 0, .2, 1); }
+  .cy-page .cy-bar.is-away { transform: translateY(calc(100% + 12px)); }
+  .cy-page .cy-bar-txt { min-width: 0; }
+  .cy-page .cy-bar-k { display: block; font-size: 10.5px; line-height: 1.4; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: rgba(255, 255, 255, .62); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cy-page .cy-bar-v { display: block; font-size: 22px; line-height: 1.2; font-weight: 700; letter-spacing: -.01em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .cy-page .cy-bar-v small { font-size: 14px; font-weight: 600; color: rgba(255, 255, 255, .75); }
+  .cy-page .cy-bar a { flex: none; padding: 9px 14px; border: 1px solid rgba(255, 255, 255, .22); border-radius: 999px; background: rgba(255, 255, 255, .1); color: #fff; font-size: 13.5px; font-weight: 600; text-decoration: none; }
+  .cy-page .cy-bar a:focus-visible { outline-color: #fff; }
+  /* Room under the footer for the bar, so it never covers anything */
+  .cy-page .site-footer { padding-bottom: calc(28px + 72px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (max-width: 600px) {
+  .cy-page .cy-steps { grid-template-columns: minmax(0, 1fr); }
+  .cy-page .cy-table { font-size: 13.5px; }
+  .cy-page .cy-table :is(thead th, tbody th, td) { padding: 10px 8px; }
+  .cy-page .cy-table :is(thead th, tbody th):first-child { padding-left: 12px; }
+  .cy-page .cy-table :is(th, td):last-child { padding-right: 12px; }
+}
+/* The narrowest phones (under 360px): the table still fits. */
+@media (max-width: 359.98px) {
+  .cy-page .cy-table { font-size: 12.5px; }
+  .cy-page .cy-table :is(thead th, tbody th, td) { padding: 9px 5px; }
+  .cy-page .cy-table :is(thead th, tbody th):first-child { padding-left: 9px; }
+  .cy-page .cy-table :is(th, td):last-child { padding-right: 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cy-page :is(.cy-band, .cy-now, .cy-handle, .cy-ticks span, .cy-bar, .cy-bubble, .cy-go svg) { transition: none; }
+}

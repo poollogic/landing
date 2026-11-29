@@ -22,6 +22,8 @@ import { SHOCK_GUIDE_PATH, SHOCK_GUIDE_TITLE, SHOCK_GUIDE_DESCRIPTION, SHOCK_GUI
 import { CLOUDY_GUIDE_PATH, CLOUDY_GUIDE_TITLE, CLOUDY_GUIDE_DESCRIPTION, CLOUDY_GUIDE_OG_TITLE } from './landing/guides/cloudyPoolMeta.js';
 import { MUSTARD_GUIDE_PATH, MUSTARD_GUIDE_TITLE, MUSTARD_GUIDE_DESCRIPTION, MUSTARD_GUIDE_OG_TITLE } from './landing/guides/mustardMeta.js';
 import { CPO_GUIDE_PATH, CPO_GUIDE_TITLE, CPO_GUIDE_DESCRIPTION, CPO_GUIDE_OG_TITLE } from './landing/guides/cpoMeta.js';
+import { STAB_TOOL_PATH, STAB_TOOL_TITLE, STAB_TOOL_DESCRIPTION, STAB_TOOL_OG_TITLE } from './landing/tools-stabilizer/stabToolMeta.js';
+import { POOL_VOLUME_PATH, POOL_VOLUME_TITLE, POOL_VOLUME_DESCRIPTION, POOL_VOLUME_OG_TITLE, TOOLS_PATH, TOOLS_TITLE, TOOLS_DESCRIPTION, TOOLS_OG_TITLE } from './landing/tools/toolsMeta.js';
 import { GUIDES_PATH, GUIDES_TITLE, GUIDES_DESCRIPTION, GUIDES_OG_TITLE } from './landing/guides/guidesMeta.js';
 import { SWITCH_PATH, SWITCH_TITLE, SWITCH_DESCRIPTION, SWITCH_OG_TITLE, SWITCH_OG_DESCRIPTION } from './landing/switch-page/switchMeta.js';
 import { PRICE_TITLE, PRICE_DESCRIPTION, PRICE_OG_TITLE, PRICE_OG_IMAGE_ALT } from './landing/price-page/priceMeta.js';
@@ -61,6 +63,9 @@ const GuideShockPage = lazy(() => import('./pages/guide-shock.jsx'));
 const GuideCloudyPoolPage = lazy(() => import('./pages/guide-cloudy-pool.jsx'));
 const GuideMustardPage = lazy(() => import('./pages/guide-mustard.jsx'));
 const GuideCpoPage = lazy(() => import('./pages/guide-cpo.jsx'));
+const ToolPoolVolumePage = lazy(() => import('./pages/tool-pool-volume.jsx'));
+const ToolsPage = lazy(() => import('./pages/tools.jsx'));
+const ToolStabilizerPage = lazy(() => import('./pages/tool-stabilizer.jsx'));
 const GuidesPage = lazy(() => import('./pages/guides.jsx'));
 const SwitchSoftwarePage = lazy(() => import('./pages/switch-software.jsx'));
 const LandingPage = lazy(() => import('./pages/landing.jsx'));
@@ -117,6 +122,9 @@ const isGuideShockPath = (p) => p === SHOCK_GUIDE_PATH;
 const isGuideCloudyPath = (p) => p === CLOUDY_GUIDE_PATH;
 const isGuideMustardPath = (p) => p === MUSTARD_GUIDE_PATH;
 const isGuideCpoPath = (p) => p === CPO_GUIDE_PATH;
+const isToolPoolVolumePath = (p) => p === POOL_VOLUME_PATH;
+const isToolsPath = (p) => p === TOOLS_PATH;
+const isToolStabilizerPath = (p) => p === STAB_TOOL_PATH;
 const isGuidesPath = (p) => p === GUIDES_PATH;
 const isSwitchPath = (p) => p === SWITCH_PATH;
 const isReviewsPath = (p) => REVIEWS_ON && (p === '/reviews' || p === '/reviews/');
@@ -414,6 +422,32 @@ export const ROUTE_META = {
     ...shareImage('guideCpo'),
     path: CPO_GUIDE_PATH,
   },
+  // Pre-rendered at build time (entry-server.jsx). The first tool, from Nov 29, 2026: its own share title (the
+  // page's title without the brand) and image (shareImages.js).
+  toolPoolVolume: {
+    title: POOL_VOLUME_TITLE, // landing/tools/toolsMeta.js
+    description: POOL_VOLUME_DESCRIPTION,
+    ogTitle: POOL_VOLUME_OG_TITLE,
+    ...shareImage('toolPoolVolume'),
+    path: POOL_VOLUME_PATH,
+  },
+  // Pre-rendered at build time (entry-server.jsx). The second tool, from Nov 29, 2026: its own share title and image.
+  toolStabilizer: {
+    title: STAB_TOOL_TITLE, // landing/tools-stabilizer/stabToolMeta.js
+    description: STAB_TOOL_DESCRIPTION,
+    ogTitle: STAB_TOOL_OG_TITLE,
+    ...shareImage('toolStabilizer'),
+    path: STAB_TOOL_PATH,
+  },
+  // Pre-rendered at build time (entry-server.jsx). The tools' index, from Nov 29, 2026: its own share title and
+  // image (shareImages.js).
+  tools: {
+    title: TOOLS_TITLE, // landing/tools/toolsMeta.js
+    description: TOOLS_DESCRIPTION,
+    ogTitle: TOOLS_OG_TITLE,
+    ...shareImage('tools'),
+    path: TOOLS_PATH,
+  },
   // Pre-rendered at build time (entry-server.jsx). The guides' index, from Nov 27, 2026: its own share
   // title (the page's title without the brand) and image (shareImages.js).
   guides: {
@@ -518,6 +552,9 @@ const App = ({ path: pathProp }) => {
     else if (isGuideCloudyPath(path)) meta = ROUTE_META.guideCloudy;
     else if (isGuideMustardPath(path)) meta = ROUTE_META.guideMustard;
     else if (isGuideCpoPath(path)) meta = ROUTE_META.guideCpo;
+    else if (isToolPoolVolumePath(path)) meta = ROUTE_META.toolPoolVolume;
+    else if (isToolsPath(path)) meta = ROUTE_META.tools;
+    else if (isToolStabilizerPath(path)) meta = ROUTE_META.toolStabilizer;
     else if (isGuidesPath(path)) meta = ROUTE_META.guides;
     else if (isSwitchPath(path)) meta = ROUTE_META.switchSoftware;
     else if (isReviewsPath(path)) meta = ROUTE_META.reviews;
@@ -842,6 +879,17 @@ const App = ({ path: pathProp }) => {
       <ErrorBoundary>
         <Suspense fallback={<div style={{ minHeight: '100vh', background: '#F8FAFC' }} />}>
           <GuideCpoPage />
+        </Suspense>
+      </ErrorBoundary>
+    );
+  }
+
+  // The tools: the pool volume and stabilizer calculators, and their index. Pre-rendered.
+  if (isToolPoolVolumePath(path) || isToolStabilizerPath(path) || isToolsPath(path)) {
+    return (
+      <ErrorBoundary>
+        <Suspense fallback={<div style={{ minHeight: '100vh', background: '#fff' }} />}>
+          {isToolsPath(path) ? <ToolsPage /> : isToolStabilizerPath(path) ? <ToolStabilizerPage /> : <ToolPoolVolumePage />}
         </Suspense>
       </ErrorBoundary>
     );

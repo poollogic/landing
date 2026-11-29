@@ -352,6 +352,46 @@ export const SHARE_IMAGES = {
     sub: 'What it costs, what it teaches,\nand how to get it.',
     alt: 'CPO certification: is it worth it? The steps to getting certified: sign up for a class, take the course, pass the exam.',
   },
+  // The pool volume calculator (/tools/pool-volume-calculator, Nov 29, 2026). TODO(owner): not yet reviewed. The
+  // brief's headline and sub, in the guides' style, with the calculator's starting answer in the card (the numbers
+  // are landing/tools/poolVolume.js's: a 32 × 16 ft pool, 3.5 to 6 ft deep).
+  toolPoolVolume: {
+    file: 'pool-volume-calculator',
+    big: true,
+    headline: 'Pool volume\ncalculator',
+    sub: 'How many gallons\nis my pool?',
+    card: [
+      { k: 'Pool volume' },
+      { n: '18,200 gallons', mid: true },
+      { sub: '32 × 16 ft, 3.5 to 6 ft deep' },
+      { foot: ['Average depth', { b: '4.75 ft' }] },
+    ],
+    alt: 'Pool volume calculator: how many gallons is my pool? A 32 by 16 foot pool, 3.5 to 6 feet deep, holds about 18,200 gallons.',
+  },
+  // The pool stabilizer calculator (/tools/pool-stabilizer-calculator, Nov 29, 2026). TODO(owner): not yet reviewed.
+  // The brief's headline, in the guides' style, with the calculator's starting answer in the card (the numbers are
+  // landing/tools-stabilizer/stabCalc.js's: 15,000 gallons, 20 to 30 ppm).
+  toolStabilizer: {
+    file: 'pool-stabilizer-calculator',
+    big: true,
+    headline: 'Pool stabilizer\ncalculator',
+    sub: 'How much CYA to add.',
+    card: [
+      { k: 'Add stabilizer' },
+      { n: '1 lb 4 oz', mid: true },
+      { sub: '15,000 gallons, 20 to 30 ppm' },
+      { foot: ['Increase needed', { b: '+10 ppm' }] },
+    ],
+    alt: 'Pool stabilizer calculator: how much CYA to add. For a 15,000 gallon pool going from 20 to 30 ppm, add 1 lb 4 oz of granular stabilizer.',
+  },
+  // The tools' index (/tools, Nov 29, 2026): text only, like the guides' index. Not in the owner's brief: a draft.
+  tools: {
+    file: 'tools',
+    label: 'Tools',
+    headline: 'Pool calculators',
+    sub: 'Pool volume, stabilizer and shock, worked out for you.',
+    alt: 'Poolnautics tools: pool calculators. Pool volume, stabilizer and shock, worked out for you.',
+  },
   // The guides' index (/guides, Nov 27, 2026): text only, like the legal pages'.
   guides: {
     file: 'guides',

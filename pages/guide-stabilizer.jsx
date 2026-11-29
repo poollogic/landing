@@ -211,7 +211,7 @@ export default function GuideStabilizerPage() {
               <section id="raise" aria-labelledby="raise-title">
                 <Part n={4} />
                 <h2 id="raise-title">How to raise stabilizer</h2>
-                <p>About 13 ounces of granular stabilizer raises 10,000 gallons by 10 ppm.</p>
+                <p>About 13 ounces of granular stabilizer raises <a className="gd-a" href="/tools/pool-volume-calculator">10,000 gallons</a> by 10 ppm.</p>
                 <Table
                   num={[1, 2]}
                   cols={['Pool size', 'To add 10 ppm', 'To add 30 ppm']}
@@ -224,6 +224,7 @@ export default function GuideStabilizerPage() {
                 />
                 <div className="gd-note"><p><b>Check your label.</b> These amounts are by weight and assume granular stabilizer that is close to 100% cyanuric acid. Strength varies by brand, so read the dosing chart on your product and go with it if the numbers differ. Liquid stabilizer doses differently, so follow its label, not this table.</p></div>
                 <p>An example. A 15,000 gallon pool tests at 10 ppm and you want 40. You need 30 more ppm, which is about 3 pounds 11 ounces.</p>
+                <p><b><a className="gd-a" href="/tools/pool-stabilizer-calculator">Calculate your dose</a></b> with the pool stabilizer calculator: your pool size, your reading and your target.</p>
                 <ol className="gd-steps">
                   <li><b>Test first.</b> Then work out the dose for your pool size.</li>
                   <li><b>Add less than you think you need.</b> You can always add more next week.</li>
