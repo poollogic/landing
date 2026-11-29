@@ -10,6 +10,7 @@ import { Footer } from '../components/site-chrome.jsx';
 import { STAB_GUIDE_PATH } from '../landing/guides/stabilizerMeta.js';
 import { PH_GUIDE_PATH } from '../landing/guides/phMeta.js';
 import { ALK_GUIDE_PATH } from '../landing/guides/alkalinityMeta.js';
+import { SHOCK_GUIDE_PATH } from '../landing/guides/shockMeta.js';
 import {
   GREEN_GUIDE_PATH, GREEN_GUIDE_DESCRIPTION, GREEN_GUIDE_H1, GREEN_GUIDE_H1_LEAD, GREEN_GUIDE_H1_SOFT, GREEN_GUIDE_LEDE, GREEN_GUIDE_PUBLISHED, GREEN_GUIDE_MODIFIED, GREEN_GUIDE_BYLINE,
 } from '../landing/guides/greenPoolMeta.js';
@@ -251,7 +252,7 @@ export default function GuideGreenPoolPage() {
                 <Part n={4} />
                 <h2 id="shock-title">How much shock for a green pool</h2>
                 <p><b>More than the bag says, and for longer.</b> One dose rarely does it. You raise chlorine to shock level and hold it there until the water clears.</p>
-                <p><b>Shock level depends on your stabilizer.</b> The more stabilizer in the water, the more chlorine it takes to kill algae.</p>
+                <p><b><A href={`${SHOCK_GUIDE_PATH}#how-much`}>Shock level depends on your stabilizer.</A></b> The more stabilizer in the water, the more chlorine it takes to kill algae.</p>
                 {/* TODO-SHOCK: the shock levels by stabilizer are unverified. */}
                 <Table
                   num={[1]}
@@ -270,13 +271,13 @@ export default function GuideGreenPoolPage() {
                   cols={['Product', 'Raises 10,000 gallons by about']}
                   rows={[
                     ['1 gallon of liquid chlorine (12.5%)', '12 ppm'],
-                    ['1 pound of cal hypo shock', '7 ppm'],
+                    ['1 pound of cal hypo shock', '8 ppm'], // 8, not 7: in step with the shock guide's Step 2 table (owner, 2026-11-29)
                   ]}
                 />
                 <p><b>An example.</b> A 15,000 gallon pool has 40 ppm of stabilizer, so shock level is 16 ppm. Starting from zero, that takes about 2 gallons of liquid chlorine. Expect to add more over the next few days as the algae uses it up.</p>
                 <h3 className="gd-sub">How to shock a pool that is green</h3>
                 <ol className="gd-steps">
-                  <li><b>Use liquid chlorine or cal hypo.</b> Not tablets, and not dichlor. Both add stabilizer, which makes the problem worse.</li>
+                  <li><b><A href={`${SHOCK_GUIDE_PATH}#which`}>Use liquid chlorine or cal hypo.</A></b> Not tablets, and not dichlor. Both add stabilizer, which makes the problem worse.</li>
                   <li><b>Add it at dusk</b> with the pump running.</li>
                   <li><b>Pour it slowly around the pool.</b> Pre-dissolve cal hypo in a bucket of water first.</li>
                   <li><b>Retest in the morning</b> and top it back up to shock level.</li>

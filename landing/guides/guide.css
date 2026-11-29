@@ -805,9 +805,9 @@
    hero pH colour scale (.phx, landing/guides/PhScale.jsx), the verdict colours in its level table, red dots on
    its low/high cards and short jump labels on phones. Everything else is the stabilizer guide's. ---------- */
 
-/* The page's red, in one place for the pH and alkalinity guides: the owner hasn't chosen between this and the
+/* The page's red, in one place for the pH, alkalinity and shock guides: the owner hasn't chosen between this and the
    site's rgb(230,0,49). */
-.guide-ph, .guide-alk { --ph-red: rgb(220, 38, 38); --ph-red-soft: #fee2e2; --ph-green-ink: rgb(4, 120, 87); }
+.guide-ph, .guide-alk, .guide-shock { --ph-red: rgb(220, 38, 38); --ph-red-soft: #fee2e2; --ph-green-ink: rgb(4, 120, 87); }
 
 /* Level table verdicts (not links: no underline, no pointer) */
 .guide-ph .ph-v { font-weight: 600; }
@@ -817,15 +817,23 @@
 :is(.guide-ph, .guide-alk) .gd-two :is(.is-low, .is-high) h3 i { background: var(--ph-red); }
 
 /* Jump links: full labels, and on phones the short ones in one row (the full label stays for screen readers) */
-:is(.guide-ph, .guide-alk, .guide-green) .ph-in-short { display: none; }
+:is(.guide-ph, .guide-alk, .guide-green, .guide-shock, .guide-cloudy) .ph-in-short { display: none; }
 @media (max-width: 600px) {
-  .guide-page :is(.gd-hero--ph, .gd-hero--alk, .gd-hero--green) { padding-top: 88px; }
-  .guide-page :is(.gd-hero--ph, .gd-hero--alk, .gd-hero--green) .gd-in { flex-direction: row; flex-wrap: nowrap; gap: 8px; }
-  .guide-page :is(.gd-hero--ph, .gd-hero--alk, .gd-hero--green) .gd-in li { flex: 0 1 auto; min-width: 0; }
-  .guide-page :is(.gd-hero--ph, .gd-hero--alk, .gd-hero--green) .gd-in a { gap: 6px; padding: 8px 11px 8px 9px; white-space: nowrap; }
-  :is(.guide-ph, .guide-alk, .guide-green) .ph-in-short { display: inline; }
-  :is(.guide-ph, .guide-alk, .guide-green) .ph-in-full { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .guide-page :is(.gd-hero--ph, .gd-hero--alk, .gd-hero--green, .gd-hero--shock, .gd-hero--cloudy) { padding-top: 88px; }
+  .guide-page :is(.gd-hero--ph, .gd-hero--alk, .gd-hero--green, .gd-hero--shock, .gd-hero--cloudy) .gd-in { flex-direction: row; flex-wrap: nowrap; gap: 8px; }
+  .guide-page :is(.gd-hero--ph, .gd-hero--alk, .gd-hero--green, .gd-hero--shock, .gd-hero--cloudy) .gd-in li { flex: 0 1 auto; min-width: 0; }
+  .guide-page :is(.gd-hero--ph, .gd-hero--alk, .gd-hero--green, .gd-hero--shock, .gd-hero--cloudy) .gd-in a { gap: 6px; padding: 8px 11px 8px 9px; white-space: nowrap; }
+  :is(.guide-ph, .guide-alk, .guide-green, .guide-shock, .guide-cloudy) .ph-in-short { display: inline; }
+  :is(.guide-ph, .guide-alk, .guide-green, .guide-shock, .guide-cloudy) .ph-in-full { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 }
+/* The narrowest phones: a little less padding, gap and icon, so the three short labels stay inside the page's
+   margins (at 360px the cloudy pool guide's ran 10px into the right margin, the pH guide's 2px). */
+@media (max-width: 400px) {
+  .guide-page :is(.gd-hero--ph, .gd-hero--alk, .gd-hero--green, .gd-hero--shock, .gd-hero--cloudy) .gd-in { gap: 6px; }
+  .guide-page :is(.gd-hero--ph, .gd-hero--alk, .gd-hero--green, .gd-hero--shock, .gd-hero--cloudy) .gd-in a { gap: 5px; padding: 7px 9px 7px 8px; font-size: 13px; }
+  .guide-page :is(.gd-hero--ph, .gd-hero--alk, .gd-hero--green, .gd-hero--shock, .gd-hero--cloudy) .gd-in svg { width: 14px; height: 14px; }
+}
+
 
 /* Hero: the pH colour scale. The kit's sizes are custom properties, so the card's place can be worked out in
    CSS from the selected swatch (--i, 0 = 8.0 at the top): its pointer sits level with that swatch's centre
@@ -1008,3 +1016,51 @@
 @media (max-width: 600px) { .gpx { max-width: 250px; } }
 /* Narrow phones: the shock and product tables' first column wraps, so the tables fit without scrolling. */
 @media (max-width: 640px) { .guide-green #shock .gd-table td:first-child { white-space: normal; } }
+
+/* ---------- The eleventh guide (/guides/how-to-shock-a-pool, pages/guide-shock.jsx), from the owner's brief of
+   2026-11-29. Its calculator brings its own styles (landing/guides/ShockCalculator.css); here only its place in
+   the hero, and this page's table widths. The red, phone jump labels and hero padding are the pH guide's. ---------- */
+.gd-hero--shock h1 { text-wrap: balance; }
+.guide-page .gd-hero--shock .gd-lede { margin-top: 22px; }
+.gd-hero--shock .shk { scroll-margin-top: 24px; }
+@media (max-width: 1020px) { .gd-hero--shock .shk { max-width: 480px; margin: 20px 0 0; } }
+@media (max-width: 600px) { .gd-hero--shock .shk { max-width: none; } }
+/* The two-column stacking table (Part 6): the answer column takes the rest. */
+@media (min-width: 641px) { .guide-shock #swim .gd-table.is-stack th:nth-child(1) { width: 44%; } .guide-shock #swim .gd-table.is-stack th:nth-child(2) { width: auto; } }
+/* Narrow phones: first columns wrap so every table fits without scrolling. */
+@media (max-width: 640px) { .guide-shock #how-much .gd-table td:first-child { white-space: normal; } }
+
+/* ---------- The twelfth guide (/guides/cloudy-pool-water, pages/guide-cloudy-pool.jsx), from the owner's brief of
+   2026-11-29: its hero illustration (.cpx, landing/guides/CloudyPool.jsx, the SVG in cloudyPoolSvg.js, the green
+   pool's companion) and its ambient motion, sized like the green pool's (.gpx). The phone jump labels are the pH
+   guide's, above. ---------- */
+.gd-hero--cloudy .gd-hero-grid { align-items: center; }
+.gd-hero--cloudy h1 { text-wrap: balance; }
+.guide-page .gd-hero--cloudy .gd-lede { margin-top: 22px; }
+.cpx { width: 100%; max-width: 318px; margin-left: auto; filter: drop-shadow(0 28px 30px rgba(14,19,34,.24)); }
+.cpx svg { display: block; width: 100%; height: auto; overflow: visible; pointer-events: none; }
+/* Ambient drift, in pool coordinates: very slow, through two points and back. */
+.cpx #cpl-hazemove { animation: cplHaze 26s ease-in-out infinite; }
+.cpx #cpl-finemove { animation: cplFine 40s ease-in-out infinite; }
+.cpx #cpl-cmove { animation: cplCmove 9s ease-in-out infinite; }
+.cpx #cpl-floatmove { animation: cplFloat 38s ease-in-out infinite; }
+.cpx #cpl-floatspin { animation: cplSpin 38s ease-in-out infinite; } /* turns about the float's centre: its inline transform-origin, 190px 140px */
+@keyframes cplHaze { 33% { transform: translate(-22px, 10px); } 66% { transform: translate(8px, -8px); } }
+@keyframes cplFine { 33% { transform: translate(14px, -8px); } 66% { transform: translate(-6px, 6px); } }
+@keyframes cplCmove { 50% { transform: translate(-16px, 8px); } }
+@keyframes cplFloat { 33% { transform: translate(-14px, 6px); } 66% { transform: translate(-4px, 12px); } }
+@keyframes cplSpin { 33% { transform: rotate(10deg); } 66% { transform: rotate(-5deg); } }
+/* Low-end devices: the turbulence-filtered layers stay, without moving. */
+.cpx.is-lite :is(#cpl-hazemove, #cpl-finemove, #cpl-cmove) { animation: none; }
+@media (prefers-reduced-motion: reduce) { .cpx :is(#cpl-hazemove, #cpl-finemove, #cpl-cmove, #cpl-floatmove, #cpl-floatspin) { animation: none; } }
+@media (max-width: 1020px) { .cpx { max-width: 290px; margin: 22px auto 0; } }
+@media (max-width: 600px) { .cpx { max-width: 250px; } }
+/* Visually hidden (the clarifier table's caption and corner cell) */
+.guide-cloudy .cp-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* The clarifier table: its columns are the two products, so phones print each one's name before its value. */
+@media (max-width: 640px) {
+  .guide-page .guide-cloudy .gd-table.is-stack.is-labelled td:not(:first-child)::before,
+  .guide-cloudy .gd-art .gd-table.is-stack.is-labelled td:not(:first-child)::before { content: attr(data-l) ": "; font-weight: 600; font-size: 13px; color: #64748b; }
+  .guide-cloudy .gd-art .gd-table.is-stack.is-labelled td:nth-child(2),
+  .guide-cloudy .gd-art .gd-table.is-stack.is-labelled td:nth-child(3) { font-size: 15px; font-weight: 400; color: #0f172a; }
+}

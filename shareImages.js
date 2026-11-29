@@ -313,6 +313,25 @@ export const SHARE_IMAGES = {
     sub: 'Why it happens, how much shock,\nand how long it takes.',
     alt: 'Green pool: how to clear it. Why it happens, how much shock, and how long it takes. A green, algae-filled pool seen from above.',
   },
+  // The eleventh guide (/guides/how-to-shock-a-pool, Nov 29, 2026), set with the other water chemistry guides':
+  // their big headline, and the page's shock calculator as a still in its default state (scripts/share-images.mjs
+  // calcHtml, from landing/guides/ShockCalculator.css and shockMath.js).
+  guideShock: {
+    file: 'how-to-shock-a-pool',
+    calc: { gallons: 15000, stab: 40, product: 'liquid' },
+    headline: 'How to shock\na pool.',
+    sub: 'How much to use, which kind,\nand when you can swim.',
+    alt: 'How to shock a pool. How much to use, which kind, and when you can swim. A pool shock calculator showing 2 gallons of liquid chlorine for a 15,000 gallon pool.',
+  },
+  // The twelfth guide (/guides/cloudy-pool-water, Nov 29, 2026), the green pool image's companion: the same
+  // layout with the page's cloudy pool illustration as a still (landing/guides/cloudyPoolSvg.js). No labels.
+  guideCloudy: {
+    file: 'cloudy-pool-water',
+    pool: 'cloudy',
+    headline: 'Cloudy pool:\nhow to clear it.',
+    sub: 'Find the cause, fix it,\nand get the water clear.',
+    alt: 'Cloudy pool: how to clear it. Find the cause, fix it, and get the water clear. A cloudy pool seen from above with an alligator float.',
+  },
   // The guides' index (/guides, Nov 27, 2026): text only, like the legal pages'.
   guides: {
     file: 'guides',

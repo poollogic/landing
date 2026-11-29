@@ -21,6 +21,8 @@ import { structuredData as guideRouteData } from './pages/guide-route.jsx';
 import { structuredData as guidePhData } from './pages/guide-ph.jsx';
 import { structuredData as guideAlkalinityData } from './pages/guide-alkalinity.jsx';
 import { structuredData as guideGreenPoolData } from './pages/guide-green-pool.jsx';
+import { structuredData as guideShockData } from './pages/guide-shock.jsx';
+import { structuredData as guideCloudyData } from './pages/guide-cloudy-pool.jsx';
 import { structuredData as guidesData } from './pages/guides.jsx';
 import { structuredData as switchSoftwareData } from './pages/switch-software.jsx';
 import { structuredData as techAppData, appBanner } from './pages/tech-app.jsx';
@@ -96,6 +98,14 @@ export const PRERENDERED = {
   '/guides/green-pool': {
     meta: ROUTE_META.guideGreenPool,
     jsonLd: guideGreenPoolData.map((d) => (d['@type'] === 'Article' ? { ...d, image: `https://getpoolnautics.com${ROUTE_META.guideGreenPool.ogImage}` } : d)),
+  },
+  '/guides/how-to-shock-a-pool': {
+    meta: ROUTE_META.guideShock,
+    jsonLd: guideShockData.map((d) => (d['@type'] === 'Article' ? { ...d, image: `https://getpoolnautics.com${ROUTE_META.guideShock.ogImage}` } : d)),
+  },
+  '/guides/cloudy-pool-water': {
+    meta: ROUTE_META.guideCloudy,
+    jsonLd: guideCloudyData.map((d) => (d['@type'] === 'Article' ? { ...d, image: `https://getpoolnautics.com${ROUTE_META.guideCloudy.ogImage}` } : d)),
   },
   '/guides': { meta: ROUTE_META.guides, jsonLd: guidesData },
   '/switch-pool-service-software': { meta: ROUTE_META.switchSoftware, jsonLd: switchSoftwareData },

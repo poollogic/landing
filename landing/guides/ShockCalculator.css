@@ -1,0 +1,84 @@
+/* The pool shock calculator (landing/guides/ShockCalculator.jsx), from the owner's brief of 2026-11-29. Self-
+   contained: nothing here depends on the guide page around it. The red is the guides' shared --ph-red (guide.css),
+   with the same value as a fallback where that isn't set. */
+.shk { --shk-red: var(--ph-red, rgb(220, 38, 38)); --shk-ink: #0e1322; container-type: inline-size; box-sizing: border-box; width: 100%; max-width: 450px; margin-left: auto;
+  overflow: hidden; border: 1px solid rgba(14,19,34,.1); border-radius: 24px; background: #fff; box-shadow: 0 34px 64px -36px rgba(14,19,34,.45); font-variant-numeric: tabular-nums; }
+.shk *, .shk *::before, .shk *::after { box-sizing: border-box; }
+
+/* The answer */
+.shk-top { min-height: 182px; padding: 18px 20px 16px; color: #fff; background: linear-gradient(160deg, #141c30, #0b0f1a); transition: background .3s; }
+.shk-top.is-bad { background: linear-gradient(160deg, #8f1d1d, #5f1414); }
+.shk h2.shk-h { margin: 0 0 12px; font-size: 11px; line-height: 14px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #8a94a8; }
+.shk-top.is-bad h2.shk-h { color: #f3b4b4; }
+.shk-res { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; }
+.shk-txt { min-width: 0; }
+.shk p.shk-add { margin: 0; font-size: 13px; line-height: 18px; font-weight: 600; color: #c3cad8; }
+.shk p.shk-amt { margin: 2px 0 0; font-size: 40px; line-height: 1.05; font-weight: 700; letter-spacing: -.025em; color: #fff; white-space: nowrap; }
+.shk p.shk-amt.is-warn { font-size: 30px; line-height: 1.15; white-space: normal; }
+.shk p.shk-amt.is-in { animation: shkIn .25s ease both; }
+@keyframes shkIn { from { opacity: 0; transform: translateY(5px); } }
+.shk p.shk-line { margin: 6px 0 0; font-size: 13.5px; line-height: 1.4; color: #aab3c5; }
+.shk-top.is-bad p.shk-line { color: #fecaca; }
+.shk-top.is-bad p.shk-add { color: #fecaca; }
+.shk-line a { color: #fff; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.shk-line a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.shk-line a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: 3px; }
+.shk-ico { flex: none; display: flex; flex-wrap: wrap; justify-content: flex-end; align-content: flex-end; align-items: flex-end; gap: 3px; max-width: 132px; padding-bottom: 4px; }
+.shk-i { display: block; width: 19px; height: 26px; }
+.shk-more { margin-left: 2px; font-size: 12px; font-weight: 700; line-height: 26px; color: #c3cad8; }
+
+/* The controls */
+.shk-bot { padding: 14px 20px 18px; color: var(--shk-ink); }
+.shk-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; }
+.shk-row:first-child { margin-top: 0; }
+.shk-row label { font-size: 13px; font-weight: 600; color: #4a5470; }
+.shk-row b { font-size: 15px; font-weight: 700; color: var(--shk-ink); white-space: nowrap; }
+.shk-val { display: inline-flex; align-items: center; gap: 8px; }
+.shk-tag { padding: 2px 8px; border-radius: 999px; font-size: 11.5px; line-height: 16px; font-style: normal; font-weight: 600; }
+.shk-tag.is-mute { background: #eef1f6; color: #4a5470; }
+.shk-tag.is-ok { background: color-mix(in srgb, var(--brand-green, #10b981) 14%, transparent); color: rgb(4, 120, 87); }
+.shk-tag.is-bad { background: #fee2e2; color: var(--shk-red); }
+
+/* Sliders: a 6px rounded track, ink up to the handle; the handle grows a little while dragged. */
+.shk-range { --fill: var(--shk-ink); -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 26px; margin: 4px 0 0; padding: 0; background: transparent; cursor: pointer; touch-action: pan-y; }
+.shk-range.is-bad { --fill: var(--shk-red); }
+.shk-range:focus { outline: none; }
+.shk-range::-webkit-slider-runnable-track { height: 6px; border-radius: 999px; background: linear-gradient(90deg, var(--fill) var(--p, 50%), #e4e8ef var(--p, 50%)); }
+.shk-range::-moz-range-track { height: 6px; border-radius: 999px; background: #e4e8ef; }
+.shk-range::-moz-range-progress { height: 6px; border-radius: 999px; background: var(--fill); }
+.shk-range::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; margin-top: -8px; border: 2px solid var(--fill); border-radius: 50%; background: #fff;
+  box-shadow: 0 2px 6px rgba(14,19,34,.25); transition: transform .15s; }
+.shk-range::-moz-range-thumb { width: 18px; height: 18px; border: 2px solid var(--fill); border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(14,19,34,.25); transition: transform .15s; }
+.shk-range:active::-webkit-slider-thumb { transform: scale(1.12); }
+.shk-range:active::-moz-range-thumb { transform: scale(1.12); }
+.shk-range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px rgba(46,133,255,.35), 0 2px 6px rgba(14,19,34,.25); }
+.shk-range:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 4px rgba(46,133,255,.35), 0 2px 6px rgba(14,19,34,.25); }
+
+/* Product: a radio group of three buttons */
+.shk-prod { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 14px; }
+.shk-prod button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 0; height: 36px; padding: 0 6px; border: 1.5px solid #dfe5ee; border-radius: 11px;
+  background: #fff; font-family: inherit; font-size: 13px; font-weight: 600; color: var(--shk-ink); white-space: nowrap; cursor: pointer; transition: background .2s, border-color .2s, color .2s; }
+.shk-prod button svg { flex: none; }
+@media (hover: hover) { .shk-prod button:not(.is-on):hover { border-color: #b8c3d4; } }
+.shk-prod button.is-on { border-color: var(--shk-ink); background: var(--shk-ink); color: #fff; }
+.shk-prod button:focus-visible { outline: 2px solid #2e85ff; outline-offset: 2px; }
+
+/* Narrow cards: the icons wrap into a smaller block so the amount never runs into them. */
+@container (max-width: 400px) {
+  .shk-ico { max-width: 66px; gap: 2px; }
+  .shk-i { width: 15px; height: 21px; }
+  .shk-more { line-height: 21px; }
+}
+/* The narrowest phones (a card under 340px): a little less type and a tighter icon block, so the longest
+   answers ("16 ½ pounds" with six bags and "+11") still fit. */
+@container (max-width: 340px) {
+  .shk p.shk-amt { font-size: 34px; }
+  .shk-ico { max-width: 52px; }
+  .shk-i { width: 13px; height: 18px; }
+  .shk-more { line-height: 18px; font-size: 11px; }
+}
+@container (max-width: 300px) { .shk p.shk-amt { font-size: 29px; } }
+@media (prefers-reduced-motion: reduce) {
+  .shk p.shk-amt.is-in { animation: none; }
+  .shk-top, .shk-prod button, .shk-range::-webkit-slider-thumb { transition: none; }
+}

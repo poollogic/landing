@@ -11,7 +11,7 @@
    the run, writing nothing for it, if a font didn't load or any text runs outside its box, the card or
    the image. Needs Node 22+ (global WebSocket). The PNGs are committed: the deploy doesn't run this. */
 import { spawn } from 'node:child_process';
-import { existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { createServer } from 'node:net';
@@ -19,6 +19,11 @@ import { pathToFileURL } from 'node:url';
 import { SHARE_IMAGES } from '../shareImages.js';
 import { NAME, NAME_PATH, TM_PATH, COLORS } from '../components/brandName.js';
 import { greenPoolStill } from '../landing/guides/greenPoolSvg.js';
+import { CLOUDY_POOL_SVG } from '../landing/guides/cloudyPoolSvg.js';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { Milk, ShoppingBag } from 'lucide-react';
+import { PRODUCTS, dose, formatAmount, iconsHtml, stabTag } from '../landing/guides/shockMath.js';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const OUT = join(ROOT, 'public/og');
@@ -90,6 +95,14 @@ html,body{margin:0;background:#08090c}
 .og-pool-glow{position:absolute;left:700px;top:40px;width:540px;height:550px;border-radius:50%;background:radial-gradient(closest-side,rgba(74,138,52,.32),rgba(74,138,52,0))}
 .og-pool{position:absolute;left:800px;top:61px;width:340px;height:508px;filter:drop-shadow(0 34px 40px rgba(0,0,0,.62)) drop-shadow(0 8px 14px rgba(0,0,0,.35))}
 .og-pool svg{display:block;width:100%;height:100%;overflow:visible}
+.og.is-cloudy .og-h{font-size:80px}
+.og.is-cloudy .og-pool{left:806px}
+.og.is-cloudy .og-pool-glow{left:706px;background:radial-gradient(closest-side,rgba(160,210,225,.24),rgba(160,210,225,0))}
+.og.is-calc .og-copy{top:232px;width:540px}
+.og.is-calc .og-h{font-size:80px}
+.og.is-calc .og-s{margin-top:34px;font-size:30px;line-height:1.38;white-space:pre-line;text-wrap:wrap}
+.og-calc{position:absolute;right:76px;top:50%;width:480px;transform:translateY(-50%);filter:drop-shadow(0 36px 44px rgba(0,0,0,.6)) drop-shadow(0 8px 14px rgba(0,0,0,.35))}
+.og-calc .shk{max-width:none;box-shadow:none}
 .og-kit-glow{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(231,133,137,.34),rgba(231,133,137,0))}
 .og-lid{position:absolute;z-index:2;height:30px;border-radius:11px;background:linear-gradient(180deg,#1a2236,#0e1322);box-shadow:0 5px 12px -5px rgba(0,0,0,.6)}
 .og-case{position:absolute;padding:34px 13px 26px;border:1px solid rgba(14,19,34,.16);border-radius:13px 13px 18px 18px;background:linear-gradient(100deg,rgba(255,255,255,.98),rgba(232,239,248,.9) 55%,rgba(214,225,238,.95));box-shadow:0 30px 50px -24px rgba(0,0,0,.6)}
@@ -182,16 +195,34 @@ function phWeekSvg() {
     + `<circle cx="${X1}" cy="${end.toFixed(1)}" r="6" fill="#fff" stroke="#10b981" stroke-width="3.5"/></svg>`;
 }
 
+/** The /guides/how-to-shock-a-pool calculator, still, in a state ({ gallons, stab, product }): the same markup,
+ *  stylesheet (landing/guides/ShockCalculator.css), numbers and icons (landing/guides/shockMath.js) as the page's
+ *  component, without its script. */
+export const SHOCK_CSS = readFileSync(join(ROOT, 'landing/guides/ShockCalculator.css'), 'utf8');
+function calcHtml({ gallons, stab, product }) {
+  const d = dose(gallons, stab, product);
+  const [tag, tone] = stabTag(stab);
+  const icon = (C) => renderToStaticMarkup(createElement(C, { size: 14, strokeWidth: 2, 'aria-hidden': 'true' }));
+  const btn = (k, C) => `<button type="button" class="${k === product ? 'is-on' : ''}">${icon(C)}${esc(PRODUCTS[k].name)}</button>`;
+  const range = (v, min, max) => `<input class="shk-range" type="range" min="${min}" max="${max}" value="${v}" style="--p:${((v - min) / (max - min)) * 100}%">`;
+  return `<div class="shk"><div class="shk-top"><h2 class="shk-h">Pool shock calculator</h2><div class="shk-ans"><div class="shk-res"><div class="shk-txt">`
+    + `<p class="shk-add">Add</p><p class="shk-amt">${esc(formatAmount(d.amount, product))}</p><p class="shk-line">${esc(PRODUCTS[product].line)}, to reach ${d.level} ppm</p></div>`
+    + `<div class="shk-ico">${iconsHtml(d.amount, product, 'shkog')}</div></div></div></div>`
+    + `<div class="shk-bot"><div class="shk-row"><label>Pool size</label><b>${gallons.toLocaleString('en-US')} gallons</b></div>${range(gallons, 5000, 40000)}`
+    + `<div class="shk-row"><label>Stabilizer level</label><span class="shk-val"><i class="shk-tag is-${tone}">${esc(tag)}</i><b>${stab} ppm</b></span></div>${range(stab, 0, 100)}`
+    + `<div class="shk-prod">${btn('liquid', Milk)}${btn('calhypo', ShoppingBag)}${btn('bleach', Milk)}</div></div></div>`;
+}
+
 /** One image's markup: the reference's .og block. */
 export function imageHtml(img) {
-  const cls = ['og', img.label ? 'is-text' : '', img.long ? 'is-long' : '', img.kit || img.big || img.pool ? 'is-big' : '', img.pool ? 'is-pool' : ''].filter(Boolean).join(' ');
+  const cls = ['og', img.label ? 'is-text' : '', img.long ? 'is-long' : '', img.kit || img.big || img.pool || img.calc ? 'is-big' : '', img.pool ? 'is-pool' : '', img.pool === 'cloudy' ? 'is-cloudy' : '', img.calc ? 'is-calc' : ''].filter(Boolean).join(' ');
   const copy = `${img.label ? `<p class="og-label">${esc(img.label)}</p>` : ''}<p class="og-h">${esc(img.headline)}</p>${img.sub ? `<p class="og-s">${esc(img.sub)}</p>` : ''}`;
   const card = img.card ? `<div class="og-card">${img.card.map(part).join('')}</div>` : '';
-  const kit = img.kit ? kitHtml(img.kit) : img.pool ? `<span class="og-pool-glow"></span><div class="og-pool">${greenPoolStill()}</div>` : '';
+  const kit = img.kit ? kitHtml(img.kit) : img.pool ? `<span class="og-pool-glow"></span><div class="og-pool">${img.pool === 'cloudy' ? CLOUDY_POOL_SVG : greenPoolStill()}</div>` : img.calc ? `<div class="og-calc">${calcHtml(img.calc)}</div>` : '';
   return `<div class="${cls}" data-file="${esc(img.file)}"><div class="og-logo">${LOGO}</div><div class="og-copy">${copy}</div>${card}${kit}</div>`;
 }
 
-const page = (body) => `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><style>${CSS}</style></head><body>${body}</body></html>`;
+const page = (body) => `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><style>${CSS}\n${SHOCK_CSS}</style></head><body>${body}</body></html>`;
 
 // Run in the page: every font loaded, and nothing outside its box. Returns the problems found.
 const CHECK = `(async () => {

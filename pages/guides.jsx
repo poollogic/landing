@@ -15,6 +15,8 @@ import { ROUTE_GUIDE_PATH, ROUTE_GUIDE_H1, ROUTE_GUIDE_LEDE } from '../landing/g
 import { PH_GUIDE_PATH, PH_GUIDE_H1, PH_GUIDE_LEDE } from '../landing/guides/phMeta.js';
 import { ALK_GUIDE_PATH, ALK_GUIDE_H1, ALK_GUIDE_LEDE } from '../landing/guides/alkalinityMeta.js';
 import { GREEN_GUIDE_PATH, GREEN_GUIDE_H1, GREEN_GUIDE_LEDE } from '../landing/guides/greenPoolMeta.js';
+import { SHOCK_GUIDE_PATH, SHOCK_GUIDE_H1, SHOCK_GUIDE_LEDE } from '../landing/guides/shockMeta.js';
+import { CLOUDY_GUIDE_PATH, CLOUDY_GUIDE_H1, CLOUDY_GUIDE_LEDE } from '../landing/guides/cloudyPoolMeta.js';
 import { GUIDE_H1, GUIDE_LEDE } from '../landing/guides/raisePricesMeta.js';
 
 // /guides: the guides' index. Redesigned from the owner's brief of 2026-11-28 (guides-redesign-prompt.md,
@@ -38,11 +40,13 @@ const ROUTE = { href: ROUTE_GUIDE_PATH, title: ROUTE_GUIDE_H1, lede: ROUTE_GUIDE
 const PH = { href: PH_GUIDE_PATH, title: PH_GUIDE_H1, lede: PH_GUIDE_LEDE };
 const ALK = { href: ALK_GUIDE_PATH, title: ALK_GUIDE_H1, lede: ALK_GUIDE_LEDE };
 const GREEN = { href: GREEN_GUIDE_PATH, title: GREEN_GUIDE_H1, lede: GREEN_GUIDE_LEDE };
+const SHOCK = { href: SHOCK_GUIDE_PATH, title: SHOCK_GUIDE_H1, lede: SHOCK_GUIDE_LEDE };
+const CLOUDY = { href: CLOUDY_GUIDE_PATH, title: CLOUDY_GUIDE_H1, lede: CLOUDY_GUIDE_LEDE };
 const PRICES = { href: '/guides/how-to-raise-prices', title: GUIDE_H1, lede: GUIDE_LEDE };
 
 export const SECTIONS = [
   { id: 'business', title: 'Running your pool business', blurb: 'Starting out, choosing software and keeping your crew honest.', Icon: Briefcase, guides: [START, CHOOSE, CHEM, ROUTE] },
-  { id: 'water', title: 'Water chemistry', blurb: 'Explained for the people who balance pools every day.', Icon: Droplet, guides: [STAB, PHOS, PH, ALK, GREEN] },
+  { id: 'water', title: 'Water chemistry', blurb: 'Explained for the people who balance pools every day.', Icon: Droplet, guides: [STAB, PHOS, PH, ALK, GREEN, SHOCK, CLOUDY] },
   { id: 'customers', title: 'Customers', blurb: 'Winning, keeping and communicating with the people who pay you.', Icon: Users, guides: [PRICES] },
 ].filter((s) => s.guides.length > 0);
 
