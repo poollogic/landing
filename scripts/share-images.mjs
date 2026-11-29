@@ -21,6 +21,7 @@ import { NAME, NAME_PATH, TM_PATH, COLORS } from '../components/brandName.js';
 import { greenPoolStill } from '../landing/guides/greenPoolSvg.js';
 import { CLOUDY_POOL_SVG } from '../landing/guides/cloudyPoolSvg.js';
 import { MUSTARD_SVG } from '../landing/guides/mustardSvg.js';
+import CpoPathCard from '../landing/guides/cpoPathCard.js';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { Milk, ShoppingBag } from 'lucide-react';
@@ -103,6 +104,11 @@ html,body{margin:0;background:#08090c}
 .og.is-mustard .og-h{font-size:66px}
 .og.is-mustard .og-pool{left:742px;top:95px;width:402px;height:440px}
 .og.is-mustard .og-pool-glow{left:643px;top:70px;width:600px;height:490px;background:radial-gradient(closest-side,rgba(203,184,94,.2),rgba(203,184,94,0))}
+.og.is-cpo .og-copy{top:244px;width:600px}
+.og.is-cpo .og-h{font-size:72px;line-height:1.04}
+.og.is-cpo .og-s{margin-top:32px;font-size:30px;line-height:1.38;white-space:pre-line;text-wrap:wrap}
+.og-cpo{position:absolute;left:690px;top:50%;width:440px;transform:translateY(-50%);filter:drop-shadow(0 36px 44px rgba(0,0,0,.62)) drop-shadow(0 8px 14px rgba(0,0,0,.35))}
+.og-cpo .cpo-card{max-width:none;box-shadow:none;font-family:Satoshi,ui-sans-serif,system-ui,sans-serif}
 .og.is-calc .og-copy{top:232px;width:540px}
 .og.is-calc .og-h{font-size:80px}
 .og.is-calc .og-s{margin-top:34px;font-size:30px;line-height:1.38;white-space:pre-line;text-wrap:wrap}
@@ -204,6 +210,8 @@ function phWeekSvg() {
  *  stylesheet (landing/guides/ShockCalculator.css), numbers and icons (landing/guides/shockMath.js) as the page's
  *  component, without its script. */
 export const SHOCK_CSS = readFileSync(join(ROOT, 'landing/guides/ShockCalculator.css'), 'utf8');
+// The CPO guide's hero card (landing/guides/cpoPathCard.js), with its own stylesheet, as the page draws it.
+export const CPO_CSS = readFileSync(join(ROOT, 'landing/guides/cpoPathCard.css'), 'utf8');
 function calcHtml({ gallons, stab, product }) {
   const d = dose(gallons, stab, product);
   const [tag, tone] = stabTag(stab);
@@ -220,14 +228,14 @@ function calcHtml({ gallons, stab, product }) {
 
 /** One image's markup: the reference's .og block. */
 export function imageHtml(img) {
-  const cls = ['og', img.label ? 'is-text' : '', img.long ? 'is-long' : '', img.kit || img.big || img.pool || img.calc ? 'is-big' : '', img.pool ? 'is-pool' : '', img.pool === 'cloudy' ? 'is-cloudy' : '', img.pool === 'mustard' ? 'is-mustard' : '', img.calc ? 'is-calc' : ''].filter(Boolean).join(' ');
+  const cls = ['og', img.label ? 'is-text' : '', img.long ? 'is-long' : '', img.kit || img.big || img.pool || img.calc || img.cpo ? 'is-big' : '', img.pool ? 'is-pool' : '', img.pool === 'cloudy' ? 'is-cloudy' : '', img.pool === 'mustard' ? 'is-mustard' : '', img.calc ? 'is-calc' : '', img.cpo ? 'is-cpo' : ''].filter(Boolean).join(' ');
   const copy = `${img.label ? `<p class="og-label">${esc(img.label)}</p>` : ''}<p class="og-h">${esc(img.headline)}</p>${img.sub ? `<p class="og-s">${esc(img.sub)}</p>` : ''}`;
   const card = img.card ? `<div class="og-card">${img.card.map(part).join('')}</div>` : '';
-  const kit = img.kit ? kitHtml(img.kit) : img.pool ? `<span class="og-pool-glow"></span><div class="og-pool">${img.pool === 'cloudy' ? CLOUDY_POOL_SVG : img.pool === 'mustard' ? MUSTARD_SVG : greenPoolStill()}</div>` : img.calc ? `<div class="og-calc">${calcHtml(img.calc)}</div>` : '';
+  const kit = img.kit ? kitHtml(img.kit) : img.pool ? `<span class="og-pool-glow"></span><div class="og-pool">${img.pool === 'cloudy' ? CLOUDY_POOL_SVG : img.pool === 'mustard' ? MUSTARD_SVG : greenPoolStill()}</div>` : img.calc ? `<div class="og-calc">${calcHtml(img.calc)}</div>` : img.cpo ? `<div class="og-cpo">${renderToStaticMarkup(createElement(CpoPathCard, { still: true }))}</div>` : '';
   return `<div class="${cls}" data-file="${esc(img.file)}"><div class="og-logo">${LOGO}</div><div class="og-copy">${copy}</div>${card}${kit}</div>`;
 }
 
-const page = (body) => `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><style>${CSS}\n${SHOCK_CSS}</style></head><body>${body}</body></html>`;
+const page = (body) => `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><style>${CSS}\n${SHOCK_CSS}\n${CPO_CSS}</style></head><body>${body}</body></html>`;
 
 // Run in the page: every font loaded, and nothing outside its box. Returns the problems found.
 const CHECK = `(async () => {

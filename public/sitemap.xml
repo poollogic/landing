@@ -133,6 +133,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://getpoolnautics.com/guides/cpo-certification</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://getpoolnautics.com/switch-pool-service-software</loc>
     <lastmod>2026-11-25</lastmod>
     <changefreq>monthly</changefreq>

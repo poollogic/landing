@@ -93,6 +93,8 @@ const ROUTES = [
   { path: '/guides/cloudy-pool-water', html: 'guides/cloudy-pool-water.html', strictStatic: true, jsonLd: ['Article', 'BreadcrumbList', 'FAQPage'], hero: 'header.gd-hero', stable: ['.gd-eyebrow', 'h1', '.gd-lede', '.gd-in', '.cpx'] },
   // The thirteenth guide (pages/guide-mustard.jsx): the same template, a pool corner illustration (.mpx) in the hero, and an FAQPage.
   { path: '/guides/mustard-algae', html: 'guides/mustard-algae.html', strictStatic: true, jsonLd: ['Article', 'BreadcrumbList', 'FAQPage'], hero: 'header.gd-hero', stable: ['.gd-eyebrow', 'h1', '.gd-lede', '.gd-in', '.mpx'] },
+  // The fourteenth guide (pages/guide-cpo.jsx): the same template, the "How you get certified" card (.cpo-card) in the hero, and an FAQPage.
+  { path: '/guides/cpo-certification', html: 'guides/cpo-certification.html', strictStatic: true, jsonLd: ['Article', 'BreadcrumbList', 'FAQPage'], hero: 'header.gd-hero', stable: ['.gd-eyebrow', 'h1', '.gd-lede', '.gd-in', '.cpo-card'] },
   // Raising prices (pages/price-increases.jsx): pre-rendered, the billing page's dark hero without buttons.
   { path: '/pool-service-price-increases', html: 'pool-service-price-increases.html', strictStatic: true, jsonLd: ['WebPage', 'BreadcrumbList'], stable: ['.hero-eyebrow', '.hero-title', '.hero-sub', '.pr-open', '.pr-stage'] },
   { path: '/pool-service-fleet-management', html: 'pool-service-fleet-management.html', strictStatic: true, jsonLd: ['WebPage', 'BreadcrumbList'], stable: ['.hero-title', '.hero-sub', '.fp-hero-cta', '.fp-notes', '.flt-fo'] },

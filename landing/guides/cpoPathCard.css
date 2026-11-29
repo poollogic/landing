@@ -1,0 +1,43 @@
+/* /guides/cpo-certification's hero card, "How you get certified" (landing/guides/cpoPathCard.js), as the owner's
+   brief of 2026-11-29 specifies it. Its own file so the share-image generator (scripts/share-images.mjs) draws it
+   with the same rules; where it sits in the hero is guide.css's (.gd-hero--cpo). Greens: the brand green
+   (--brand-green, index.html) and rgb(4,120,87) for text on the pale band. */
+.cpo-card { position: relative; box-sizing: border-box; width: 100%; max-width: 440px; padding: 24px 24px 22px; border: 1px solid rgba(14, 19, 34, .1); border-radius: 24px; background: #fff;
+  box-shadow: 0 34px 64px -36px rgba(14, 19, 34, .4); line-height: normal; font-variant-numeric: tabular-nums; }
+.cpo-card *, .cpo-card *::before, .cpo-card *::after { box-sizing: border-box; }
+.cpo-card .cpo-k { margin: 0 0 18px; font-size: 11px; line-height: 1.4; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #7c8aa3; }
+/* The list: one column; each row is placed on its own grid row, so the rail (the list's ::before and ::after)
+   can be placed over the three step rows: from the first circle's centre (17px down) to the bottom of the third
+   row's area, which takes in that row's 22px margin and so ends where the result band starts. The list is 10px
+   wider than the card's content on each side, the width of the result band, and the step rows are inset by
+   those 10px, so the band is wider than the rows without anything spilling out of its box. */
+.cpo-card .cpo-steps { display: grid; grid-template-columns: minmax(0, 1fr); margin: 0 -10px; padding: 0; list-style: none; }
+.cpo-card .cpo-steps::before, .cpo-card .cpo-steps::after { content: ""; grid-column: 1; grid-row: 1 / 4; justify-self: start; width: 2px; margin: 17px 0 0 26px; }
+.cpo-card .cpo-steps::before { background: rgba(14, 19, 34, .1); }
+.cpo-card .cpo-steps::after { background: #0e1322; transform-origin: 50% 0; }
+.cpo-card .cpo-step { position: relative; z-index: 1; grid-column: 1; display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; column-gap: 14px; align-items: start; margin: 0 0 22px; padding: 0 10px; }
+.cpo-card .cpo-step:nth-child(1) { grid-row: 1; }
+.cpo-card .cpo-step:nth-child(2) { grid-row: 2; }
+.cpo-card .cpo-step:nth-child(3) { grid-row: 3; }
+.cpo-card .cpo-step:nth-child(4) { grid-row: 4; }
+.cpo-card .cpo-dot { display: grid; place-items: center; width: 34px; height: 34px; border: 1.5px solid rgba(14, 19, 34, .16); border-radius: 50%; background: #fff; font-size: 14px; font-weight: 700; color: #0e1322; }
+.cpo-card .cpo-dot svg { display: block; }
+/* The title's first line sits level with the circle's centre, and so does the value. */
+.cpo-card .cpo-txt { padding-top: 6px; }
+.cpo-card .cpo-txt b { display: block; font-size: 16px; line-height: 1.3; font-weight: 700; color: #0e1322; }
+.cpo-card .cpo-txt small { display: block; margin-top: 3px; font-size: 13.5px; line-height: 1.4; color: #4a5470; }
+.cpo-card .cpo-val { padding-top: 8px; font-size: 13px; line-height: 1.3; font-weight: 700; color: #0e1322; text-align: right; white-space: nowrap; }
+/* The result: a pale green band, 10px wider than the rows on each side. */
+.cpo-card .cpo-step.is-done { margin: 0; padding: 14px 10px; border-radius: 16px; background: rgba(16, 185, 129, .1); }
+.cpo-card .is-done .cpo-dot { border: 0; background: var(--brand-green, rgb(16, 185, 129)); color: #fff; }
+.cpo-card .is-done .cpo-txt b, .cpo-card .is-done .cpo-val { color: rgb(4, 120, 87); }
+.cpo-card .is-done .cpo-txt small { color: rgba(4, 120, 87, .8); }
+/* Once, on load: after 0.4s the fill grows down the rail over 1.6s, then the check pops. */
+@keyframes cpoFill { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes cpoPop { 0% { opacity: 0; transform: scale(.7); } 60% { opacity: 1; transform: scale(1.12); } 100% { opacity: 1; transform: scale(1); } }
+.cpo-card .cpo-steps::after { animation: cpoFill 1.6s cubic-bezier(.45, 0, .25, 1) .4s both; }
+.cpo-card .is-done .cpo-dot { animation: cpoPop .5s cubic-bezier(.3, 0, .3, 1) 2s both; }
+.cpo-card.is-still .cpo-steps::after, .cpo-card.is-still .is-done .cpo-dot { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .cpo-card .cpo-steps::after, .cpo-card .is-done .cpo-dot { animation: none; }
+}

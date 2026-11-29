@@ -342,6 +342,16 @@ export const SHARE_IMAGES = {
     sub: 'Tell it from pollen, kill it,\nand stop it coming back.',
     alt: 'Mustard algae: how to get rid of it. Tell it from pollen, kill it, and stop it coming back. The corner of a pool with yellow algae on the steps.',
   },
+  // The fourteenth guide (/guides/cpo-certification, Nov 29, 2026), from the owner's brief (not yet reviewed by the
+  // owner): the page's hero card, "How you get certified" (landing/guides/cpoPathCard.js), as a still in its
+  // finished state. No booking wording beyond the card's own first step.
+  guideCpo: {
+    file: 'cpo-certification',
+    cpo: true,
+    headline: 'CPO certification:\nis it worth it?',
+    sub: 'What it costs, what it teaches,\nand how to get it.',
+    alt: 'CPO certification: is it worth it? The steps to getting certified: sign up for a class, take the course, pass the exam.',
+  },
   // The guides' index (/guides, Nov 27, 2026): text only, like the legal pages'.
   guides: {
     file: 'guides',

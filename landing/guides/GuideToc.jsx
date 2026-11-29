@@ -7,7 +7,8 @@ import React, { useEffect, useState } from 'react';
 // top is within 160px of the window's top, as the reference does it. Server and first render mark the
 // first part, so the pre-rendered page and the browser agree.
 
-export default function GuideToc({ items, articleId }) {
+// children: anything to show under the list, inside the sticky box (the CPO guide's "Find a class" box).
+export default function GuideToc({ items, articleId, children }) {
   const [current, setCurrent] = useState(items[0][0]);
 
   useEffect(() => {
@@ -41,6 +42,7 @@ export default function GuideToc({ items, articleId }) {
           </li>
         ))}
       </ol>
+      {children}
     </nav>
   );
 }
