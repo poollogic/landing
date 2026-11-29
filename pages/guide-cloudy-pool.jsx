@@ -325,7 +325,7 @@ export default function GuideCloudyPoolPage() {
                   <li><b>Test after storms, heat waves and pool parties.</b></li>
                 </ul>
                 <p>
-                  <b>If you run a route, cloudy pools are the callbacks that eat your week.</b> Most of them trace back to a chlorine reading that was drifting low for a few visits.{' '}
+                  <b>Cloudy pools are the callbacks that eat a service week.</b> Most of them trace back to a chlorine reading that was drifting low for a few visits.{' '}
                   <A href="/">Poolnautics</A> shows that trend by pool, so you can fix it before the customer notices.
                 </p>
               </section>

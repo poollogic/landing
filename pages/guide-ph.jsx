@@ -305,8 +305,8 @@ export default function GuidePhPage() {
                 <h3 className="gd-sub">What causes low pH</h3>
                 <p><b>Tablets are the usual cause.</b> Trichlor tablets are acidic, so a pool run on tablets tends to drift low. Heavy rain and too much acid do it too.</p>
                 <p>
-                  <b>If you run a route, watch the acid.</b> A pool that needs acid at every single visit usually has high alkalinity or a lot of aeration. Fix the cause and you stop pouring money into it.{' '}
-                  <a className="gd-a" href="/">Poolnautics</a> tracks every reading and every dose by pool, so the pattern is easy to spot.
+                  <b>On a route, a pH that will not stay put is a clue.</b> If a pool needs acid at every visit, look for the reason: a spillover, a spa that runs daily, a salt cell, or high alkalinity. Fix that and the pH settles.{' '}
+                  <a className="gd-a" href="/">Poolnautics</a> keeps each pool's pH readings in order, so a steady climb stands out.
                 </p>
               </section>
 

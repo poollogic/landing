@@ -15,6 +15,6 @@ export const PH_GUIDE_LEDE = 'pH decides whether your water is comfortable, whet
 // First published (the Article's datePublished) and last changed (its dateModified). Change MODIFIED when the
 // copy changes.
 export const PH_GUIDE_PUBLISHED = '2026-11-28';
-export const PH_GUIDE_MODIFIED = '2026-11-28';
+export const PH_GUIDE_MODIFIED = '2026-11-29';
 // The byline under the lede: the stabilizer guide's (the one the owner chose for the chemicals guide).
 export const PH_GUIDE_BYLINE = 'A collaboration between Poolnautics and our partner companies';

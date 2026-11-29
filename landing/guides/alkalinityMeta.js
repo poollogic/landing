@@ -11,7 +11,7 @@ export const ALK_GUIDE_OG_TITLE = 'How to Raise or Lower Pool Alkalinity, and th
 export const ALK_GUIDE_H1_LEAD = 'Pool Alkalinity';
 export const ALK_GUIDE_H1_SOFT = 'The Right Level and How to Raise or Lower It';
 export const ALK_GUIDE_H1 = `${ALK_GUIDE_H1_LEAD}: ${ALK_GUIDE_H1_SOFT}`;
-export const ALK_GUIDE_LEDE = 'Alkalinity is the reason your pH holds steady from one week to the next. It is also the reason some pools burn through acid and never stay balanced. Here is how to get it right.';
+export const ALK_GUIDE_LEDE = 'Alkalinity is what holds your pH in place. Too little, and pH swings with every dose. Too much, and you burn through acid without ever staying balanced. Here is how to set it.';
 // First published (the Article's datePublished) and last changed (its dateModified). Change MODIFIED when the
 // copy changes.
 export const ALK_GUIDE_PUBLISHED = '2026-11-29';

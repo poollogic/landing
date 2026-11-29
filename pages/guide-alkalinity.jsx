@@ -305,8 +305,8 @@ export default function GuideAlkalinityPage() {
                 <h3 className="gd-sub">What causes high alkalinity</h3>
                 <p><b>Usually the fill water.</b> Tap and well water in many areas comes out of the hose well above 120 ppm, so every top-off adds more. Overdoing the baking soda is the other common cause.</p>
                 <p>
-                  <b>If you run a route, watch the acid bill.</b> A pool that takes acid every week almost always has high alkalinity behind it. Bring the alkalinity down once and the weekly acid mostly stops.{' '}
-                  <a className="gd-a" href="/">Poolnautics</a> tracks every reading and every dose by pool, so the pattern is easy to spot.
+                  <b>For pool pros: check alkalinity on your heaviest acid users.</b> Pull up the pools on your route that take the most acid. Most of them will have alkalinity well over 120 ppm. Lower it once and the weekly acid mostly stops.{' '}
+                  <a className="gd-a" href="/">Poolnautics</a> lists acid use by pool, so finding them takes a minute.
                 </p>
               </section>
 

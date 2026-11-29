@@ -307,7 +307,7 @@ export default function GuideShockPage() {
                 <h3 className="gd-sub">Chlorine will not come down</h3>
                 <p><b>Give it sun and time.</b> Take the cover off and let sunlight work. It drops faster in pools with less stabilizer.</p>
                 <p>
-                  <b>If you run a route, shock is where chemical costs run away.</b> A tech who shocks by the bag and not by the numbers either wastes product or leaves the job half done.{' '}
+                  <b>Shock is where a route's chemical costs run away.</b> A tech who shocks by the bag and not by the numbers either wastes product or leaves the job half done.{' '}
                   <A href="/">Poolnautics</A> shows each pool's size and last stabilizer reading at the stop, so the dose is right the first time.
                 </p>
               </section>
