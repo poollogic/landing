@@ -14,6 +14,7 @@ import {
   CHEM_GUIDE_PATH, CHEM_GUIDE_DESCRIPTION, CHEM_GUIDE_H1, CHEM_GUIDE_H1_LEAD, CHEM_GUIDE_H1_SOFT, CHEM_GUIDE_LEDE, CHEM_GUIDE_PUBLISHED, CHEM_GUIDE_BYLINE,
 } from '../landing/guides/chemicalsMeta.js';
 import { STAB_GUIDE_PATH } from '../landing/guides/stabilizerMeta.js';
+import { PHOS_GUIDE_PATH } from '../landing/guides/phosphatesMeta.js';
 
 // /guides/how-to-find-out-if-a-pool-tech-is-stealing-chemicals: the fourth guide, from the owner's brief of
 // 2026-11-28 (guide-page-ide-prompt.md): its copy, order, ids and new pieces, on the first guide's template
@@ -271,7 +272,7 @@ export default function GuideChemicalsPage() {
                 <ul className="gd-list">
                   <li><b><a className="gd-a" href={STAB_GUIDE_PATH}>Stabilizer</a>.</b> Test it yourself. We recommend a drop test for the most accurate results. Low stabilizer is the most common reason a pool will not hold chlorine.</li>
                   <li><b>Algae.</b> Look for any that is present. Algae uses up chlorine as fast as it goes in.</li>
-                  <li><b>Phosphates and nitrates.</b> Both affect how well a pool holds chlorine. What counts as high depends on your region.</li>
+                  <li><b><a className="gd-a" href={PHOS_GUIDE_PATH}>Phosphates</a> and nitrates.</b> Both affect how well a pool holds chlorine. What counts as high depends on your region.</li>
                 </ul>
                 <p>If you find one of these, his doses are probably real and the pool is the problem. Fix the pool and the chlorine use should drop.</p>
                 <p>That still leaves a question about him. If he has been reporting stabilizer inaccurately, or not treating for phosphates, it is your responsibility to make sure he is trained and understands how pool chemistry works. If he has been through a CPO class and knows exactly what should be going on, there is no real excuse.</p>

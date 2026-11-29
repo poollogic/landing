@@ -1,4 +1,5 @@
 import React from 'react';
+import { ArrowRight, Briefcase, Droplet, Users } from 'lucide-react';
 import '../landing/landing.css';
 import '../landing/hero.css';
 import '../landing/guides/guide.css';
@@ -9,24 +10,39 @@ import { START_GUIDE_PATH, START_GUIDE_H1, START_GUIDE_LEDE } from '../landing/g
 import { CHOOSE_GUIDE_PATH, CHOOSE_GUIDE_H1, CHOOSE_GUIDE_LEDE } from '../landing/guides/chooseSoftwareMeta.js';
 import { CHEM_GUIDE_PATH, CHEM_GUIDE_H1, CHEM_GUIDE_LEDE } from '../landing/guides/chemicalsMeta.js';
 import { STAB_GUIDE_PATH, STAB_GUIDE_H1, STAB_GUIDE_LEDE } from '../landing/guides/stabilizerMeta.js';
+import { PHOS_GUIDE_PATH, PHOS_GUIDE_H1, PHOS_GUIDE_LEDE } from '../landing/guides/phosphatesMeta.js';
 import { GUIDE_H1, GUIDE_LEDE } from '../landing/guides/raisePricesMeta.js';
 
-// /guides: the guides' index, from the owner's brief of 2026-11-27. The guides' own template: the light nav
-// over their hero (.gd-hero: eyebrow, h1, lede), then one card per guide (guide.css .gd-card, the switch
-// page's No lock-in card), each its guide's title and the paragraph under its h1, read from the guide's
-// meta file, so a card always says what its guide does. The whole card is the link. Structured data: the
-// page as a collection of the guides' Articles, and its breadcrumb (Home, Guides), which the guides extend.
+// /guides: the guides' index. Redesigned from the owner's brief of 2026-11-28 (guides-redesign-prompt.md,
+// approved in a live preview): a light hero with a dark "Browse by topic" card linking to each section, then
+// one section per topic (icon tile, title, blurb, count) with a numbered row per guide. Its styles are
+// guide.css's "gx-" rules, apart from the articles' "gd-" ones. Each row is its guide's title and the paragraph
+// under its h1, read from the guide's meta file, so a row always says what its guide does; the whole row is the
+// link. The page is drawn from SECTIONS: a new guide or topic is a data change. Counts come from the data, and
+// a topic with no guides isn't shown. Structured data: the page as a collection of the guides' Articles, and
+// its breadcrumb (Home, Guides), which the guides extend.
 
 const ORIGIN = 'https://getpoolnautics.com';
 const PAGE_URL = `${ORIGIN}${GUIDES_PATH}`;
 
-export const GUIDES = [
-  { href: START_GUIDE_PATH, title: START_GUIDE_H1, lede: START_GUIDE_LEDE },
-  { href: CHOOSE_GUIDE_PATH, title: CHOOSE_GUIDE_H1, lede: CHOOSE_GUIDE_LEDE },
-  { href: '/guides/how-to-raise-prices', title: GUIDE_H1, lede: GUIDE_LEDE },
-  { href: CHEM_GUIDE_PATH, title: CHEM_GUIDE_H1, lede: CHEM_GUIDE_LEDE },
-  { href: STAB_GUIDE_PATH, title: STAB_GUIDE_H1, lede: STAB_GUIDE_LEDE },
-];
+const START = { href: START_GUIDE_PATH, title: START_GUIDE_H1, lede: START_GUIDE_LEDE };
+const CHOOSE = { href: CHOOSE_GUIDE_PATH, title: CHOOSE_GUIDE_H1, lede: CHOOSE_GUIDE_LEDE };
+const CHEM = { href: CHEM_GUIDE_PATH, title: CHEM_GUIDE_H1, lede: CHEM_GUIDE_LEDE };
+const STAB = { href: STAB_GUIDE_PATH, title: STAB_GUIDE_H1, lede: STAB_GUIDE_LEDE };
+const PHOS = { href: PHOS_GUIDE_PATH, title: PHOS_GUIDE_H1, lede: PHOS_GUIDE_LEDE };
+const PRICES = { href: '/guides/how-to-raise-prices', title: GUIDE_H1, lede: GUIDE_LEDE };
+
+export const SECTIONS = [
+  { id: 'business', title: 'Running your pool business', blurb: 'Starting out, choosing software and keeping your crew honest.', Icon: Briefcase, guides: [START, CHOOSE, CHEM] },
+  { id: 'water', title: 'Water chemistry', blurb: 'Explained for the people who balance pools every day.', Icon: Droplet, guides: [STAB, PHOS] },
+  { id: 'customers', title: 'Customers', blurb: 'Winning, keeping and communicating with the people who pay you.', Icon: Users, guides: [PRICES] },
+].filter((s) => s.guides.length > 0);
+
+export const GUIDES = SECTIONS.flatMap((s) => s.guides);
+
+const count = (n) => `${n} ${n === 1 ? 'guide' : 'guides'}`;
+const num = (i) => String(i + 1).padStart(2, '0');
+const Arrow = () => <ArrowRight size={16} strokeWidth={1.5} absoluteStrokeWidth aria-hidden="true" />;
 
 export const structuredData = [
   {
@@ -52,31 +68,69 @@ export const structuredData = [
 
 export default function GuidesPage() {
   return (
-    <div className="mktg guide-page relative min-h-screen font-sans antialiased">
+    <div className="mktg guide-page gx-page relative min-h-screen font-sans antialiased">
       <Nav tone="light" overlay current={GUIDES_PATH} />
       <main>
-        <header className="gd-hero">
+        <header className="gx-hero">
           <div className="container">
-            <p className="gd-eyebrow">Guides for pool companies</p>
-            <h1>Guides</h1>
-            <p className="gd-lede">
-              Practical guides for running a pool service company, from starting your first route to choosing software and raising your
-              prices.
-            </p>
+            <div>
+              <p className="gx-eyebrow">Guides for pool companies</p>
+              {/* The spaces keep the words apart in the page's text (search results, screen readers); on screen
+                  each line is its own block, so they don't show. */}
+              <h1>Guides <span>Run the business. <br />Balance the water.</span></h1>
+              <p className="gx-lede">
+                Practical guides for running a pool service company, from starting your first route to choosing software and raising your
+                prices.
+              </p>
+            </div>
+
+            <nav className="gx-index" aria-label="Guide sections">
+              <p className="gx-k">Browse by topic<i>{count(GUIDES.length)}</i></p>
+              <ul>
+                {SECTIONS.map((s) => (
+                  <li key={s.id}>
+                    <a href={`#${s.id}`}>
+                      <span>
+                        <b>{s.title}</b>{' '}
+                        <em>{s.blurb}</em>
+                      </span>
+                      <small>{s.guides.length}</small>
+                      <Arrow />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
           </div>
         </header>
-        <div className="container">
-          <ul className="gd-cards">
-            {GUIDES.map((g) => (
-              <li key={g.href}>
-                <a className="gd-card" href={g.href}>
-                  <h2>{g.title}</h2>
-                  <p>{g.lede}</p>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
+
+        {SECTIONS.map(({ id, title, blurb, Icon, guides }) => (
+          <section className="gx-section" id={id} key={id}>
+            <div className="container">
+              <div className="gx-head">
+                <span className="gx-tile" aria-hidden="true"><Icon size={24} strokeWidth={1.6} /></span>
+                <div>
+                  <h2>{title}</h2>
+                  <p className="gx-blurb">{blurb}</p>
+                </div>
+                <span className="gx-pill">{count(guides.length)}</span>
+              </div>
+
+              <ul className="gx-list">
+                {guides.map((g, i) => (
+                  <li key={g.href}>
+                    <a className="gx-row" href={g.href}>
+                      <span className="gx-i">{num(i)}</span>
+                      <h3>{g.title}</h3>
+                      <p>{g.lede}</p>
+                      <span className="gx-go"><Arrow /></span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        ))}
       </main>
       <Footer />
     </div>

@@ -65,9 +65,9 @@ const ROUTES = [
   // Mileage tracking (pages/mileage-tracking.jsx): pre-rendered, the AI page's light hero with its route card.
   { path: '/pool-service-mileage-tracking', html: 'pool-service-mileage-tracking.html', strictStatic: true, jsonLd: ['WebPage', 'BreadcrumbList'], stable: ['.hero-title', '.hero-sub', '.fp-hero-cta', '.fp-notes', '.mtk-route'] },
   // Fleet management (pages/fleet-management.jsx): pre-rendered, the mileage page's sibling, with its Fleet card.
-  // The guides' index (pages/guides.jsx): the guides' hero without a picture, then a card per guide.
-  // Its h1 is the one word "Guides" (the owner's), so it's allowed a shorter one than the check's usual 10 characters.
-  { path: '/guides', html: 'guides.html', h1Min: 5, strictStatic: true, jsonLd: ['CollectionPage', 'BreadcrumbList'], hero: 'header.gd-hero', stable: ['.gd-eyebrow', 'h1', '.gd-lede'] },
+  // The guides' index (pages/guides.jsx): a light hero with the dark "Browse by topic" card, then a section per topic.
+  // Its h1 starts with the one word "Guides" (the owner's), so it's allowed a shorter one than the check's usual 10 characters.
+  { path: '/guides', html: 'guides.html', h1Min: 5, strictStatic: true, jsonLd: ['CollectionPage', 'BreadcrumbList'], hero: 'header.gx-hero', stable: ['.gx-eyebrow', 'h1', '.gx-lede', '.gx-index'] },
   // The first guide (pages/guide-raise-prices.jsx): pre-rendered, a light article hero (header.gd-hero).
   { path: '/guides/how-to-raise-prices', html: 'guides/how-to-raise-prices.html', strictStatic: true, jsonLd: ['Article', 'BreadcrumbList'], hero: 'header.gd-hero', stable: ['.gd-eyebrow', 'h1', '.gd-lede', '.gd-in', '.gd-vis'] },
   // The second and third guides (pages/guide-start-business.jsx, pages/guide-choose-software.jsx): the first one's template.
@@ -77,6 +77,8 @@ const ROUTES = [
   { path: '/guides/how-to-find-out-if-a-pool-tech-is-stealing-chemicals', html: 'guides/how-to-find-out-if-a-pool-tech-is-stealing-chemicals.html', strictStatic: true, jsonLd: ['Article', 'BreadcrumbList'], hero: 'header.gd-hero', stable: ['.gd-eyebrow', 'h1', '.gd-lede', '.gd-in', '.gd-vis'] },
   // The fifth guide (pages/guide-stabilizer.jsx): the same template, a chart panel (.hx) in place of the hero cards.
   { path: '/guides/pool-stabilizer-cyanuric-acid', html: 'guides/pool-stabilizer-cyanuric-acid.html', strictStatic: true, jsonLd: ['Article', 'BreadcrumbList'], hero: 'header.gd-hero', stable: ['.gd-eyebrow', 'h1', '.gd-lede', '.gd-in', '.hx'] },
+  // The sixth guide (pages/guide-phosphates.jsx): the same template, a dial panel (.px) in place of the hero cards.
+  { path: '/guides/phosphates-in-pool', html: 'guides/phosphates-in-pool.html', strictStatic: true, jsonLd: ['Article', 'BreadcrumbList'], hero: 'header.gd-hero', stable: ['.gd-eyebrow', 'h1', '.gd-lede', '.gd-in', '.px'] },
   // Raising prices (pages/price-increases.jsx): pre-rendered, the billing page's dark hero without buttons.
   { path: '/pool-service-price-increases', html: 'pool-service-price-increases.html', strictStatic: true, jsonLd: ['WebPage', 'BreadcrumbList'], stable: ['.hero-eyebrow', '.hero-title', '.hero-sub', '.pr-open', '.pr-stage'] },
   { path: '/pool-service-fleet-management', html: 'pool-service-fleet-management.html', strictStatic: true, jsonLd: ['WebPage', 'BreadcrumbList'], stable: ['.hero-title', '.hero-sub', '.fp-hero-cta', '.fp-notes', '.flt-fo'] },

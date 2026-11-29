@@ -13,7 +13,9 @@ export const STAB_GUIDE_H1_LEAD = 'Pool Stabilizer (Cyanuric Acid)';
 export const STAB_GUIDE_H1_SOFT = 'The Right Level and How to Raise or Lower It';
 export const STAB_GUIDE_H1 = `${STAB_GUIDE_H1_LEAD}: ${STAB_GUIDE_H1_SOFT}`;
 export const STAB_GUIDE_LEDE = 'Stabilizer is the reason your chlorine survives a sunny afternoon. It is also the reason some pools never seem to hold chlorine at all. Here is how to get it right.';
-// First published (the Article's datePublished and dateModified). Change dateModified when the copy changes.
+// First published (the Article's datePublished) and last changed (its dateModified: the fact-audit edits).
+// Change MODIFIED when the copy changes.
 export const STAB_GUIDE_PUBLISHED = '2026-11-28';
+export const STAB_GUIDE_MODIFIED = '2026-11-28';
 // The byline under the lede: the one the owner chose for the chemicals guide (2026-11-28).
 export const STAB_GUIDE_BYLINE = 'A collaboration between Poolnautics and our partner companies';

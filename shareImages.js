@@ -233,6 +233,20 @@ export const SHARE_IMAGES = {
     ],
     alt: 'Pool stabilizer: the right level. How to test it, raise it and lower it. Ideal for outdoor pools: 40 to 50 ppm of stabilizer (cyanuric acid). 30 is acceptable, salt pools 60 to 80.',
   },
+  // The sixth guide (/guides/phosphates-in-pool, Nov 28, 2026), laid out as the other guides': its topic and
+  // the usual target (Part 3).
+  guidePhosphates: {
+    file: 'phosphates-in-pool',
+    headline: 'Phosphates in pools: when they matter.',
+    sub: 'What level is worth treating, and how to remove them.',
+    card: [
+      { k: 'The usual target' },
+      { n: 'Under 500 ppb', mid: true },
+      { sub: 'of phosphate. Chlorine still kills the algae.' },
+      { foot: ['1,000 ppb = 1 ppm', 'High: 1,000+'] },
+    ],
+    alt: 'Phosphates in pools: when they matter. What level is worth treating, and how to remove them. The usual target: under 500 ppb of phosphate. 1,000 ppb equals 1 ppm; over 1,000 ppb is high.',
+  },
   // The guides' index (/guides, Nov 27, 2026): text only, like the legal pages'.
   guides: {
     file: 'guides',

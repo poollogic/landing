@@ -6,7 +6,7 @@ import { Check, Copy } from 'lucide-react';
 // from the owners' briefs of 2026-11-28. Each row is a topic label, the question and a Copy button; "Copy all N"
 // copies them as a numbered list, one per line. A button reads "Copied" (or "Copied all N") for 1.6 seconds.
 // "[tech name]" is drawn as a placeholder (.gd-ask-var) but the copied text is the plain question.
-// The page's wrapper needs .guide-chem or .guide-stab for the card's spacing and paragraph styles.
+// The page's wrapper needs .guide-chem, .guide-stab or .guide-phos for the card's spacing and paragraph styles.
 
 export const VAR = '[tech name]';
 
@@ -61,15 +61,16 @@ const CopyIcons = () => (
   </>
 );
 
-/** questions: [topic label, question][]; note: the line under the list. */
-export default function AskList({ questions, note }) {
+/** questions: [topic label, question][]; note: the line under the list; heading: the list's label (the phosphates
+ *  guide's reads "Questions to ask, in order"). */
+export default function AskList({ questions, note, heading = 'Optional questions to ask' }) {
   const [done, copy] = useCopied();
   const n = questions.length;
   const all = questions.map(([, q], i) => `${i + 1}. ${q}`).join('\n');
   return (
     <>
       <div className="gd-ask-head">
-        <p className="gd-ask-h">Optional questions to ask</p>
+        <p className="gd-ask-h">{heading}</p>
         <button type="button" className={`gd-ask-all${done === 'all' ? ' is-done' : ''}`} onClick={() => copy('all', all)}>
           <CopyIcons />
           <span aria-live="polite">{done === 'all' ? `Copied all ${n}` : `Copy all ${n}`}</span>

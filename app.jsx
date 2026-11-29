@@ -13,6 +13,7 @@ import { START_GUIDE_PATH, START_GUIDE_TITLE, START_GUIDE_DESCRIPTION, START_GUI
 import { CHOOSE_GUIDE_PATH, CHOOSE_GUIDE_TITLE, CHOOSE_GUIDE_DESCRIPTION, CHOOSE_GUIDE_OG_TITLE } from './landing/guides/chooseSoftwareMeta.js';
 import { CHEM_GUIDE_PATH, CHEM_GUIDE_TITLE, CHEM_GUIDE_DESCRIPTION, CHEM_GUIDE_OG_TITLE } from './landing/guides/chemicalsMeta.js';
 import { STAB_GUIDE_PATH, STAB_GUIDE_TITLE, STAB_GUIDE_DESCRIPTION, STAB_GUIDE_OG_TITLE } from './landing/guides/stabilizerMeta.js';
+import { PHOS_GUIDE_PATH, PHOS_GUIDE_TITLE, PHOS_GUIDE_DESCRIPTION, PHOS_GUIDE_OG_TITLE } from './landing/guides/phosphatesMeta.js';
 import { GUIDES_PATH, GUIDES_TITLE, GUIDES_DESCRIPTION, GUIDES_OG_TITLE } from './landing/guides/guidesMeta.js';
 import { SWITCH_PATH, SWITCH_TITLE, SWITCH_DESCRIPTION, SWITCH_OG_TITLE, SWITCH_OG_DESCRIPTION } from './landing/switch-page/switchMeta.js';
 import { PRICE_TITLE, PRICE_DESCRIPTION, PRICE_OG_TITLE, PRICE_OG_IMAGE_ALT } from './landing/price-page/priceMeta.js';
@@ -43,6 +44,7 @@ const GuideStartBusinessPage = lazy(() => import('./pages/guide-start-business.j
 const GuideChooseSoftwarePage = lazy(() => import('./pages/guide-choose-software.jsx'));
 const GuideChemicalsPage = lazy(() => import('./pages/guide-chemicals.jsx'));
 const GuideStabilizerPage = lazy(() => import('./pages/guide-stabilizer.jsx'));
+const GuidePhosphatesPage = lazy(() => import('./pages/guide-phosphates.jsx'));
 const GuidesPage = lazy(() => import('./pages/guides.jsx'));
 const SwitchSoftwarePage = lazy(() => import('./pages/switch-software.jsx'));
 const LandingPage = lazy(() => import('./pages/landing.jsx'));
@@ -90,6 +92,7 @@ const isGuideStartBusinessPath = (p) => p === START_GUIDE_PATH;
 const isGuideChooseSoftwarePath = (p) => p === CHOOSE_GUIDE_PATH;
 const isGuideChemicalsPath = (p) => p === CHEM_GUIDE_PATH;
 const isGuideStabilizerPath = (p) => p === STAB_GUIDE_PATH;
+const isGuidePhosphatesPath = (p) => p === PHOS_GUIDE_PATH;
 const isGuidesPath = (p) => p === GUIDES_PATH;
 const isSwitchPath = (p) => p === SWITCH_PATH;
 const isReviewsPath = (p) => REVIEWS_ON && (p === '/reviews' || p === '/reviews/');
@@ -297,6 +300,16 @@ export const ROUTE_META = {
     ...shareImage('guideStabilizer'),
     path: STAB_GUIDE_PATH,
   },
+  // Pre-rendered at build time (entry-server.jsx). The sixth guide, from Nov 28, 2026: an article (og:type),
+  // its own share title (the page's title without the brand) and image (shareImages.js).
+  guidePhosphates: {
+    title: PHOS_GUIDE_TITLE, // landing/guides/phosphatesMeta.js, shared with the page's Article JSON-LD
+    description: PHOS_GUIDE_DESCRIPTION,
+    ogTitle: PHOS_GUIDE_OG_TITLE,
+    ogType: 'article',
+    ...shareImage('guidePhosphates'),
+    path: PHOS_GUIDE_PATH,
+  },
   // Pre-rendered at build time (entry-server.jsx). The guides' index, from Nov 27, 2026: its own share
   // title (the page's title without the brand) and image (shareImages.js).
   guides: {
@@ -392,6 +405,7 @@ const App = ({ path: pathProp }) => {
     else if (isGuideChooseSoftwarePath(path)) meta = ROUTE_META.guideChooseSoftware;
     else if (isGuideChemicalsPath(path)) meta = ROUTE_META.guideChemicals;
     else if (isGuideStabilizerPath(path)) meta = ROUTE_META.guideStabilizer;
+    else if (isGuidePhosphatesPath(path)) meta = ROUTE_META.guidePhosphates;
     else if (isGuidesPath(path)) meta = ROUTE_META.guides;
     else if (isSwitchPath(path)) meta = ROUTE_META.switchSoftware;
     else if (isReviewsPath(path)) meta = ROUTE_META.reviews;
@@ -617,6 +631,17 @@ const App = ({ path: pathProp }) => {
       <ErrorBoundary>
         <Suspense fallback={<div style={{ minHeight: '100vh', background: '#F8FAFC' }} />}>
           <GuideStabilizerPage />
+        </Suspense>
+      </ErrorBoundary>
+    );
+  }
+
+  // The sixth guide: the first one's template, with a dial in its hero. Pre-rendered.
+  if (isGuidePhosphatesPath(path)) {
+    return (
+      <ErrorBoundary>
+        <Suspense fallback={<div style={{ minHeight: '100vh', background: '#F8FAFC' }} />}>
+          <GuidePhosphatesPage />
         </Suspense>
       </ErrorBoundary>
     );

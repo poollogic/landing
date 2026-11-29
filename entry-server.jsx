@@ -16,6 +16,7 @@ import { structuredData as guideStartBusinessData } from './pages/guide-start-bu
 import { structuredData as guideChooseSoftwareData } from './pages/guide-choose-software.jsx';
 import { structuredData as guideChemicalsData } from './pages/guide-chemicals.jsx';
 import { structuredData as guideStabilizerData } from './pages/guide-stabilizer.jsx';
+import { structuredData as guidePhosphatesData } from './pages/guide-phosphates.jsx';
 import { structuredData as guidesData } from './pages/guides.jsx';
 import { structuredData as switchSoftwareData } from './pages/switch-software.jsx';
 import { structuredData as techAppData, appBanner } from './pages/tech-app.jsx';
@@ -71,6 +72,10 @@ export const PRERENDERED = {
   '/guides/pool-stabilizer-cyanuric-acid': {
     meta: ROUTE_META.guideStabilizer,
     jsonLd: guideStabilizerData.map((d) => (d['@type'] === 'Article' ? { ...d, image: `https://getpoolnautics.com${ROUTE_META.guideStabilizer.ogImage}` } : d)),
+  },
+  '/guides/phosphates-in-pool': {
+    meta: ROUTE_META.guidePhosphates,
+    jsonLd: guidePhosphatesData.map((d) => (d['@type'] === 'Article' ? { ...d, image: `https://getpoolnautics.com${ROUTE_META.guidePhosphates.ogImage}` } : d)),
   },
   '/guides': { meta: ROUTE_META.guides, jsonLd: guidesData },
   '/switch-pool-service-software': { meta: ROUTE_META.switchSoftware, jsonLd: switchSoftwareData },
