@@ -306,6 +306,13 @@
 @media (prefers-reduced-motion: reduce) {
   .nav-trial::before { animation: none; }
 }
+/* Tablets (560–1023px, where the button sits beside the burger; phones hide it, desktops have the full bar):
+   the other way round, the light goes round at rest and stops while the pointer is on the button. The
+   lift and glow on hover stay. Reduced motion still never moves it (animation: none above). */
+@media (min-width: 560px) and (max-width: 1023.98px) {
+  .nav-trial::before { animation-play-state: running; opacity: 1; }
+  .nav-trial:hover::before { animation-play-state: paused; }
+}
 .nav-trial:active { transform: translateY(0) scale(.98); }
 .nav-trial svg { transition: transform .2s; }
 .nav-trial:hover svg { transform: translateX(2px); }
