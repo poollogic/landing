@@ -18,6 +18,7 @@ import { createServer } from 'node:net';
 import { pathToFileURL } from 'node:url';
 import { SHARE_IMAGES } from '../shareImages.js';
 import { NAME, NAME_PATH, TM_PATH, COLORS } from '../components/brandName.js';
+import { greenPoolStill } from '../landing/guides/greenPoolSvg.js';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const OUT = join(ROOT, 'public/og');
@@ -69,12 +70,26 @@ html,body{margin:0;background:#08090c}
 .og-bub{width:fit-content;max-width:100%;padding:16px 20px;border-radius:22px;font-size:26px;line-height:1.35;font-weight:500}
 .og-bub.is-you{margin:0 0 20px auto;border-bottom-right-radius:8px;background:#0e1117;color:#fff}
 .og-bub.is-ai{border-bottom-left-radius:8px;background:#f1f4f8;color:#0e1117}
-.og.is-kit{background:radial-gradient(760px 520px at 66% 50%,rgba(46,133,255,.26),rgba(46,133,255,0) 70%),#0b0f1a}
-.og.is-kit .og-logo{top:86px}
-.og.is-kit .og-logo svg{width:228px;height:auto}
-.og.is-kit .og-copy{top:250px;bottom:auto;width:600px;justify-content:flex-start;padding-top:12px}
-.og.is-kit .og-h{font-size:78px;line-height:1.02;white-space:pre-line;text-wrap:wrap}
-.og.is-kit .og-s{margin-top:36px;font-size:31px;color:#9aa5bb}
+.og.is-big{background:radial-gradient(760px 520px at 66% 50%,rgba(46,133,255,.26),rgba(46,133,255,0) 70%),#0b0f1a}
+.og.is-big .og-logo{top:86px}
+.og.is-big .og-logo svg{width:228px;height:auto}
+.og.is-big .og-copy{top:250px;bottom:auto;width:600px;justify-content:flex-start;padding-top:12px}
+.og.is-big .og-h{font-size:78px;line-height:1.02;white-space:pre-line;text-wrap:wrap}
+.og.is-big .og-s{margin-top:36px;font-size:31px;color:#9aa5bb}
+.og.is-big .og-card{width:430px;padding:30px 32px 28px;transform:translateY(-50%)}
+.og-card .og-vp{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:6px 0 16px}
+.og-card .og-vp > span:first-child{display:flex;align-items:baseline}
+.og-vp b{font-size:60px;line-height:1;font-weight:700;letter-spacing:-.03em}
+.og-vp small{margin-left:8px;font-size:22px;font-weight:500;color:#7c8aa3}
+.og-chart{display:block;padding:10px 10px 4px;border:1px solid rgba(14,19,34,.06);border-radius:14px;background:#f6f8fb}
+.og-chart svg{display:block;width:100%;height:auto}
+.og-note{margin-top:18px;font-size:22px;font-weight:600;color:#0e1117}
+.og.is-pool .og-copy{top:238px}
+.og.is-pool .og-h{font-size:82px}
+.og.is-pool .og-s{margin-top:34px;font-size:30px;line-height:1.38;white-space:pre-line;text-wrap:wrap}
+.og-pool-glow{position:absolute;left:700px;top:40px;width:540px;height:550px;border-radius:50%;background:radial-gradient(closest-side,rgba(74,138,52,.32),rgba(74,138,52,0))}
+.og-pool{position:absolute;left:800px;top:61px;width:340px;height:508px;filter:drop-shadow(0 34px 40px rgba(0,0,0,.62)) drop-shadow(0 8px 14px rgba(0,0,0,.35))}
+.og-pool svg{display:block;width:100%;height:100%;overflow:visible}
 .og-kit-glow{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(231,133,137,.34),rgba(231,133,137,0))}
 .og-lid{position:absolute;z-index:2;height:30px;border-radius:11px;background:linear-gradient(180deg,#1a2236,#0e1322);box-shadow:0 5px 12px -5px rgba(0,0,0,.6)}
 .og-case{position:absolute;padding:34px 13px 26px;border:1px solid rgba(14,19,34,.16);border-radius:13px 13px 18px 18px;background:linear-gradient(100deg,rgba(255,255,255,.98),rgba(232,239,248,.9) 55%,rgba(214,225,238,.95));box-shadow:0 30px 50px -24px rgba(0,0,0,.6)}
@@ -112,6 +127,9 @@ function part(p) {
   if ('btn' in p) return `<span class="og-btn">${esc(p.btn)}</span>`;
   if ('who' in p) return `<span class="og-who${p.right ? ' is-r' : ''}">${esc(p.who)}</span>`;
   if ('bubble' in p) return `<span class="og-bub is-${p.from}">${esc(p.bubble)}</span>`;
+  if ('valuePill' in p) { const [n, unit, pill] = p.valuePill; return `<span class="og-vp"><span><b>${esc(n)}</b><small>${esc(unit)}</small></span><span class="og-pill">${esc(pill)}</span></span>`; }
+  if ('phWeek' in p) return `<span class="og-chart">${phWeekSvg()}</span>`;
+  if ('note' in p) return `<span class="og-note">${esc(p.note)}</span>`;
   throw new Error(`share-images: unknown card part ${JSON.stringify(p)}`);
 }
 
@@ -148,12 +166,28 @@ function kitHtml(kit) {
   return parts.join('');
 }
 
+/** The /guides/pool-alkalinity hero chart, simplified: pH 7.0 to 8.2 over a week, the ideal 7.4 to 7.6 band and
+ *  the steady line (alkalinity 100) with its green end ring. Illustration, like the page's. */
+function phWeekSvg() {
+  const X0 = 40, X1 = 386, YT = 14, YB = 128;
+  const y = (p) => YB - ((p - 7.0) / 1.2) * (YB - YT);
+  const x = (t) => X0 + (t / 6) * (X1 - X0);
+  let d = '';
+  for (let t = 0; t <= 6.0001; t += 0.1) d += (t ? ' L' : 'M') + x(t).toFixed(1) + ' ' + y(7.5 + 0.02 * Math.sin(t * 2.1) + 0.012 * Math.sin(t * 5.3)).toFixed(1);
+  const grid = [7.0, 7.5, 8.0].map((p) => `<line x1="${X0}" x2="${X1}" y1="${y(p)}" y2="${y(p)}" stroke="rgba(14,19,34,.08)"/><text x="${X0 - 8}" y="${y(p) + 5}" text-anchor="end" font-size="14" font-weight="600" fill="#8a96aa">${p.toFixed(1)}</text>`).join('');
+  const end = y(7.5 + 0.02 * Math.sin(12.6) + 0.012 * Math.sin(31.8));
+  return `<svg viewBox="0 0 400 140">${grid}<rect x="${X0}" y="${y(7.6)}" width="${X1 - X0}" height="${y(7.4) - y(7.6)}" fill="rgba(16,185,129,.16)"/>`
+    + `<text x="${X0 + 8}" y="${y(7.4) + 15}" font-size="11" font-weight="700" letter-spacing="1.6" fill="rgb(4,120,87)">IDEAL pH</text>`
+    + `<path d="${d}" fill="none" stroke="#0e1322" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>`
+    + `<circle cx="${X1}" cy="${end.toFixed(1)}" r="6" fill="#fff" stroke="#10b981" stroke-width="3.5"/></svg>`;
+}
+
 /** One image's markup: the reference's .og block. */
 export function imageHtml(img) {
-  const cls = ['og', img.label ? 'is-text' : '', img.long ? 'is-long' : '', img.kit ? 'is-kit' : ''].filter(Boolean).join(' ');
+  const cls = ['og', img.label ? 'is-text' : '', img.long ? 'is-long' : '', img.kit || img.big || img.pool ? 'is-big' : '', img.pool ? 'is-pool' : ''].filter(Boolean).join(' ');
   const copy = `${img.label ? `<p class="og-label">${esc(img.label)}</p>` : ''}<p class="og-h">${esc(img.headline)}</p>${img.sub ? `<p class="og-s">${esc(img.sub)}</p>` : ''}`;
   const card = img.card ? `<div class="og-card">${img.card.map(part).join('')}</div>` : '';
-  const kit = img.kit ? kitHtml(img.kit) : '';
+  const kit = img.kit ? kitHtml(img.kit) : img.pool ? `<span class="og-pool-glow"></span><div class="og-pool">${greenPoolStill()}</div>` : '';
   return `<div class="${cls}" data-file="${esc(img.file)}"><div class="og-logo">${LOGO}</div><div class="og-copy">${copy}</div>${card}${kit}</div>`;
 }
 

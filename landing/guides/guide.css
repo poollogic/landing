@@ -805,25 +805,26 @@
    hero pH colour scale (.phx, landing/guides/PhScale.jsx), the verdict colours in its level table, red dots on
    its low/high cards and short jump labels on phones. Everything else is the stabilizer guide's. ---------- */
 
-/* The page's red, in one place: the owner hasn't chosen between this and the site's rgb(230,0,49). */
-.guide-ph { --ph-red: rgb(220, 38, 38); --ph-red-soft: #fee2e2; --ph-green-ink: rgb(4, 120, 87); }
+/* The page's red, in one place for the pH and alkalinity guides: the owner hasn't chosen between this and the
+   site's rgb(230,0,49). */
+.guide-ph, .guide-alk { --ph-red: rgb(220, 38, 38); --ph-red-soft: #fee2e2; --ph-green-ink: rgb(4, 120, 87); }
 
 /* Level table verdicts (not links: no underline, no pointer) */
 .guide-ph .ph-v { font-weight: 600; }
 .guide-ph .ph-v.is-bad { color: var(--ph-red); }
 .guide-ph .ph-v.is-ok { color: var(--ph-green-ink); }
 /* Low/high cards: both dots red */
-.guide-ph .gd-two :is(.is-low, .is-high) h3 i { background: var(--ph-red); }
+:is(.guide-ph, .guide-alk) .gd-two :is(.is-low, .is-high) h3 i { background: var(--ph-red); }
 
 /* Jump links: full labels, and on phones the short ones in one row (the full label stays for screen readers) */
-.guide-ph .ph-in-short { display: none; }
+:is(.guide-ph, .guide-alk, .guide-green) .ph-in-short { display: none; }
 @media (max-width: 600px) {
-  .guide-page .gd-hero--ph { padding-top: 88px; }
-  .guide-page .gd-hero--ph .gd-in { flex-direction: row; flex-wrap: nowrap; gap: 8px; }
-  .guide-page .gd-hero--ph .gd-in li { flex: 0 1 auto; min-width: 0; }
-  .guide-page .gd-hero--ph .gd-in a { gap: 6px; padding: 8px 11px 8px 9px; white-space: nowrap; }
-  .guide-ph .ph-in-short { display: inline; }
-  .guide-ph .ph-in-full { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .guide-page :is(.gd-hero--ph, .gd-hero--alk, .gd-hero--green) { padding-top: 88px; }
+  .guide-page :is(.gd-hero--ph, .gd-hero--alk, .gd-hero--green) .gd-in { flex-direction: row; flex-wrap: nowrap; gap: 8px; }
+  .guide-page :is(.gd-hero--ph, .gd-hero--alk, .gd-hero--green) .gd-in li { flex: 0 1 auto; min-width: 0; }
+  .guide-page :is(.gd-hero--ph, .gd-hero--alk, .gd-hero--green) .gd-in a { gap: 6px; padding: 8px 11px 8px 9px; white-space: nowrap; }
+  :is(.guide-ph, .guide-alk, .guide-green) .ph-in-short { display: inline; }
+  :is(.guide-ph, .guide-alk, .guide-green) .ph-in-full { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 }
 
 /* Hero: the pH colour scale. The kit's sizes are custom properties, so the card's place can be worked out in
@@ -906,3 +907,104 @@
   .phx-val i { width: 11px; height: 37px; }
   .guide-page p.phx-msg { min-height: calc(4 * 1.45em); font-size: 14px; }
 }
+
+/* ---------- The ninth guide (/guides/pool-alkalinity, pages/guide-alkalinity.jsx), from the owner's brief of
+   2026-11-29: its hero "your pH over a week" card (.akx, landing/guides/AlkalinityCard.jsx). The red, the
+   status pills (.phx-pill), the red low/high dots and the phone jump labels are the pH guide's, above. ---------- */
+.gd-hero--alk { position: relative; overflow: hidden; }
+.gd-hero--alk::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(640px 440px at 80% 46%, rgba(46,133,255,.08), transparent 70%); }
+.gd-hero--alk .container { position: relative; }
+.gd-hero--alk h1 { text-wrap: balance; }
+.guide-page .gd-hero--alk .gd-lede { margin-top: 22px; }
+
+.akx { box-sizing: border-box; width: 100%; max-width: 450px; margin-left: auto; padding: 22px 22px 20px; border: 1px solid rgba(14,19,34,.1); border-radius: 22px;
+  background: #fff; box-shadow: 0 30px 60px -30px rgba(14,19,34,.3), 0 2px 8px rgba(14,19,34,.04); }
+.akx-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.akx-k { font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #7c8aa3; }
+.akx-num { display: flex; align-items: baseline; gap: 8px; margin-top: 10px; line-height: 1; }
+.akx-num b { font-size: 60px; font-weight: 700; letter-spacing: -.03em; color: #0e1322; font-variant-numeric: tabular-nums; }
+.akx-num span { font-size: 16px; font-weight: 500; color: #7c8aa3; }
+.guide-page p.akx-msg { min-height: calc(2 * 1.45em); margin: 10px 0 0; font-size: 15px; line-height: 1.45; color: #4a5470; }
+.akx-panel { position: relative; margin-top: 14px; padding: 28px 10px 6px; border: 1px solid rgba(14,19,34,.06); border-radius: 14px; background: #f6f8fb; }
+.akx-cap { position: absolute; top: 10px; right: 12px; font-size: 10px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #7c8aa3; }
+.akx-panel svg { display: block; width: 100%; height: auto; overflow: visible; }
+.akx-grid { stroke: rgba(14,19,34,.08); stroke-width: 1; }
+.akx-yl, .akx-xl { font-size: 10.5px; font-weight: 600; fill: #8a96aa; font-variant-numeric: tabular-nums; }
+.akx-band { fill: rgba(16,185,129,.16); }
+.akx-ideal { font-size: 8.5px; font-weight: 700; letter-spacing: .14em; fill: rgb(4,120,87); }
+.akx-red, .akx-navy { fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.akx-red { stroke: var(--ph-red); }
+.akx-navy { stroke: #0e1322; }
+.akx-acid { stroke: rgba(14,19,34,.35); stroke-width: 1; stroke-dasharray: 3 3; }
+.akx-acidl { font-size: 9.5px; font-weight: 600; fill: #7c8aa3; }
+.akx-end { fill: #fff; stroke-width: 3; }
+.akx-end.is-ok { stroke: var(--brand-green); }
+.akx-end.is-bad { stroke: var(--ph-red); }
+.akx-end.is-mid { stroke: #0e1322; }
+/* On a change: the line draws in left to right, then the end ring and the acid marks appear. */
+.akx-line.is-anim path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: akxDraw .9s ease forwards; }
+.akx-late.is-anim { opacity: 0; animation: akxShow .25s ease .9s forwards; }
+@keyframes akxDraw { to { stroke-dashoffset: 0; } }
+@keyframes akxShow { to { opacity: 1; } }
+.guide-page p.akx-pick { margin: 16px 0 8px; font-size: 11px; line-height: 14px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #7c8aa3; }
+.akx-levels { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.akx-levels button { height: 40px; padding: 0; border: 1.5px solid #dfe5ee; border-radius: 10px; background: #fff; font-family: inherit; font-size: 15px; font-weight: 600;
+  color: #0e1322; font-variant-numeric: tabular-nums; cursor: pointer; transition: background .2s, border-color .2s, color .2s; }
+@media (hover: hover) { .akx-levels button:not(.is-on):hover { border-color: #b8c3d4; } }
+.akx-levels button.is-on { border-color: #0e1322; background: #0e1322; color: #fff; }
+.akx-levels button:focus-visible { outline: 2px solid #2e85ff; outline-offset: 2px; }
+.akx-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; }
+.akx-link { font-size: 14px; line-height: 20px; font-weight: 600; color: #0e1322; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; white-space: nowrap; }
+.akx-link:focus-visible { outline: 2px solid #2e85ff; outline-offset: 3px; border-radius: 3px; }
+.akx-foot span { font-size: 11.5px; color: #8a96aa; text-align: right; }
+@media (prefers-reduced-motion: reduce) {
+  .akx-line.is-anim path, .akx-late.is-anim { animation: none; stroke-dasharray: none; opacity: 1; }
+  .akx-levels button { transition: none; }
+}
+/* The hero stacked: under the text, left-aligned; full width on phones. */
+@media (max-width: 1020px) { .akx { max-width: 480px; margin: 20px 0 0; } }
+@media (max-width: 600px) { .akx { max-width: none; padding: 20px 16px 18px; } .akx-num b { font-size: 52px; } }
+/* Narrow phones: the link and the note on two rows for every state, so a longer link never wraps the note and
+   changes the card's height. */
+@media (max-width: 420px) { .akx-foot { flex-direction: column; align-items: flex-start; gap: 6px; } .akx-foot span { text-align: left; } }
+
+/* ---------- The tenth guide (/guides/green-pool, pages/guide-green-pool.jsx), from the owner's brief of
+   2026-11-29: its hero illustration (.gpx, landing/guides/GreenPool.jsx, the SVG in greenPoolSvg.js) and its
+   motion. The hero doesn't clip: a deck leaf hangs over the deck's left edge and the falling leaf starts above
+   and right of the picture. The phone jump labels are the pH guide's, above. ---------- */
+.gd-hero--green .gd-hero-grid { align-items: center; }
+.gd-hero--green h1 { text-wrap: balance; }
+.guide-page .gd-hero--green .gd-lede { margin-top: 22px; }
+.gpx { width: 100%; max-width: 318px; margin-left: auto; filter: drop-shadow(0 28px 30px rgba(14,19,34,.24)); }
+.gpx svg { display: block; width: 100%; height: auto; overflow: visible; pointer-events: none; }
+/* The rings and the dimple grow from their own centres; ring lines keep their width as they grow. */
+.gpx :is(#gpl-fall, #gpl-blown-rip) circle { transform-box: fill-box; transform-origin: center; vector-effect: non-scaling-stroke; }
+/* Ambient drift, in pool coordinates: very slow, out and back. */
+.gpx #gpl-cmove { animation: gplCmove 9s ease-in-out infinite; }
+.gpx #gpl-debris { animation: gplDebris 7s ease-in-out infinite; }
+.gpx #gpl-sp1 { animation: gplSp1 13s ease-in-out infinite; }
+.gpx #gpl-sp2 { animation: gplSp2 17s ease-in-out infinite; }
+.gpx #gpl-mats { animation: gplMats 19s ease-in-out infinite; }
+.gpx #gpl-tw { animation: gplTw 15s ease-in-out infinite; }
+.gpx #gpl-lv2 { animation: gplLv2 16s ease-in-out infinite; }
+@keyframes gplCmove { 50% { transform: translate(-16px, 8px); } }
+@keyframes gplDebris { 50% { transform: translate(5px, 3px); } }
+@keyframes gplSp1 { 50% { transform: translate(7px, -4px); } }
+@keyframes gplSp2 { 50% { transform: translate(-6px, 5px); } }
+@keyframes gplMats { 50% { transform: translate(4px, 6px); } }
+@keyframes gplTw { 50% { transform: translate(-5px, -3px); } }
+@keyframes gplLv2 { 50% { transform: translate(6px, 2px); } }
+/* Low-end devices: the light pattern (a turbulence filter) stays, without moving. */
+.gpx.is-lite #gpl-cmove { animation: none; }
+/* Reduced motion: nothing moves; leaf 1 already floats where it lands, leaf 2 stays on the deck. */
+@media (prefers-reduced-motion: reduce) {
+  .gpx :is(#gpl-cmove, #gpl-debris, #gpl-sp1, #gpl-sp2, #gpl-mats, #gpl-tw, #gpl-lv2) { animation: none; }
+  .gpx #gpl-f-leaf { opacity: 1; transform: translate(-168px, 168px) rotate(35deg); }
+  .gpx #gpl-f-sh { opacity: .85; transform: translate(-166.5px, 170px); }
+}
+/* The hero stacked: centred under the text. */
+@media (max-width: 1020px) { .gpx { max-width: 290px; margin: 22px auto 0; } }
+@media (max-width: 600px) { .gpx { max-width: 250px; } }
+/* Narrow phones: the shock and product tables' first column wraps, so the tables fit without scrolling. */
+@media (max-width: 640px) { .guide-green #shock .gd-table td:first-child { white-space: normal; } }

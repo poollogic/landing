@@ -83,6 +83,10 @@ const ROUTES = [
   { path: '/guides/buying-a-pool-route', html: 'guides/buying-a-pool-route.html', strictStatic: true, jsonLd: ['Article', 'BreadcrumbList'], hero: 'header.gd-hero', stable: ['.gd-eyebrow', 'h1', '.gd-lede', '.gd-in', '.rx'] },
   // The eighth guide (pages/guide-ph.jsx): the stabilizer guide's template, a pH colour scale (.phx) in the hero, and an FAQPage.
   { path: '/guides/pool-ph', html: 'guides/pool-ph.html', strictStatic: true, jsonLd: ['Article', 'BreadcrumbList', 'FAQPage'], hero: 'header.gd-hero', stable: ['.gd-eyebrow', 'h1', '.gd-lede', '.gd-in', '.phx'] },
+  // The ninth guide (pages/guide-alkalinity.jsx): the pH guide's template, a "your pH over a week" card (.akx) in the hero, and an FAQPage.
+  { path: '/guides/pool-alkalinity', html: 'guides/pool-alkalinity.html', strictStatic: true, jsonLd: ['Article', 'BreadcrumbList', 'FAQPage'], hero: 'header.gd-hero', stable: ['.gd-eyebrow', 'h1', '.gd-lede', '.gd-in', '.akx'] },
+  // The tenth guide (pages/guide-green-pool.jsx): the pH guide's template, a green pool illustration (.gpx) in the hero, and an FAQPage.
+  { path: '/guides/green-pool', html: 'guides/green-pool.html', strictStatic: true, jsonLd: ['Article', 'BreadcrumbList', 'FAQPage'], hero: 'header.gd-hero', stable: ['.gd-eyebrow', 'h1', '.gd-lede', '.gd-in', '.gpx'] },
   // Raising prices (pages/price-increases.jsx): pre-rendered, the billing page's dark hero without buttons.
   { path: '/pool-service-price-increases', html: 'pool-service-price-increases.html', strictStatic: true, jsonLd: ['WebPage', 'BreadcrumbList'], stable: ['.hero-eyebrow', '.hero-title', '.hero-sub', '.pr-open', '.pr-stage'] },
   { path: '/pool-service-fleet-management', html: 'pool-service-fleet-management.html', strictStatic: true, jsonLd: ['WebPage', 'BreadcrumbList'], stable: ['.hero-title', '.hero-sub', '.fp-hero-cta', '.fp-notes', '.flt-fo'] },

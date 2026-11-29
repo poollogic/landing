@@ -287,6 +287,32 @@ export const SHARE_IMAGES = {
     },
     alt: 'Pool pH: the right level. How to test it, raise it and lower it. Ideal is 7.4 to 7.6, and 7.2 to 7.8 is acceptable.',
   },
+  // The ninth guide (/guides/pool-alkalinity, Nov 29, 2026), set with the pH guide's: its big headline, and a
+  // simplified hero card (scripts/share-images.mjs phWeekSvg). TODO-SHARE-IMAGE: the owner hasn't reviewed
+  // this design yet.
+  guideAlkalinity: {
+    file: 'pool-alkalinity',
+    big: true,
+    headline: 'Pool alkalinity:\nthe right level.',
+    sub: 'How to test it, raise it and lower it.',
+    card: [
+      { k: 'Total alkalinity' },
+      { valuePill: ['100', 'ppm', 'Ideal'] },
+      { phWeek: true },
+      { note: 'Ideal: 80 to 120 ppm' },
+    ],
+    alt: 'Pool alkalinity: the right level. How to test it, raise it and lower it. Ideal is 80 to 120 ppm.',
+  },
+  // The tenth guide (/guides/green-pool, Nov 29, 2026), set with the pH and alkalinity guides': their big
+  // headline, and the page's green pool illustration as a still (landing/guides/greenPoolSvg.js greenPoolStill:
+  // leaf 1 floating where it lands, leaf 2 on the deck). No tags or cards.
+  guideGreenPool: {
+    file: 'green-pool',
+    pool: true,
+    headline: 'Green pool:\nhow to clear it.',
+    sub: 'Why it happens, how much shock,\nand how long it takes.',
+    alt: 'Green pool: how to clear it. Why it happens, how much shock, and how long it takes. A green, algae-filled pool seen from above.',
+  },
   // The guides' index (/guides, Nov 27, 2026): text only, like the legal pages'.
   guides: {
     file: 'guides',

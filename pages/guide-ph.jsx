@@ -8,6 +8,7 @@ import GuideToc from '../landing/guides/GuideToc.jsx';
 import PhScale from '../landing/guides/PhScale.jsx';
 import { Footer } from '../components/site-chrome.jsx';
 import { STAB_GUIDE_PATH } from '../landing/guides/stabilizerMeta.js';
+import { ALK_GUIDE_PATH } from '../landing/guides/alkalinityMeta.js';
 import {
   PH_GUIDE_PATH, PH_GUIDE_DESCRIPTION, PH_GUIDE_H1, PH_GUIDE_H1_LEAD, PH_GUIDE_H1_SOFT, PH_GUIDE_LEDE, PH_GUIDE_PUBLISHED, PH_GUIDE_MODIFIED, PH_GUIDE_BYLINE,
 } from '../landing/guides/phMeta.js';
@@ -170,7 +171,7 @@ export default function GuidePhPage() {
                 <p><b>pH is a scale from 0 to 14.</b> Below 7 is acidic. Above 7 is basic. Pool water belongs slightly basic, close to the pH of your own eyes.</p>
                 <p><b>Too low, and the water turns corrosive.</b> It stings eyes, etches plaster, and eats at heaters, ladders and anything else made of metal.</p>
                 <p><b>Too high, and chlorine gets weaker.</b> Scale forms on tile and inside equipment, and the water turns cloudy.</p>
-                <div className="gd-note"><p><b>pH and alkalinity are not the same thing.</b> pH is the reading. Total alkalinity is the buffer that holds that reading steady. If pH will not stay put, alkalinity is usually why.</p></div>
+                <div className="gd-note"><p><b><a className="gd-a" href={ALK_GUIDE_PATH}>pH and alkalinity are not the same thing.</a></b> pH is the reading. Total alkalinity is the buffer that holds that reading steady. If pH will not stay put, alkalinity is usually why.</p></div>
                 <p>
                   pH is one of three numbers that decide how well chlorine works. The others are the chlorine level itself and{' '}
                   <a className="gd-a" href={STAB_GUIDE_PATH}>stabilizer</a>.
@@ -192,7 +193,7 @@ export default function GuidePhPage() {
                     ['Above 7.8', <Bad>Too high</Bad>, 'Weaker chlorine, scale, cloudy water'],
                   ]}
                 />
-                <p><b>Check alkalinity first.</b> Total alkalinity should sit between 80 and 120 ppm. If it is out of range, fix it before you chase pH, or the pH will drift right back.</p>
+                <p><b><a className="gd-a" href={ALK_GUIDE_PATH}>Check alkalinity first.</a></b> Total alkalinity should sit between 80 and 120 ppm. If it is out of range, fix it before you chase pH, or the pH will drift right back.</p>
                 <div className="gd-pull"><p>If pH will not stay put, the problem is usually alkalinity.</p></div>
               </section>
 
@@ -239,7 +240,7 @@ export default function GuidePhPage() {
                 <div className="gd-note"><p><b>The trick is ...</b></p></div>
                 <h3 className="gd-sub">Does baking soda raise pH in a pool?</h3>
                 <p><b>Barely.</b> Baking soda raises total alkalinity. It only nudges pH, and it will never take it much past 8. If your pH is low and your alkalinity is fine, baking soda is the wrong product.</p>
-                <p><b>Use it when alkalinity is low.</b> About 1.5 pounds of baking soda per 10,000 gallons raises alkalinity by 10 ppm. If both pH and alkalinity are low, fix alkalinity with baking soda first, then retest pH. It often comes up on its own.</p>
+                <p><b><a className="gd-a" href={ALK_GUIDE_PATH}>Use it when alkalinity is low.</a></b> About 1.5 pounds of baking soda per 10,000 gallons raises alkalinity by 10 ppm. If both pH and alkalinity are low, fix alkalinity with baking soda first, then retest pH. It often comes up on its own.</p>
                 <h3 className="gd-sub">Other ways to bring pH up</h3>
                 <ul className="gd-list">
                   <li><b>Aeration.</b> Fountains, spillovers, or returns pointed up at the surface increase pH without raising alkalinity. Slow, but free.</li>
