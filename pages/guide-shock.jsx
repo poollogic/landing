@@ -47,7 +47,8 @@ const FAQ = [
   ['How long after shocking a pool can you swim?', 'When free chlorine is back down to about 5 ppm or lower. After a routine shock that is usually the next day.'],
   ['Should I shock a pool before or after adjusting pH?', 'After. Lower pH to about 7.2 first, because chlorine works harder at a lower pH.'],
   ['Does shock raise stabilizer?', 'Dichlor shock does, by about 9 ppm for every 10 ppm of chlorine. Liquid chlorine and cal hypo do not.'],
-  ['Can you shock a salt water pool?', 'Yes. Use liquid chlorine, or the boost setting on the salt system for a small bump. The same shock levels apply.'],
+  ['Can you shock a salt water pool?', 'Yes. Use liquid chlorine, or the boost setting on the salt system for a small bump. The same shock levels apply.',
+    <>Yes. Use liquid chlorine, or the <a className="gd-a" href="/guides/how-to-adjust-a-salt-chlorine-generator">boost setting on the salt system</a> for a small bump. The same shock levels apply.</>],
   ['What is pool shock?', 'A strong, fast-acting dose of chlorine used to kill algae and bacteria and burn off waste. Non-chlorine shock is the one kind that is not chlorine.'],
   ['Can you over shock a pool?', 'You can add more than you need, which wastes product and keeps the pool closed longer while chlorine comes down. Very high levels can also fade liners and swimsuits. Dose for your pool size and stabilizer.'],
   ['What is non-chlorine shock used for?', 'Burning off sweat, oils and combined chlorine in a pool that is otherwise clean. It does not kill algae or raise chlorine, and you can usually swim 15 minutes after adding it.'],
@@ -179,7 +180,7 @@ export default function GuideShockPage() {
                 <h2 id="what-title">What is pool shock?</h2>
                 <p><b>Shock is a big dose of chlorine.</b> Shocking a pool means raising free chlorine well above its normal level for a short time. That kills algae and bacteria, and it burns off the sweat, sunscreen and other waste that normal chlorine levels leave behind.</p>
                 <h3 className="gd-sub">What does pool shock do?</h3>
-                <p><b>Three things.</b> It kills algae and bacteria. It burns off combined chlorine, the used-up chlorine that causes the pool smell and stinging eyes. And it clears the organic waste that makes water dull or cloudy.</p>
+                <p><b>Three things.</b> It kills algae and bacteria. It burns off <A href="/guides/free-chlorine-vs-total-chlorine">combined chlorine</A>, the used-up chlorine that causes the pool smell and stinging eyes. And it clears the organic waste that makes water dull or cloudy.</p>
                 <h3 className="gd-sub">Is pool shock the same as chlorine?</h3>
                 <p><b>Almost always, yes.</b> Most pool shock is chlorine in a stronger or faster form. The bag says shock. What is in it is chlorine. The one exception is non-chlorine shock, covered below.</p>
                 <div className="gd-note"><p><b>That strong chlorine smell is not too much chlorine.</b> It is used-up chlorine, called combined chlorine, and it means the pool needs more. Shocking is how you get rid of it.</p></div>
@@ -222,7 +223,7 @@ export default function GuideShockPage() {
                   <li><b>When chlorine has been at zero.</b> Opening the pool, or coming home to a pool that ran out.</li>
                 </ul>
                 <h3 className="gd-sub">How often should you shock a pool?</h3>
-                <p><b>As often as the water asks for it.</b> Many pool stores say every week. A pool that holds the right chlorine level for its stabilizer may only need it a few times a season. If you test weekly and shock when combined chlorine is above 0.5 ppm, or when one of the signs above shows up, you will not be far wrong.</p>
+                <p><b>As often as the water asks for it.</b> Many pool stores say every week. A pool that holds <A href="/tools/pool-chlorine-level">the right chlorine level for its stabilizer</A> may only need it a few times a season. If you test weekly and shock when combined chlorine is above 0.5 ppm, or when one of the signs above shows up, you will not be far wrong.</p>
                 <h3 className="gd-sub">What is the best time to shock a pool?</h3>
                 <p><b>At dusk.</b> Sunlight burns off chlorine, so a shock added in the evening works all night.</p>
                 <div className="gd-pull"><p>If you are shocking every week to keep the pool clear, the weekly chlorine level is the real problem.</p></div>
@@ -315,10 +316,10 @@ export default function GuideShockPage() {
               <section id="questions" className="gd-faq" aria-labelledby="questions-title">
                 <span className="gd-num">FAQ</span>
                 <h2 id="questions-title">Common questions</h2>
-                {FAQ.map(([q, a]) => (
+                {FAQ.map(([q, a, node]) => (
                   <React.Fragment key={q}>
                     <h3>{q}</h3>
-                    <p>{a}</p>
+                    <p>{node || a}</p>
                   </React.Fragment>
                 ))}
               </section>

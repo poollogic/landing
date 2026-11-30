@@ -22,8 +22,13 @@ import { SHOCK_GUIDE_PATH, SHOCK_GUIDE_TITLE, SHOCK_GUIDE_DESCRIPTION, SHOCK_GUI
 import { CLOUDY_GUIDE_PATH, CLOUDY_GUIDE_TITLE, CLOUDY_GUIDE_DESCRIPTION, CLOUDY_GUIDE_OG_TITLE } from './landing/guides/cloudyPoolMeta.js';
 import { MUSTARD_GUIDE_PATH, MUSTARD_GUIDE_TITLE, MUSTARD_GUIDE_DESCRIPTION, MUSTARD_GUIDE_OG_TITLE } from './landing/guides/mustardMeta.js';
 import { CPO_GUIDE_PATH, CPO_GUIDE_TITLE, CPO_GUIDE_DESCRIPTION, CPO_GUIDE_OG_TITLE } from './landing/guides/cpoMeta.js';
+import { SALT_GUIDE_PATH, SALT_GUIDE_TITLE, SALT_GUIDE_DESCRIPTION, SALT_GUIDE_OG_TITLE } from './landing/guides/saltMeta.js';
+import { FT_GUIDE_PATH, FT_GUIDE_TITLE, FT_GUIDE_DESCRIPTION, FT_GUIDE_OG_TITLE } from './landing/guides/freeTotalMeta.js';
+import { LEVEL_TOOL_PATH, LEVEL_TOOL_TITLE, LEVEL_TOOL_DESCRIPTION, LEVEL_TOOL_OG_TITLE } from './landing/tools-chlorine-level/chlorineLevelMeta.js';
+import { CHLORINE_TOOL_PATH, CHLORINE_TOOL_TITLE, CHLORINE_TOOL_DESCRIPTION, CHLORINE_TOOL_OG_TITLE } from './landing/tools-chlorine/chlorineToolMeta.js';
 import { STAB_TOOL_PATH, STAB_TOOL_TITLE, STAB_TOOL_DESCRIPTION, STAB_TOOL_OG_TITLE } from './landing/tools-stabilizer/stabToolMeta.js';
-import { POOL_VOLUME_PATH, POOL_VOLUME_TITLE, POOL_VOLUME_DESCRIPTION, POOL_VOLUME_OG_TITLE, TOOLS_PATH, TOOLS_TITLE, TOOLS_DESCRIPTION, TOOLS_OG_TITLE } from './landing/tools/toolsMeta.js';
+import { POOL_VOLUME_PATH, POOL_VOLUME_TITLE, POOL_VOLUME_DESCRIPTION, POOL_VOLUME_OG_TITLE } from './landing/tools/toolsMeta.js';
+import { TOOLS_INDEX_PATH, TOOLS_INDEX_TITLE, TOOLS_INDEX_DESCRIPTION, TOOLS_INDEX_OG_TITLE } from './landing/tools-index/toolsIndexMeta.js';
 import { GUIDES_PATH, GUIDES_TITLE, GUIDES_DESCRIPTION, GUIDES_OG_TITLE } from './landing/guides/guidesMeta.js';
 import { SWITCH_PATH, SWITCH_TITLE, SWITCH_DESCRIPTION, SWITCH_OG_TITLE, SWITCH_OG_DESCRIPTION } from './landing/switch-page/switchMeta.js';
 import { PRICE_TITLE, PRICE_DESCRIPTION, PRICE_OG_TITLE, PRICE_OG_IMAGE_ALT } from './landing/price-page/priceMeta.js';
@@ -63,9 +68,13 @@ const GuideShockPage = lazy(() => import('./pages/guide-shock.jsx'));
 const GuideCloudyPoolPage = lazy(() => import('./pages/guide-cloudy-pool.jsx'));
 const GuideMustardPage = lazy(() => import('./pages/guide-mustard.jsx'));
 const GuideCpoPage = lazy(() => import('./pages/guide-cpo.jsx'));
+const GuideSaltPage = lazy(() => import('./pages/guide-salt.jsx'));
+const GuideFreeTotalPage = lazy(() => import('./pages/guide-free-total.jsx'));
 const ToolPoolVolumePage = lazy(() => import('./pages/tool-pool-volume.jsx'));
 const ToolsPage = lazy(() => import('./pages/tools.jsx'));
 const ToolStabilizerPage = lazy(() => import('./pages/tool-stabilizer.jsx'));
+const ToolChlorinePage = lazy(() => import('./pages/tool-chlorine.jsx'));
+const ToolChlorineLevelPage = lazy(() => import('./pages/tool-chlorine-level.jsx'));
 const GuidesPage = lazy(() => import('./pages/guides.jsx'));
 const SwitchSoftwarePage = lazy(() => import('./pages/switch-software.jsx'));
 const LandingPage = lazy(() => import('./pages/landing.jsx'));
@@ -122,9 +131,13 @@ const isGuideShockPath = (p) => p === SHOCK_GUIDE_PATH;
 const isGuideCloudyPath = (p) => p === CLOUDY_GUIDE_PATH;
 const isGuideMustardPath = (p) => p === MUSTARD_GUIDE_PATH;
 const isGuideCpoPath = (p) => p === CPO_GUIDE_PATH;
+const isGuideSaltPath = (p) => p === SALT_GUIDE_PATH;
+const isGuideFreeTotalPath = (p) => p === FT_GUIDE_PATH;
 const isToolPoolVolumePath = (p) => p === POOL_VOLUME_PATH;
-const isToolsPath = (p) => p === TOOLS_PATH;
+const isToolsPath = (p) => p === TOOLS_INDEX_PATH;
 const isToolStabilizerPath = (p) => p === STAB_TOOL_PATH;
+const isToolChlorinePath = (p) => p === CHLORINE_TOOL_PATH;
+const isToolChlorineLevelPath = (p) => p === LEVEL_TOOL_PATH;
 const isGuidesPath = (p) => p === GUIDES_PATH;
 const isSwitchPath = (p) => p === SWITCH_PATH;
 const isReviewsPath = (p) => REVIEWS_ON && (p === '/reviews' || p === '/reviews/');
@@ -422,6 +435,26 @@ export const ROUTE_META = {
     ...shareImage('guideCpo'),
     path: CPO_GUIDE_PATH,
   },
+  // Pre-rendered at build time (entry-server.jsx). The fifteenth guide, from Nov 29, 2026: an article (og:type),
+  // its own share title and image (shareImages.js).
+  guideSalt: {
+    title: SALT_GUIDE_TITLE, // landing/guides/saltMeta.js, shared with the page's Article JSON-LD
+    description: SALT_GUIDE_DESCRIPTION,
+    ogTitle: SALT_GUIDE_OG_TITLE,
+    ogType: 'article',
+    ...shareImage('guideSalt'),
+    path: SALT_GUIDE_PATH,
+  },
+  // Pre-rendered at build time (entry-server.jsx). The sixteenth guide, from Nov 29, 2026: an article (og:type),
+  // its own share title and image (shareImages.js).
+  guideFreeTotal: {
+    title: FT_GUIDE_TITLE, // landing/guides/freeTotalMeta.js, shared with the page's Article JSON-LD
+    description: FT_GUIDE_DESCRIPTION,
+    ogTitle: FT_GUIDE_OG_TITLE,
+    ogType: 'article',
+    ...shareImage('guideFreeTotal'),
+    path: FT_GUIDE_PATH,
+  },
   // Pre-rendered at build time (entry-server.jsx). The first tool, from Nov 29, 2026: its own share title (the
   // page's title without the brand) and image (shareImages.js).
   toolPoolVolume: {
@@ -439,14 +472,30 @@ export const ROUTE_META = {
     ...shareImage('toolStabilizer'),
     path: STAB_TOOL_PATH,
   },
+  // Pre-rendered at build time (entry-server.jsx). The third tool, from Nov 29, 2026: its own share title and image.
+  toolChlorine: {
+    title: CHLORINE_TOOL_TITLE, // landing/tools-chlorine/chlorineToolMeta.js
+    description: CHLORINE_TOOL_DESCRIPTION,
+    ogTitle: CHLORINE_TOOL_OG_TITLE,
+    ...shareImage('toolChlorine'),
+    path: CHLORINE_TOOL_PATH,
+  },
+  // Pre-rendered at build time (entry-server.jsx). The chlorine level tool, from Nov 29, 2026: its own share title and image.
+  toolChlorineLevel: {
+    title: LEVEL_TOOL_TITLE, // landing/tools-chlorine-level/chlorineLevelMeta.js
+    description: LEVEL_TOOL_DESCRIPTION,
+    ogTitle: LEVEL_TOOL_OG_TITLE,
+    ...shareImage('toolChlorineLevel'),
+    path: LEVEL_TOOL_PATH,
+  },
   // Pre-rendered at build time (entry-server.jsx). The tools' index, from Nov 29, 2026: its own share title and
   // image (shareImages.js).
   tools: {
-    title: TOOLS_TITLE, // landing/tools/toolsMeta.js
-    description: TOOLS_DESCRIPTION,
-    ogTitle: TOOLS_OG_TITLE,
+    title: TOOLS_INDEX_TITLE, // landing/tools-index/toolsIndexMeta.js
+    description: TOOLS_INDEX_DESCRIPTION,
+    ogTitle: TOOLS_INDEX_OG_TITLE,
     ...shareImage('tools'),
-    path: TOOLS_PATH,
+    path: TOOLS_INDEX_PATH,
   },
   // Pre-rendered at build time (entry-server.jsx). The guides' index, from Nov 27, 2026: its own share
   // title (the page's title without the brand) and image (shareImages.js).
@@ -552,9 +601,13 @@ const App = ({ path: pathProp }) => {
     else if (isGuideCloudyPath(path)) meta = ROUTE_META.guideCloudy;
     else if (isGuideMustardPath(path)) meta = ROUTE_META.guideMustard;
     else if (isGuideCpoPath(path)) meta = ROUTE_META.guideCpo;
+    else if (isGuideSaltPath(path)) meta = ROUTE_META.guideSalt;
+    else if (isGuideFreeTotalPath(path)) meta = ROUTE_META.guideFreeTotal;
     else if (isToolPoolVolumePath(path)) meta = ROUTE_META.toolPoolVolume;
     else if (isToolsPath(path)) meta = ROUTE_META.tools;
     else if (isToolStabilizerPath(path)) meta = ROUTE_META.toolStabilizer;
+    else if (isToolChlorinePath(path)) meta = ROUTE_META.toolChlorine;
+    else if (isToolChlorineLevelPath(path)) meta = ROUTE_META.toolChlorineLevel;
     else if (isGuidesPath(path)) meta = ROUTE_META.guides;
     else if (isSwitchPath(path)) meta = ROUTE_META.switchSoftware;
     else if (isReviewsPath(path)) meta = ROUTE_META.reviews;
@@ -884,12 +937,34 @@ const App = ({ path: pathProp }) => {
     );
   }
 
-  // The tools: the pool volume and stabilizer calculators, and their index. Pre-rendered.
-  if (isToolPoolVolumePath(path) || isToolStabilizerPath(path) || isToolsPath(path)) {
+  // The fifteenth guide: adjusting a salt chlorine generator, with the output card in its hero. Pre-rendered.
+  if (isGuideSaltPath(path)) {
+    return (
+      <ErrorBoundary>
+        <Suspense fallback={<div style={{ minHeight: '100vh', background: '#F8FAFC' }} />}>
+          <GuideSaltPage />
+        </Suspense>
+      </ErrorBoundary>
+    );
+  }
+
+  // The sixteenth guide: free chlorine vs total chlorine, with the two-pool card in its hero. Pre-rendered.
+  if (isGuideFreeTotalPath(path)) {
+    return (
+      <ErrorBoundary>
+        <Suspense fallback={<div style={{ minHeight: '100vh', background: '#F8FAFC' }} />}>
+          <GuideFreeTotalPage />
+        </Suspense>
+      </ErrorBoundary>
+    );
+  }
+
+  // The tools: the pool volume, stabilizer, chlorine and chlorine level calculators, and their index. Pre-rendered.
+  if (isToolPoolVolumePath(path) || isToolStabilizerPath(path) || isToolChlorinePath(path) || isToolChlorineLevelPath(path) || isToolsPath(path)) {
     return (
       <ErrorBoundary>
         <Suspense fallback={<div style={{ minHeight: '100vh', background: '#fff' }} />}>
-          {isToolsPath(path) ? <ToolsPage /> : isToolStabilizerPath(path) ? <ToolStabilizerPage /> : <ToolPoolVolumePage />}
+          {isToolsPath(path) ? <ToolsPage /> : isToolStabilizerPath(path) ? <ToolStabilizerPage /> : isToolChlorinePath(path) ? <ToolChlorinePage /> : isToolChlorineLevelPath(path) ? <ToolChlorineLevelPage /> : <ToolPoolVolumePage />}
         </Suspense>
       </ErrorBoundary>
     );

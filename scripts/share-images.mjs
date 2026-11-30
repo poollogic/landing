@@ -126,11 +126,85 @@ html,body{margin:0;background:#08090c}
 .og-line{position:absolute;height:2px;background:rgba(255,255,255,.45)}
 .og-tag{position:absolute;transform:translateY(-50%);padding:8px 16px;border-radius:999px;font-size:19px;line-height:1.2;font-weight:700;color:#fff;white-space:nowrap}
 .og-tag.is-red{background:rgb(220,38,38)}
-.og-tag.is-green{background:#10b981}`;
+.og-tag.is-green{background:#10b981}
+.og.is-light{background:#f6f8fb;color:#0e1322}
+.og.is-light .og-logo{left:76px;top:64px;height:34px}
+.og.is-light .og-copy{top:0;bottom:0;width:470px;justify-content:center;padding-top:0}
+.og.is-light .og-h{font-size:84px;line-height:1.02;letter-spacing:-.02em;color:#0e1322}
+.og.is-light .og-s{margin-top:28px;font-size:34px;line-height:1.3;color:#4a5470}
+.og-url{position:absolute;left:76px;bottom:64px;font-size:22px;line-height:1.3;font-weight:500;color:#4a5470}
+.og.is-light .og-card{right:76px;width:570px;padding:36px 34px 28px;border:1px solid rgba(14,19,34,.12);border-radius:24px;box-shadow:0 34px 70px -34px rgba(14,19,34,.3),0 2px 6px rgba(14,19,34,.04);transform:translateY(-50%);color:#0e1322}
+.og-lk{font-size:19px;line-height:1.3;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#7c8aa3}
+.og-card .og-lv{display:flex;align-items:baseline;gap:12px;margin:12px 0 22px;white-space:nowrap}
+.og-lv b{font-size:104px;line-height:1;font-weight:700;letter-spacing:-.035em}
+.og-lv small{font-size:40px;font-weight:600;color:#4a5470}
+.og-card .og-lr{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-top:1px solid #e3e8f0;font-size:23px;line-height:1.3;color:#4a5470;white-space:nowrap}
+.og-lr b{font-weight:600;color:#0e1322}
+.og.is-light.is-out{background:#f8fafc}
+.og.is-out .og-copy{width:540px}
+.og.is-out .og-h{font-size:66px;line-height:1.06;letter-spacing:-.025em}
+.og.is-out .og-s{margin-top:24px;font-size:36px;line-height:1.25;color:#7c8aa3}
+.og.is-out .og-card{width:470px;padding:34px 36px 30px;border-color:rgba(14,19,34,.1)}
+.og-ok{font-size:18px;line-height:1.3;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#7c8aa3}
+.og-card .og-ov{display:flex;align-items:baseline;gap:18px;margin:8px 0 0;white-space:nowrap}
+.og-ov b{font-size:118px;line-height:1;font-weight:700;letter-spacing:-.045em}
+.og-ov b small{margin-left:2px;font-size:50px;font-weight:600;letter-spacing:-.01em;color:#4a5470}
+.og-card .og-ov > span{font-size:22px;line-height:1.3;color:#4a5470}
+.og-card .og-obar{display:grid;grid-template-columns:repeat(10,1fr);gap:8px;margin-top:22px}
+.og-obar i{display:block;height:20px;border-radius:5px;background:#e3e8ef}
+.og-obar i.is-on{background:rgb(11,18,32)}
+.og-card .og-okey{display:flex;gap:26px;margin-top:14px;font-size:17px;line-height:1.3;color:#4a5470}
+.og-card .og-okey > span{display:flex;align-items:center;gap:9px}
+.og-okey i{width:13px;height:13px;border-radius:4px;background:#e3e8ef}
+.og-okey i.is-on{background:rgb(11,18,32)}
+.og-card .og-orows{margin-top:20px;border-bottom:1px solid #e3e8f0}
+.og-card .og-orow{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #e3e8f0;font-size:20px;line-height:1.3;color:#4a5470;white-space:nowrap}
+.og-orow i{flex:none;width:10px;height:10px;border-radius:50%;background:rgb(220,38,38)}
+.og-orow i.is-ok{background:rgb(16,185,129)}
+.og-card .og-orow > span{flex:1}
+.og-orow b{font-weight:600;color:#0e1322}
+.og.is-lvl .og-copy{width:540px}
+.og.is-lvl .og-h{font-size:68px;line-height:1.06;letter-spacing:-.02em}
+.og.is-lvl .og-s{margin-top:26px;font-size:32px;line-height:1.3;color:#4a5470}
+.og.is-lvl .og-card{width:470px;padding:36px 38px 32px}
+.og-card .og-lvv{display:flex;align-items:baseline;gap:14px;margin:6px 0 0;white-space:nowrap}
+.og-lvv b{font-size:150px;line-height:.95;font-weight:700;letter-spacing:-.04em}
+.og-lvv small{font-size:54px;font-weight:600;letter-spacing:-.01em;color:#4a5470}
+.og-card .og-lvs{margin-top:10px;font-size:26px;line-height:1.3;color:#4a5470}
+.og-card .og-lvc{margin-top:24px;border-bottom:1px solid #e3e8f0}
+.og-card .og-lvr{display:flex;justify-content:space-between;gap:16px;padding:12px 16px;border-top:1px solid #e3e8f0;font-size:24px;line-height:1.3;color:#4a5470;white-space:nowrap;font-variant-numeric:tabular-nums}
+.og-card .og-lvr.is-on{background:rgba(16,185,129,.1);box-shadow:inset 5px 0 0 rgb(16,185,129);color:#0e1322}
+.og-lvr b{font-weight:600;color:#0e1322}
+.og.is-light.is-pools{background:#f8fafc}
+.og.is-pools .og-logo{left:60px;top:60px}
+.og.is-pools .og-url{left:60px;bottom:60px}
+.og.is-pools .og-copy{left:60px;width:560px}
+.og.is-pools .og-h{font-size:76px;line-height:1.04;letter-spacing:-.03em;white-space:pre-line;text-wrap:wrap}
+.og.is-pools .og-s{margin-top:24px;font-size:38px;line-height:1.25;color:#7c8aa3}
+.og.is-pools .og-card{right:60px;width:500px;padding:36px 38px 34px;border-color:rgba(14,19,34,.1);border-radius:24px}
+.og-card .og-pk{font-size:15px;line-height:1.3;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:#7c8aa3;white-space:nowrap}
+.og-card .og-psame{margin-top:14px;font-size:27px;line-height:1.35;font-weight:700;letter-spacing:-.01em;color:#0e1322;white-space:nowrap}
+.og-card .og-psame b{display:inline-block;padding:0 11px;border-radius:10px;background:#f1f4f8;font-weight:700}
+.og-card .og-fpool{margin-top:28px}
+.og-card .og-fpool + .og-fpool{margin-top:26px;padding-top:26px;border-top:2px solid #e3e8f0}
+.og-card .og-ptop{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.og-card .og-ptop b{font-size:24px;line-height:1.3;font-weight:700;color:#0e1322}
+.og-card .og-ppill{padding:6px 16px;border-radius:999px;background:rgba(16,185,129,.14);font-size:19px;line-height:1.3;font-weight:600;color:rgb(4,120,87);white-space:nowrap}
+.og-card .og-fpool.is-bad .og-ppill{background:rgba(220,38,38,.1);color:rgb(185,28,28)}
+.og-card .og-pbar{display:grid;gap:4px;height:26px;margin-top:16px}
+.og-pbar i{display:block;height:100%;border-radius:8px;background:rgb(16,185,129)}
+.og-pbar.is-split i{border-radius:6px}
+.og-pbar i.is-used{background:rgb(220,38,38)}
+.og-card .og-pread{display:flex;justify-content:space-between;gap:16px;margin-top:14px;font-size:21px;line-height:1.3;color:#4a5470;white-space:nowrap}
+.og-card .og-pread > span{display:flex;align-items:center;gap:10px}
+.og-pread i{width:14px;height:14px;border-radius:4px;background:rgb(16,185,129)}
+.og-pread i.is-total{background:rgb(11,18,32)}
+.og-pread b{font-weight:700;color:#0e1322}`;
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 // The wordmark, 44px tall (about 238px wide), in the dark-background file's colours.
+export const LOGO_LIGHT = `<svg viewBox="${NAME.x} ${NAME.y} ${NAME.w} ${NAME.h}" width="${(NAME.w * 34 / NAME.h).toFixed(2)}" height="34" aria-hidden="true" style="display:block"><path d="${NAME_PATH}" fill="${COLORS.light.name}"/><path d="${TM_PATH}" fill="${COLORS.light.tm}"/></svg>`;
 export const LOGO = `<svg viewBox="${NAME.x} ${NAME.y} ${NAME.w} ${NAME.h}" width="${(NAME.w * 44 / NAME.h).toFixed(2)}" height="44" aria-hidden="true" style="display:block"><path d="${NAME_PATH}" fill="${COLORS.dark.name}"/><path d="${TM_PATH}" fill="${COLORS.dark.tm}"/></svg>`;
 const TICK = '<i class="og-tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>';
 
@@ -228,11 +302,32 @@ function calcHtml({ gallons, stab, product }) {
 
 /** One image's markup: the reference's .og block. */
 export function imageHtml(img) {
-  const cls = ['og', img.label ? 'is-text' : '', img.long ? 'is-long' : '', img.kit || img.big || img.pool || img.calc || img.cpo ? 'is-big' : '', img.pool ? 'is-pool' : '', img.pool === 'cloudy' ? 'is-cloudy' : '', img.pool === 'mustard' ? 'is-mustard' : '', img.calc ? 'is-calc' : '', img.cpo ? 'is-cpo' : ''].filter(Boolean).join(' ');
+  const cls = ['og', img.label ? 'is-text' : '', img.long ? 'is-long' : '', img.kit || img.big || img.pool || img.calc || img.cpo ? 'is-big' : '', img.pool ? 'is-pool' : '', img.pool === 'cloudy' ? 'is-cloudy' : '', img.pool === 'mustard' ? 'is-mustard' : '', img.calc ? 'is-calc' : '', img.cpo ? 'is-cpo' : '', img.light ? 'is-light' : '', img.output ? 'is-out' : '', img.level ? 'is-lvl' : '', img.pools ? 'is-pools' : ''].filter(Boolean).join(' ');
   const copy = `${img.label ? `<p class="og-label">${esc(img.label)}</p>` : ''}<p class="og-h">${esc(img.headline)}</p>${img.sub ? `<p class="og-s">${esc(img.sub)}</p>` : ''}`;
-  const card = img.card ? `<div class="og-card">${img.card.map(part).join('')}</div>` : '';
+  // The light layout's card (img.sample: label, number, unit and rows), or the dark layouts' (img.card).
+  // The salt guide's output card (img.output: { k, n, of: [line, line], on, key: [on, off], rows: [[tone, when, what]] }).
+  const out = img.output;
+  const outCard = out ? `<div class="og-card"><span class="og-ok">${esc(out.k)}</span><span class="og-ov"><b>${esc(out.n)}<small>%</small></b><span>${out.of.map(esc).join('<br>')}</span></span>`
+    + `<span class="og-obar">${Array.from({ length: 10 }, (_, i) => `<i${i < out.on ? ' class="is-on"' : ''}></i>`).join('')}</span>`
+    + `<span class="og-okey"><span><i class="is-on"></i>${esc(out.key[0])}</span><span><i></i>${esc(out.key[1])}</span></span>`
+    + `<span class="og-orows">${out.rows.map(([t, w, a]) => `<span class="og-orow"><i${t === 'ok' ? ' class="is-ok"' : ''}></i><span>${esc(w)}</span><b>${esc(a)}</b></span>`).join('')}</span></div>` : '';
+  // The chlorine level tool's answer card (img.level: { k, n, u, line, rows: [[stabilizer, level, on]] }).
+  const lv = img.level;
+  const lvCard = lv ? `<div class="og-card"><span class="og-ok">${esc(lv.k)}</span><span class="og-lvv"><b>${esc(lv.n)}</b><small>${esc(lv.u)}</small></span><span class="og-lvs">${esc(lv.line)}</span>`
+    + `<span class="og-lvc">${lv.rows.map(([s, v, on]) => `<span class="og-lvr${on ? ' is-on' : ''}"><span>${esc(s)}</span><b>${esc(v)}</b></span>`).join('')}</span></div>` : '';
+  // The free vs total chlorine guide's two-pool card (img.pools: { k, same: [before, chip, after], pools: [{ name, tone,
+  // pill, freeShare, free, total }] }); the card's small lines are left out at this size.
+  const pl = img.pools;
+  const poolsCard = pl ? `<div class="og-card"><span class="og-pk">${esc(pl.k)}</span><span class="og-psame">${esc(pl.same[0])} <b>${esc(pl.same[1])}</b> ${esc(pl.same[2])}</span>`
+    + pl.pools.map((p) => `<span class="og-fpool${p.tone === 'bad' ? ' is-bad' : ''}"><span class="og-ptop"><b>${esc(p.name)}</b><span class="og-ppill">${esc(p.pill)}</span></span>`
+      + `<span class="og-pbar${p.freeShare < 100 ? ' is-split' : ''}"${p.freeShare < 100 ? ` style="grid-template-columns:${p.freeShare}fr ${100 - p.freeShare}fr"` : ''}><i></i>${p.freeShare < 100 ? '<i class="is-used"></i>' : ''}</span>`
+      + `<span class="og-pread"><span><i></i>Free chlorine <b>${esc(p.free)}</b></span><span><i class="is-total"></i>Total chlorine <b>${esc(p.total)}</b></span></span></span>`).join('')
+    + '</div>' : '';
+  const card = poolsCard || outCard || lvCard || (img.sample ? `<div class="og-card"><span class="og-lk">${esc(img.sample.k)}</span><span class="og-lv"><b>${esc(img.sample.n)}</b><small>${esc(img.sample.u)}</small></span>${img.sample.rows.map(([l, v]) => `<span class="og-lr"><span>${esc(l)}</span><b>${esc(v)}</b></span>`).join('')}</div>`
+    : img.card ? `<div class="og-card">${img.card.map(part).join('')}</div>` : '');
   const kit = img.kit ? kitHtml(img.kit) : img.pool ? `<span class="og-pool-glow"></span><div class="og-pool">${img.pool === 'cloudy' ? CLOUDY_POOL_SVG : img.pool === 'mustard' ? MUSTARD_SVG : greenPoolStill()}</div>` : img.calc ? `<div class="og-calc">${calcHtml(img.calc)}</div>` : img.cpo ? `<div class="og-cpo">${renderToStaticMarkup(createElement(CpoPathCard, { still: true }))}</div>` : '';
-  return `<div class="${cls}" data-file="${esc(img.file)}"><div class="og-logo">${LOGO}</div><div class="og-copy">${copy}</div>${card}${kit}</div>`;
+  const url = img.url ? `<p class="og-url">${esc(img.url)}</p>` : '';
+  return `<div class="${cls}" data-file="${esc(img.file)}"><div class="og-logo">${img.light ? LOGO_LIGHT : LOGO}</div><div class="og-copy">${copy}</div>${card}${kit}${url}</div>`;
 }
 
 const page = (body) => `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><style>${CSS}\n${SHOCK_CSS}\n${CPO_CSS}</style></head><body>${body}</body></html>`;

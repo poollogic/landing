@@ -43,6 +43,8 @@ const FAQ = [
 const NEXT = [
   [GUIDE, 'Pool stabilizer guide', 'The right level, and what high stabilizer does to chlorine'],
   ['/tools/pool-volume-calculator', 'Pool volume calculator', 'Work out your gallons first'],
+  ['/tools/pool-chlorine-calculator', 'Pool chlorine calculator', 'Set your chlorine from your stabilizer level'],
+  ['/tools/pool-chlorine-level', 'Pool chlorine level', 'The chlorine to hold at your stabilizer'],
   ['/guides/how-to-shock-a-pool', 'How to shock a pool', 'Shock level depends on your stabilizer reading'],
 ];
 

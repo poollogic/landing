@@ -1,0 +1,145 @@
+/* /tools, the pool calculators' index (pages/tools.jsx), from the owner's brief of 2026-11-29. Its own stylesheet and
+   classes (tix-): it shares nothing with the tool pages' styles. The site's nav, footer and Satoshi only. White cards,
+   #f6f8fb panels, navy buttons; the brand blue only on a card that is hovered or focused; no orange. Tablets are
+   701px to 860px, phones 700px and under. */
+
+.tix-page { --tix-ink: #0e1322; --tix-navy: rgb(11, 18, 32); --tix-muted: #4a5470; --tix-faint: #7c8aa3; --tix-body: #3a4460; --tix-soft: #5b6680;
+  --tix-rule: rgba(14, 19, 34, .1); --tix-border: rgba(14, 19, 34, .12); --tix-panel: #f6f8fb; --tix-blue: var(--brand-blue, #2e85ff); --tix-blue-ink: #1f6fe0;
+  --tix-green: rgb(16, 185, 129); --tix-green-ink: rgb(4, 120, 87);
+  background: #fff; color: var(--tix-ink); }
+.tix-page :is(a, button):focus-visible { outline: 2px solid var(--tix-ink); outline-offset: 2px; }
+
+/* ---------- Top: h1 and its line ---------- */
+.tix-page .tix-top { box-sizing: border-box; max-width: 1080px; margin: 0 auto; padding: 104px 24px 0; }
+.tix-page .tix-top h1 { margin: 0; font-size: 34px; line-height: 1.18; font-weight: 700; letter-spacing: -.02em; color: var(--tix-ink); }
+.tix-page .tix-lede { margin: 10px 0 30px; font-size: 16px; line-height: 1.5; color: var(--tix-muted); }
+
+/* ---------- The cards: white, no colour at rest; the brand blue and a soft ring on hover and keyboard focus ---------- */
+.tix-page :is(.tix-feature, .tix-card) { border: 1px solid var(--tix-border); border-radius: 16px; background: #fff; color: inherit; text-decoration: none;
+  transition: border-color .15s, box-shadow .15s; }
+.tix-page :is(.tix-feature, .tix-card):is(:hover, :focus-visible) { border-color: var(--tix-blue); outline: none; }
+.tix-page .tix-card:is(:hover, :focus-visible) { box-shadow: 0 0 0 3px rgba(46, 133, 255, .14); }
+
+/* The pool volume calculator, featured */
+.tix-page .tix-feature { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); overflow: clip; box-shadow: 0 24px 50px -40px rgba(14, 19, 34, .35); }
+.tix-page .tix-feature:is(:hover, :focus-visible) { box-shadow: 0 0 0 3px rgba(46, 133, 255, .14), 0 24px 50px -40px rgba(14, 19, 34, .35); }
+.tix-page .tix-feature-txt { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding: 30px 32px; }
+.tix-page .tix-kicker { font-size: 11px; line-height: 1.4; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--tix-green-ink); }
+.tix-page .tix-feature h2 { margin: 8px 0 0; font-size: 26px; line-height: 1.2; font-weight: 700; letter-spacing: -.015em; color: var(--tix-ink); }
+.tix-page .tix-feature-p { display: block; max-width: 420px; margin-top: 10px; font-size: 16px; line-height: 1.55; color: var(--tix-muted); }
+.tix-page .tix-btn { display: inline-flex; align-items: center; gap: 6px; height: 46px; margin-top: 24px; padding: 0 20px; border-radius: 10px; background: var(--tix-navy); color: #fff;
+  font-size: 15px; font-weight: 600; transition: background-color .15s; }
+.tix-page .tix-btn svg { transition: transform .15s; }
+.tix-page .tix-feature:is(:hover, :focus-visible) .tix-btn { background: #1d2740; }
+.tix-page .tix-feature:is(:hover, :focus-visible) .tix-btn svg { transform: translateX(3px); }
+.tix-page .tix-feature-ex { display: flex; flex-direction: column; justify-content: center; min-width: 0; padding: 30px 32px; border-left: 1px solid rgba(14, 19, 34, .08); background: var(--tix-panel); }
+.tix-page .tix-ex-k { font-size: 11px; line-height: 1.4; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--tix-faint); }
+.tix-page .tix-ex-n { display: flex; align-items: baseline; gap: 8px; margin-top: 8px; color: var(--tix-ink); }
+.tix-page .tix-ex-n b { font-size: 44px; line-height: 1.1; font-weight: 700; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.tix-page .tix-ex-n small { font-size: 18px; font-weight: 600; color: var(--tix-muted); }
+.tix-page .tix-ex-rows { display: block; margin-top: 18px; border-bottom: 1px solid var(--tix-rule); }
+.tix-page .tix-ex-rows > span { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--tix-rule); font-size: 14.5px; line-height: 1.4; color: var(--tix-muted); }
+.tix-page .tix-ex-rows b { font-weight: 600; color: var(--tix-ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* The other three */
+.tix-page .tix-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 16px 0 0; padding: 0; list-style: none; }
+.tix-page .tix-cards li { display: flex; min-width: 0; }
+.tix-page .tix-card { display: flex; flex-direction: column; width: 100%; overflow: hidden; }
+.tix-page .tix-panel { display: block; padding: 20px 22px 18px; border-bottom: 1px solid rgba(14, 19, 34, .08); background: var(--tix-panel); }
+.tix-page .tix-panel-k { display: block; font-size: 11px; line-height: 1.4; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--tix-faint); }
+.tix-page .tix-panel-n { display: flex; flex-wrap: wrap; align-items: baseline; margin-top: 8px; color: var(--tix-ink); }
+.tix-page .tix-part { display: inline-flex; align-items: baseline; }
+.tix-page .tix-part + .tix-part { margin-left: 16px; }
+.tix-page .tix-part b { font-size: 38px; line-height: 1.1; font-weight: 700; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.tix-page .tix-part small { margin-left: 6px; font-size: 22px; font-weight: 600; color: var(--tix-muted); }
+.tix-page .tix-panel-what { display: block; margin-top: 4px; font-size: 13.5px; line-height: 1.45; color: var(--tix-muted); }
+.tix-page .tix-body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 20px 22px; }
+.tix-page .tix-body h3 { margin: 0; font-size: 18px; line-height: 1.3; font-weight: 700; color: var(--tix-ink); }
+.tix-page .tix-body-p { display: block; margin: 6px 0 16px; font-size: 14.5px; line-height: 1.5; color: var(--tix-muted); }
+.tix-page .tix-open { display: inline-flex; align-items: center; gap: 5px; margin-top: auto; font-size: 14.5px; font-weight: 600; color: var(--tix-ink); transition: color .15s; }
+.tix-page .tix-open svg { transition: transform .15s; }
+.tix-page .tix-card:is(:hover, :focus-visible) .tix-open { color: var(--tix-blue-ink); }
+.tix-page .tix-card:is(:hover, :focus-visible) .tix-open svg { transform: translateX(3px); }
+
+/* ---------- Below the cards ---------- */
+.tix-page .tix-more { box-sizing: border-box; max-width: calc(760px + 48px); margin: 0 auto; padding: 64px 24px 0; }
+.tix-page .tix-more section + section { margin-top: 64px; }
+.tix-page .tix-more h2 { margin: 0 0 16px; font-size: 24px; line-height: 1.25; font-weight: 700; letter-spacing: -.01em; color: var(--tix-ink); text-wrap: balance; }
+.tix-page .tix-a { font-weight: 600; color: var(--tix-ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(14, 19, 34, .35); }
+.tix-page .tix-a:hover { text-decoration-color: currentColor; }
+
+.tix-page .tix-table { width: 100%; border-collapse: separate; border-spacing: 0; overflow: hidden; border: 1px solid var(--tix-border); border-radius: 12px; font-size: 15.5px; line-height: 1.45; }
+.tix-page .tix-table thead th { padding: 11px 18px; background: var(--tix-panel); text-align: left; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--tix-faint); }
+.tix-page .tix-table thead th:last-child, .tix-page .tix-table td { text-align: right; }
+.tix-page .tix-table tbody th { padding: 13px 18px; border-top: 1px solid rgba(14, 19, 34, .08); text-align: left; font-weight: 400; color: var(--tix-body); }
+.tix-page .tix-table td { padding: 13px 18px; border-top: 1px solid rgba(14, 19, 34, .08); }
+
+.tix-page .tix-steps { margin: 0; padding: 0; list-style: none; counter-reset: tix; border-bottom: 1px solid var(--tix-rule); }
+.tix-page .tix-steps li { position: relative; padding: 16px 0 17px 44px; border-top: 1px solid var(--tix-rule); counter-increment: tix; }
+.tix-page .tix-steps li::before { content: counter(tix); position: absolute; left: 0; top: 16px; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%;
+  background: var(--tix-navy); font-size: 13px; font-weight: 700; color: #fff; }
+.tix-page .tix-steps b { display: block; font-size: 16.5px; line-height: 1.45; font-weight: 700; color: var(--tix-ink); }
+.tix-page .tix-steps li > span { display: block; margin-top: 2px; font-size: 16px; line-height: 1.6; color: var(--tix-body); }
+
+.tix-page .tix-soon { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.tix-page .tix-soon li { display: inline-flex; align-items: center; height: 38px; padding: 0 16px; border: 1px dashed rgba(91, 102, 128, .5); border-radius: 999px;
+  font-size: 14.5px; font-weight: 500; color: var(--tix-soft); white-space: nowrap; }
+
+/* ---------- The pool pro band, above the footer ---------- */
+.tix-page .tix-pro-wrap { box-sizing: border-box; max-width: 1080px; margin: 72px auto 0; padding: 0 24px 80px; }
+.tix-page .tix-pro { display: flex; align-items: center; justify-content: space-between; gap: 28px; padding: 30px 34px; border-radius: 16px; background: var(--tix-navy); }
+.tix-page .tix-pro-k { margin: 0 0 8px; font-size: 11.5px; line-height: 1.4; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--tix-green); }
+.tix-page .tix-pro-line { max-width: 34em; margin: 0; font-size: 22px; line-height: 1.35; font-weight: 600; letter-spacing: -.01em; color: #fff; text-wrap: balance; }
+.tix-page .tix-pro-act { display: flex; flex: none; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
+.tix-page .tix-pro-btn { display: inline-flex; align-items: center; gap: 6px; height: 46px; padding: 0 20px; border-radius: 10px; background: #fff; color: var(--tix-navy); font-size: 15px; font-weight: 600; text-decoration: none; }
+.tix-page .tix-pro-btn svg { transition: transform .15s; }
+.tix-page .tix-pro-btn:hover svg { transform: translateX(3px); }
+.tix-page .tix-pro-link { font-size: 15px; font-weight: 600; color: #fff; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(255, 255, 255, .5); }
+.tix-page .tix-pro-link:hover { text-decoration-color: #fff; }
+.tix-page .tix-pro a:focus-visible { outline-color: #fff; }
+
+/* ---------- Tablets: 701px to 860px ---------- */
+@media (max-width: 860px) {
+  .tix-page :is(.tix-feature-txt, .tix-feature-ex) { padding: 24px; }
+  .tix-page :is(.tix-panel, .tix-body) { padding: 16px; }
+  .tix-page .tix-part b { font-size: 30px; }
+  .tix-page .tix-part small { font-size: 18px; }
+  .tix-page .tix-part + .tix-part { margin-left: 12px; }
+  .tix-page .tix-body h3 { font-size: 16.5px; }
+  .tix-page .tix-body-p { font-size: 14px; }
+  .tix-page .tix-open { font-size: 14px; }
+  .tix-page .tix-pro { flex-direction: column; align-items: flex-start; }
+}
+
+/* ---------- Phones: 700px and under ---------- */
+@media (max-width: 700px) {
+  .tix-page .tix-top { padding: 88px 16px 0; }
+  .tix-page .tix-top h1 { font-size: 28px; }
+  .tix-page .tix-lede { margin-bottom: 24px; font-size: 15.5px; }
+  .tix-page .tix-feature { grid-template-columns: minmax(0, 1fr); }
+  .tix-page :is(.tix-feature-txt, .tix-feature-ex) { padding: 22px 20px; }
+  .tix-page .tix-feature-ex { border-left: 0; border-top: 1px solid rgba(14, 19, 34, .08); }
+  .tix-page .tix-feature h2 { font-size: 23px; }
+  .tix-page .tix-feature-p { font-size: 15.5px; }
+  .tix-page .tix-ex-n b { font-size: 38px; }
+  .tix-page .tix-cards { grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 12px; }
+  .tix-page .tix-panel { padding: 18px 20px 16px; }
+  .tix-page .tix-body { padding: 18px 20px; }
+  .tix-page .tix-part b { font-size: 32px; }
+  .tix-page .tix-part small { font-size: 19px; }
+  .tix-page .tix-body h3 { font-size: 17px; }
+  .tix-page .tix-body-p, .tix-page .tix-open { font-size: 14.5px; }
+  .tix-page .tix-more { padding: 52px 16px 0; }
+  .tix-page .tix-more section + section { margin-top: 52px; }
+  .tix-page .tix-more h2 { font-size: 22px; }
+  .tix-page .tix-table { font-size: 14.5px; }
+  .tix-page .tix-table thead th { padding: 10px 12px; font-size: 10.5px; letter-spacing: .12em; }
+  .tix-page .tix-table :is(tbody th, td) { padding: 12px; }
+  .tix-page .tix-table td { width: 42%; }
+  .tix-page .tix-pro-wrap { margin-top: 56px; padding: 0 16px 60px; }
+  .tix-page .tix-pro { padding: 24px 22px; }
+  .tix-page .tix-pro-line { font-size: 19px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tix-page :is(.tix-feature, .tix-card, .tix-btn, .tix-btn svg, .tix-open, .tix-open svg, .tix-pro-btn svg) { transition: none; }
+}

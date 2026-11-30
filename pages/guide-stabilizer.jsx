@@ -151,7 +151,7 @@ export default function GuideStabilizerPage() {
                 <ol>
                   <li>Stabilizer, conditioner and cyanuric acid (CYA) are all the same thing.</li>
                   <li>It shields chlorine from sunlight. Outdoor pools need it. Indoor pools usually do not.</li>
-                  <li>Aim for 40 to 50 ppm. 30 is acceptable. Salt water pools often run 60 to 80.</li>
+                  <li>Aim for 40 to 50 ppm. 30 is acceptable. <a className="gd-a" href="/guides/how-to-adjust-a-salt-chlorine-generator">Salt water pools</a> often run 60 to 80.</li>
                   <li>To raise it, about 13 ounces of granular stabilizer per 10,000 gallons adds 10 ppm.</li>
                   <li>To lower it, replace water. Nothing else is as reliable.</li>
                   <li>Chlorine tablets add stabilizer every time you use them, so the level creeps up.</li>

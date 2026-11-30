@@ -166,7 +166,7 @@ export default function GuideGreenPoolPage() {
                   <li>Brush, lower pH to about 7.2, then shock hard and keep chlorine high until the water clears.</li>
                   <li>Run the filter around the clock and clean it often.</li>
                   <li>Expect green, then cloudy, then clear. Light green can clear in a day or two. Dark green takes most of a week.</li>
-                  <li>Do not swim until you can see the bottom and chlorine is back to normal.</li>
+                  <li>Do not swim until you can see the bottom and <A href="/tools/pool-chlorine-level">chlorine is back to normal</A>.</li>
                 </ol>
               </div>
 
@@ -309,7 +309,7 @@ export default function GuideGreenPoolPage() {
                 <Part n={6} />
                 <h2 id="prevent-title">How to keep it from coming back</h2>
                 <ul className="gd-list">
-                  <li><b>Keep chlorine in step with stabilizer.</b> Hold free chlorine at 7.5% of your stabilizer level or higher.</li>
+                  <li><b>Keep chlorine in step with stabilizer.</b> <A href="/tools/pool-chlorine-calculator">Hold free chlorine at 7.5% of your stabilizer level</A> or higher.</li>
                   <li><b>Run the pump long enough.</b> Still water grows algae.</li>
                   <li><b>Brush once a week.</b> Algae starts on walls and in corners before you can see it in the water.</li>
                   <li><b>Keep the filter clean.</b></li>

@@ -124,6 +124,7 @@ export default function ShockCalculator({ id = 'calculator' }) {
             );
           })}
         </div>
+        <p className="shk-topup">Just topping up? <a href="/tools/pool-chlorine-calculator">Use the chlorine calculator.</a></p>
       </div>
     </div>
   );

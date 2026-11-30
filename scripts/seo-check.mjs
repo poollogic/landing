@@ -95,12 +95,20 @@ const ROUTES = [
   { path: '/guides/mustard-algae', html: 'guides/mustard-algae.html', strictStatic: true, jsonLd: ['Article', 'BreadcrumbList', 'FAQPage'], hero: 'header.gd-hero', stable: ['.gd-eyebrow', 'h1', '.gd-lede', '.gd-in', '.mpx'] },
   // The fourteenth guide (pages/guide-cpo.jsx): the same template, the "How you get certified" card (.cpo-card) in the hero, and an FAQPage.
   { path: '/guides/cpo-certification', html: 'guides/cpo-certification.html', strictStatic: true, jsonLd: ['Article', 'BreadcrumbList', 'FAQPage'], hero: 'header.gd-hero', stable: ['.gd-eyebrow', 'h1', '.gd-lede', '.gd-in', '.cpo-card'] },
+  // The fifteenth guide (pages/guide-salt.jsx): the same template, the output card (.so-card) in the hero, an FAQPage and a HowTo.
+  { path: '/guides/how-to-adjust-a-salt-chlorine-generator', html: 'guides/how-to-adjust-a-salt-chlorine-generator.html', strictStatic: true, jsonLd: ['Article', 'BreadcrumbList', 'FAQPage', 'HowTo'], hero: 'header.gd-hero', stable: ['.gd-eyebrow', 'h1', '.gd-lede', '.gd-in', '.so-card'] },
+  // The sixteenth guide (pages/guide-free-total.jsx): the same template, the two-pool card (.ft-card) in the hero, an FAQPage.
+  { path: '/guides/free-chlorine-vs-total-chlorine', html: 'guides/free-chlorine-vs-total-chlorine.html', strictStatic: true, jsonLd: ['Article', 'BreadcrumbList', 'FAQPage'], hero: 'header.gd-hero', stable: ['.gd-eyebrow', 'h1', '.gd-lede', '.gd-in', '.ft-card'] },
   // The tools (pages/tools.jsx, pages/tool-pool-volume.jsx): the page top is the back link, h1, one line and, on the
   // calculator, the calculator itself; a WebApplication and an FAQPage.
-  { path: '/tools', html: 'tools.html', h1Min: 4, strictStatic: true, jsonLd: ['CollectionPage', 'BreadcrumbList'], hero: 'main > section.tl-top', stable: ['h1', '.tl-cards'] },
+  { path: '/tools', html: 'tools.html', strictStatic: true, jsonLd: ['CollectionPage', 'BreadcrumbList'], hero: 'main > section.tix-top', stable: ['h1', '.tix-lede', '.tix-feature', '.tix-cards'] },
   { path: '/tools/pool-volume-calculator', html: 'tools/pool-volume-calculator.html', strictStatic: true, jsonLd: ['WebApplication', 'FAQPage', 'BreadcrumbList'], hero: 'main > section.tl-top', stable: ['.tl-back', 'h1', '.pv-card'] },
   // The stabilizer calculator (pages/tool-stabilizer.jsx): written apart from the volume calculator, the same checks.
   { path: '/tools/pool-stabilizer-calculator', html: 'tools/pool-stabilizer-calculator.html', strictStatic: true, jsonLd: ['WebApplication', 'FAQPage', 'BreadcrumbList'], hero: 'main > section.cy-top', stable: ['.cy-back', 'h1', '.cy-card'] },
+  // The chlorine calculator (pages/tool-chlorine.jsx): written apart from the other tools, the same checks.
+  { path: '/tools/pool-chlorine-calculator', html: 'tools/pool-chlorine-calculator.html', strictStatic: true, jsonLd: ['WebApplication', 'FAQPage', 'BreadcrumbList'], hero: 'main > section.clc-top', stable: ['.clc-back', 'h1', '.clc-card'] },
+  // The chlorine level tool (pages/tool-chlorine-level.jsx): written apart from the other tools, the same checks.
+  { path: '/tools/pool-chlorine-level', html: 'tools/pool-chlorine-level.html', strictStatic: true, jsonLd: ['WebApplication', 'FAQPage', 'BreadcrumbList'], hero: 'main > section.lvl-top', stable: ['.lvl-back', 'h1', '.lvl-card'] },
   // Raising prices (pages/price-increases.jsx): pre-rendered, the billing page's dark hero without buttons.
   { path: '/pool-service-price-increases', html: 'pool-service-price-increases.html', strictStatic: true, jsonLd: ['WebPage', 'BreadcrumbList'], stable: ['.hero-eyebrow', '.hero-title', '.hero-sub', '.pr-open', '.pr-stage'] },
   { path: '/pool-service-fleet-management', html: 'pool-service-fleet-management.html', strictStatic: true, jsonLd: ['WebPage', 'BreadcrumbList'], stable: ['.hero-title', '.hero-sub', '.fp-hero-cta', '.fp-notes', '.flt-fo'] },

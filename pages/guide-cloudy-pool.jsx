@@ -234,7 +234,7 @@ export default function GuideCloudyPoolPage() {
                 <p><b>Fix the cause first. Then let the filter do the clearing.</b> No product clears a pool on its own. The filter removes the particles, and everything else helps it.</p>
                 <ol className="gd-steps">
                   <li><b>Test the water.</b> Chlorine, pH, alkalinity and stabilizer. Add calcium hardness if your kit has it.</li>
-                  <li><b>Fix chlorine first.</b> If it is low, or it will not hold overnight, <A href={SHOCK_GUIDE_PATH}>shock the pool</A>. Nothing else will work until chlorine is right.</li>
+                  <li><b>Fix chlorine first.</b> If it is low, or <A href="/guides/free-chlorine-vs-total-chlorine">it will not hold overnight</A>, <A href={SHOCK_GUIDE_PATH}>shock the pool</A>. Nothing else will work until chlorine is right.</li>
                   <li><b>Bring pH into range.</b> Aim for 7.4 to 7.6. See <A href={PH_GUIDE_PATH}>our pH guide</A>.</li>
                   <li><b>Clean the filter.</b> Backwash a sand or DE filter. Hose off or replace a cartridge. Note the pressure when it is clean.</li>
                   <li><b>Run the pump around the clock.</b> Do not turn it off until the water is clear.</li>

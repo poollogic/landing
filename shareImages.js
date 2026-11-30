@@ -384,13 +384,78 @@ export const SHARE_IMAGES = {
     ],
     alt: 'Pool stabilizer calculator: how much CYA to add. For a 15,000 gallon pool going from 20 to 30 ppm, add 1 lb 4 oz of granular stabilizer.',
   },
-  // The tools' index (/tools, Nov 29, 2026): text only, like the guides' index. Not in the owner's brief: a draft.
+  // The pool chlorine calculator (/tools/pool-chlorine-calculator, Nov 29, 2026). TODO(owner): not yet reviewed.
+  // The brief's headline, in the guides' style, with the calculator's starting answer in the card (the numbers are
+  // landing/tools-chlorine/chlorineMath.js's: 15,000 gallons, 1 ppm, stabilizer 40, 7 days, liquid chlorine).
+  toolChlorine: {
+    file: 'pool-chlorine-calculator',
+    big: true,
+    headline: 'Pool chlorine\ncalculator',
+    sub: 'How much chlorine to add.',
+    card: [
+      { k: 'Add liquid chlorine 12.5%' },
+      { n: '1 gal', mid: true },
+      { sub: '15,000 gallons at 1 ppm, stabilizer 40' },
+      { foot: ['Lasts about', { b: '7 days' }] },
+    ],
+    alt: 'Pool chlorine calculator: how much chlorine to add. For a 15,000 gallon pool at 1 ppm with 40 ppm of stabilizer, add 1 gallon of 12.5% liquid chlorine to last about 7 days.',
+  },
+  // The fifteenth guide (/guides/how-to-adjust-a-salt-chlorine-generator, the owner's brief of Nov 29, 2026): the
+  // light layout on the guides' hero background (#f8fafc), with the hero's output card at share-image scale
+  // (landing/guides/SaltOutputCard.jsx's figures).
+  guideSalt: {
+    file: 'how-to-adjust-a-salt-chlorine-generator',
+    light: true,
+    headline: 'How to adjust a salt chlorine generator',
+    sub: 'and where to set the output\u00a0%',
+    url: 'getpoolnautics.com',
+    output: {
+      k: 'Output setting', n: '40', of: ["of the pump's", 'run time'], on: 4, key: ['Making chlorine', 'Resting'],
+      rows: [['low', 'Chlorine reads low', 'Nudge it up'], ['ok', 'Chlorine is in range', 'Leave it alone'], ['high', 'Chlorine reads high', 'Nudge it down']],
+    },
+    alt: 'Salt chlorine generator output setting at 40 percent',
+  },
+  // The sixteenth guide (/guides/free-chlorine-vs-total-chlorine, the owner's brief of Nov 29, 2026): the light layout on
+  // the guides' hero background (#f8fafc), 60px from every edge, with the hero's two-pool card at share-image scale
+  // (landing/guides/free-total/TwoPoolsCard.jsx's figures), its small lines and footer left out.
+  guideFreeTotal: {
+    file: 'free-chlorine-vs-total-chlorine',
+    light: true,
+    headline: 'Free chlorine vs\ntotal chlorine',
+    sub: 'and what the gap tells you',
+    url: 'getpoolnautics.com',
+    pools: {
+      k: 'Same test result, two different pools',
+      same: ['Both read', '3.0 ppm', 'total chlorine'],
+      pools: [
+        { name: 'Pool A', tone: 'ok', pill: 'Clean and safe', freeShare: 100, free: '3.0', total: '3.0' },
+        { name: 'Pool B', tone: 'bad', pill: 'Not sanitized', freeShare: 17, free: '0.5', total: '3.0' },
+      ],
+    },
+    alt: 'Two pools with the same total chlorine and very different free chlorine',
+  },
+  // The chlorine level tool (/tools/pool-chlorine-level, the owner's brief of Nov 29, 2026): the light layout, with the
+  // page's answer panel (landing/tools-chlorine-level/levelMath.js's figures at 40 ppm of stabilizer).
+  toolChlorineLevel: {
+    file: 'pool-chlorine-level',
+    light: true,
+    headline: 'What should my pool chlorine level be?',
+    sub: 'It depends on your stabilizer',
+    url: 'getpoolnautics.com',
+    level: { k: 'Hold free chlorine at', n: '3', u: 'ppm', line: 'at 40 ppm of stabilizer', rows: [['30 ppm', '2.5 ppm'], ['40 ppm', '3 ppm', true], ['60 ppm', '4.5 ppm']] },
+    alt: 'Pool chlorine level chart by stabilizer',
+  },
+  // The tools' index (/tools, the owner's brief of Nov 29, 2026): the light layout (scripts/share-images.mjs, is-light),
+  // matching the page: #f6f8fb, the navy wordmark, the headline and a line, the address, and a white card with the
+  // volume calculator's sample answer (landing/tools/poolVolume.js's defaults: 32 × 16 ft, 3.5 to 6 ft deep).
   tools: {
     file: 'tools',
-    label: 'Tools',
+    light: true,
     headline: 'Pool calculators',
-    sub: 'Pool volume, stabilizer and shock, worked out for you.',
-    alt: 'Poolnautics tools: pool calculators. Pool volume, stabilizer and shock, worked out for you.',
+    sub: 'Volume, chlorine, stabilizer and shock',
+    url: 'getpoolnautics.com/tools',
+    sample: { k: '16 × 32 ft pool', n: '18,200', u: 'gallons', rows: [['Surface area', '512 sq ft'], ['Average depth', '4.75 ft']] },
+    alt: 'Poolnautics pool calculators',
   },
   // The guides' index (/guides, Nov 27, 2026): text only, like the legal pages'.
   guides: {
