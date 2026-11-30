@@ -39,6 +39,20 @@ export const SPA_ROWS = [
   [['seat-depth', 'Depth to the seat', '1.5'], ['floor-depth', 'Depth to the floor', '3']],
 ];
 
+// "How do I measure?": the steps the tool's popups and the widget's show. [title, line]
+export const MEASURE_POOL = [
+  ['Length and width', 'Run a tape along the longest and widest points at the waterline.'],
+  ['Shallow end depth', 'Measure from the water surface straight down to the floor.'],
+  // TODO(owner): confirm the wording of the step 3 tip.
+  ['Deep end depth', 'Do the same at the deepest point. A pole or the brush handle works if the tape floats.'],
+];
+export const MEASURE_SPA = [
+  ['Spa diameter', 'Straight across the widest point at the waterline.'],
+  ['Seat width', 'From the wall to the front edge of the seat.'],
+  ['Depth to the seat', 'From the water surface down to the top of the seat.'],
+  ['Depth to the floor', 'From the water surface down to the floor in the middle.'],
+];
+
 const fieldsOf = (rows) => rows.flatMap((r) => r.fields ?? r);
 const startValues = (fields) => Object.fromEntries(fields.map(([k, , v]) => [k, v]));
 

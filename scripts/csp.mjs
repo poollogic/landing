@@ -19,6 +19,7 @@ import { pathToFileURL } from 'node:url';
 
 const DIST = new URL('../dist/', import.meta.url).pathname;
 const MARKER = '# Content-Security-Policy (scripts/csp.mjs)';
+export const EMBED = '/embed/*';
 
 const ALLOW = {
   turnstile: 'https://challenges.cloudflare.com', // landing/Turnstile.jsx: the forms and the review popup
@@ -63,7 +64,8 @@ export function inlineHandlerHashes(html) {
   return hashes;
 }
 
-export function buildPolicy({ hashes, handlers = new Set(), supabase, signin, reportOnly = false }) {
+// frameAncestors: who may put the page in a frame. The site: only itself. The calculator widgets (/embed/*): anyone.
+export function buildPolicy({ hashes, handlers = new Set(), supabase, signin, reportOnly = false, frameAncestors = "'self'" }) {
   const connect = new Set(["'self'", supabase, origin(signin) ?? ALLOW.app, ALLOW.turnstile, ALLOW.analyticsBeacon].filter(Boolean));
   const handlerPart = handlers.size ? `'unsafe-hashes' ${[...handlers].sort().join(' ')}` : '';
   return [
@@ -73,12 +75,13 @@ export function buildPolicy({ hashes, handlers = new Set(), supabase, signin, re
     "img-src 'self' data: blob:",
     "font-src 'self'",
     `connect-src ${[...connect].join(' ')}`,
-    `frame-src ${ALLOW.turnstile}`,
+    // 'self': the widget builders' live preview frames the site's own /embed pages (/tools/pool-calculator-widget).
+    `frame-src 'self' ${ALLOW.turnstile}`,
     "worker-src 'self' blob:",
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",
-    "frame-ancestors 'self'",
+    `frame-ancestors ${frameAncestors}`,
     // Only when enforced: a report-only policy can't upgrade requests, and browsers log an error for it
     // (Lighthouse: "Browser errors were logged to the console").
     ...(reportOnly ? [] : ['upgrade-insecure-requests']),
@@ -99,18 +102,23 @@ function main() {
     for (const h of inlineScriptHashes(html)) hashes.add(h);
     for (const h of inlineHandlerHashes(html)) handlers.add(h);
   }
-  const policy = buildPolicy({
+  const base = {
     hashes,
     handlers,
     supabase: origin(process.env.VITE_SUPABASE_URL),
     signin: process.env.VITE_REVIEWS_SIGNIN_URL,
     reportOnly: process.env.CSP_MODE === 'report-only',
-  });
+  };
+  const policy = buildPolicy(base);
+  // The calculator widgets (/embed/*) go inside other companies' sites: the same policy but framed by anyone, the
+  // site's own policy detached (Cloudflare joins two of the same header, and both would apply), no X-Frame-Options,
+  // and kept out of search. No other address is loosened.
+  const embedPolicy = buildPolicy({ ...base, frameAncestors: '*' });
   const headersPath = join(DIST, '_headers');
   const current = existsSync(headersPath) ? readFileSync(headersPath, 'utf8') : '';
   const kept = current.includes(MARKER) ? current.slice(0, current.indexOf(MARKER)).trimEnd() : current.trimEnd();
   const header = process.env.CSP_MODE === 'report-only' ? 'Content-Security-Policy-Report-Only' : 'Content-Security-Policy';
-  writeFileSync(headersPath, `${kept}\n\n${MARKER}\n/*\n  ${header}: ${policy}\n`);
+  writeFileSync(headersPath, `${kept}\n\n${MARKER}\n/*\n  ${header}: ${policy}\n\n${EMBED}\n  ! ${header}\n  ${header}: ${embedPolicy}\n  ! X-Frame-Options\n  X-Robots-Tag: noindex\n`);
   console.log(`csp.mjs: ${files.length} pages, ${hashes.size} inline script(s) and ${handlers.size} inline handler(s) allowed by hash; ${header} written to dist/_headers.`);
 }
 

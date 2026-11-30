@@ -91,3 +91,4 @@
 .shk-topup a:hover { text-decoration-color: currentColor; }
 .shk-topup a:focus-visible { outline: 2px solid var(--shk-ink); outline-offset: 2px; border-radius: 4px; }
 .shk-help:focus-visible { outline: 2px solid var(--shk-ink); outline-offset: 2px; border-radius: 4px; }
+.shk-topup.shk-embed { margin-top: 6px; }

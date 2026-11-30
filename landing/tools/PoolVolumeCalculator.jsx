@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, X } from 'lucide-react';
-import { DEPTH_FIELDS, SHAPES, SHAPE_ROWS, SPA_ROWS, compute, fromQuery, initialState, roundGallons, show, switchUnit, toQuery } from './poolVolume.js';
+import { DEPTH_FIELDS, MEASURE_POOL, MEASURE_SPA, SHAPES, SHAPE_ROWS, SPA_ROWS, compute, fromQuery, initialState, roundGallons, show, switchUnit, toQuery } from './poolVolume.js';
 import { SHOCK_CALC_PATH } from './toolsMeta.js';
 
 // The pool volume calculator (/tools/pool-volume-calculator), from the owner's brief of 2026-11-29: shape and sizes
@@ -72,18 +72,8 @@ function Popup({ id, title, lead, steps, children, dialogRef, onClosed }) {
   );
 }
 
-const POOL_STEPS = [
-  ['Length and width', 'Run a tape along the longest and widest points at the waterline.'],
-  ['Shallow end depth', 'Measure from the water surface straight down to the floor.'],
-  // TODO(owner): confirm the wording of the step 3 tip.
-  ['Deep end depth', 'Do the same at the deepest point. A pole or the brush handle works if the tape floats.'],
-];
-const SPA_STEPS = [
-  ['Spa diameter', 'Straight across the widest point at the waterline.'],
-  ['Seat width', 'From the wall to the front edge of the seat.'],
-  ['Depth to the seat', 'From the water surface down to the top of the seat.'],
-  ['Depth to the floor', 'From the water surface down to the floor in the middle.'],
-];
+const POOL_STEPS = MEASURE_POOL;
+const SPA_STEPS = MEASURE_SPA;
 
 /** The spa in side view (popup B): a bench seat each side, a deeper well in the middle, the water line, and the four
  *  measurements with numbered dots that match the steps. */

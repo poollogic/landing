@@ -33,6 +33,20 @@ export function dose(gallons, stab, product) {
   return { level, amount: Math.max(0.25, Math.round(raw * 4) / 4) };
 }
 
+export const LITERS_PER_GALLON = 3.78541;
+export const KG_PER_POUND = 0.453592;
+
+/** The same dose in metric, for a pool size in liters: liquid chlorine in liters (nearest 0.5 L, at least 0.5) and
+ *  cal hypo in kilograms (nearest 0.1 kg, at least 0.1). Used by the shock calculator widget (/embed/pool-shock-
+ *  calculator) in liters mode. */
+export function doseMetric(liters, stab, product) {
+  const level = shockLevel(stab);
+  if (level == null) return null;
+  const raw = (level * (liters / LITERS_PER_GALLON / 10000)) / PRODUCTS[product].ppm; // gallons or pounds
+  const amount = PRODUCTS[product].liquid ? Math.max(0.5, Math.round(raw * LITERS_PER_GALLON * 2) / 2) : Math.max(0.1, Math.round(raw * KG_PER_POUND * 10) / 10);
+  return { level, amount, unit: PRODUCTS[product].liquid ? 'liters' : 'kg' };
+}
+
 const FRAC = { 0.25: '¼', 0.5: '½', 0.75: '¾' };
 const ASCII = { 0.25: '1/4', 0.5: '1/2', 0.75: '3/4' };
 

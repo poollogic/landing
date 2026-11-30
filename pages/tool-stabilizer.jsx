@@ -109,6 +109,7 @@ export default function ToolStabilizerPage() {
           <a className="cy-back" href="/tools"><ChevronLeft size={16} strokeWidth={2} aria-hidden="true" />More tools</a>
           <h1>{STAB_TOOL_H1}</h1>
           <StabilizerCalculator />
+          <p className="cy-embed"><a href="/tools/pool-stabilizer-calculator-widget">Add this calculator to your website</a></p>
         </section>
 
         <div className="cy-more">

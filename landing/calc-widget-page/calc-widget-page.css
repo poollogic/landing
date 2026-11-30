@@ -1,0 +1,210 @@
+/* The three pool calculator widget pages (/tools/pool-volume-calculator-widget, /tools/pool-stabilizer-calculator-widget,
+   /tools/pool-shock-calculator-widget; pages/tool-widget-*.jsx, landing/calc-widget-page/), from Part 4 of the owner's
+   brief of 2026-11-29. One layout for the three, its own classes (wp-): not the main widget page's (cw-) and nothing
+   from the tool pages. The same colors, buttons, widths and spacing as the main page, and its builder without the
+   first step or step numbers. */
+
+.wp-page { --wp-navy: #0b1220; --wp-ink: #0e1322; --wp-gray: #5b6680; --wp-line: rgba(14, 19, 34, .12); --wp-blue: #2e85ff; --wp-green: rgb(4, 120, 87);
+  --wp-soft: #f6f8fb; --wp-pad: 32px; background: #fff; color: var(--wp-ink); }
+.wp-page :is(a, button, summary, pre, input):focus-visible { outline: 2px solid var(--wp-blue); outline-offset: 2px; }
+.wp-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.wp-page p { margin: 0; }
+
+/* ---------- Top ---------- */
+.wp-page :is(.wp-top, .wp-sec, .wp-pro-wrap) { box-sizing: border-box; max-width: calc(1100px + 2 * var(--wp-pad)); margin: 0 auto; padding-left: var(--wp-pad); padding-right: var(--wp-pad); }
+.wp-page .wp-top { padding-top: 104px; }
+.wp-backlink { display: inline-flex; align-items: center; gap: 4px; margin-left: -4px; font-size: 14px; font-weight: 500; color: var(--wp-gray); text-decoration: none; }
+.wp-backlink:hover { color: var(--wp-ink); }
+.wp-page .wp-top h1 { margin: 14px 0 0; font-size: 44px; line-height: 1.1; font-weight: 700; letter-spacing: -.025em; color: var(--wp-navy); text-wrap: balance; }
+.wp-page .wp-lede { max-width: 640px; margin-top: 14px; font-size: 18px; line-height: 1.55; color: var(--wp-gray); }
+
+/* ---------- The builder ---------- */
+.wp-builder { display: grid; grid-template-columns: 372px minmax(0, 1fr); gap: 40px; margin-top: 40px; }
+.wp-col { display: flex; flex-direction: column; min-width: 0; }
+.wp-colk { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 34px; margin-bottom: 10px; }
+.wp-colk > p { font-size: 12px; line-height: 1.3; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--wp-gray); }
+.wp-box { box-sizing: border-box; border: 1px solid var(--wp-line); border-radius: 16px; background: #fff; }
+.wp-col:first-child .wp-box { padding: 28px; }
+
+.wp-steps { margin: 0; padding: 0; list-style: none; }
+.wp-steps > li + li { margin-top: 24px; padding-top: 22px; border-top: 1px solid var(--wp-line); }
+.wp-page .wp-step-t { display: flex; align-items: center; gap: 10px; margin-bottom: 12px !important; font-size: 15.5px; line-height: 1.3; font-weight: 700; color: var(--wp-navy); }
+.wp-page .wp-sub { margin: 14px 0 8px !important; font-size: 13.5px; font-weight: 500; color: var(--wp-gray); }
+
+
+/* swatches, hex, background */
+.wp-colors { display: flex; align-items: center; gap: 12px; }
+.wp-swatches { display: flex; gap: 8px; }
+.wp-swatches button { width: 26px; height: 26px; padding: 0; border: 0; border-radius: 50%; background: var(--sw); box-shadow: inset 0 0 0 1px rgba(14, 19, 34, .12); cursor: pointer; }
+.wp-swatches button.is-on { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--sw); }
+.wp-hex { display: flex; align-items: center; gap: 2px; flex: 1; min-width: 0; height: 38px; padding: 0 10px; border: 1px solid var(--wp-line); border-radius: 10px; background: #fff; }
+.wp-hex:focus-within { border-color: var(--wp-blue); box-shadow: 0 0 0 3px rgba(46, 133, 255, .16); }
+.wp-hex i { font-style: normal; font-size: 14px; color: var(--wp-gray); }
+.wp-hex input { width: 100%; min-width: 0; padding: 0; border: 0; outline: 0; background: none; font: 500 14px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--wp-ink); text-transform: lowercase; }
+.wp-pair { display: flex; gap: 4px; padding: 3px; border: 1px solid var(--wp-line); border-radius: 10px; background: var(--wp-soft); }
+.wp-pair button { flex: 1; height: 32px; padding: 0 14px; border: 0; border-radius: 7px; background: none; font: 600 14px Satoshi, ui-sans-serif, system-ui, sans-serif; color: var(--wp-gray); cursor: pointer; }
+.wp-pair button.is-on { background: #fff; color: var(--wp-navy); box-shadow: 0 1px 3px rgba(14, 19, 34, .14); }
+.wp-pair.wp-view button { height: 28px; padding: 0 12px; font-size: 13px; }
+
+/* the code and its buttons */
+.wp-page .wp-help { margin-bottom: 10px !important; font-size: 13.5px; line-height: 1.5; color: var(--wp-gray); }
+.wp-page .wp-help a { color: var(--wp-navy); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(14, 19, 34, .3); }
+.wp-code { box-sizing: border-box; height: 136px; margin: 0; padding: 12px 14px; overflow: auto; border-radius: 10px; background: var(--wp-navy); color: #d6e0f2;
+  font: 12.5px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre-wrap; word-break: break-all; scrollbar-width: thin; scrollbar-color: #2f405f transparent; }
+.wp-code.is-link { height: auto; min-height: 0; }
+.wp-btn { display: flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; width: 100%; height: 46px; margin-top: 10px; border: 1px solid var(--wp-navy); border-radius: 10px;
+  background: var(--wp-navy); font: 600 15px Satoshi, ui-sans-serif, system-ui, sans-serif; color: #fff; text-decoration: none; cursor: pointer; }
+.wp-btn:hover { background: #1a2436; }
+.wp-btn.is-out { border-color: rgba(14, 19, 34, .22); background: #fff; color: var(--wp-navy); }
+.wp-btn.is-out:hover { border-color: var(--wp-navy); }
+.wp-back { margin-top: 10px; padding: 0; border: 0; background: none; font: 500 13.5px Satoshi, ui-sans-serif, system-ui, sans-serif; color: var(--wp-navy); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.wp-page .wp-free { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 12px !important; font-size: 13.5px; font-weight: 500; color: var(--wp-green); }
+
+/* ---------- The preview: a stand-in Safari window with a made-up site in it ---------- */
+/* The window sits over its box, at the height of the steps beside it, so the two boxes share their top and bottom
+   edges and nothing in the preview (the frame sizing itself once the widget has loaded) can move the page. The site
+   scrolls inside the window only when it is taller (Phone view). */
+.wp-box.is-preview { position: relative; flex: 1; border: 0; background: none; }
+.wp-win { position: absolute; inset: 0; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--wp-line); border-radius: 14px; background: #fff;
+  box-shadow: 0 24px 50px -30px rgba(14, 19, 34, .35); transition: width .2s; }
+.wp-win.is-phone { left: 50%; right: auto; width: 390px; max-width: 100%; transform: translateX(-50%); }
+.wp-bar { display: flex; align-items: center; gap: 14px; flex: none; height: 50px; padding: 0 14px; border-bottom: 1px solid #d5d5da; background: linear-gradient(#ececef, #e4e4e8); color: #6d6d73; }
+.wp-bar svg { display: block; }
+.wp-dots { display: flex; gap: 8px; flex: none; }
+.wp-dots i { width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; }
+.wp-dots i:nth-child(2) { background: #febc2e; }
+.wp-dots i:nth-child(3) { background: #28c840; }
+.wp-tools { display: flex; align-items: center; gap: 12px; flex: none; }
+.wp-addr { display: flex; align-items: center; gap: 6px; flex: 1; min-width: 0; max-width: 360px; height: 30px; margin: 0 auto; padding: 0 10px; border-radius: 8px; background: #f6f6f8; font: 500 13px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #3a3a3f; }
+.wp-addr > span { flex: 1; overflow: hidden; text-align: center; white-space: nowrap; text-overflow: ellipsis; }
+.wp-addr .wp-reload { flex: none; color: #8a8a90; }
+.wp-win.is-phone .wp-tools { display: none; }
+
+.wp-site { --wp-bar: #e7ebf1; display: flex; flex-direction: column; flex: 1; min-height: 0; padding: 18px 26px 0; overflow-y: auto; background: #fff; scrollbar-width: thin; }
+.wp-win.is-dark .wp-site { --wp-bar: #22304a; background: #0c1626; }
+.wp-site-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex: none; padding-bottom: 14px; border-bottom: 1px solid var(--wp-bar); }
+.wp-site-head b { font-size: 15px; font-weight: 700; color: var(--wp-navy); white-space: nowrap; }
+.wp-win.is-dark .wp-site-head b { color: #fff; }
+.wp-site-head span { display: flex; gap: 10px; }
+.wp-site-head i { width: 44px; height: 8px; border-radius: 4px; background: var(--wp-bar); }
+.wp-page .wp-site-h { flex: none; margin-top: 18px !important; font-size: 21px; line-height: 1.25; font-weight: 700; letter-spacing: -.01em; color: var(--wp-navy); }
+.wp-win.is-dark .wp-site-h { color: #fff; }
+.wp-site-lines { display: flex; flex-direction: column; gap: 7px; flex: none; margin-top: 10px; }
+.wp-site-lines i, .wp-site-fill i { display: block; height: 8px; border-radius: 4px; background: var(--wp-bar); }
+.wp-site-lines i:last-child { width: 72%; }
+.wp-site-embed { flex: none; margin-top: 16px; }
+.wp-site-embed iframe { display: block; }
+/* The filler lines take whatever height is left and shrink to nothing (their top gap too), so the site scrolls only
+   when the widget itself doesn't fit. */
+.wp-site-fill { display: flex; flex-direction: column; gap: 9px; flex: 1 1 0; min-height: 0; margin-top: 0; overflow: hidden;
+  -webkit-mask-image: linear-gradient(#000, transparent); mask-image: linear-gradient(#000, transparent); }
+.wp-site-fill i:first-child { margin-top: 20px; }
+.wp-site-fill i:nth-child(3n) { width: 84%; }
+.wp-site-fill i:nth-child(4n) { width: 62%; }
+.wp-site-foot { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; flex: none; margin: 6px -26px 0; padding: 16px 26px 18px; border-top: 1px solid var(--wp-bar); }
+.wp-site-foot i { height: 8px; border-radius: 4px; background: var(--wp-bar); }
+.wp-win.is-phone .wp-site { padding: 14px 16px 0; }
+.wp-win.is-phone .wp-site-foot { margin: 6px -16px 0; padding: 14px 16px 16px; }
+
+/* ---------- The sections below ---------- */
+.wp-page .wp-sec { margin-top: 104px; }
+.wp-page .wp-sec h2 { margin: 0; font-size: 32px; line-height: 1.2; font-weight: 700; letter-spacing: -.02em; color: var(--wp-navy); text-wrap: balance; }
+.wp-page .wp-sec-lede { margin-top: 10px !important; font-size: 17px; line-height: 1.55; color: var(--wp-gray); }
+
+.wp-page .wp-fallback { margin-top: 28px !important; padding-top: 22px; border-top: 1px solid var(--wp-line); font-size: 16px; line-height: 1.6; color: #334155; }
+.wp-page .wp-fallback a { font-weight: 600; color: var(--wp-navy); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(14, 19, 34, .3); }
+
+
+.wp-faq { margin-top: 22px; border-bottom: 1px solid var(--wp-line); }
+.wp-faq details { border-top: 1px solid var(--wp-line); }
+.wp-faq summary { position: relative; display: block; padding: 18px 40px 18px 0; list-style: none; font-size: 17px; line-height: 1.4; font-weight: 600; color: var(--wp-navy); cursor: pointer; }
+.wp-faq summary::-webkit-details-marker { display: none; }
+.wp-faq summary::before, .wp-faq summary::after { content: ""; position: absolute; right: 6px; top: 50%; width: 14px; height: 2px; margin-top: -1px; border-radius: 1px; background: var(--wp-navy); transition: transform .2s; }
+.wp-faq summary::after { transform: rotate(90deg); }
+.wp-faq details[open] summary::after { transform: rotate(0deg); }
+.wp-faq details p { padding: 0 40px 18px 0; font-size: 16px; line-height: 1.65; color: #334155; }
+
+/* ---------- The pool pro band ---------- */
+.wp-page .wp-pro-wrap { margin-top: 104px; padding-bottom: 96px; }
+.wp-pro { display: flex; align-items: center; justify-content: space-between; gap: 28px; padding: 32px 36px; border-radius: 20px; background: var(--wp-navy); color: #fff; }
+.wp-page .wp-pro-k { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #93a4bd; }
+.wp-page .wp-pro-line { max-width: 560px; margin-top: 8px !important; font-size: 18px; line-height: 1.5; font-weight: 500; }
+.wp-pro-act { display: flex; align-items: center; gap: 22px; flex: none; }
+.wp-pro-btn { display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 20px; border-radius: 10px; background: #fff; font-size: 15px; font-weight: 600; color: var(--wp-navy); text-decoration: none; }
+.wp-pro-link { font-size: 15px; font-weight: 600; color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+
+/* ---------- 1023px and under: the builder stacks (the controls, then the preview at its natural height) ---------- */
+@media (max-width: 1023.98px) {
+  .wp-builder { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .wp-win { position: relative; inset: auto; }
+  .wp-win.is-phone { left: auto; margin: 0 auto; transform: none; }
+  .wp-site { flex: none; overflow: visible; }
+  .wp-site-fill { flex: none; height: 120px; }
+}
+/* ---------- Tablets (920px and under) ---------- */
+@media (max-width: 920px) {
+  .wp-page .wp-sec, .wp-page .wp-pro-wrap { margin-top: 80px; }
+  .wp-page .wp-top h1 { font-size: 38px; }
+  .wp-pro { flex-direction: column; align-items: flex-start; }
+}
+/* ---------- Phones (700px and under) ---------- */
+@media (max-width: 700px) {
+  .wp-page { --wp-pad: 20px; }
+  .wp-page .wp-top { padding-top: 88px; }
+  .wp-page .wp-top h1 { font-size: 28px; }
+  .wp-page .wp-lede { font-size: 16px; }
+  .wp-pair.wp-view { display: none; }
+  .wp-win.is-phone { width: auto; }
+  .wp-tools { display: none; }
+  .wp-site { padding: 14px 16px 0; }
+  .wp-site-foot { margin: 6px -16px 0; padding: 14px 16px 16px; }
+  .wp-col:first-child .wp-box { padding: 20px; }
+  .wp-colors { flex-wrap: wrap; }
+  .wp-code { height: auto; max-height: 190px; }
+  .wp-page .wp-sec, .wp-page .wp-pro-wrap { margin-top: 64px; }
+  .wp-page .wp-sec h2 { font-size: 26px; }
+  .wp-pro { padding: 26px 22px; }
+  .wp-pro-act { flex-direction: column; align-items: flex-start; gap: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wp-win { transition: none; }
+}
+
+/* ---------- The widget pages' own sections: the two lists, how to add it, the questions, more widgets ---------- */
+.wp-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; }
+.wp-two h2 { font-size: 26px !important; }
+.wp-list { margin: 18px 0 0; padding: 0; list-style: none; border-bottom: 1px solid var(--wp-line); }
+.wp-list li { padding: 14px 0; border-top: 1px solid var(--wp-line); font-size: 16px; line-height: 1.6; color: #334155; }
+.wp-list b { font-weight: 700; color: var(--wp-navy); }
+.wp-page .wp-how-p { max-width: 760px; margin-top: 14px !important; font-size: 17px; line-height: 1.65; color: #334155; }
+.wp-page .wp-how-p a, .wp-faq details p a { font-weight: 600; color: var(--wp-navy); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(14, 19, 34, .3); }
+.wp-more { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 26px 0 0; padding: 0; list-style: none; }
+.wp-more a { display: flex; flex-direction: column; gap: 4px; height: 100%; box-sizing: border-box; padding: 20px 22px; border: 1px solid var(--wp-line); border-radius: 16px; color: inherit; text-decoration: none; transition: border-color .15s; }
+.wp-more a:hover { border-color: var(--wp-blue); }
+.wp-more b { font-size: 17px; line-height: 1.3; font-weight: 700; color: var(--wp-navy); }
+.wp-more span { font-size: 14.5px; line-height: 1.5; color: var(--wp-gray); }
+@media (max-width: 920px) {
+  .wp-two { grid-template-columns: minmax(0, 1fr); gap: 56px; }
+}
+@media (max-width: 700px) {
+  .wp-two { gap: 44px; }
+  .wp-two h2 { font-size: 23px !important; }
+  .wp-more { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- The pool volume widget page only (owner, 2026-11-30): its widget is the tallest, so the made-up site is
+   trimmed until the preview fits beside the steps without scrolling, at desktop widths. ---------- */
+@media (min-width: 1024px) {
+  /* Step 1: no gray text lines under the heading. */
+  .wp-builder[data-calc='volume'] .wp-site-lines { display: none; }
+  /* Step 2: 20px padding, 16px under the nav row, 14px between the heading and the widget. */
+  .wp-builder[data-calc='volume'] .wp-site { padding: 20px 20px 0; }
+  .wp-builder[data-calc='volume'] .wp-site-head { padding-bottom: 16px; }
+  .wp-page .wp-builder[data-calc='volume'] .wp-site-h { margin-top: 16px !important; }
+  .wp-builder[data-calc='volume'] .wp-site-embed { margin-top: 14px; }
+  .wp-builder[data-calc='volume'] .wp-site-foot { margin: 6px -20px 0; padding: 16px 20px 18px; }
+  /* Step 3: the code box grows from 136px, at most to 220px, so the steps (and the window beside them) are taller. */
+  .wp-builder[data-calc='volume'] .wp-code { height: 220px; }
+  /* And no three-column footer in the made-up site (owner, 2026-11-30): the last 47px. */
+  .wp-builder[data-calc='volume'] .wp-site-foot { display: none; }
+}

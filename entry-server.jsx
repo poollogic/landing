@@ -30,6 +30,10 @@ import { structuredData as guideFreeTotalData, DPD_PHOTO as freeTotalPhoto } fro
 import { structuredData as guideSmellData } from './pages/guide-smell.jsx';
 import { structuredData as toolPoolVolumeData } from './pages/tool-pool-volume.jsx';
 import { structuredData as toolsData } from './pages/tools.jsx';
+import { structuredData as widgetData } from './pages/tool-widget.jsx';
+import { structuredData as widgetVolumeData } from './pages/tool-widget-volume.jsx';
+import { structuredData as widgetStabilizerData } from './pages/tool-widget-stabilizer.jsx';
+import { structuredData as widgetShockData } from './pages/tool-widget-shock.jsx';
 import { structuredData as toolStabilizerData } from './pages/tool-stabilizer.jsx';
 import { structuredData as toolChlorineData } from './pages/tool-chlorine.jsx';
 import { structuredData as toolChlorineLevelData } from './pages/tool-chlorine-level.jsx';
@@ -141,6 +145,10 @@ export const PRERENDERED = {
   },
   '/tools/pool-volume-calculator': { meta: ROUTE_META.toolPoolVolume, jsonLd: toolPoolVolumeData },
   '/tools': { meta: ROUTE_META.tools, jsonLd: toolsData },
+  '/tools/pool-calculator-widget': { meta: ROUTE_META.widget, jsonLd: widgetData },
+  '/tools/pool-volume-calculator-widget': { meta: ROUTE_META.widgetVolume, jsonLd: widgetVolumeData },
+  '/tools/pool-stabilizer-calculator-widget': { meta: ROUTE_META.widgetStabilizer, jsonLd: widgetStabilizerData },
+  '/tools/pool-shock-calculator-widget': { meta: ROUTE_META.widgetShock, jsonLd: widgetShockData },
   '/tools/pool-stabilizer-calculator': { meta: ROUTE_META.toolStabilizer, jsonLd: toolStabilizerData },
   '/tools/pool-chlorine-calculator': { meta: ROUTE_META.toolChlorine, jsonLd: toolChlorineData },
   '/tools/pool-chlorine-level': { meta: ROUTE_META.toolChlorineLevel, jsonLd: toolChlorineLevelData },

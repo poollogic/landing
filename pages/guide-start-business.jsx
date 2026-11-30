@@ -355,6 +355,7 @@ export default function GuideStartBusinessPage() {
                 <ol className="gd-steps">
                   <li><b>Start where you already are.</b> Every pool you service has neighbors with pools. A door hanger on the five houses around each stop costs almost nothing.</li>
                   <li><b>Claim your Google Business Profile.</b> It’s free, and it’s where people look when they search for pool service near them. Ask every happy customer for a review.</li>
+                  <li><b>Put a calculator on your website.</b> Our <a className="gd-a" href="/tools/pool-calculator-widget">free pool calculator widget</a> gives visitors a reason to come back, and it takes a few minutes to add.</li>
                   <li><b>Ask for referrals.</b> A free month for a referral that signs up is cheaper than any ad.</li>
                   <li><b>Consider buying a route.</b> You can buy existing accounts from another company or a route broker and start with income on day one. Check how long the customers have been on service before you pay.</li>
                 </ol>

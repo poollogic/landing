@@ -204,3 +204,8 @@
   .tools-page .pv-seg { gap: 2px; padding: 3px; }
   .tools-page .pv-opt { letter-spacing: -.01em; }
 }
+
+/* Under the calculator: the link to its widget page (/tools/pool-volume-calculator-widget). */
+.tools-page .pv-embed { margin: 16px 0 0; font-size: 14.5px; line-height: 1.5; }
+.tools-page .pv-embed a { font-weight: 500; color: var(--tl-ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(14, 19, 34, .35); }
+.tools-page .pv-embed a:hover { text-decoration-color: currentColor; }

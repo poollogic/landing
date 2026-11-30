@@ -147,6 +147,7 @@ export default function ToolsPage() {
               </li>
             ))}
           </ul>
+          <p className="tix-widget">Run a pool company? <a href="/tools/pool-calculator-widget">Add these calculators to your own website.</a></p>
         </section>
 
         <div className="tix-more">

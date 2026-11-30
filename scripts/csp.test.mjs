@@ -41,7 +41,7 @@ test('connections: the site, its Supabase, the app\'s sign-in, Turnstile and ana
 
 test('framing, plugins, base and form targets are locked down', () => {
   const p = buildPolicy({ hashes: new Set() });
-  for (const d of ["object-src 'none'", "base-uri 'self'", "form-action 'self'", "frame-ancestors 'self'", 'frame-src https://challenges.cloudflare.com']) {
+  for (const d of ["object-src 'none'", "base-uri 'self'", "form-action 'self'", "frame-ancestors 'self'", "frame-src 'self' https://challenges.cloudflare.com"]) {
     assert.ok(p.includes(d), d);
   }
 });
@@ -49,4 +49,9 @@ test('framing, plugins, base and form targets are locked down', () => {
 test('upgrade-insecure-requests only when enforced: report-only ignores it and logs a console error', () => {
   assert.ok(buildPolicy({ hashes: new Set() }).includes('upgrade-insecure-requests'));
   assert.ok(!buildPolicy({ hashes: new Set(), reportOnly: true }).includes('upgrade-insecure-requests'));
+});
+
+test('the calculator widgets (/embed/*) may be framed by anyone; nothing else may', () => {
+  assert.ok(buildPolicy({ hashes: new Set(), frameAncestors: '*' }).includes('frame-ancestors *'));
+  assert.ok(!buildPolicy({ hashes: new Set() }).includes('frame-ancestors *'));
 });

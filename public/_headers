@@ -5,3 +5,10 @@
 # Fonts keep fixed names and exist in every deploy.
 /fonts/*
   Cache-Control: public, max-age=2592000
+
+# The calculator widgets' wordmarks (scripts/embeds.mjs): fixed names, shown on other companies' sites by the pasted
+# code, so a long cache. (Framing and noindex for /embed/* are written by scripts/csp.mjs.)
+/embed/logo.svg
+  Cache-Control: public, max-age=31536000
+/embed/logo-white.svg
+  Cache-Control: public, max-age=31536000

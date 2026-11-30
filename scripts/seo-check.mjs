@@ -104,6 +104,11 @@ const ROUTES = [
   // The tools (pages/tools.jsx, pages/tool-pool-volume.jsx): the page top is the back link, h1, one line and, on the
   // calculator, the calculator itself; a WebApplication and an FAQPage.
   { path: '/tools', html: 'tools.html', strictStatic: true, jsonLd: ['CollectionPage', 'BreadcrumbList'], hero: 'main > section.tix-top', stable: ['h1', '.tix-lede', '.tix-feature', '.tix-cards'] },
+  // The pool calculator widgets (pages/tool-widget*.jsx): the builder's boxes in the first screen.
+  { path: '/tools/pool-calculator-widget', html: 'tools/pool-calculator-widget.html', strictStatic: true, jsonLd: ['WebPage', 'BreadcrumbList', 'FAQPage'], hero: 'main > section.cw-top', stable: ['.cw-backlink', 'h1', '.cw-lede', '.cw-col:first-child .cw-box'] },
+  { path: '/tools/pool-volume-calculator-widget', html: 'tools/pool-volume-calculator-widget.html', strictStatic: true, jsonLd: ['WebPage', 'BreadcrumbList', 'FAQPage'], hero: 'main > section.wp-top', stable: ['.wp-backlink', 'h1', '.wp-lede', '.wp-col:first-child .wp-box'] },
+  { path: '/tools/pool-stabilizer-calculator-widget', html: 'tools/pool-stabilizer-calculator-widget.html', strictStatic: true, jsonLd: ['WebPage', 'BreadcrumbList', 'FAQPage'], hero: 'main > section.wp-top', stable: ['.wp-backlink', 'h1', '.wp-lede', '.wp-col:first-child .wp-box'] },
+  { path: '/tools/pool-shock-calculator-widget', html: 'tools/pool-shock-calculator-widget.html', strictStatic: true, jsonLd: ['WebPage', 'BreadcrumbList', 'FAQPage'], hero: 'main > section.wp-top', stable: ['.wp-backlink', 'h1', '.wp-lede', '.wp-col:first-child .wp-box'] },
   { path: '/tools/pool-volume-calculator', html: 'tools/pool-volume-calculator.html', strictStatic: true, jsonLd: ['WebApplication', 'FAQPage', 'BreadcrumbList'], hero: 'main > section.tl-top', stable: ['.tl-back', 'h1', '.pv-card'] },
   // The stabilizer calculator (pages/tool-stabilizer.jsx): written apart from the volume calculator, the same checks.
   { path: '/tools/pool-stabilizer-calculator', html: 'tools/pool-stabilizer-calculator.html', strictStatic: true, jsonLd: ['WebApplication', 'FAQPage', 'BreadcrumbList'], hero: 'main > section.cy-top', stable: ['.cy-back', 'h1', '.cy-card'] },

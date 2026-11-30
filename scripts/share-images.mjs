@@ -216,7 +216,31 @@ html,body{margin:0;background:#08090c}
 .og-mlab i{display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;background:#94a3b8;font-style:normal;font-size:17px;line-height:1;font-weight:700;letter-spacing:0;color:#fff}
 .is-truth .og-mlab i{background:rgb(16,185,129);font-size:15px}
 .og-card .og-mval{margin-top:12px;font-size:31px;line-height:1.3;font-weight:700;letter-spacing:-.01em;color:#0e1322;white-space:nowrap}
-.og-card .og-mbox:not(.is-truth) .og-mval{color:#7c8aa3;text-decoration:line-through;text-decoration-color:rgb(220,38,38);text-decoration-thickness:3px}`;
+.og-card .og-mbox:not(.is-truth) .og-mval{color:#7c8aa3;text-decoration:line-through;text-decoration-color:rgb(220,38,38);text-decoration-thickness:3px}
+.og.is-wg{background:#fff;color:#0b1220}
+.og.is-wg .og-logo{left:60px;top:60px}
+.og.is-wg .og-copy{left:60px;top:0;bottom:0;width:530px;justify-content:center;padding-top:30px}
+.og.is-wg .og-h{font-size:66px;line-height:1.05;letter-spacing:-.03em;color:#0b1220}
+.og.is-wg .og-s{margin-top:24px;font-size:32px;line-height:1.3;color:#5b6680}
+.og.is-wg .og-card{right:60px;width:500px;padding:30px 32px 30px;border:1px solid rgba(14,19,34,.12);border-radius:22px;transform:translateY(-50%);box-shadow:0 30px 60px -28px rgba(14,19,34,.28),0 4px 14px rgba(14,19,34,.06);color:#0b1220}
+.og-card .og-wt{font-size:24px;line-height:1.3;font-weight:700;letter-spacing:-.01em}
+.og-card .og-wtabs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:16px;padding:4px;border:1px solid #cfd6e2;border-radius:12px;background:#f1f4f8}
+.og-card .og-wtabs span{padding:9px 0;border-radius:8px;text-align:center;font-size:14px;font-weight:500;color:#5b6680}
+.og-card .og-wtabs span:first-child{background:#2e85ff;color:#fff}
+.og-card .og-wf{display:grid;gap:12px;margin-top:16px}
+.og-card .og-wf.is-2{grid-template-columns:1fr 1fr}
+.og-card .og-wf > span{display:flex;flex-direction:column;gap:6px;min-width:0}
+.og-card .og-wf small{font-size:15px;font-weight:500;color:#0b1220}
+.og-card .og-wf > span > span{display:flex;align-items:center;justify-content:space-between;height:50px;padding:0 16px;border:1px solid #cfd6e2;border-radius:11px;font-size:19px;font-weight:500}
+.og-card .og-wf em{font-style:normal;font-size:16px;color:#5b6680}
+.og-card .og-wr{margin-top:18px;padding:18px 20px;border:1px solid #cde0ff;border-radius:14px;background:#eff5ff}
+.og-card .og-wr > small{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#5b6680}
+.og-card .og-wn{display:flex;align-items:baseline;gap:8px;margin-top:4px;white-space:nowrap}
+.og-wn b{font-size:46px;line-height:1.1;font-weight:700;letter-spacing:-.02em}
+.og-wn i{margin-right:6px;font-style:normal;font-size:20px;font-weight:500;color:#5b6680}
+.og-card .og-wl{margin-top:2px;font-size:16px;color:#5b6680}
+.og-card .og-wrow{display:flex;justify-content:space-between;gap:12px;margin-top:10px;padding-top:10px;border-top:1px solid #cde0ff;font-size:16px;color:#5b6680;white-space:nowrap}
+.og-wrow b{font-weight:700;color:#0b1220}`;
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -319,7 +343,7 @@ function calcHtml({ gallons, stab, product }) {
 
 /** One image's markup: the reference's .og block. */
 export function imageHtml(img) {
-  const cls = ['og', img.label ? 'is-text' : '', img.long ? 'is-long' : '', img.kit || img.big || img.pool || img.calc || img.cpo ? 'is-big' : '', img.pool ? 'is-pool' : '', img.pool === 'cloudy' ? 'is-cloudy' : '', img.pool === 'mustard' ? 'is-mustard' : '', img.calc ? 'is-calc' : '', img.cpo ? 'is-cpo' : '', img.light ? 'is-light' : '', img.output ? 'is-out' : '', img.level ? 'is-lvl' : '', img.pools ? 'is-pools' : '', img.myth ? 'is-myth' : ''].filter(Boolean).join(' ');
+  const cls = ['og', img.label ? 'is-text' : '', img.long ? 'is-long' : '', img.kit || img.big || img.pool || img.calc || img.cpo ? 'is-big' : '', img.pool ? 'is-pool' : '', img.pool === 'cloudy' ? 'is-cloudy' : '', img.pool === 'mustard' ? 'is-mustard' : '', img.calc ? 'is-calc' : '', img.cpo ? 'is-cpo' : '', img.light ? 'is-light' : '', img.output ? 'is-out' : '', img.level ? 'is-lvl' : '', img.pools ? 'is-pools' : '', img.myth ? 'is-myth' : '', img.widget ? 'is-wg' : ''].filter(Boolean).join(' ');
   const copy = `${img.label ? `<p class="og-label">${esc(img.label)}</p>` : ''}<p class="og-h">${esc(img.headline)}</p>${img.sub ? `<p class="og-s">${esc(img.sub)}</p>` : ''}`;
   // The light layout's card (img.sample: label, number, unit and rows), or the dark layouts' (img.card).
   // The salt guide's output card (img.output: { k, n, of: [line, line], on, key: [on, off], rows: [[tone, when, what]] }).
@@ -346,11 +370,20 @@ export function imageHtml(img) {
   const mythCard = my ? `<div class="og-card"><span class="og-mk">${esc(my.k)}</span>`
     + `<span class="og-mbox"><span class="og-mlab"><i>×</i>${esc(my.myth[0])}</span><span class="og-mval">${esc(my.myth[1])}</span></span>`
     + `<span class="og-mbox is-truth"><span class="og-mlab"><i>✓</i>${esc(my.truth[0])}</span><span class="og-mval">${esc(my.truth[1])}</span></span></div>` : '';
-  const card = mythCard || poolsCard || outCard || lvCard || (img.sample ? `<div class="og-card"><span class="og-lk">${esc(img.sample.k)}</span><span class="og-lv"><b>${esc(img.sample.n)}</b><small>${esc(img.sample.u)}</small></span>${img.sample.rows.map(([l, v]) => `<span class="og-lr"><span>${esc(l)}</span><b>${esc(v)}</b></span>`).join('')}</div>`
+  // The calculator widgets' card (img.widget: { title, tabs?, fields: [[label, value, unit]], result: { k, n, u, n2?, u2?, line?, rows? } }).
+  const w = img.widget;
+  const wgCard = w ? `<div class="og-card"><span class="og-wt">${esc(w.title)}</span>`
+    + (w.tabs ? `<span class="og-wtabs">${w.tabs.map((x) => `<span>${esc(x)}</span>`).join('')}</span>` : '')
+    + `<span class="og-wf${w.fields.length === 2 ? ' is-2' : ''}">${w.fields.map(([l, v, u]) => `<span><small>${esc(l)}</small><span>${esc(v)}<em>${esc(u)}</em></span></span>`).join('')}</span>`
+    + `<span class="og-wr"><small>${esc(w.result.k)}</small><span class="og-wn"><b>${esc(w.result.n)}</b><i>${esc(w.result.u)}</i>${w.result.n2 ? `<b>${esc(w.result.n2)}</b><i>${esc(w.result.u2)}</i>` : ''}</span>`
+    + (w.result.line ? `<span class="og-wl">${esc(w.result.line)}</span>` : '')
+    + (w.result.rows ? w.result.rows.map(([l, v]) => `<span class="og-wrow"><span>${esc(l)}</span><b>${esc(v)}</b></span>`).join('') : '')
+    + '</span></div>' : '';
+  const card = wgCard || mythCard || poolsCard || outCard || lvCard || (img.sample ? `<div class="og-card"><span class="og-lk">${esc(img.sample.k)}</span><span class="og-lv"><b>${esc(img.sample.n)}</b><small>${esc(img.sample.u)}</small></span>${img.sample.rows.map(([l, v]) => `<span class="og-lr"><span>${esc(l)}</span><b>${esc(v)}</b></span>`).join('')}</div>`
     : img.card ? `<div class="og-card">${img.card.map(part).join('')}</div>` : '');
   const kit = img.kit ? kitHtml(img.kit) : img.pool ? `<span class="og-pool-glow"></span><div class="og-pool">${img.pool === 'cloudy' ? CLOUDY_POOL_SVG : img.pool === 'mustard' ? MUSTARD_SVG : greenPoolStill()}</div>` : img.calc ? `<div class="og-calc">${calcHtml(img.calc)}</div>` : img.cpo ? `<div class="og-cpo">${renderToStaticMarkup(createElement(CpoPathCard, { still: true }))}</div>` : '';
   const url = img.url ? `<p class="og-url">${esc(img.url)}</p>` : '';
-  return `<div class="${cls}" data-file="${esc(img.file)}"><div class="og-logo">${img.light ? LOGO_LIGHT : LOGO}</div><div class="og-copy">${copy}</div>${card}${kit}${url}</div>`;
+  return `<div class="${cls}" data-file="${esc(img.file)}"><div class="og-logo">${img.light || img.widget ? LOGO_LIGHT : LOGO}</div><div class="og-copy">${copy}</div>${card}${kit}${url}</div>`;
 }
 
 const page = (body) => `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><style>${CSS}\n${SHOCK_CSS}\n${CPO_CSS}</style></head><body>${body}</body></html>`;

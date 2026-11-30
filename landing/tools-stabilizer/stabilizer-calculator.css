@@ -222,3 +222,8 @@
 @media (prefers-reduced-motion: reduce) {
   .cy-page :is(.cy-band, .cy-now, .cy-handle, .cy-ticks span, .cy-bar, .cy-bubble, .cy-go svg) { transition: none; }
 }
+
+/* Under the calculator: the link to its widget page (/tools/pool-stabilizer-calculator-widget). */
+.cy-page .cy-embed { margin: 16px 0 0; font-size: 14.5px; line-height: 1.5; }
+.cy-page .cy-embed a { font-weight: 500; color: var(--cy-ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(14, 19, 34, .35); }
+.cy-page .cy-embed a:hover { text-decoration-color: currentColor; }

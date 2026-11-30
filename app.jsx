@@ -30,6 +30,7 @@ import { CHLORINE_TOOL_PATH, CHLORINE_TOOL_TITLE, CHLORINE_TOOL_DESCRIPTION, CHL
 import { STAB_TOOL_PATH, STAB_TOOL_TITLE, STAB_TOOL_DESCRIPTION, STAB_TOOL_OG_TITLE } from './landing/tools-stabilizer/stabToolMeta.js';
 import { POOL_VOLUME_PATH, POOL_VOLUME_TITLE, POOL_VOLUME_DESCRIPTION, POOL_VOLUME_OG_TITLE } from './landing/tools/toolsMeta.js';
 import { TOOLS_INDEX_PATH, TOOLS_INDEX_TITLE, TOOLS_INDEX_DESCRIPTION, TOOLS_INDEX_OG_TITLE } from './landing/tools-index/toolsIndexMeta.js';
+import { WIDGET_PATH, WIDGET_TITLE, WIDGET_DESCRIPTION, WIDGET_PAGES } from './landing/calc-widget/widgetMeta.js';
 import { GUIDES_PATH, GUIDES_TITLE, GUIDES_DESCRIPTION, GUIDES_OG_TITLE } from './landing/guides/guidesMeta.js';
 import { SWITCH_PATH, SWITCH_TITLE, SWITCH_DESCRIPTION, SWITCH_OG_TITLE, SWITCH_OG_DESCRIPTION } from './landing/switch-page/switchMeta.js';
 import { PRICE_TITLE, PRICE_DESCRIPTION, PRICE_OG_TITLE, PRICE_OG_IMAGE_ALT } from './landing/price-page/priceMeta.js';
@@ -74,6 +75,10 @@ const GuideFreeTotalPage = lazy(() => import('./pages/guide-free-total.jsx'));
 const GuideSmellPage = lazy(() => import('./pages/guide-smell.jsx'));
 const ToolPoolVolumePage = lazy(() => import('./pages/tool-pool-volume.jsx'));
 const ToolsPage = lazy(() => import('./pages/tools.jsx'));
+const ToolWidgetPage = lazy(() => import('./pages/tool-widget.jsx'));
+const ToolWidgetVolumePage = lazy(() => import('./pages/tool-widget-volume.jsx'));
+const ToolWidgetStabilizerPage = lazy(() => import('./pages/tool-widget-stabilizer.jsx'));
+const ToolWidgetShockPage = lazy(() => import('./pages/tool-widget-shock.jsx'));
 const ToolStabilizerPage = lazy(() => import('./pages/tool-stabilizer.jsx'));
 const ToolChlorinePage = lazy(() => import('./pages/tool-chlorine.jsx'));
 const ToolChlorineLevelPage = lazy(() => import('./pages/tool-chlorine-level.jsx'));
@@ -138,6 +143,10 @@ const isGuideFreeTotalPath = (p) => p === FT_GUIDE_PATH;
 const isGuideSmellPath = (p) => p === SMELL_GUIDE_PATH;
 const isToolPoolVolumePath = (p) => p === POOL_VOLUME_PATH;
 const isToolsPath = (p) => p === TOOLS_INDEX_PATH;
+const isWidgetPath = (p) => p === WIDGET_PATH;
+const isWidgetVolumePath = (p) => p === WIDGET_PAGES.volume.path;
+const isWidgetStabilizerPath = (p) => p === WIDGET_PAGES.stabilizer.path;
+const isWidgetShockPath = (p) => p === WIDGET_PAGES.shock.path;
 const isToolStabilizerPath = (p) => p === STAB_TOOL_PATH;
 const isToolChlorinePath = (p) => p === CHLORINE_TOOL_PATH;
 const isToolChlorineLevelPath = (p) => p === LEVEL_TOOL_PATH;
@@ -510,6 +519,36 @@ export const ROUTE_META = {
     ...shareImage('tools'),
     path: TOOLS_INDEX_PATH,
   },
+  // Pre-rendered at build time (entry-server.jsx). The pool calculator widgets' main page and the three widget pages,
+  // from Nov 29, 2026 (landing/calc-widget/widgetMeta.js): no brand in the title, like the other tools.
+  widget: {
+    title: WIDGET_TITLE,
+    description: WIDGET_DESCRIPTION,
+    ogTitle: WIDGET_TITLE,
+    ...shareImage('widget'),
+    path: WIDGET_PATH,
+  },
+  widgetVolume: {
+    title: WIDGET_PAGES.volume.title,
+    description: WIDGET_PAGES.volume.description,
+    ogTitle: WIDGET_PAGES.volume.title,
+    ...shareImage('widgetVolume'),
+    path: WIDGET_PAGES.volume.path,
+  },
+  widgetStabilizer: {
+    title: WIDGET_PAGES.stabilizer.title,
+    description: WIDGET_PAGES.stabilizer.description,
+    ogTitle: WIDGET_PAGES.stabilizer.title,
+    ...shareImage('widgetStabilizer'),
+    path: WIDGET_PAGES.stabilizer.path,
+  },
+  widgetShock: {
+    title: WIDGET_PAGES.shock.title,
+    description: WIDGET_PAGES.shock.description,
+    ogTitle: WIDGET_PAGES.shock.title,
+    ...shareImage('widgetShock'),
+    path: WIDGET_PAGES.shock.path,
+  },
   // Pre-rendered at build time (entry-server.jsx). The guides' index, from Nov 27, 2026: its own share
   // title (the page's title without the brand) and image (shareImages.js).
   guides: {
@@ -619,6 +658,10 @@ const App = ({ path: pathProp }) => {
     else if (isGuideSmellPath(path)) meta = ROUTE_META.guideSmell;
     else if (isToolPoolVolumePath(path)) meta = ROUTE_META.toolPoolVolume;
     else if (isToolsPath(path)) meta = ROUTE_META.tools;
+    else if (isWidgetPath(path)) meta = ROUTE_META.widget;
+    else if (isWidgetVolumePath(path)) meta = ROUTE_META.widgetVolume;
+    else if (isWidgetStabilizerPath(path)) meta = ROUTE_META.widgetStabilizer;
+    else if (isWidgetShockPath(path)) meta = ROUTE_META.widgetShock;
     else if (isToolStabilizerPath(path)) meta = ROUTE_META.toolStabilizer;
     else if (isToolChlorinePath(path)) meta = ROUTE_META.toolChlorine;
     else if (isToolChlorineLevelPath(path)) meta = ROUTE_META.toolChlorineLevel;
@@ -990,6 +1033,17 @@ const App = ({ path: pathProp }) => {
       <ErrorBoundary>
         <Suspense fallback={<div style={{ minHeight: '100vh', background: '#fff' }} />}>
           {isToolsPath(path) ? <ToolsPage /> : isToolStabilizerPath(path) ? <ToolStabilizerPage /> : isToolChlorinePath(path) ? <ToolChlorinePage /> : isToolChlorineLevelPath(path) ? <ToolChlorineLevelPage /> : <ToolPoolVolumePage />}
+        </Suspense>
+      </ErrorBoundary>
+    );
+  }
+
+  // The pool calculator widgets: the main page and the three widget pages. Pre-rendered.
+  if (isWidgetPath(path) || isWidgetVolumePath(path) || isWidgetStabilizerPath(path) || isWidgetShockPath(path)) {
+    return (
+      <ErrorBoundary>
+        <Suspense fallback={<div style={{ minHeight: '100vh', background: '#fff' }} />}>
+          {isWidgetPath(path) ? <ToolWidgetPage /> : isWidgetVolumePath(path) ? <ToolWidgetVolumePage /> : isWidgetStabilizerPath(path) ? <ToolWidgetStabilizerPage /> : <ToolWidgetShockPage />}
         </Suspense>
       </ErrorBoundary>
     );

@@ -446,6 +446,38 @@ export const SHARE_IMAGES = {
     myth: { k: 'The chlorine smell', myth: ['What most people think', 'Too much chlorine'], truth: ['What it really is', 'Chlorine that is used up'] },
     alt: 'The chlorine smell is used-up chlorine, not too much chlorine',
   },
+  // The pool calculator widgets (/tools/pool-calculator-widget and the three widget pages, the owner's brief of Nov 29,
+  // 2026): white, the wordmark, the heading and "For pool company websites" on the left, and on the right that page's
+  // calculator card, flat, with a soft shadow (scripts/share-images.mjs, is-widget). The figures are each embed's
+  // default answer (the tools' own math: 32 × 16 ft at 3.5 to 6 ft; 15,000 gal from 20 to 30 ppm; 15,000 gal at 40 ppm).
+  widget: {
+    file: 'pool-calculator-widget',
+    headline: 'Free pool calculator widget',
+    sub: 'For pool company websites',
+    widget: { title: 'Pool volume calculator', tabs: ['Rectangle', 'Round', 'Oval', 'L-shape', 'Kidney'], fields: [['Length', '32', 'ft'], ['Width', '16', 'ft']], result: { k: 'Pool volume', n: '18,200', u: 'gallons', line: 'About 68,900 liters' } },
+    alt: 'A pool volume calculator widget on a pool company website',
+  },
+  widgetVolume: {
+    file: 'pool-volume-calculator-widget',
+    headline: 'Free pool volume calculator widget',
+    sub: 'For pool company websites',
+    widget: { title: 'Pool volume calculator', tabs: ['Rectangle', 'Round', 'Oval', 'L-shape', 'Kidney'], fields: [['Length', '32', 'ft'], ['Width', '16', 'ft']], result: { k: 'Pool volume', n: '18,200', u: 'gallons', line: 'About 68,900 liters' } },
+    alt: 'Pool volume calculator widget showing 18,200 gallons for a 32 by 16 foot pool',
+  },
+  widgetStabilizer: {
+    file: 'pool-stabilizer-calculator-widget',
+    headline: 'Free pool stabilizer calculator widget',
+    sub: 'For pool company websites',
+    widget: { title: 'Pool stabilizer calculator', fields: [['Pool size', '15,000', 'gal'], ['Stabilizer now', '20', 'ppm'], ['Target', '30', 'ppm']], result: { k: 'Add stabilizer', n: '1', u: 'lb', n2: '4', u2: 'oz', line: 'Raises stabilizer from 20 to 30 ppm' } },
+    alt: 'Pool stabilizer calculator widget showing 1 lb 4 oz to add',
+  },
+  widgetShock: {
+    file: 'pool-shock-calculator-widget',
+    headline: 'Free pool shock calculator widget',
+    sub: 'For pool company websites',
+    widget: { title: 'Pool shock calculator', fields: [['Pool size', '15,000', 'gal'], ['Stabilizer level', '40', 'ppm']], result: { k: 'Shock level', n: '16', u: 'ppm', rows: [['Liquid chlorine (12.5%)', '2 gallons'], ['Cal hypo (65%)', '3 pounds']] } },
+    alt: 'Pool shock calculator widget showing a 16 ppm shock level',
+  },
   // The chlorine level tool (/tools/pool-chlorine-level, the owner's brief of Nov 29, 2026): the light layout, with the
   // page's answer panel (landing/tools-chlorine-level/levelMath.js's figures at 40 ppm of stabilizer).
   toolChlorineLevel: {

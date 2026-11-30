@@ -190,6 +190,30 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://getpoolnautics.com/tools/pool-calculator-widget</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://getpoolnautics.com/tools/pool-volume-calculator-widget</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://getpoolnautics.com/tools/pool-stabilizer-calculator-widget</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://getpoolnautics.com/tools/pool-shock-calculator-widget</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://getpoolnautics.com/switch-pool-service-software</loc>
     <lastmod>2026-11-25</lastmod>
     <changefreq>monthly</changefreq>

@@ -1,0 +1,107 @@
+/* The pool calculator widgets (/embed/*): their own styles (classes emb-), from the owner's brief of 2026-11-29.
+   Transparent page, no outer border or padding (the pasted code draws the box). Title, controls, then a tinted result
+   panel. Inputs 48px tall, 16px text, 10px radius; Satoshi. 280 to 560px wide: the fields stay side by side down to
+   320px (short labels, the unit inside the field), so a frame is about the same height on a phone and a wide page;
+   only under 320px does each get its own row. The accent and its tints come from ./params.js (built from the validated color only). Dark: html[data-theme]. */
+
+@font-face { font-family: 'Satoshi'; src: url('/fonts/Satoshi-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Satoshi'; src: url('/fonts/Satoshi-Medium.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Satoshi'; src: url('/fonts/Satoshi-Bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+
+:root {
+  --emb-accent: #2e85ff; --emb-on-accent: #fff; --emb-ring: rgba(46, 133, 255, .32); --emb-panel: #eff5ff; --emb-panel-line: #cde0ff;
+  --emb-ink: #0e1322; --emb-muted: #5b6680; --emb-line: rgba(14, 19, 34, .12);
+  --emb-inp-bg: #fff; --emb-inp-line: #cfd6e2; --emb-chip: #f1f4f8;
+}
+:root[data-theme='dark'] {
+  --emb-ink: #fff; --emb-muted: #a9b6cc; --emb-line: rgba(255, 255, 255, .12);
+  --emb-inp-bg: #0c1626; --emb-inp-line: #2f405f; --emb-chip: #0c1626;
+}
+/* Transparent inside the host's box. No color-scheme of its own, so the frame stays see-through on any page. */
+html, body { margin: 0; padding: 0; background: transparent; }
+html { overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--emb-inp-line) transparent; }
+html::-webkit-scrollbar { width: 6px; }
+html::-webkit-scrollbar-thumb { border-radius: 3px; background: var(--emb-inp-line); }
+*, *::before, *::after { box-sizing: border-box; }
+body { font-family: Satoshi, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; color: var(--emb-ink); -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--emb-accent); outline-offset: 2px; }
+.emb-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+.emb { display: flex; flex-direction: column; gap: 14px; font-variant-numeric: tabular-nums; }
+.emb p { margin: 0; }
+.emb-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.emb-title { margin: 0; font-size: 18px; line-height: 1.3; font-weight: 700; letter-spacing: -.01em; }
+.emb-label, .emb-field label, .emb-group { font-size: 14px; line-height: 1.35; font-weight: 500; color: var(--emb-ink); }
+.emb-field label { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.emb-group { margin-bottom: -6px; color: var(--emb-muted); }
+.emb-hint { margin-top: -6px !important; font-size: 13px; line-height: 1.45; color: var(--emb-muted); }
+.emb-hint.is-warn { color: var(--emb-ink); font-weight: 500; }
+
+/* Fields */
+.emb-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.emb-row.is-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.emb-row.is-one { grid-template-columns: minmax(0, 1fr); }
+.emb-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.emb-inp { display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 14px; border: 1px solid var(--emb-inp-line); border-radius: 10px; background: var(--emb-inp-bg); }
+.emb-inp:focus-within { border-color: var(--emb-accent); box-shadow: 0 0 0 3px var(--emb-ring); }
+.emb-inp input { flex: 1; width: 100%; min-width: 0; height: 100%; padding: 0; border: 0; outline: 0; background: none; font-size: 16px; font-weight: 500; -moz-appearance: textfield; }
+.emb-inp input::-webkit-outer-spin-button, .emb-inp input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.emb-inp span { flex: none; font-size: 14px; color: var(--emb-muted); }
+.emb-row.is-3 .emb-inp { padding: 0 11px; gap: 4px; }
+@media (max-width: 319.98px) {
+  .emb-row, .emb-row.is-3 { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Segmented choices: the small units switch, and the shape buttons */
+.emb-seg { display: flex; gap: 4px; padding: 3px; border: 1px solid var(--emb-inp-line); border-radius: 10px; background: var(--emb-chip); }
+.emb-seg button { flex: 1; min-height: 32px; padding: 0 12px; border: 0; border-radius: 7px; background: none; font-size: 14px; font-weight: 500; color: var(--emb-muted); cursor: pointer; }
+.emb-seg button.is-on { background: var(--emb-accent); color: var(--emb-on-accent); }
+.emb-seg button:focus-visible { outline-offset: 1px; }
+.emb-seg.is-small { flex: none; }
+.emb-seg.is-small button { min-height: 28px; padding: 0 11px; font-size: 13.5px; }
+.emb-seg.emb-shapes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.emb-shapes button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 58px; padding: 6px 2px; font-size: 12.5px; line-height: 1.2; }
+.emb-shapes button span { max-width: 100%; overflow-wrap: anywhere; }
+@media (max-width: 339.98px) {
+  .emb-shapes button { font-size: 11px; }
+}
+
+/* The text button that opens the measuring help */
+.emb-link { align-self: flex-start; margin-top: -4px; padding: 0; border: 0; background: none; font-size: 14px; font-weight: 500; color: var(--emb-ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--emb-inp-line); cursor: pointer; }
+.emb-link:hover { text-decoration-color: currentColor; }
+
+/* The spa switch */
+.emb-spa { display: flex; flex-direction: column; gap: 14px; padding-top: 14px; border-top: 1px solid var(--emb-line); }
+.emb-sw-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.emb-sw-t { font-size: 15px; font-weight: 500; }
+.emb-switch { position: relative; flex: none; width: 44px; height: 26px; padding: 0; border: 0; border-radius: 999px; background: var(--emb-inp-line); cursor: pointer; }
+.emb-switch span { position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .25); transition: transform .15s; }
+.emb-switch[aria-checked='true'] { background: var(--emb-accent); }
+.emb-switch[aria-checked='true'] span { transform: translateX(18px); }
+
+/* The tinted result panel */
+.emb-out { padding: 16px 18px; border: 1px solid var(--emb-panel-line); border-radius: 12px; background: var(--emb-panel); }
+.emb-k { font-size: 12px; line-height: 1.4; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--emb-muted); }
+.emb-big { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; margin-top: 4px !important; }
+.emb-big b { font-size: 34px; line-height: 1.1; font-weight: 700; letter-spacing: -.02em; }
+.emb-big b.is-sm { font-size: 24px; }
+.emb-big span { margin-right: 4px; font-size: 16px; font-weight: 500; color: var(--emb-muted); }
+.emb-sub { margin-top: 4px !important; font-size: 14px; line-height: 1.5; color: var(--emb-muted); }
+.emb-rows { margin: 12px 0 0; padding: 0; }
+.emb-rows div { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--emb-panel-line); font-size: 14px; line-height: 1.4; }
+.emb-rows dt { color: var(--emb-muted); }
+.emb-rows dd { margin: 0; font-weight: 700; text-align: right; }
+
+/* The measuring help, inside the frame */
+.emb-pop { width: calc(100% - 24px); max-width: 440px; max-height: calc(100vh - 24px); margin: auto; padding: 0; border: 1px solid var(--emb-line); border-radius: 14px; background: var(--emb-inp-bg); color: var(--emb-ink); box-shadow: 0 20px 50px -20px rgba(8, 12, 24, .5); }
+:root[data-theme='light'] .emb-pop { background: #fff; }
+.emb-pop::backdrop { background: rgba(11, 18, 32, .35); }
+.emb-pop-in { padding: 18px 18px 16px; }
+.emb-pop-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.emb-pop h2 { margin: 0; font-size: 17px; line-height: 1.3; font-weight: 700; }
+.emb-x { display: grid; place-items: center; flex: none; width: 32px; height: 32px; margin: -4px -6px 0 0; padding: 0; border: 0; border-radius: 8px; background: var(--emb-chip); cursor: pointer; }
+.emb-pop-lead { margin: 6px 0 10px; font-size: 14px; color: var(--emb-muted); }
+.emb-pop-steps { margin: 0; padding: 0 0 0 20px; font-size: 14px; line-height: 1.55; }
+.emb-pop-steps li + li { margin-top: 6px; }
+.emb-pop-ok { width: 100%; height: 44px; margin-top: 14px; border: 0; border-radius: 10px; background: var(--emb-accent); color: var(--emb-on-accent); font-size: 15px; font-weight: 700; cursor: pointer; }

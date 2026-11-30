@@ -139,3 +139,8 @@
 @media (prefers-reduced-motion: reduce) {
   .tix-page :is(.tix-feature, .tix-card, .tix-btn, .tix-btn svg, .tix-open, .tix-open svg, .tix-pro-btn svg) { transition: none; }
 }
+
+/* Under the tool cards: the line to the pool calculator widgets (/tools/pool-calculator-widget). */
+.tix-page .tix-widget { margin: 18px 0 0; font-size: 15px; line-height: 1.5; color: var(--tix-muted); }
+.tix-page .tix-widget a { font-weight: 600; color: var(--tix-ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(14, 19, 34, .3); }
+.tix-page .tix-widget a:hover { text-decoration-color: currentColor; }

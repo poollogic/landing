@@ -148,6 +148,7 @@ export default function ToolPoolVolumePage() {
           <a className="tl-back" href={TOOLS_PATH}><ChevronLeft size={16} strokeWidth={2} aria-hidden="true" />More tools</a>
           <h1>{POOL_VOLUME_H1}</h1>
           <PoolVolumeCalculator onGallons={setGallons} />
+          <p className="pv-embed"><a href="/tools/pool-volume-calculator-widget">Add this calculator to your website</a></p>
         </section>
 
         <div className="pv-more">
