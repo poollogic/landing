@@ -2,7 +2,9 @@
 // Its own module: the other tool pages have their own (the brief: no shared code between tool pages). Plain JS, so
 // the page and its tests (scripts/chlorine-calc.test.mjs) use the same numbers. Works in gallons; liters ÷ 3.78541.
 
-// TODO(owner): confirm these four before launch.
+// Settled 2026-11-29 (owner: "make your decision"): 1 ppm a day is the stated assumption on the page; cal hypo adds
+// 0.7 ppm of calcium hardness per ppm of chlorine (100 / 141.8, CaCO3 per Cl2) and 1 lb of 56% dichlor adds 6.7 ppm to
+// 10,000 gallons (453.6 g × 0.56 / 37,854 L), which the shock guide rounds to 7.
 /** ppm of free chlorine a pool uses up each day (a placeholder; it drives every multi-day answer). */
 export const USE_PER_DAY = 1;
 /** The highest target the days can set, in ppm. A custom target is not capped. */
@@ -17,6 +19,8 @@ export const DICHLOR_PPM_PER_LB = 6.7;
 export const DICHLOR_STABILIZER = 0.9;
 /** The chlorine floor is this share of the stabilizer reading. */
 export const FLOOR_SHARE = 0.075;
+/** …and never below this (ppm): the chlorine level page's floor, so the two agree (2026-11-29; it was 1). */
+export const FLOOR_MIN = 2;
 export const LITERS_PER_GALLON = 3.78541;
 const ML_PER_FL_OZ = 29.5735;
 const G_PER_OZ = 28.3495;
@@ -63,7 +67,7 @@ export function minimumFor(stabilizer) {
   const s = reading(stabilizer);
   if (s == null) return 2;
   // The small offset keeps float error (40 × 0.075 = 3.0000000000000004) from rounding up a whole half.
-  return Math.max(1, Math.ceil(s * FLOOR_SHARE * 2 - 1e-9) / 2);
+  return Math.max(FLOOR_MIN, Math.ceil(s * FLOOR_SHARE * 2 - 1e-9) / 2);
 }
 
 /** The target for a stabilizer reading and the days to the next dose: { target, capped }. */

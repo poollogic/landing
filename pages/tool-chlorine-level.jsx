@@ -8,6 +8,7 @@ import { Footer } from '../components/site-chrome.jsx';
 import { LevelCard, LevelChart, useLevel } from '../landing/tools-chlorine-level/ChlorineLevelTool.jsx';
 import { LEVEL_TOOL_DESCRIPTION, LEVEL_TOOL_H1, LEVEL_TOOL_PATH } from '../landing/tools-chlorine-level/chlorineLevelMeta.js';
 import { ctaHref } from '../landing/onboarding.js';
+import { TRIAL_DAYS } from '../aiFacts.js';
 import { usePreviewTheme } from '../landing/preview/previewTheme.js';
 
 // /tools/pool-chlorine-level, from the owner's brief of 2026-11-29: a sibling of the other tool pages in look, written
@@ -17,8 +18,8 @@ import { usePreviewTheme } from '../landing/preview/previewTheme.js';
 // above the footer. Structured data: a free WebApplication, the FAQPage and the breadcrumb (Home > Tools > Pool
 // chlorine level).
 //
-// Owner TODOs (search for TODO(owner)): the four values in levelMath.js, the swim wording, the pool pro band's line
-// and the 30-day trial.
+// Settled 2026-11-29 (owner: "make your decision"): the values in levelMath.js and the swim wording stay; the pro band's line matches the app (it
+// flags readings out of the company's ranges); the trial reads TRIAL_DAYS (aiFacts.js).
 
 const ORIGIN = 'https://getpoolnautics.com';
 const PAGE_URL = `${ORIGIN}${LEVEL_TOOL_PATH}`;
@@ -82,13 +83,11 @@ function LevelProBand() {
     <aside className="lvl-pro" aria-labelledby="lvl-pro-k">
       <div>
         <p className="lvl-pro-k" id="lvl-pro-k">Are you a pool pro?</p>
-        {/* TODO(owner): confirm this line describes the product accurately. */}
         <p className="lvl-pro-line">Poolnautics flags readings that are out of range, so a low pool gets caught before it turns green.</p>
       </div>
       <div className="lvl-pro-act">
         <a className="lvl-pro-btn" href="/">See how it works<ArrowRight size={16} strokeWidth={2} aria-hidden="true" /></a>
-        {/* TODO(owner): confirm the trial is 30 days (landing/onboarding.js says the trial is 30 days). */}
-        <a className="lvl-pro-link" href={ctaHref(theme)}>Get 30 days free</a>
+        <a className="lvl-pro-link" href={ctaHref(theme)}>{`Get ${TRIAL_DAYS} days free`}</a>
       </div>
     </aside>
   );

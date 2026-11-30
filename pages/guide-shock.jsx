@@ -24,12 +24,11 @@ import {
 // pool route?" panel: the brief allows one product mention, the linked sentence in Part 7. Everything is in the
 // pre-rendered markup, the calculator's default answer included.
 //
-// Five parts are unfinished or wait on the owner, as the brief says (search for TODO-):
+// Four parts are unfinished or wait on the owner, as the brief says (search for TODO-):
 //   TODO-SHOCK      shock levels by stabilizer (landing/guides/shockMath.js; shown in the calculator, Step 1,
 //                   the example, the by-pool-size table and FAQ 1)
 //   TODO-STRENGTHS  product strengths (landing/guides/shockMath.js; the calculator and Step 2's table)
 //   TODO-SWIM       the "about 5 ppm or lower" swim threshold in Part 6 and FAQ 7
-//   TODO-TRICK      the "The trick is ..." box in Part 5 needs the owner's own method
 //   TODO-SOURCES    the Sources list is empty
 
 const ORIGIN = 'https://getpoolnautics.com';
@@ -260,7 +259,7 @@ export default function GuideShockPage() {
                 <p>Stabilizer protects chlorine from the sun, but it also slows chlorine down. The more stabilizer you have, the higher chlorine has to go to do a shock's job.</p>
                 {/* TODO-SHOCK: these rows come from landing/guides/shockMath.js (SHOCK_TABLE). */}
                 <Table num={[1]} cols={['Stabilizer level', 'Raise free chlorine to']} rows={SHOCK_TABLE} />
-                <p><b>Do not know your stabilizer level?</b> Test it before you shock. See <A href={STAB_GUIDE_PATH}>how to test stabilizer</A>. Guessing is how people shock three times and still have a green pool.</p>
+                <p><b>Don&apos;t know your stabilizer level?</b> Test it before you shock. See <A href={STAB_GUIDE_PATH}>how to test stabilizer</A>. Guessing is how people shock three times and still have a green pool.</p>
                 <h3 className="gd-sub">Step 2. Work out the dose for your pool</h3>
                 <p>Don&apos;t know your gallons? Use the <A href="/tools/pool-volume-calculator">pool volume calculator</A>.</p>
                 {/* TODO-STRENGTHS: these rows come from landing/guides/shockMath.js (PRODUCT_TABLE). */}
@@ -280,8 +279,6 @@ export default function GuideShockPage() {
                 <ol className="gd-steps">
                   {SHOCK_STEPS.map(([t, d, node]) => <li key={t}><b>{t}</b>{d && <> {node || d}</>}</li>)}
                 </ol>
-                {/* TODO-TRICK: placeholder. The owner supplies their own method for this box. */}
-                <div className="gd-note"><p><b>The trick is ...</b></p></div>
                 <h3 className="gd-sub">Safety, every time</h3>
                 <ul className="gd-list">
                   <li><b>Never mix shock with anything.</b> Not with another kind of shock, not with tablets, not with acid. Some combinations catch fire or give off toxic gas.</li>

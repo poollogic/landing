@@ -25,9 +25,9 @@ import {
 // route?" panel: one product mention, the linked sentence in Part 6. Everything is in the pre-rendered markup, the
 // popup's table included. Structured data: Article, FAQPage, HowTo (cleaning a salt cell) and the breadcrumb.
 //
-// Owner TODOs (search for TODO(owner)): the PureChlor row of the controls table (hidden until filled in), the usual
-// starting setting, an example cell in the warning box, the size of "a small step", steps 4 and 5 of cleaning a cell,
-// and the popup's missing manufacturer links (landing/guides/SaltLevels.jsx).
+// Settled 2026-11-29 (owner: "make your decision"): no PureChlor row in the controls table, no named starting setting, example cell or step size
+// (the copy stands without them), cleaning steps 4 and 5 kept, and the popup's rows without an official manufacturer
+// link stay unlinked (landing/guides/SaltLevels.jsx).
 
 const ORIGIN = 'https://getpoolnautics.com';
 const PAGE_URL = `${ORIGIN}${SALT_GUIDE_PATH}`;
@@ -65,8 +65,7 @@ const TOC = [
 ];
 
 // How to clean a salt cell: the page's steps and the HowTo's. [title, the rest, the rest as page markup if it links]
-// TODO(owner): confirm steps 4 and 5 match how your techs do it (mix in a bucket first, then pour into the capped
-// cell), and add any cleaning tip of your own.
+// Steps 4 and 5 follow the manufacturers' method (mix in a bucket, then fill the capped cell): kept (2026-11-29).
 const CLEAN = [
   ['Turn the power off.', 'Switch off the pump and the salt system at the breaker.'],
   ['Take the cell out and look through it.', 'White, crusty deposits between the plates are scale. Leaves and debris count too.'],
@@ -225,8 +224,7 @@ export default function GuideSaltPage() {
                     ['Jandy AquaPure Ei', 'Press the Output button', '20%, starting at 20%'],
                     ['Jandy TruClear', 'Press the Output buttons', '10%, starting at 10%'],
                     ['AutoPilot Pool Pilot', 'Press the up or down arrow', 'Shown as Purifier Output %'],
-                    // TODO(owner): fill in how the PureChlor output is changed and its step size, or leave the row
-                    // out. It is hidden until then: ['PureChlor', '…', '…'],
+                    // No PureChlor row (2026-11-29): its manual sets output with the CL2 button and 8 LEDs, not a %.
                   ]}
                 />
                 <div className="gd-note"><p><b>On an automation system?</b> If the salt system is wired to a controller such as Pentair IntelliTouch or EasyTouch, or Jandy AquaLink, the buttons on the unit are locked out. Change the output from the controller instead. That is also how you reach fine settings like 7% on a cell whose own buttons only move 20% at a time.</p></div>
@@ -237,13 +235,11 @@ export default function GuideSaltPage() {
                 <h2 id="level-title">How to dial it in</h2>
                 <p>Most manuals say to start at 50% and adjust from there. On a service route we do it the other way around: start low and work up. It is easier to add a little chlorine than to deal with a pool that has been over-chlorinated for a week.</p>
                 <ol className="gd-steps">
-                  {/* TODO(owner): name your usual starting setting. */}
                   <li><b>Start on a low setting.</b> Lower than the manual&apos;s 50%.</li>
                   <li><b>Bring chlorine up by hand.</b> Add liquid chlorine to reach your target today. Do not wait for the cell to get there. The <A href={CHLORINE_TOOL}>chlorine calculator</A> shows how much.</li>
                   <li><b>Check it next week.</b> If chlorine held, the setting is right. If it dropped, nudge the output up and top it up with liquid chlorine again.</li>
                   <li><b>Repeat until the cell holds it on its own.</b> You are done when the chlorinator keeps the pool at 4 to 6 ppm from one visit to the next with no liquid added.</li>
                 </ol>
-                {/* TODO(owner): optionally name an example cell (for example the Pentair iChlor 30 or IntelliChlor IC40). */}
                 <Warn title="Big cell on a small pool">
                   <p>A cell sized for a much larger pool makes far more chlorine than a small pool can use. On a setup like that, you will likely want the cell producing only 20% of the time, or less.</p>
                   <p>The number drops further if the pool is shaded or screened in. We have seen pools set to 7% that hold a completely healthy chlorine level with only 50 ppm of stabilizer.</p>
@@ -256,7 +252,6 @@ export default function GuideSaltPage() {
                   rows={[['60 ppm', '4.5 ppm'], ['70 ppm', '5.5 ppm'], ['80 ppm', '6 ppm']]}
                 />
                 <p>Stabilizer somewhere else? <A href={CHLORINE_LEVEL}>Find the ideal chlorine level for your stabilizer</A>.</p>
-                {/* TODO(owner): if there is a usual size for "a small step", state it here. */}
                 <div className="gd-note"><p><b>Adjust slowly.</b> A salt system takes days to show what a change did. Move the output a small step, then leave it until the next visit. Large jumps are how pools end up over-chlorinated.</p></div>
                 <h3 className="gd-sub">It changes with the season</h3>
                 <Table

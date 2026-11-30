@@ -22,10 +22,9 @@ import {
 // (landing/guides/MustardCorner.jsx). No "Run a pool route?" panel: the brief allows one product mention, the
 // linked sentence in Part 6. Everything is in the pre-rendered markup.
 //
-// Six parts are unfinished or wait on the owner, as the brief says (search for TODO-):
+// Five parts are unfinished or wait on the owner, as the brief says (search for TODO-):
 //   TODO-KEYWORDS  the headings haven't been checked against search data: every heading is in H below
 //   TODO-SHOCK     the mustard algae shock levels in Part 4 (MUSTARD_FACTOR below)
-//   TODO-TRICK     the "The trick is ..." box in Part 3 needs the owner's own method
 //   TODO-PHOTO     the owner's photo of mustard algae, in Part 2 below the look-alike table
 //   TODO-SOURCES   the Sources list is empty
 //   TODO-ADDRESS   the URL slug, waiting on the owner (landing/guides/mustardMeta.js)
@@ -259,8 +258,6 @@ export default function GuideMustardPage() {
                 <ol className="gd-steps">
                   {TREAT_STEPS.map(([t, d, node]) => <li key={t}><b>{t}</b>{d && <> {node || d}</>}</li>)}
                 </ol>
-                {/* TODO-TRICK: placeholder. The owner supplies their own method for this box. */}
-                <div className="gd-note"><p><b>The trick is ...</b></p></div>
                 <h3 className="gd-sub">{H.algaecide}</h3>
                 <p><b>Some products help, but chlorine does the killing.</b> Treatments sold for yellow or mustard algae work alongside a shock, not in place of one. Many contain sodium bromide, which stays in the water and can make the pool use more chlorine in sunlight afterward. Copper-based algaecides can stain. Use either one sparingly and follow the label.</p>
               </section>

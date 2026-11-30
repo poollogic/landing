@@ -9,6 +9,7 @@ import StabilizerCalculator from '../landing/tools-stabilizer/StabilizerCalculat
 import { RAISE_TABLE } from '../landing/tools-stabilizer/stabCalc.js';
 import { STAB_TOOL_DESCRIPTION, STAB_TOOL_H1, STAB_TOOL_PATH } from '../landing/tools-stabilizer/stabToolMeta.js';
 import { ctaHref } from '../landing/onboarding.js';
+import { TRIAL_DAYS } from '../aiFacts.js';
 import { usePreviewTheme } from '../landing/preview/previewTheme.js';
 
 // /tools/pool-stabilizer-calculator, from the owner's brief of 2026-11-29: a sibling of the pool volume calculator in
@@ -93,8 +94,7 @@ function ProBand() {
       </div>
       <div className="cy-pro-act">
         <a className="cy-pro-btn" href="/">See how it works<ArrowRight size={16} strokeWidth={2} aria-hidden="true" /></a>
-        {/* TODO(owner): confirm the trial is 30 days (landing/onboarding.js says the trial is 30 days). */}
-        <a className="cy-pro-link" href={ctaHref(theme)}>Get 30 days free</a>
+        <a className="cy-pro-link" href={ctaHref(theme)}>{`Get ${TRIAL_DAYS} days free`}</a>
       </div>
     </aside>
   );

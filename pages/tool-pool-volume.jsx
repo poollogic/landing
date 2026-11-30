@@ -10,6 +10,7 @@ import { ABOVE_GROUND, IN_GROUND, compute, initialState, roundGallons } from '..
 import { POOL_VOLUME_DESCRIPTION, POOL_VOLUME_H1, POOL_VOLUME_PATH, TOOLS_PATH } from '../landing/tools/toolsMeta.js';
 import { SHOCK_GUIDE_PATH } from '../landing/guides/shockMeta.js';
 import { ctaHref } from '../landing/onboarding.js';
+import { TRIAL_DAYS } from '../aiFacts.js';
 import { usePreviewTheme } from '../landing/preview/previewTheme.js';
 import { STAB_GUIDE_PATH } from '../landing/guides/stabilizerMeta.js';
 import { PH_GUIDE_PATH } from '../landing/guides/phMeta.js';
@@ -122,8 +123,7 @@ function PoolProBand() {
       </div>
       <div className="pv-pro-act">
         <a className="pv-pro-btn" href="/">See how it works<ArrowRight size={16} strokeWidth={2} aria-hidden="true" /></a>
-        {/* TODO(owner): confirm the trial is 30 days (landing/onboarding.js says the trial is 30 days). */}
-        <a className="pv-pro-link" href={ctaHref(theme)}>Get 30 days free</a>
+        <a className="pv-pro-link" href={ctaHref(theme)}>{`Get ${TRIAL_DAYS} days free`}</a>
       </div>
     </aside>
   );

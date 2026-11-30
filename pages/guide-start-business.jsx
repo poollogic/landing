@@ -171,7 +171,7 @@ const STEPS = [
   'Decide what’s included and what’s billed as extra',
   'Pick one service area to build your route in',
   'Claim your Google Business Profile',
-  'Start a mileage log on day one. It matters for your taxes. Spoiler: some pool service software includes it.',
+  'Start a mileage log on day one. You need it to claim the mileage deduction, and some pool service software keeps it for you.',
   'Set up autopay billing and service reports',
 ];
 
@@ -241,7 +241,7 @@ export default function GuideStartBusinessPage() {
               <section id="worth" aria-labelledby="worth-title">
                 <Part n={1} />
                 <h2 id="worth-title">Is it a good business?</h2>
-                <p>Pool service is one of the few trades where the work repeats every week. A customer you sign in March is still paying you in November, and next March. You aren’t hunting for new jobs every Monday, you’re looking after a route.</p>
+                <p>Pool service is one of the few trades where the work repeats every week. A customer you sign in March is still paying you in November, and next March. Once the route is built, your week is already booked.</p>
                 <p>
                   That route is also an asset. Pool routes are bought and sold, and brokers commonly price them at around 8 to 12 times what they
                   bill each month. Every customer you add makes the business worth more on the day you sell it.{' '}
@@ -351,7 +351,7 @@ export default function GuideStartBusinessPage() {
               <section id="customers" aria-labelledby="customers-title">
                 <Part n={6} />
                 <h2 id="customers-title">Your first 50 customers</h2>
-                <p>Your goal isn’t 50 customers anywhere. It’s 50 customers close together. Pick one area and own it before you take work across town.</p>
+                <p>Aim for 50 customers close together. Pick one area and own it before you take work across town.</p>
                 <ol className="gd-steps">
                   <li><b>Start where you already are.</b> Every pool you service has neighbors with pools. A door hanger on the five houses around each stop costs almost nothing.</li>
                   <li><b>Claim your Google Business Profile.</b> It’s free, and it’s where people look when they search for pool service near them. Ask every happy customer for a review.</li>
@@ -364,14 +364,14 @@ export default function GuideStartBusinessPage() {
               <section id="systems" aria-labelledby="systems-title">
                 <Part n={7} />
                 <h2 id="systems-title">Choose software you won’t outgrow</h2>
-                <p>The pool is the easy part. Most small pool companies struggle with the paperwork: invoices sent late, cards that fail without anyone noticing, and customers asking “did you come today?”</p>
+                <p>Most small pool companies can keep a pool clean. They struggle with the paperwork: invoices sent late, cards that fail without anyone noticing, and customers asking “did you come today?”</p>
                 <p>It’s tempting to start with a notebook, a spreadsheet and a payment app, and plan to get real software later. The trouble is that later means moving 150 customers, their cards and their history while you’re also running the route. Starting right with five customers is a lot easier than switching with 150.</p>
                 <p>The software you pick also decides how far you can grow without hiring for the office. With the right setup, a second truck means adding a tech. With the wrong one, it means adding a tech and someone to do the billing.</p>
                 <p><b>What should it cost?</b> Pool software typically costs around 1% of your monthly recurring billing. On the example route above, that’s about $80 a month. A good one earns that back quickly: keep one $160-a-month customer who would have left, or win one referral, and it has paid for itself for the year. Referrals come from customers who are impressed by how professional you are, and they notice when their invoice lands in their inbox at the same time every month, quarter or year. That’s before you count the hours it saves you.</p>
                 <ul className="gd-list">
                   <li><b>Billing that runs without you.</b> Recurring invoices should go out and cards should be charged on schedule, whether you’re at a pool, at home sick or on vacation.</li>
                   <li><b>Failed payments handled for you.</b> Cards fail every month. The software should retry them and tell the customer, so you aren’t finding out 60 days later.</li>
-                  <li><b>A report your customers appreciate.</b> A clear photo of their clean pool with that day’s chemical readings, sent after every stop. A customer should never have to ask whether you came, or wonder. These reports build trust and give your customers peace of mind, and that’s what keeps them with you.</li>
+                  <li><b>A report your customers appreciate.</b> A clear photo of their clean pool with that day’s chemical readings, sent after every stop. A customer should never have to ask whether you came. Customers who can see the work was done have less reason to leave.</li>
                   <li><b>Invoices that are easy to read and easy to pay.</b> Customers should understand the bill at a glance and pay it from their phone in a few taps.</li>
                   <li><b>The whole business on your phone.</b> You’ll run this from the truck. If billing and customers only work on a desktop, you’ll be doing office work at night.</li>
                   <li><b>Room for a second and third tech.</b> Routes you can hand off, with gate codes and notes, and a record of what each tech did.</li>
@@ -381,8 +381,8 @@ export default function GuideStartBusinessPage() {
                 <div className="gd-note is-brand">
                   <p>
                     <b>How Poolnautics handles it.</b> Poolnautics puts your recurring invoicing on autopilot: invoices go out and cards are charged
-                    on schedule, wherever you are. Every stop ends with a GPS-stamped service report your customers will appreciate, with
-                    high-quality photos of their clean pool and their chemical readings. Invoices are easy to read and easy to pay, and it all
+                    on schedule, wherever you are. Every stop ends with a GPS-stamped service report, with
+                    high-quality photos of the clean pool and that day’s chemical readings. Invoices are easy to read and easy to pay, and it all
                     works on your phone. See <a className="gd-a" href="/pool-service-billing">billing</a>, the{' '}
                     <a className="gd-a" href="/tech-app">technician app</a> and <a className="gd-a" href="/pool-route-software">routes</a>.
                   </p>

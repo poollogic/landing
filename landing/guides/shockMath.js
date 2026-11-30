@@ -14,8 +14,8 @@ export const STAB_MAX = 80;
 /** Shock level in ppm of free chlorine for a stabilizer level, or null above STAB_MAX. */
 export function shockLevel(stab) {
   if (stab > STAB_MAX) return null;
-  if (stab <= 20) return 10;
-  return Math.round(stab * 0.4);
+  // Never below 10 ppm (2026-11-29): 40% of 21 to 24 ppm rounds to 8 or 9, below the 10 for 20 ppm.
+  return Math.max(10, Math.round(stab * 0.4));
 }
 
 /** The calculator's products: ppm one unit adds to 10,000 gallons. */

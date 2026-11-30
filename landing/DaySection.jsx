@@ -64,7 +64,6 @@ export default function DaySection() {
     >
       <div className="dt-close dt-reveal">
         <p className="dt-close-1">You sent one quote. It did the rest.</p>
-        <p className="dt-close-2">The less you have to do, the more you can do.</p>
         {/* While the site takes reservations: the pricing section's form below (#reserve). Otherwise the trial. */}
         <a href={isReserving ? '#reserve' : ctaHref(theme)} className="hero-cta dt-cta">
           {isReserving ? 'Reserve your spot' : 'Start your free trial'}

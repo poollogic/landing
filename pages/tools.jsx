@@ -7,15 +7,17 @@ import Nav from '../landing/Nav.jsx';
 import { Footer } from '../components/site-chrome.jsx';
 import { TOOLS_INDEX_DESCRIPTION, TOOLS_INDEX_H1, TOOLS_INDEX_PATH } from '../landing/tools-index/toolsIndexMeta.js';
 import { ctaHref } from '../landing/onboarding.js';
+import { TRIAL_DAYS } from '../aiFacts.js';
 import { usePreviewTheme } from '../landing/preview/previewTheme.js';
 
 // /tools, the pool calculators' index, from the owner's brief of 2026-11-29. Static: no calculator logic, all of it in
 // the served HTML. Its own markup, classes (tix-) and styles (landing/tools-index/tools-index.css): it shares nothing
 // with the tool pages. The h1 and a line, the volume calculator as the featured card, a card for each of the other
-// three, then which calculator to use, the order to work in, what's coming, and the pool pro band above the footer.
+// three, then which calculator to use, the order to work in, and the pool pro band above the footer.
 // Structured data: a CollectionPage with an ItemList of the four tools, and the breadcrumb (Home > Tools).
 //
-// Owner TODOs (search for TODO(owner)): the sample answers on the cards, the "Coming soon" list, and the 30-day trial.
+// Settled 2026-11-29 (owner: "make your decision"): the sample answers are checked against the calculators, the "Coming soon" list is gone (nothing confirmed as
+// coming), and the trial reads TRIAL_DAYS (aiFacts.js).
 
 const ORIGIN = 'https://getpoolnautics.com';
 const PAGE_URL = `${ORIGIN}${TOOLS_INDEX_PATH}`;
@@ -26,8 +28,8 @@ const CHLORINE = '/tools/pool-chlorine-calculator';
 const LEVEL = '/tools/pool-chlorine-level';
 const SHOCK = '/guides/how-to-shock-a-pool#calculator';
 
-// TODO(owner): the three sample answers must equal what the live calculators show for these inputs (checked
-// 2026-11-29: stabilizer 1 lb 4 oz, chlorine 1 gal, shock 2 gallons, chlorine level 3 ppm, volume 18,200 gallons /
+// The sample answers must equal what the live calculators show for these inputs (checked 2026-11-29, again after
+// the chlorine floor moved to 2 ppm: stabilizer 1 lb 4 oz, chlorine 1 gal, shock 2 gallons, chlorine level 3 ppm, volume 18,200 gallons /
 // 512 sq ft / 4.75 ft).
 const CARDS = [
   { href: STABILIZER, k: '15,000 gal, 20 to 30 ppm', amount: [['1', 'lb'], ['4', 'oz']], what: 'of stabilizer to add',
@@ -48,8 +50,6 @@ const WHICH = [
   ['Is my chlorine level right?', LEVEL, 'Chlorine level'],
 ];
 
-// TODO(owner): keep only the ones you plan to build soon, or remove this section.
-const SOON = ['Alkalinity calculator', 'pH calculator', 'Salt calculator', 'Pool chemical calculator'];
 
 const L = ({ href, children }) => <a className="tix-a" href={href}>{children}</a>;
 
@@ -97,8 +97,7 @@ function PoolProBand() {
       </div>
       <div className="tix-pro-act">
         <a className="tix-pro-btn" href="/">See how it works<ArrowRight size={16} strokeWidth={2} aria-hidden="true" /></a>
-        {/* TODO(owner): confirm the trial is 30 days (landing/onboarding.js says the trial is 30 days). */}
-        <a className="tix-pro-link" href={ctaHref(theme)}>Get 30 days free</a>
+        <a className="tix-pro-link" href={ctaHref(theme)}>{`Get ${TRIAL_DAYS} days free`}</a>
       </div>
     </aside>
   );
@@ -170,10 +169,6 @@ export default function ToolsPage() {
             </ol>
           </section>
 
-          <section aria-labelledby="tix-soon">
-            <h2 id="tix-soon">Coming soon</h2>
-            <ul className="tix-soon">{SOON.map((s) => <li key={s}>{s}</li>)}</ul>
-          </section>
         </div>
 
         <div className="tix-pro-wrap"><PoolProBand /></div>

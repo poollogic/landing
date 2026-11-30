@@ -23,8 +23,8 @@ export default function ImportSection() {
         </div>
 
         <div className="im-closing">
-          <p className="im-closing-a">Every step is streamlined so you spend less time on setup and more time on the route.</p>
-          <p className="im-closing-b">One of the quickest customer onboarding processes in the pool industry.</p>
+          <p className="im-closing-a">You set prices, billing cycles and the first invoice date as you import.</p>
+          <p className="im-closing-b">The first invoices go out on the day you choose.</p>
           <a href="/switch-pool-service-software" className="im-closing-link">See how switching works</a>
         </div>
       </div>

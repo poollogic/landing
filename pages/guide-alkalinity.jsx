@@ -21,10 +21,9 @@ import {
 // No "Run a pool route?" panel or question list: the brief allows one product mention, the linked sentence in
 // Part 6. Everything is in the pre-rendered markup.
 //
-// Five parts are unfinished or await the owner's review, as the brief says (search for TODO-):
+// Four parts are unfinished or await the owner's review, as the brief says (search for TODO-):
 //   TODO-TARGETS     the salt water (60 to 80 ppm) and tablet pool (100 to 120 ppm) targets, Part 2's table
 //   TODO-BOTH-OFF    the "When pH and alkalinity are both off" table, Part 2
-//   TODO-TRICK       the "The trick is ..." box in Part 4 needs the owner's own method
 //   TODO-SOURCES     the Sources list is empty
 //   TODO-SHARE-IMAGE the share image (shareImages.js's guideAlkalinity) hasn't been reviewed by the owner
 
@@ -243,8 +242,6 @@ export default function GuideAlkalinityPage() {
                   <li><b>Brush anything that settles.</b></li>
                   <li><b>Retest after a few hours.</b> Then check pH, which will have moved up a little too.</li>
                 </ol>
-                {/* TODO-TRICK: placeholder. The owner supplies their own method for this box. */}
-                <div className="gd-note"><p><b>The trick is ...</b></p></div>
                 <p><b>Do not use soda ash for this.</b> Soda ash raises pH far more than it raises alkalinity. Use it only when both are low.</p>
               </section>
 

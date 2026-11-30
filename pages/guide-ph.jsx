@@ -21,9 +21,8 @@ import {
 // Part 6. The page's red is guide.css's --ph-red, in one place (the owner hasn't chosen between rgb(220,38,38)
 // and the site's rgb(230,0,49)). Everything is in the pre-rendered markup.
 //
-// Four parts are unfinished drafts, as the brief says (search for TODO-):
+// Three parts are unfinished drafts, as the brief says (search for TODO-):
 //   TODO-DOSE    the soda ash and muriatic acid doses: both tables, both lead sentences, FAQ 6
-//   TODO-TRICK   the "The trick is ..." box in Part 4 needs the owner's own method
 //   TODO-COLORS  the six swatch colours (landing/guides/PhScale.jsx, shareImages.js's guidePh)
 //   TODO-SOURCES the Sources list is empty
 
@@ -236,8 +235,6 @@ export default function GuidePhPage() {
                   <li><b>Expect a little cloud.</b> The water can haze for an hour or so. It clears on its own.</li>
                   <li><b>Retest after an hour.</b> Add more only if you still need it.</li>
                 </ol>
-                {/* TODO-TRICK: placeholder. The owner supplies their own method for this box. */}
-                <div className="gd-note"><p><b>The trick is ...</b></p></div>
                 <h3 className="gd-sub">Does baking soda raise pH in a pool?</h3>
                 <p><b>Barely.</b> Baking soda raises total alkalinity. It only nudges pH, and it will never take it much past 8. If your pH is low and your alkalinity is fine, baking soda is the wrong product.</p>
                 <p><b><a className="gd-a" href={ALK_GUIDE_PATH}>Use it when alkalinity is low.</a></b> About 1.5 pounds of baking soda per 10,000 gallons raises alkalinity by 10 ppm. If both pH and alkalinity are low, fix alkalinity with baking soda first, then retest pH. It often comes up on its own.</p>

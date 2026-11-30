@@ -7,8 +7,8 @@ import { X } from 'lucide-react';
 // always opens scrolled to the top, and gives focus back to the button that opened it. 600px and under it is a
 // bottom sheet without the Range column (guide.css, "fifteenth guide").
 //
-// TODO(owner): the manufacturer's own manual or product page for iChlor, both Jandy AquaPure rows, TruClear,
-// AutoPilot and CircuPool. Those rows have no link until an official URL is supplied (no third-party manual sites).
+// iChlor, both Jandy AquaPure rows, TruClear, AutoPilot and CircuPool have no link: only the manufacturer's own manual
+// or product page may go here (no third-party manual sites). Left unlinked (2026-11-29); add one when there is one.
 // Checked 2026-11-29: the PureChlor guide gives 3,500 to 4,500 ppm (it names no single figure to aim for); the Pentair
 // link is the IntelliChlor Plus and LT product page (3,600 ppm ideal, "ADD SALT" below 3,000, no upper figure), not
 // the IC15 to IC60's; the Hayward PDF didn't load (rate-limited), so its figures weren't checked.

@@ -27,8 +27,9 @@ import {
 // Everything is in the pre-rendered markup. Structured data: Article, FAQPage, HowTo (getting rid of the smell) and
 // the breadcrumb.
 //
-// Owner TODOs (search for TODO(owner)): Part 4's steps 4 to 6, and Part 6's "fades within the hour" and "musty or
-// earthy" rows and its Poolnautics sentence.
+// Settled 2026-11-29 (owner: "make your decision"): Part 4's steps 4 to 6 match the shock guide (dusk, pump overnight,
+// retest in the morning, swim once chlorine is back down); Part 6's rows stay as written; the Poolnautics sentence is
+// accurate (the app records free and total chlorine as separate readings).
 
 const ORIGIN = 'https://getpoolnautics.com';
 const PAGE_URL = `${ORIGIN}${SMELL_GUIDE_PATH}`;
@@ -255,7 +256,6 @@ export default function GuideSmellPage() {
                 <Part n={4} />
                 <h2 id="fix-title">How to get rid of the chlorine smell</h2>
                 <p>You need to add enough chlorine in one go to burn off the used-up part. This is called shocking the pool.</p>
-                {/* TODO(owner): confirm steps 4 to 6 (evening, pump overnight, retest next day, wait to swim). */}
                 <ol className="gd-steps">
                   {FIX.map(([t, d, node]) => <li key={t}><b>{t}</b> {node || d}</li>)}
                 </ol>
@@ -292,7 +292,7 @@ export default function GuideSmellPage() {
                 <h3 className="gd-sub">A simple weekly routine</h3>
                 <ol className="gd-steps">
                   <li><b>Test free chlorine</b> and bring it to the right level for your pool.</li>
-                  <li><b>Test total chlorine</b> once a week. If it is more than a little above free, shock.</li>
+                  <li><b>Test total chlorine</b> once a week. If it is more than 0.5 ppm above free, shock.</li>
                   <li><b>Empty the baskets and brush the walls,</b> so the chlorine is not wasted on debris.</li>
                 </ol>
                 <p>Hot tubs and spas are the hardest to keep on top of, because there is a lot of body in very little water. Expect to shock them far more often than a pool.</p>
@@ -302,7 +302,6 @@ export default function GuideSmellPage() {
                 <Part n={6} />
                 <h2 id="other-title">When the smell is something else</h2>
                 <p>Not every pool smell is used-up chlorine. A few to rule out:</p>
-                {/* TODO(owner): confirm the "fades within the hour" and "musty or earthy" rows. */}
                 <Table
                   stack
                   className="smc-t-other"
@@ -314,7 +313,6 @@ export default function GuideSmellPage() {
                     ['A chlorine smell with green or cloudy water', 'The pool is well behind on chlorine.', <>Shock it. See <A href={SHOCK_GUIDE_PATH}>how to shock a pool</A>.</>],
                   ]}
                 />
-                {/* TODO(owner): confirm the Poolnautics sentence describes the product accurately. */}
                 <p>If you look after pools for a living, the <A href={FT_GUIDE_PATH}>free chlorine vs total chlorine guide</A> has a table for reading these numbers on a route. <A href="/">Poolnautics</A> keeps both readings on every visit, so a pool that is starting to smell shows up before the customer calls.</p>
               </section>
 

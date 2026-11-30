@@ -2,9 +2,10 @@
 // module: the other tool pages have their own (the brief: no shared code between tool pages). Plain JS, so the page
 // and its tests (scripts/chlorine-level.test.mjs) use the same numbers.
 //
-// TODO(owner), confirm before launch: the 2 ppm floor, the 40% shock level, the +2 ppm in-range band, and the "let it
-// come down before anyone swims" wording (ChlorineLevelTool.jsx). The shock guide (landing/guides/shockMath.js) gives
-// 10 ppm only up to 20 ppm of stabilizer (8 ppm at 21 to 24, where this floor gives 10) and no shock level above 80.
+// Settled 2026-11-29 (owner: "make your decision"): the 2 ppm floor (the chlorine calculator now uses it too), the 40%
+// shock level with a 10 ppm floor (the shock guide, landing/guides/shockMath.js, now has the same floor), the +2 ppm
+// in-range band and the "let it come down before anyone swims" wording. Above 80 ppm of stabilizer the page shows
+// "Replace water first" in place of a shock level, as the shock guide does.
 
 /** The level to hold is this share of the stabilizer reading, up to the next 0.5 ppm. */
 export const HOLD_SHARE = 0.075;

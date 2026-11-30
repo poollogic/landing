@@ -30,12 +30,11 @@ import {
 // foot on desktop. No "Run a pool route?" panel: one product mention, the linked sentence in Part 5. Everything is
 // in the pre-rendered markup.
 //
-// Seven parts are unfinished or wait on the owner, as the brief says (search for TODO-):
+// Six parts are unfinished or wait on the owner, as the brief says (search for TODO-):
 //   TODO-PRICES    every price is in landing/guides/cpoPrices.js, with the year
 //   TODO-STATES    "about half of US states" (Part 2) is approximate
 //   TODO-EXAM      the passing score (Part 4's exam table) varies by source
 //   TODO-TIMING    "eight to ten hours of online study" and "results within a week or two" (Part 4) are approximate
-//   TODO-TRICK     the "The trick is ..." box in Part 5 needs the owner's own experience
 //   TODO-BYLINE    the byline may become a named, certified author (landing/guides/cpoMeta.js, this page only)
 //   TODO-KEYWORDS  the headings haven't been checked against search data: every heading is in H below
 
@@ -373,8 +372,6 @@ export default function GuideCpoPage() {
                   <li><b>Better pay and more trust.</b> A certificate is something a customer or an employer can check.</li>
                   <li><b>Cover if something goes wrong.</b> Documented training and good records matter when there is a complaint or a claim.</li>
                 </ul>
-                {/* TODO-TRICK: placeholder. The owner supplies their own experience of what changed in their work after the course. */}
-                <div className="gd-note"><p><b>The trick is ...</b></p></div>
                 <p>
                   <b>For owners: it is the cheapest training you will ever buy.</b> One avoided green pool or one landed commercial account pays for a technician&apos;s course.{' '}
                   <A href="/">Poolnautics</A> keeps every reading and dose on record, which is the logbook the course tells you to keep.

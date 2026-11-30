@@ -23,7 +23,7 @@ test('the doses per 1 ppm per 10,000 gallons', () => {
 test('the chlorine floor and the target', () => {
   assert.equal(minimumFor('40'), 3); // not 3.5: 40 × 0.075 is 3.0000000000000004 in floating point
   assert.equal(minimumFor(''), 2);
-  assert.equal(minimumFor('0'), 1);
+  assert.equal(minimumFor('0'), 2); // the 2 ppm floor, as on the chlorine level page
   assert.equal(minimumFor('30'), 2.5);
   assert.deepEqual(targetFor('40', 1), { target: 3, capped: false });
   assert.deepEqual(targetFor('40', 3), { target: 5, capped: false });

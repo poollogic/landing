@@ -15,6 +15,8 @@ const STAB_GUIDE = '/guides/pool-stabilizer-cyanuric-acid';
 const CHLORINE_TOOL = '/tools/pool-chlorine-calculator';
 const STAB_TOOL = '/tools/pool-stabilizer-calculator';
 const SHOCK_GUIDE = '/guides/how-to-shock-a-pool';
+// Above 80 ppm of stabilizer there's no shock level: the shock guide says to replace water first.
+const REPLACE = 'Replace water first';
 const TYPES = [['chlorine', 'Chlorine pool'], ['salt', 'Salt pool']];
 const TYPE_WORD = { chlorine: 'chlorine pool', salt: 'salt pool' };
 const TYPE_RANGE = { chlorine: 'Chlorine pools: 30 to 50 ppm', salt: 'Salt pools: 60 to 80 ppm' };
@@ -155,7 +157,7 @@ export function LevelCard({ type, setType, stabilizer, setStabilizer, now, setNo
                 </div>
                 <div>
                   <span className="lvl-tile-k">Shock level</span>
-                  <b className="lvl-tile-v">{`${ppm(r.shock)} ppm`}</b>
+                  <b className="lvl-tile-v">{r.tooHigh ? REPLACE : `${ppm(r.shock)} ppm`}</b>
                   <span className="lvl-tile-s">To clear a green pool</span>
                 </div>
               </div>
@@ -191,7 +193,7 @@ export function LevelChart({ r }) {
           <tr key={s} className={[s === on ? 'is-on' : '', s > TOO_HIGH ? 'is-over' : ''].filter(Boolean).join(' ') || undefined} aria-current={s === on ? 'true' : undefined}>
             <th scope="row">{`${s} ppm`}{s > TOO_HIGH && <em>too high</em>}</th>
             <td>{`${ppm(holdFor(s))} ppm`}</td>
-            <td>{`${ppm(shockFor(s))} ppm`}</td>
+            <td>{s > TOO_HIGH ? REPLACE : `${ppm(shockFor(s))} ppm`}</td>
           </tr>
         ))}
       </tbody>

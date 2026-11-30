@@ -24,8 +24,8 @@ import {
 // panel: one product mention, the linked sentence in Part 6. Everything is in the pre-rendered markup, the
 // checker's default answer included. Structured data: Article, FAQPage and the breadcrumb.
 //
-// Owner TODOs (search for TODO(owner)): Part 5's step 3, the "higher of the two" rule and the spa and indoor
-// section, and a tip from your techs in Part 6.
+// Settled 2026-11-29 (owner: "make your decision"): Part 5's steps, the "higher of the two" rule and the spa and indoor
+// section stay as written (breakpoint chlorination as the CDC describes it); no tech tip in Part 6.
 
 const ORIGIN = 'https://getpoolnautics.com';
 const PAGE_URL = `${ORIGIN}${FT_GUIDE_PATH}`;
@@ -290,7 +290,6 @@ export default function GuideFreeTotalPage() {
                 <Part n={5} />
                 <h2 id="fix-title">How to get rid of combined chlorine</h2>
                 <p>You cannot filter combined chlorine out. You break it apart by adding enough free chlorine to finish the job, which is called breakpoint chlorination.</p>
-                {/* TODO(owner): confirm step 3, the "higher of the two" rule below, and the spa and indoor section. */}
                 <ol className="gd-steps">
                   <li><b>Work out combined chlorine.</b> Total minus free.</li>
                   <li><b>Multiply by ten.</b> That is roughly how much free chlorine you need to add, in ppm. A combined reading of 0.8 ppm needs about 8 ppm.</li>
@@ -326,7 +325,6 @@ export default function GuideFreeTotalPage() {
                   ]}
                 />
                 <p>Record both numbers at every stop, not only free chlorine. A combined reading that creeps up over three visits is a warning you would otherwise miss. <A href="/">Poolnautics</A> keeps every reading for a pool in one place, so that trend is easy to see.</p>
-                {/* TODO(owner): add a tip from your techs here if you have one. */}
               </section>
 
               <section id="questions" className="gd-faq" aria-labelledby="questions-title">

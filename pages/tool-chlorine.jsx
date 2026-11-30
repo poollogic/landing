@@ -9,6 +9,7 @@ import ChlorineCalculator from '../landing/tools-chlorine/ChlorineCalculator.jsx
 import { RAISE_TABLE } from '../landing/tools-chlorine/chlorineMath.js';
 import { CHLORINE_TOOL_DESCRIPTION, CHLORINE_TOOL_H1, CHLORINE_TOOL_PATH } from '../landing/tools-chlorine/chlorineToolMeta.js';
 import { ctaHref } from '../landing/onboarding.js';
+import { TRIAL_DAYS } from '../aiFacts.js';
 import { usePreviewTheme } from '../landing/preview/previewTheme.js';
 
 // /tools/pool-chlorine-calculator, from the owner's brief of 2026-11-29: a sibling of the other tool pages in look,
@@ -17,8 +18,9 @@ import { usePreviewTheme } from '../landing/preview/previewTheme.js';
 // (<details>, closed, but in the HTML), related links, and the pool pro band above the footer. Structured data: a free
 // WebApplication, the FAQPage and the breadcrumb (Home > Tools > Pool chlorine calculator).
 //
-// Owner TODOs (search for TODO(owner)): the share image (shareImages.js toolChlorine, drawn but not reviewed), the
-// four values at the top of chlorineMath.js, the swim answer, the pool pro band's line and the 30-day trial.
+// Settled 2026-11-29 (owner: "make your decision"): the share image is reviewed (it shows the default answer), chlorineMath.js's values are checked,
+// the swim answer stays, the pro band's line says what the app reports (chemicals added and cost per visit), and the
+// trial reads TRIAL_DAYS (aiFacts.js).
 
 const ORIGIN = 'https://getpoolnautics.com';
 const PAGE_URL = `${ORIGIN}${CHLORINE_TOOL_PATH}`;
@@ -40,7 +42,6 @@ const FAQ = [
   ['Does this work for chlorine tablets?', 'No. Tablets dissolve slowly over days, so they hold a level but cannot raise it on the spot. Use liquid or powder to get to your target, then let tablets or a salt cell keep it there. On a salt pool? See how to adjust a salt chlorine generator.',
     <>No. Tablets dissolve slowly over days, so they hold a level but cannot raise it on the spot. Use liquid or powder to get to your target, then let tablets or a salt cell keep it there. On a salt pool? See <a href="/guides/how-to-adjust-a-salt-chlorine-generator">how to adjust a salt chlorine generator</a>.</>],
   ['Why does my chlorine disappear so fast?', 'Usually sunlight and low stabilizer, or something in the water using it up, like algae. Check your stabilizer first. If chlorine drops overnight with the sun down, the pool likely needs shocking.'],
-  // TODO(owner): replace this answer with your own rule once the swim threshold is confirmed.
   ['How long after adding chlorine can I swim?', 'For a normal dose like this, wait until it has mixed in with the pump running and the reading is back in the normal range. After shocking, wait longer.'],
 ];
 
@@ -93,13 +94,11 @@ function PoolProBand() {
     <aside className="clc-pro" aria-labelledby="clc-pro-k">
       <div>
         <p className="clc-pro-k" id="clc-pro-k">Are you a pool pro?</p>
-        {/* TODO(owner): confirm this line describes the product accurately. */}
-        <p className="clc-pro-line">Poolnautics tracks the chemicals your techs use at every stop, so you know what each pool costs you.</p>
+        <p className="clc-pro-line">Poolnautics tracks the chemicals your techs add at every stop, and what they cost per visit.</p>
       </div>
       <div className="clc-pro-act">
         <a className="clc-pro-btn" href="/">See how it works<ArrowRight size={16} strokeWidth={2} aria-hidden="true" /></a>
-        {/* TODO(owner): confirm the trial is 30 days (landing/onboarding.js says the trial is 30 days). */}
-        <a className="clc-pro-link" href={ctaHref(theme)}>Get 30 days free</a>
+        <a className="clc-pro-link" href={ctaHref(theme)}>{`Get ${TRIAL_DAYS} days free`}</a>
       </div>
     </aside>
   );

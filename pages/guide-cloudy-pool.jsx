@@ -23,11 +23,10 @@ import {
 // band and ladder top (landing/guides/poolParts.js). No "Run a pool route?" panel: the brief allows one product
 // mention, the linked sentence in Part 6. Everything is in the pre-rendered markup.
 //
-// Six parts are unfinished or wait on the owner, as the brief says (search for TODO-):
+// Five parts are unfinished or wait on the owner, as the brief says (search for TODO-):
 //   TODO-KEYWORDS  the headings haven't been checked against search data: every heading is in H below
 //   TODO-TIMES     the "Typical time to clear" table in Part 3
 //   TODO-FILTER    the filter lifespans in Part 3's "by type" table
-//   TODO-TRICK     the "The trick is ..." box in Part 3 needs the owner's own method
 //   TODO-PHOTOS    the owner's before and after photos, in Part 3 after the steps
 //   TODO-SOURCES   the Sources list is empty
 
@@ -218,7 +217,7 @@ export default function GuideCloudyPoolPage() {
                 <p><b>Something is in the water that should not be there.</b> Cloudiness is millions of particles too small to see one by one. They are either growing in the water, forming in it, or getting past the filter.</p>
                 <p>There are four common causes.</p>
                 <ul className="gd-list">
-                  <li><b>Low chlorine.</b> The most common one. When chlorine drops, bacteria and algae start to grow, and the water turns dull and hazy before it turns green.</li>
+                  <li><b>Low chlorine.</b> The most common one. When chlorine drops, bacteria and algae start to grow, and the water turns dull and hazy before it turns green. A strong chlorine smell is a sign of it too: see <A href="/guides/why-does-my-pool-smell-like-chlorine">why a pool smells like chlorine</A>.</li>
                   <li><b>A filter that is not keeping up.</b> A dirty filter, a worn one, or a pump that does not run long enough leaves fine debris in the water.</li>
                   <li><b>Water that is out of balance.</b> High pH, high alkalinity or high calcium can make calcium come out of the water as a white haze.</li>
                   <li><b>Something that just went in.</b> Dead algae after a shock, pollen and dust after a storm, sunscreen after a pool party, or a chemical you just added.</li>
@@ -258,8 +257,6 @@ export default function GuideCloudyPoolPage() {
                 <ol className="gd-steps">
                   {CLEAR_STEPS.map(([t, d, node]) => <li key={t}><b>{t}</b>{d && <> {node || d}</>}</li>)}
                 </ol>
-                {/* TODO-TRICK: placeholder. The owner supplies their own method for this box. */}
-                <div className="gd-note"><p><b>The trick is ...</b></p></div>
                 {/* TODO-PHOTOS: slot for the owner's before and after photos (not stock images). They go here, after the
                     steps. Nothing is shown until they arrive. */}
                 <h3 className="gd-sub">{H.filter}</h3>

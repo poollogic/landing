@@ -9,7 +9,7 @@ import FaqSection from '../landing/FaqSection.jsx';
 import { usePreviewTheme } from '../landing/preview/previewTheme.js';
 import { ctaHref, isReserving } from '../landing/onboarding.js';
 import { Footer } from '../components/site-chrome.jsx';
-import { BRACKETS, STARTER } from '../pricingPlans.js';
+import { BRACKETS } from '../pricingPlans.js';
 import { QUICKBOOKS_SYNC_SHOWN } from '../landing/quickbooksSync.js';
 
 // /pricing: a dark top section (hero, then the pricing slab: the customer slider and billing switch
@@ -33,9 +33,8 @@ const INSIGHT_FEATURES = [
   // QuickBooks: flip to available when Intuit approves production keys; hidden for now (landing/quickbooksSync.js).
   ...(QUICKBOOKS_SYNC_SHOWN ? ['QuickBooks Online integration (coming soon)'] : []),
   'Drag-and-drop routing & offline technician app',
-  'Free white-glove migration', // not in the starter bracket (up to 50 active customers): left off there
+  'Free white-glove migration', // on every plan, at any size (the owner, Nov 29, 2026)
 ];
-const WHITE_GLOVE = 'Free white-glove migration';
 const VISION_FEATURES = [
   'Automatic pause for customers who don’t pay',
   'Fleet: truck check-ins & oil change reminders',
@@ -76,7 +75,7 @@ const COMPARE = [
     ['Quotes & work orders', true, true],
     ['Chemical cost per visit', true, true],
     ['Route handover tool', false, true],
-    ['Free white-glove migration, above 50 active customers', true, true],
+    ['Free white-glove migration', true, true],
   ]],
   ['Billing & Finance', [
     ['Zero-click billing & autopay', true, true],
@@ -110,7 +109,7 @@ const COMPARE = [
 // "No hidden fees": [fee to ask about, figure, qualifier]. No competitor is named here.
 const FEES = [
   ['Setup or onboarding fee', '$0', ''],
-  ['Moving your data over', '$0', 'done for you above 50 active customers'],
+  ['Moving your data over', '$0', 'done for you on every plan'],
   ['Each extra technician or office user', '$0', 'unlimited on every plan'],
   ['Autopay and automatic billing', '$0', 'included on every plan'],
   ['Passing card fees on to your customers', '$0', 'included on every plan'],
@@ -130,7 +129,7 @@ const FAQ = [
   ['What happens if I go over my customer limit?',
     `You simply move into the next bracket. We’ll automatically adjust your billing for the following month. No hidden overage fees. ${TIER_PRICES}`],
   ['Is there a setup fee?',
-    'Zero setup fees. The importer is free on every plan, and above 50 active customers our white-glove onboarding and data migration is free too.',
+    'Zero setup fees. The importer is free on every plan, and so is our white-glove onboarding and data migration.',
     <a href="/switch-pool-service-software">See how switching works</a>],
   ['Do I need a credit card for the free trial?',
     isReserving
@@ -277,8 +276,6 @@ export default function PricingPage() {
   const [yearly, setYearly] = useState(true);
   const bracket = stop === CUSTOM ? null : BRACKETS[stop];
   const insight = bracket && bracket[1];
-  // The starter bracket has no white-glove migration: its Insight card leaves that line off.
-  const insightFeatures = bracket && bracket[0] === STARTER ? INSIGHT_FEATURES.filter((f) => f !== WHITE_GLOVE) : INSIGHT_FEATURES;
   const vision = bracket && bracket[2];
   const headPrice = (price) => (price ? `${usd(perMonth(price, yearly))}/mo` : 'Custom');
   const lastGroup = COMPARE.length - 1;
@@ -402,7 +399,7 @@ export default function PricingPage() {
                   yearly={yearly}
                   featured={FEATURED_PLAN === 'insight'}
                   lead="Includes:"
-                  features={insightFeatures}
+                  features={INSIGHT_FEATURES}
                   href={trial}
                 />
                 <PlanCard

@@ -22,11 +22,10 @@ import {
 // No "Run a pool route?" panel or question list: the brief allows one product mention, the linked sentence in
 // Part 6. Everything is in the pre-rendered markup.
 //
-// Six parts are unfinished or wait on the owner, as the brief says (search for TODO-):
+// Five parts are unfinished or wait on the owner, as the brief says (search for TODO-):
 //   TODO-TIMES   the "Typical time to clear" column in Part 2's table
 //   TODO-SHOCK   the shock levels by stabilizer in Part 4's table (and FAQ 4)
 //   TODO-SWIM    the "about 5 ppm or lower" swim threshold in Part 4 (and FAQ 10)
-//   TODO-TRICK   the "The trick is ..." box in Part 5 needs the owner's own method
 //   TODO-PHOTOS  real before, during and after photos, in Part 3 after "What you will see"
 //   TODO-SOURCES the Sources list is empty
 
@@ -318,8 +317,6 @@ export default function GuideGreenPoolPage() {
                 <h3 className="gd-sub">Pool is cloudy after shocking</h3>
                 <p><b>That is progress.</b> Cloudy blue or gray water is dead algae. Keep the filter running, clean it whenever the pressure rises, and brush daily. It clears as the filter catches up.</p>
                 <p><b>In a hurry?</b> A flocculant sinks everything to the floor in a few hours so you can vacuum it out to waste. It works best on sand filters with a waste setting.</p>
-                {/* TODO-TRICK: placeholder. The owner supplies their own method for this box. */}
-                <div className="gd-note"><p><b>The trick is ...</b></p></div>
               </section>
 
               <section id="prevent" aria-labelledby="prevent-title">
@@ -328,6 +325,7 @@ export default function GuideGreenPoolPage() {
                 <ul className="gd-list">
                   <li><b>Keep chlorine in step with stabilizer.</b> <A href="/tools/pool-chlorine-calculator">Hold free chlorine at 7.5% of your stabilizer level</A> or higher.</li>
                   <li><b>Run the pump long enough.</b> Still water grows algae.</li>
+                  <li><b>Treat a chlorine smell as a warning.</b> It means the pool is running short of working chlorine, often the step before green. See <A href="/guides/why-does-my-pool-smell-like-chlorine">why a pool smells like chlorine</A>.</li>
                   <li><b>Brush once a week.</b> Algae starts on walls and in corners before you can see it in the water.</li>
                   <li><b>Keep the filter clean.</b></li>
                   <li><b>Check after trouble.</b> Test after heavy rain, a heat wave, or a busy weekend in the pool.</li>

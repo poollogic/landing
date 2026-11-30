@@ -383,7 +383,7 @@ export default function GuideChooseSoftwarePage() {
                 <p>Two things come up in almost every demo now. Both are worth having, and both deserve specific questions.</p>
                 <ul className="gd-list">
                   <li><b>Accounting.</b> If your bookkeeper works in QuickBooks, ask whether the software connects to it, what moves across (invoices, payments, customers), and in which direction. If there’s no connection, ask what the export for your accountant looks like.</li>
-                  <li><b>AI features.</b> Ask what the AI can do, and more importantly what it can never do. It shouldn’t be able to charge a card, issue a refund or change a price without a person approving it, and everything it does should be logged.</li>
+                  <li><b>AI features.</b> Ask what the AI can do and what it can never do. It shouldn’t be able to charge a card, issue a refund or change a price without a person approving it, and everything it does should be logged.</li>
                   <li><b>Who pays for AI.</b> Some AI features are included and some are sold as monthly add-ons. Get the price before you count it as a reason to buy.</li>
                 </ul>
               </section>
