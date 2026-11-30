@@ -118,7 +118,9 @@ function main() {
   const current = existsSync(headersPath) ? readFileSync(headersPath, 'utf8') : '';
   const kept = current.includes(MARKER) ? current.slice(0, current.indexOf(MARKER)).trimEnd() : current.trimEnd();
   const header = process.env.CSP_MODE === 'report-only' ? 'Content-Security-Policy-Report-Only' : 'Content-Security-Policy';
-  writeFileSync(headersPath, `${kept}\n\n${MARKER}\n/*\n  ${header}: ${policy}\n\n${EMBED}\n  ! ${header}\n  ${header}: ${embedPolicy}\n  ! X-Frame-Options\n  X-Robots-Tag: noindex\n`);
+  // X-Frame-Options: framing by this site only, enforced even while the policy above ships report-only (the deploy's
+  // CSP_MODE), so no other site can frame a page. The widgets detach it.
+  writeFileSync(headersPath, `${kept}\n\n${MARKER}\n/*\n  ${header}: ${policy}\n  X-Frame-Options: SAMEORIGIN\n\n${EMBED}\n  ! ${header}\n  ${header}: ${embedPolicy}\n  ! X-Frame-Options\n  X-Robots-Tag: noindex\n`);
   console.log(`csp.mjs: ${files.length} pages, ${hashes.size} inline script(s) and ${handlers.size} inline handler(s) allowed by hash; ${header} written to dist/_headers.`);
 }
 
