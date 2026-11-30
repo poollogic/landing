@@ -179,7 +179,7 @@ export default function GuideAlkalinityPage() {
                   cols={['Type of pool', 'Target', 'Why']}
                   rows={[
                     ['Most chlorine pools', '80 to 120 ppm', 'Enough buffer to hold pH steady without making it stubborn'],
-                    ['Salt water pool', '60 to 80 ppm', 'Salt cells push pH up. A lower level slows the climb'],
+                    ['Salt water pool', '60 to 80 ppm', <><a className="gd-a" href="/guides/how-to-adjust-a-salt-chlorine-generator">Salt cells</a> push pH up. A lower level slows the climb</>],
                     ['Tablet pool', '100 to 120 ppm', 'Tablets are acidic and wear alkalinity down over time'],
                   ]}
                 />

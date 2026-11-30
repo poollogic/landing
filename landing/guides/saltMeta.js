@@ -3,7 +3,7 @@
 // (pages/guide-salt.jsx). From the owner's brief of 2026-11-29. og:type is article. The share image is
 // shareImages.js's guideSalt entry (public/og/how-to-adjust-a-salt-chlorine-generator.png).
 export const SALT_GUIDE_PATH = '/guides/how-to-adjust-a-salt-chlorine-generator';
-export const SALT_GUIDE_TITLE = 'How to Adjust a Salt Chlorine Generator: What % to Set It | Poolnautics';
+export const SALT_GUIDE_TITLE = 'How to Adjust a Salt Chlorine Generator: What % to Set It';
 export const SALT_GUIDE_DESCRIPTION = "Most manuals say set your salt cell to 50%. WARNING: on many pools that's far too high. Here's how pool pros set a salt system and keep it there.";
 export const SALT_GUIDE_OG_TITLE = 'How to Adjust a Salt Chlorine Generator';
 // The guide's h1, in its two tones (the second line is the softer one; a no-break space keeps "%" with "output"),

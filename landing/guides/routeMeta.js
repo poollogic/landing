@@ -3,7 +3,7 @@
 // From the owner's brief of 2026-11-28 (route-guide-ide-prompt.md). og:type is article. The share image is
 // shareImages.js's guideRoute entry (public/og/buying-a-pool-route.png).
 export const ROUTE_GUIDE_PATH = '/guides/buying-a-pool-route';
-export const ROUTE_GUIDE_TITLE = "Don't Buy a Pool Route Before You Read Our Guide | Poolnautics";
+export const ROUTE_GUIDE_TITLE = "Don't Buy a Pool Route Before You Read Our Guide";
 export const ROUTE_GUIDE_DESCRIPTION = "A buyer's guide to pool routes for sale. Two routes with the same billing can be worth very different money. Read this before you buy a route or pool business.";
 export const ROUTE_GUIDE_OG_TITLE = "Don't Buy a Pool Route Before You Read Our Guide";
 // The guide's h1, in its two tones (the second line is the softer one), and the paragraph under it: on the

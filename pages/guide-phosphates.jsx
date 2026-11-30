@@ -30,6 +30,20 @@ const PAGE_URL = `${ORIGIN}${PHOS_GUIDE_PATH}`;
 const AI_SETTINGS_URL = 'https://app.poolnautics.app/settings/ai-assistants';
 
 // Its image (the share image) is added in entry-server.jsx from ROUTE_META, where the PNG's path lives.
+// The FAQ's questions and answers: drawn on the page and listed in the FAQPage, so the two always match.
+const FAQ = [
+  ["Do phosphates use up chlorine?", "No. Phosphates do not react with chlorine. They feed algae, and fast-growing algae is what uses the chlorine up."],
+  ["Do phosphates matter if my pool is clear?", "Not by themselves. Phosphates only matter because they feed algae. They reduce your margin, though: if chlorine slips, a high-phosphate pool turns green faster."],
+  ["What is a good phosphate level for a pool?", "Under 500 ppb is the usual target, and under 125 ppb is very low. A clear pool with good chlorine can run higher without trouble."],
+  ["How much phosphate remover should I add to my pool?", "It depends on the product. For a 10,000 gallon pool at about 1,000 ppb, real labels range from 4 fl oz to about 48 fl oz. Use the dose chart on your own bottle for your pool size and reading."],
+  ["Will phosphate remover clear a green pool?", "No. Only chlorine kills algae. Clear the pool first, then remove phosphate so it is harder for algae to come back."],
+  ["Why did my pool turn cloudy after phosphate remover?", "The remover turns dissolved phosphate into fine particles. Keep the pump running and the filter will clear it, then clean the filter."],
+  ["How long does phosphate remover take to work?", "Most labels call for 24 to 48 hours of filtering. Clean the filter, then retest after 48 hours."],
+  ["Can you swim after adding phosphate remover?", "It depends on the product. Some labels say you can swim right away and others ask you to wait, so check yours."],
+  ["Why do phosphates keep coming back?", "Something is still adding them. The usual sources are fill water, fertilizer, debris, and phosphate-based stain and scale products."],
+  ["Is ppb the same as ppm?", "No. 1,000 ppb equals 1 ppm, so 500 ppb of phosphate is half of one part per million."],
+];
+
 export const structuredData = [
   {
     '@context': 'https://schema.org',
@@ -45,6 +59,12 @@ export const structuredData = [
     inLanguage: 'en-US',
     publisher: { '@id': `${ORIGIN}/#organization` },
     isPartOf: { '@id': `${ORIGIN}/#website` },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    '@id': `${PAGE_URL}#faq`,
+    mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
   },
   {
     '@context': 'https://schema.org',
@@ -172,7 +192,7 @@ export default function GuidePhosphatesPage() {
               <section id="what" aria-labelledby="what-title">
                 <Part n={1} />
                 <h2 id="what-title">What phosphates are, and what they do</h2>
-                <p>Phosphates are compounds of phosphorus and oxygen. The form that matters in a pool, and the one test kits read, is orthophosphate. Every living thing needs phosphorus to grow, and that includes algae.</p>
+                <p>Phosphates are compounds of phosphorus and oxygen. The form that matters in a pool, and the one test kits read, is orthophosphate. Every living thing needs phosphorus to grow, and that includes <a className="gd-a" href="/guides/green-pool">algae</a>.</p>
                 <p>They are measured in parts per billion. 1,000 ppb is 1 ppm, so even a high reading is a very small amount.</p>
                 <h3 className="gd-sub">The science: growth versus kill</h3>
                 <p>Phosphates do not react with chlorine. A pool full of phosphate and nothing else would hold chlorine perfectly well.</p>
@@ -354,26 +374,12 @@ export default function GuidePhosphatesPage() {
               <section id="questions" className="gd-faq" aria-labelledby="questions-title">
                 <span className="gd-num">FAQ</span>
                 <h2 id="questions-title">Common questions</h2>
-                <h3>Do phosphates use up chlorine?</h3>
-                <p>No. Phosphates do not react with chlorine. They feed algae, and fast-growing algae is what uses the chlorine up.</p>
-                <h3>Do phosphates matter if my pool is clear?</h3>
-                <p>Not by themselves. Phosphates only matter because they feed algae. They reduce your margin, though: if chlorine slips, a high-phosphate pool turns green faster.</p>
-                <h3>What is a good phosphate level for a pool?</h3>
-                <p>Under 500 ppb is the usual target, and under 125 ppb is very low. A clear pool with good chlorine can run higher without trouble.</p>
-                <h3>How much phosphate remover should I add to my pool?</h3>
-                <p>It depends on the product. For a 10,000 gallon pool at about 1,000 ppb, real labels range from 4 fl oz to about 48 fl oz. Use the dose chart on your own bottle for your pool size and reading.</p>
-                <h3>Will phosphate remover clear a green pool?</h3>
-                <p>No. Only chlorine kills algae. Clear the pool first, then remove phosphate so it is harder for algae to come back.</p>
-                <h3>Why did my pool turn cloudy after phosphate remover?</h3>
-                <p>The remover turns dissolved phosphate into fine particles. Keep the pump running and the filter will clear it, then clean the filter.</p>
-                <h3>How long does phosphate remover take to work?</h3>
-                <p>Most labels call for 24 to 48 hours of filtering. Clean the filter, then retest after 48 hours.</p>
-                <h3>Can you swim after adding phosphate remover?</h3>
-                <p>It depends on the product. Some labels say you can swim right away and others ask you to wait, so check yours.</p>
-                <h3>Why do phosphates keep coming back?</h3>
-                <p>Something is still adding them. The usual sources are fill water, fertilizer, debris, and phosphate-based stain and scale products.</p>
-                <h3>Is ppb the same as ppm?</h3>
-                <p>No. 1,000 ppb equals 1 ppm, so 500 ppb of phosphate is half of one part per million.</p>
+                {FAQ.map(([q, a]) => (
+                  <React.Fragment key={q}>
+                    <h3>{q}</h3>
+                    <p>{a}</p>
+                  </React.Fragment>
+                ))}
               </section>
             </article>
           </div>

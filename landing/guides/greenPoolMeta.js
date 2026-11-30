@@ -3,7 +3,7 @@
 // owner's brief of 2026-11-29. og:type is article. The share image is shareImages.js's guideGreenPool entry
 // (public/og/green-pool.png).
 export const GREEN_GUIDE_PATH = '/guides/green-pool';
-export const GREEN_GUIDE_TITLE = 'Green Pool? Why It Happens and How to Fix It | Poolnautics';
+export const GREEN_GUIDE_TITLE = 'Green Pool? Why It Happens and How to Fix It';
 export const GREEN_GUIDE_DESCRIPTION = "A green pool is almost always algae. Here's how to clear it step by step: how much shock to use, how long it takes, and how to stop it coming back.";
 export const GREEN_GUIDE_OG_TITLE = 'Green Pool? Why It Happens and How to Fix It';
 // The guide's h1, in its two tones (the second line is the softer one), and the paragraph under it: on the

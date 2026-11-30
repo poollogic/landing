@@ -24,6 +24,7 @@ import { MUSTARD_GUIDE_PATH, MUSTARD_GUIDE_TITLE, MUSTARD_GUIDE_DESCRIPTION, MUS
 import { CPO_GUIDE_PATH, CPO_GUIDE_TITLE, CPO_GUIDE_DESCRIPTION, CPO_GUIDE_OG_TITLE } from './landing/guides/cpoMeta.js';
 import { SALT_GUIDE_PATH, SALT_GUIDE_TITLE, SALT_GUIDE_DESCRIPTION, SALT_GUIDE_OG_TITLE } from './landing/guides/saltMeta.js';
 import { FT_GUIDE_PATH, FT_GUIDE_TITLE, FT_GUIDE_DESCRIPTION, FT_GUIDE_OG_TITLE } from './landing/guides/freeTotalMeta.js';
+import { SMELL_GUIDE_PATH, SMELL_GUIDE_TITLE, SMELL_GUIDE_DESCRIPTION, SMELL_GUIDE_OG_TITLE } from './landing/guides/smellMeta.js';
 import { LEVEL_TOOL_PATH, LEVEL_TOOL_TITLE, LEVEL_TOOL_DESCRIPTION, LEVEL_TOOL_OG_TITLE } from './landing/tools-chlorine-level/chlorineLevelMeta.js';
 import { CHLORINE_TOOL_PATH, CHLORINE_TOOL_TITLE, CHLORINE_TOOL_DESCRIPTION, CHLORINE_TOOL_OG_TITLE } from './landing/tools-chlorine/chlorineToolMeta.js';
 import { STAB_TOOL_PATH, STAB_TOOL_TITLE, STAB_TOOL_DESCRIPTION, STAB_TOOL_OG_TITLE } from './landing/tools-stabilizer/stabToolMeta.js';
@@ -70,6 +71,7 @@ const GuideMustardPage = lazy(() => import('./pages/guide-mustard.jsx'));
 const GuideCpoPage = lazy(() => import('./pages/guide-cpo.jsx'));
 const GuideSaltPage = lazy(() => import('./pages/guide-salt.jsx'));
 const GuideFreeTotalPage = lazy(() => import('./pages/guide-free-total.jsx'));
+const GuideSmellPage = lazy(() => import('./pages/guide-smell.jsx'));
 const ToolPoolVolumePage = lazy(() => import('./pages/tool-pool-volume.jsx'));
 const ToolsPage = lazy(() => import('./pages/tools.jsx'));
 const ToolStabilizerPage = lazy(() => import('./pages/tool-stabilizer.jsx'));
@@ -133,6 +135,7 @@ const isGuideMustardPath = (p) => p === MUSTARD_GUIDE_PATH;
 const isGuideCpoPath = (p) => p === CPO_GUIDE_PATH;
 const isGuideSaltPath = (p) => p === SALT_GUIDE_PATH;
 const isGuideFreeTotalPath = (p) => p === FT_GUIDE_PATH;
+const isGuideSmellPath = (p) => p === SMELL_GUIDE_PATH;
 const isToolPoolVolumePath = (p) => p === POOL_VOLUME_PATH;
 const isToolsPath = (p) => p === TOOLS_INDEX_PATH;
 const isToolStabilizerPath = (p) => p === STAB_TOOL_PATH;
@@ -455,6 +458,16 @@ export const ROUTE_META = {
     ...shareImage('guideFreeTotal'),
     path: FT_GUIDE_PATH,
   },
+  // Pre-rendered at build time (entry-server.jsx). The seventeenth guide, from Nov 29, 2026: an article (og:type),
+  // its own share title and image (shareImages.js). Its title has no " | Poolnautics" ending (the brief).
+  guideSmell: {
+    title: SMELL_GUIDE_TITLE, // landing/guides/smellMeta.js, shared with the page's Article JSON-LD
+    description: SMELL_GUIDE_DESCRIPTION,
+    ogTitle: SMELL_GUIDE_OG_TITLE,
+    ogType: 'article',
+    ...shareImage('guideSmell'),
+    path: SMELL_GUIDE_PATH,
+  },
   // Pre-rendered at build time (entry-server.jsx). The first tool, from Nov 29, 2026: its own share title (the
   // page's title without the brand) and image (shareImages.js).
   toolPoolVolume: {
@@ -603,6 +616,7 @@ const App = ({ path: pathProp }) => {
     else if (isGuideCpoPath(path)) meta = ROUTE_META.guideCpo;
     else if (isGuideSaltPath(path)) meta = ROUTE_META.guideSalt;
     else if (isGuideFreeTotalPath(path)) meta = ROUTE_META.guideFreeTotal;
+    else if (isGuideSmellPath(path)) meta = ROUTE_META.guideSmell;
     else if (isToolPoolVolumePath(path)) meta = ROUTE_META.toolPoolVolume;
     else if (isToolsPath(path)) meta = ROUTE_META.tools;
     else if (isToolStabilizerPath(path)) meta = ROUTE_META.toolStabilizer;
@@ -954,6 +968,17 @@ const App = ({ path: pathProp }) => {
       <ErrorBoundary>
         <Suspense fallback={<div style={{ minHeight: '100vh', background: '#F8FAFC' }} />}>
           <GuideFreeTotalPage />
+        </Suspense>
+      </ErrorBoundary>
+    );
+  }
+
+  // The seventeenth guide: why a pool smells like chlorine, with the myth-and-truth card in its hero. Pre-rendered.
+  if (isGuideSmellPath(path)) {
+    return (
+      <ErrorBoundary>
+        <Suspense fallback={<div style={{ minHeight: '100vh', background: '#F8FAFC' }} />}>
+          <GuideSmellPage />
         </Suspense>
       </ErrorBoundary>
     );

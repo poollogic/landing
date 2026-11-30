@@ -30,6 +30,14 @@ const PAGE_URL = `${ORIGIN}${CHEM_GUIDE_PATH}`;
 const AI_SETTINGS_URL = 'https://app.poolnautics.app/settings/ai-assistants';
 
 // Its image (the share image) is added in entry-server.jsx from ROUTE_META, where the PNG's path lives.
+// The FAQ's questions and answers: drawn on the page and listed in the FAQPage, so the two always match.
+const FAQ = [
+  ["Does a gap between receipts and service reports prove a tech is stealing?", "No. It proves product left the truck without being logged. Missed logging, truck stock and one-off jobs can all cause it."],
+  ["How much chlorine should a pool tech use per pool?", "It depends on pool size, season and region. The most useful comparison is your own technicians on similar pools in the same weeks."],
+  ["Can low stabilizer make it look like a tech is overdosing?", "Yes. A pool with low stabilizer loses chlorine quickly, so an honest tech has to keep adding more. Test the pool before you question the tech."],
+  ["Do I need Poolnautics to do this?", "No. The method works with any service records. Poolnautics and Claude just get you the numbers in a minute or two."],
+];
+
 export const structuredData = [
   {
     '@context': 'https://schema.org',
@@ -45,6 +53,12 @@ export const structuredData = [
     inLanguage: 'en-US',
     publisher: { '@id': `${ORIGIN}/#organization` },
     isPartOf: { '@id': `${ORIGIN}/#website` },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    '@id': `${PAGE_URL}#faq`,
+    mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
   },
   {
     '@context': 'https://schema.org',
@@ -241,6 +255,7 @@ export default function GuideChemicalsPage() {
                 <h2 id="dosing-title">Compare his dosing to your other technicians</h2>
                 <p>If receipts and service reports match, the next question is whether he is overdosing. Compare how much chlorine and acid he uses per visit with a sensible benchmark.</p>
                 <p>The best benchmark is your own team. Your other technicians work the same region, the same season and the same product, so their numbers are a fairer test than a textbook average.</p>
+                <p>For a rough check on a single pool, the <a className="gd-a" href="/tools/pool-chlorine-calculator">chlorine calculator</a> shows what a pool of that size should take for a week.</p>
                 <ul className="gd-list">
                   <li><b>Similar size.</b> Compare pools of about the same gallons.</li>
                   <li><b>Same kind of pool.</b> Chlorine against chlorine, salt against salt.</li>
@@ -322,14 +337,12 @@ export default function GuideChemicalsPage() {
               <section id="questions" aria-labelledby="questions-title">
                 <Label>FAQ</Label>
                 <h2 id="questions-title">Common questions</h2>
-                <h3>Does a gap between receipts and service reports prove a tech is stealing?</h3>
-                <p>No. It proves product left the truck without being logged. Missed logging, truck stock and one-off jobs can all cause it.</p>
-                <h3>How much chlorine should a pool tech use per pool?</h3>
-                <p>It depends on pool size, season and region. The most useful comparison is your own technicians on similar pools in the same weeks.</p>
-                <h3>Can low stabilizer make it look like a tech is overdosing?</h3>
-                <p>Yes. A pool with low stabilizer loses chlorine quickly, so an honest tech has to keep adding more. Test the pool before you question the tech.</p>
-                <h3>Do I need Poolnautics to do this?</h3>
-                <p>No. The method works with any service records. Poolnautics and Claude just get you the numbers in a minute or two.</p>
+                {FAQ.map(([q, a]) => (
+                  <React.Fragment key={q}>
+                    <h3>{q}</h3>
+                    <p>{a}</p>
+                  </React.Fragment>
+                ))}
               </section>
             </article>
           </div>

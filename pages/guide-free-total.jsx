@@ -26,19 +26,19 @@ import {
 //
 // Owner TODOs (search for TODO(owner)): Part 5's step 3, the "higher of the two" rule and the spa and indoor
 // section, and a tip from your techs in Part 6.
-// TODO: link the "why does my pool smell like chlorine" guide (/guides/why-does-my-pool-smell-like-chlorine) from
-// Part 4's last paragraph and the FAQ answer once that page ships (SMELL_GUIDE below). Until then both sentences are
-// plain text.
 
 const ORIGIN = 'https://getpoolnautics.com';
 const PAGE_URL = `${ORIGIN}${FT_GUIDE_PATH}`;
 const CHLORINE_TOOL = '/tools/pool-chlorine-calculator';
 const CHLORINE_LEVEL = '/tools/pool-chlorine-level';
-// Not built yet: set to '/guides/why-does-my-pool-smell-like-chlorine' when it ships, and both sentences link.
-const SMELL_GUIDE = null;
+// The chlorine smell guide: linked from Part 4's last paragraph and the FAQ answer.
+const SMELL_GUIDE = '/guides/why-does-my-pool-smell-like-chlorine';
+// Part 3's DPD kit photo (public/images/guides/, a WebP with a JPG fallback, 1400 × 1400), from the owner's brief of
+// 2026-11-29. Also in the Article's "image" list (entry-server.jsx). Not the share image.
+export const DPD_PHOTO = '/images/guides/dpd-chlorine-test-comparator';
 
 const A = ({ href, children }) => <a className="gd-a" href={href}>{children}</a>;
-/** A link to the smell guide once it exists; plain text until then. */
+/** A link to the smell guide (plain text if SMELL_GUIDE is ever unset). */
 const Smell = ({ children }) => (SMELL_GUIDE ? <A href={SMELL_GUIDE}>{children}</A> : children);
 
 const SHORTCUTS = [
@@ -61,7 +61,7 @@ const TOC = [
 const FAQ = [
   ['What is the difference between free chlorine and total chlorine?', 'Free chlorine is the chlorine still able to sanitize. Total chlorine is free chlorine plus combined chlorine, the part that has already been used up. The gap between them is combined chlorine.'],
   ['Should free chlorine and total chlorine be the same?', 'Yes, or very close. When they match, there is no combined chlorine and all of your chlorine is working.'],
-  ['What if total chlorine is higher than free chlorine?', 'The difference is combined chlorine. A small gap of under 0.2 ppm is normal. At 0.4 ppm or more, shock the pool to break it down.'],
+  ['What if total chlorine is higher than free chlorine?', 'The difference is combined chlorine. A small gap of under 0.2 ppm is normal. Above 0.5 ppm, shock the pool to break it down.'],
   ['Why is my total chlorine high but my free chlorine low?', 'Most of the chlorine in the pool has been used up and is now combined chlorine. The pool needs shocking to break it down. Adding a normal dose will not fix it.'],
   ['Can I swim if free chlorine is low but total chlorine is high?', 'No. Only free chlorine sanitizes the water. A high total reading with low free chlorine means the pool is not protected, whatever it smells like.'],
   ['Which is more important, free or total chlorine?', 'Free chlorine. It is the only one that sanitizes the water. Total chlorine matters because it lets you work out combined chlorine.'],
@@ -193,7 +193,7 @@ export default function GuideFreeTotalPage() {
                   <li>Free chlorine is the chlorine still available to kill germs and algae. It is the number that matters.</li>
                   <li>Combined chlorine is chlorine that has already been used up. It no longer cleans, and it is what smells.</li>
                   <li>Total chlorine is the two added together. Total minus free equals combined.</li>
-                  <li>Combined chlorine should be close to zero. At 0.4 ppm or more, the pool needs attention.</li>
+                  <li>Combined chlorine should be close to zero. Above 0.5 ppm, the pool needs attention.</li>
                   <li>To clear it, raise free chlorine by about ten times the combined reading.</li>
                 </ol>
               </div>
@@ -248,6 +248,13 @@ export default function GuideFreeTotalPage() {
                   ]}
                 />
                 <h3 className="gd-sub">Doing it with a DPD kit</h3>
+                <figure className="ft-dpd">
+                  <picture>
+                    <source type="image/webp" srcSet={`${DPD_PHOTO}.webp`} />
+                    <img src={`${DPD_PHOTO}.jpg`} width="1400" height="1400" loading="lazy" decoding="async" alt="A DPD chlorine test kit held up to the light, with the pink water sample beside the color blocks numbered 1 to 10" />
+                  </picture>
+                  <figcaption>A DPD test. The pool water sample, on the left, turns pink and is matched against the chlorine blocks.</figcaption>
+                </figure>
                 <ol className="gd-steps">
                   <li><b>Fill the tube</b> with pool water to the mark.</li>
                   <li><b>Add the first two reagents,</b> mix, and match the pink. That is free chlorine.</li>
@@ -311,7 +318,7 @@ export default function GuideFreeTotalPage() {
                   cols={['What you read', 'What it means', 'What to do']}
                   rows={[
                     ['Free in range, combined under 0.2', 'A healthy pool.', 'Dose as normal.'],
-                    ['Free in range, combined 0.4 or more', 'Something is using chlorine: heavy use, or the start of a problem.', 'Shock to breakpoint and check again next visit.'],
+                    ['Free in range, combined above 0.5', 'Something is using chlorine: heavy use, or the start of a problem.', 'Shock to breakpoint and check again next visit.'],
                     ['Free low, combined high', 'The pool is using chlorine faster than it is getting it.', 'Shock now, then find out why. Check stabilizer first.'],
                     ['Free zero, total above zero', 'All the chlorine in the pool is spent. The water is not sanitized.', 'Shock now. Do not judge it by the smell.'],
                     ['Free zero, total zero', 'No chlorine at all.', 'Dose it, then check the feeder, the tablets or the salt cell.'],
@@ -334,7 +341,7 @@ export default function GuideFreeTotalPage() {
               </section>
               <div className="gd-sources">
                 <p className="gd-sources-h">Sources</p>
-                <p>The 0.4 ppm action level and the ten-times rule follow the CDC Model Aquatic Health Code. Test method notes follow Taylor Technologies&apos; instructions.</p>
+                <p>The CDC&apos;s 0.4 ppm action level and the ten-times rule come from its Model Aquatic Health Code. Test method notes follow Taylor Technologies&apos; instructions.</p>
                 <p className="gd-reviewed">Last reviewed: November 2026</p>
               </div>
             </article>

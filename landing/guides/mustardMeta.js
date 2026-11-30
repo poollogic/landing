@@ -5,7 +5,7 @@
 // TODO-ADDRESS: the URL slug is waiting on the owner's confirmation. If it changes, change it here; the sitemap
 // (public/sitemap.xml), vite.config.js ROUTE_PAGES, entry-server.jsx and scripts/seo-check.mjs name it too.
 export const MUSTARD_GUIDE_PATH = '/guides/mustard-algae';
-export const MUSTARD_GUIDE_TITLE = 'Mustard Algae in a Pool: How to Get Rid of Yellow Algae | Poolnautics';
+export const MUSTARD_GUIDE_TITLE = 'Mustard Algae in a Pool: How to Get Rid of Yellow Algae';
 export const MUSTARD_GUIDE_DESCRIPTION = "Yellow dust on the shady wall that brushes off and comes back? That's mustard algae. Here's how to tell it from pollen and get rid of it for good.";
 export const MUSTARD_GUIDE_OG_TITLE = 'Mustard Algae in a Pool: How to Get Rid of Yellow Algae';
 // The guide's h1, in its two tones (the second line is the softer one), and the paragraph under it.

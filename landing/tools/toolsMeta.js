@@ -4,7 +4,7 @@
 // /tools/pool-volume-calculator (pages/tool-pool-volume.jsx). Its share image is shareImages.js's toolPoolVolume
 // entry (public/og/pool-volume-calculator.png).
 export const POOL_VOLUME_PATH = '/tools/pool-volume-calculator';
-export const POOL_VOLUME_TITLE = 'Pool Volume Calculator: How Many Gallons Is My Pool? | Poolnautics';
+export const POOL_VOLUME_TITLE = 'Pool Volume Calculator: How Many Gallons Is My Pool?';
 export const POOL_VOLUME_DESCRIPTION = 'Work out how many gallons your pool holds. Rectangle, round, oval, L-shape or kidney, with an attached spa if you have one.';
 export const POOL_VOLUME_OG_TITLE = 'Pool Volume Calculator: How Many Gallons Is My Pool?';
 export const POOL_VOLUME_H1 = 'Pool volume calculator';

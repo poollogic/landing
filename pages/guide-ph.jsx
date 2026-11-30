@@ -301,7 +301,7 @@ export default function GuidePhPage() {
                   </div>
                 </div>
                 <h3 className="gd-sub">What causes high pH</h3>
-                <p><b>Most pools drift up, not down.</b> Anything that stirs air into the water pushes pH higher: waterfalls, spillovers, spa jets, and salt cells. High alkalinity makes the climb faster. New plaster does it for months.</p>
+                <p><b>Most pools drift up, not down.</b> Anything that stirs air into the water pushes pH higher: waterfalls, spillovers, spa jets, and <a className="gd-a" href="/guides/how-to-adjust-a-salt-chlorine-generator">salt cells</a>. High alkalinity makes the climb faster. New plaster does it for months.</p>
                 <h3 className="gd-sub">What causes low pH</h3>
                 <p><b>Tablets are the usual cause.</b> Trichlor tablets are acidic, so a pool run on tablets tends to drift low. Heavy rain and too much acid do it too.</p>
                 <p>

@@ -97,6 +97,17 @@
   .guide-ft .gd-table.ft-stack td::before { content: attr(data-l); display: block; margin-bottom: 2px; font-size: 10.5px; line-height: 1.4; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #64748b; }
 }
 
+/* ---------- Part 3's DPD kit photo (owner's brief of 2026-11-29): floated right beside the steps on desktop, full
+   width (up to 420px, centred) above them at 760px and under. The next sub-heading clears it. ---------- */
+.guide-ft .ft-dpd { float: right; width: 300px; margin: 4px 0 12px 24px; }
+.guide-ft .ft-dpd picture { display: block; }
+.guide-ft .ft-dpd img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; box-sizing: border-box; border: 1px solid rgba(14, 19, 34, .1); border-radius: 12px; background: #eef1f5; }
+.guide-ft .ft-dpd figcaption { margin-top: 8px; font-size: 14px; line-height: 1.5; color: #5b6680; }
+.guide-ft .ft-dpd ~ .gd-sub { clear: both; }
+@media (max-width: 760px) {
+  .guide-ft .ft-dpd { float: none; width: 100%; max-width: 420px; margin: 8px auto 22px; }
+}
+
 /* ---------- The formula box ---------- */
 .guide-ft .gd-art .ft-formula { margin: 24px 0; padding: 20px 24px; border-radius: 14px; background: var(--ft-soft); text-align: center; font-size: 19px; line-height: 1.45; font-weight: 700; color: var(--ft-ink); text-wrap: balance; }
 .ft-formula > span { white-space: nowrap; }

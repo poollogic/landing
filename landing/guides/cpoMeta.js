@@ -4,7 +4,7 @@
 // (public/og/cpo-certification.png). A guide ABOUT the certification: Poolnautics doesn't teach or sell the
 // course, so no Course, Event or Product structured data, and nothing here may suggest otherwise.
 export const CPO_GUIDE_PATH = '/guides/cpo-certification';
-export const CPO_GUIDE_TITLE = 'Is CPO Certification Worth It? Cost, Exam and What You Learn | Poolnautics';
+export const CPO_GUIDE_TITLE = 'Is CPO Certification Worth It? Cost, Exam and What You Learn';
 export const CPO_GUIDE_DESCRIPTION = "An independent guide to CPO (Certified Pool Operator) certification: cost, the exam, and whether it's worth it. Plus where to find a class.";
 export const CPO_GUIDE_OG_TITLE = 'Is CPO Certification Worth It? Cost, Exam and What You Learn';
 // The guide's h1, in its two tones (the second line is the softer one), and the paragraph under it.

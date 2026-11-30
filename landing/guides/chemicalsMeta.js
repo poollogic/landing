@@ -4,7 +4,7 @@
 // og:type is article. The share image is shareImages.js's guideChemicals entry
 // (public/og/how-to-find-out-if-a-pool-tech-is-stealing-chemicals.png).
 export const CHEM_GUIDE_PATH = '/guides/how-to-find-out-if-a-pool-tech-is-stealing-chemicals';
-export const CHEM_GUIDE_TITLE = 'Is Your Pool Tech Stealing Chemicals? How to Check | Poolnautics';
+export const CHEM_GUIDE_TITLE = 'Is Your Pool Tech Stealing Chemicals? How to Check';
 export const CHEM_GUIDE_DESCRIPTION = 'Stealing chemicals, or servicing side pools with your stock? DO NOT CONFRONT HIM YET. Follow our 5-step guide to know for sure first.';
 export const CHEM_GUIDE_OG_TITLE = 'Is Your Pool Tech Stealing Chemicals? How to Check';
 // The guide's h1, in its two tones (the second line is the softer one), and the paragraph under it: on the

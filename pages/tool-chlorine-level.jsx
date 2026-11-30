@@ -31,6 +31,8 @@ const FAQ = [
   // [question, answer as text (the FAQPage's), the answer as page markup if it links]
   ['Is this free chlorine or total chlorine?', 'Free chlorine. That is the chlorine still available to work. Total chlorine includes the part that has already been used up.',
     <><a href="/guides/free-chlorine-vs-total-chlorine">Free chlorine</a>. That is the chlorine still available to work. Total chlorine includes the part that has already been used up.</>],
+  ['Why does my pool smell like chlorine if the level is fine?', 'The smell comes from used-up chlorine, which a free chlorine test does not show, so a pool can read fine and still need shocking: see why your pool smells like chlorine.',
+    <>The smell comes from used-up chlorine, which a free chlorine test does not show, so a pool can read fine and still need shocking: see <a href="/guides/why-does-my-pool-smell-like-chlorine">why your pool smells like chlorine</a>.</>],
 ];
 
 const NEXT = [

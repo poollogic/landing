@@ -82,6 +82,24 @@ const FAQ = [
 ];
 
 // Its image (the share image) is added in entry-server.jsx from ROUTE_META, where the PNG's path lives.
+const A = ({ href, children }) => <a className="gd-a" href={href}>{children}</a>;
+
+// The main procedure ("How to get rid of mustard algae"): the page's steps and the HowTo's. [bold lead-in, the rest as text, the rest as page markup if it links]
+const TREAT_STEPS = [
+  ["Test the water.", "Chlorine, pH and stabilizer. Stabilizer decides how much shock you need."],
+  ["Lower pH to about 7.2.", "See how to lower pH.",
+    <>See <A href={PH_GUIDE_PATH}>how to lower pH</A>.</>],
+  ["Put your gear in the pool.", "Brushes, the vacuum head, hoses, the leaf net and pool toys go in the shallow end so the shock treats them too."],
+  ["Brush everything, hard.", "Walls, floor, steps, behind ladders and around lights. Pay extra attention to the shady side."],
+  ["Shock the pool to the mustard algae level.", "It is higher than a normal shock. See how much shock below. Add it at dusk.",
+    <>It is higher than a normal shock. See <A href="#shock">how much shock</A> below. Add it at dusk.</>],
+  ["Run the filter around the clock.", ""],
+  ["Hold chlorine high for at least a day,", "testing morning and evening and topping it back up."],
+  ["Brush again every day", "for the next several days."],
+  ["Clean the filter thoroughly.", "Backwash or wash the cartridge, then do it again a few days later. Algae that survives in the filter starts the next round."],
+  ["Wash swimsuits and towels", "that were used in the pool."],
+];
+
 export const structuredData = [
   {
     '@context': 'https://schema.org',
@@ -97,6 +115,14 @@ export const structuredData = [
     inLanguage: 'en-US',
     publisher: { '@id': `${ORIGIN}/#organization` },
     isPartOf: { '@id': `${ORIGIN}/#website` },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    '@id': `${PAGE_URL}#treat`,
+    name: H.treat,
+    url: `${PAGE_URL}#treat`,
+    step: TREAT_STEPS.map(([t, d], i) => ({ '@type': 'HowToStep', position: i + 1, name: t.replace(/[.,]$/, ''), text: d ? `${t} ${d}` : t, url: `${PAGE_URL}#treat` })),
   },
   {
     '@context': 'https://schema.org',
@@ -141,7 +167,6 @@ function Table({ cols, rows, stack, num = [] }) {
   );
 }
 
-const A = ({ href, children }) => <a className="gd-a" href={href}>{children}</a>;
 
 export default function GuideMustardPage() {
   return (
@@ -183,7 +208,7 @@ export default function GuideMustardPage() {
                 <ol>
                   <li>Mustard algae is a yellow-brown algae that clings to walls and floors, mostly in the shade.</li>
                   <li>It looks like dust, sand or pollen. It brushes off in a cloud and comes back to the same spot.</li>
-                  <li>It resists normal chlorine levels, so it needs a stronger shock than green algae, held for longer.</li>
+                  <li>It resists <A href="/tools/pool-chlorine-level">normal chlorine levels</A>, so it needs a stronger shock than <A href="/guides/green-pool">green algae</A>, held for longer.</li>
                   <li>It hides on brushes, toys, swimsuits and in the filter. Treat those too, or it returns.</li>
                   <li>Brush, shock hard, keep chlorine high for several days, and clean the filter.</li>
                   <li>Keep chlorine in step with stabilizer afterward. That is what stops it coming back.</li>
@@ -232,16 +257,7 @@ export default function GuideMustardPage() {
                 <h2 id="treat-title">{H.treat}</h2>
                 <p><b>Mustard algae needs more chlorine than green algae, held for longer, and it needs everything that touches the water treated too.</b></p>
                 <ol className="gd-steps">
-                  <li><b>Test the water.</b> Chlorine, pH and stabilizer. Stabilizer decides how much shock you need.</li>
-                  <li><b>Lower pH to about 7.2.</b> See <A href={PH_GUIDE_PATH}>how to lower pH</A>.</li>
-                  <li><b>Put your gear in the pool.</b> Brushes, the vacuum head, hoses, the leaf net and pool toys go in the shallow end so the shock treats them too.</li>
-                  <li><b>Brush everything, hard.</b> Walls, floor, steps, behind ladders and around lights. Pay extra attention to the shady side.</li>
-                  <li><b>Shock the pool to the mustard algae level.</b> It is higher than a normal shock. See <A href="#shock">how much shock</A> below. Add it at dusk.</li>
-                  <li><b>Run the filter around the clock.</b></li>
-                  <li><b>Hold chlorine high for at least a day,</b> testing morning and evening and topping it back up.</li>
-                  <li><b>Brush again every day</b> for the next several days.</li>
-                  <li><b>Clean the filter thoroughly.</b> Backwash or wash the cartridge, then do it again a few days later. Algae that survives in the filter starts the next round.</li>
-                  <li><b>Wash swimsuits and towels</b> that were used in the pool.</li>
+                  {TREAT_STEPS.map(([t, d, node]) => <li key={t}><b>{t}</b>{d && <> {node || d}</>}</li>)}
                 </ol>
                 {/* TODO-TRICK: placeholder. The owner supplies their own method for this box. */}
                 <div className="gd-note"><p><b>The trick is ...</b></p></div>

@@ -21,6 +21,7 @@ import { MUSTARD_GUIDE_PATH, MUSTARD_GUIDE_H1, MUSTARD_GUIDE_BLURB } from '../la
 import { CPO_GUIDE_PATH, CPO_GUIDE_H1, CPO_GUIDE_BLURB } from '../landing/guides/cpoMeta.js';
 import { SALT_GUIDE_PATH, SALT_GUIDE_H1, SALT_GUIDE_LEDE } from '../landing/guides/saltMeta.js';
 import { FT_GUIDE_PATH, FT_GUIDE_H1, FT_GUIDE_LEDE } from '../landing/guides/freeTotalMeta.js';
+import { SMELL_GUIDE_PATH, SMELL_GUIDE_H1, SMELL_GUIDE_LEDE } from '../landing/guides/smellMeta.js';
 import { GUIDE_H1, GUIDE_LEDE } from '../landing/guides/raisePricesMeta.js';
 
 // /guides: the guides' index. Redesigned from the owner's brief of 2026-11-28 (guides-redesign-prompt.md,
@@ -52,11 +53,12 @@ const MUSTARD = { href: MUSTARD_GUIDE_PATH, title: MUSTARD_GUIDE_H1, lede: MUSTA
 const CPO = { href: CPO_GUIDE_PATH, title: CPO_GUIDE_H1, lede: CPO_GUIDE_BLURB };
 const SALT = { href: SALT_GUIDE_PATH, title: SALT_GUIDE_H1, lede: SALT_GUIDE_LEDE };
 const FREE_TOTAL = { href: FT_GUIDE_PATH, title: FT_GUIDE_H1, lede: FT_GUIDE_LEDE };
+const SMELL = { href: SMELL_GUIDE_PATH, title: SMELL_GUIDE_H1, lede: SMELL_GUIDE_LEDE };
 const PRICES = { href: '/guides/how-to-raise-prices', title: GUIDE_H1, lede: GUIDE_LEDE };
 
 export const SECTIONS = [
   { id: 'business', title: 'Running your pool business', blurb: 'Starting out, choosing software and keeping your crew honest.', Icon: Briefcase, guides: [START, CHOOSE, CHEM, ROUTE, CPO] },
-  { id: 'water', title: 'Water chemistry', blurb: 'Explained for the people who balance pools every day.', Icon: Droplet, guides: [STAB, PHOS, PH, ALK, GREEN, SHOCK, CLOUDY, MUSTARD, SALT, FREE_TOTAL] },
+  { id: 'water', title: 'Water chemistry', blurb: 'Explained for the people who balance pools every day.', Icon: Droplet, guides: [STAB, PHOS, PH, ALK, GREEN, SHOCK, CLOUDY, MUSTARD, SALT, FREE_TOTAL, SMELL] },
   { id: 'customers', title: 'Customers', blurb: 'Winning, keeping and communicating with the people who pay you.', Icon: Users, guides: [PRICES] },
 ].filter((s) => s.guides.length > 0);
 

@@ -25,8 +25,9 @@ import { structuredData as guideShockData } from './pages/guide-shock.jsx';
 import { structuredData as guideCloudyData } from './pages/guide-cloudy-pool.jsx';
 import { structuredData as guideMustardData } from './pages/guide-mustard.jsx';
 import { structuredData as guideCpoData } from './pages/guide-cpo.jsx';
-import { structuredData as guideSaltData } from './pages/guide-salt.jsx';
-import { structuredData as guideFreeTotalData } from './pages/guide-free-total.jsx';
+import { structuredData as guideSaltData, CELL_PHOTOS as saltPhotos, PHOTO_DIR as saltPhotoDir } from './pages/guide-salt.jsx';
+import { structuredData as guideFreeTotalData, DPD_PHOTO as freeTotalPhoto } from './pages/guide-free-total.jsx';
+import { structuredData as guideSmellData } from './pages/guide-smell.jsx';
 import { structuredData as toolPoolVolumeData } from './pages/tool-pool-volume.jsx';
 import { structuredData as toolsData } from './pages/tools.jsx';
 import { structuredData as toolStabilizerData } from './pages/tool-stabilizer.jsx';
@@ -126,11 +127,17 @@ export const PRERENDERED = {
   },
   '/guides/how-to-adjust-a-salt-chlorine-generator': {
     meta: ROUTE_META.guideSalt,
-    jsonLd: guideSaltData.map((d) => (d['@type'] === 'Article' ? { ...d, image: `https://getpoolnautics.com${ROUTE_META.guideSalt.ogImage}` } : d)),
+    // The Article's images: the share image, then Part 7's before and after photos (the JPGs).
+    jsonLd: guideSaltData.map((d) => (d['@type'] === 'Article' ? { ...d, image: [`https://getpoolnautics.com${ROUTE_META.guideSalt.ogImage}`, ...saltPhotos.map(([file]) => `https://getpoolnautics.com${saltPhotoDir}/${file}.jpg`)] } : d)),
   },
   '/guides/free-chlorine-vs-total-chlorine': {
     meta: ROUTE_META.guideFreeTotal,
-    jsonLd: guideFreeTotalData.map((d) => (d['@type'] === 'Article' ? { ...d, image: `https://getpoolnautics.com${ROUTE_META.guideFreeTotal.ogImage}` } : d)),
+    // The Article's images: the share image, then Part 3's DPD kit photo (the JPG).
+    jsonLd: guideFreeTotalData.map((d) => (d['@type'] === 'Article' ? { ...d, image: [`https://getpoolnautics.com${ROUTE_META.guideFreeTotal.ogImage}`, `https://getpoolnautics.com${freeTotalPhoto}.jpg`] } : d)),
+  },
+  '/guides/why-does-my-pool-smell-like-chlorine': {
+    meta: ROUTE_META.guideSmell,
+    jsonLd: guideSmellData.map((d) => (d['@type'] === 'Article' ? { ...d, image: `https://getpoolnautics.com${ROUTE_META.guideSmell.ogImage}` } : d)),
   },
   '/tools/pool-volume-calculator': { meta: ROUTE_META.toolPoolVolume, jsonLd: toolPoolVolumeData },
   '/tools': { meta: ROUTE_META.tools, jsonLd: toolsData },

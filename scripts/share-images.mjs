@@ -199,7 +199,24 @@ html,body{margin:0;background:#08090c}
 .og-card .og-pread > span{display:flex;align-items:center;gap:10px}
 .og-pread i{width:14px;height:14px;border-radius:4px;background:rgb(16,185,129)}
 .og-pread i.is-total{background:rgb(11,18,32)}
-.og-pread b{font-weight:700;color:#0e1322}`;
+.og-pread b{font-weight:700;color:#0e1322}
+.og.is-light.is-myth{background:#f8fafc}
+.og.is-myth .og-logo{left:60px;top:60px}
+.og.is-myth .og-url{left:60px;bottom:60px}
+.og.is-myth .og-copy{left:60px;width:560px}
+.og.is-myth .og-h{font-size:70px;line-height:1.04;letter-spacing:-.03em;white-space:pre-line;text-wrap:wrap}
+.og.is-myth .og-s{margin-top:24px;font-size:38px;line-height:1.25;color:#7c8aa3}
+.og.is-myth .og-card{right:60px;width:500px;padding:36px 36px 36px;border-color:rgba(14,19,34,.1);border-radius:24px}
+.og-card .og-mk{margin-bottom:20px;font-size:16px;line-height:1.3;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:#7c8aa3;white-space:nowrap}
+.og-card .og-mbox{padding:24px 26px;border:1px solid #e3e8ef;border-radius:18px;background:#f6f8fb}
+.og-card .og-mbox + .og-mbox{margin-top:14px}
+.og-card .og-mbox.is-truth{border-color:rgba(16,185,129,.4);background:rgba(16,185,129,.06)}
+.og-card .og-mlab{display:flex;align-items:center;gap:12px;font-size:16px;line-height:1.3;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#56657f;white-space:nowrap}
+.og-card .is-truth .og-mlab{color:rgb(4,120,87)}
+.og-mlab i{display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;background:#94a3b8;font-style:normal;font-size:17px;line-height:1;font-weight:700;letter-spacing:0;color:#fff}
+.is-truth .og-mlab i{background:rgb(16,185,129);font-size:15px}
+.og-card .og-mval{margin-top:12px;font-size:31px;line-height:1.3;font-weight:700;letter-spacing:-.01em;color:#0e1322;white-space:nowrap}
+.og-card .og-mbox:not(.is-truth) .og-mval{color:#7c8aa3;text-decoration:line-through;text-decoration-color:rgb(220,38,38);text-decoration-thickness:3px}`;
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -302,7 +319,7 @@ function calcHtml({ gallons, stab, product }) {
 
 /** One image's markup: the reference's .og block. */
 export function imageHtml(img) {
-  const cls = ['og', img.label ? 'is-text' : '', img.long ? 'is-long' : '', img.kit || img.big || img.pool || img.calc || img.cpo ? 'is-big' : '', img.pool ? 'is-pool' : '', img.pool === 'cloudy' ? 'is-cloudy' : '', img.pool === 'mustard' ? 'is-mustard' : '', img.calc ? 'is-calc' : '', img.cpo ? 'is-cpo' : '', img.light ? 'is-light' : '', img.output ? 'is-out' : '', img.level ? 'is-lvl' : '', img.pools ? 'is-pools' : ''].filter(Boolean).join(' ');
+  const cls = ['og', img.label ? 'is-text' : '', img.long ? 'is-long' : '', img.kit || img.big || img.pool || img.calc || img.cpo ? 'is-big' : '', img.pool ? 'is-pool' : '', img.pool === 'cloudy' ? 'is-cloudy' : '', img.pool === 'mustard' ? 'is-mustard' : '', img.calc ? 'is-calc' : '', img.cpo ? 'is-cpo' : '', img.light ? 'is-light' : '', img.output ? 'is-out' : '', img.level ? 'is-lvl' : '', img.pools ? 'is-pools' : '', img.myth ? 'is-myth' : ''].filter(Boolean).join(' ');
   const copy = `${img.label ? `<p class="og-label">${esc(img.label)}</p>` : ''}<p class="og-h">${esc(img.headline)}</p>${img.sub ? `<p class="og-s">${esc(img.sub)}</p>` : ''}`;
   // The light layout's card (img.sample: label, number, unit and rows), or the dark layouts' (img.card).
   // The salt guide's output card (img.output: { k, n, of: [line, line], on, key: [on, off], rows: [[tone, when, what]] }).
@@ -323,7 +340,13 @@ export function imageHtml(img) {
       + `<span class="og-pbar${p.freeShare < 100 ? ' is-split' : ''}"${p.freeShare < 100 ? ` style="grid-template-columns:${p.freeShare}fr ${100 - p.freeShare}fr"` : ''}><i></i>${p.freeShare < 100 ? '<i class="is-used"></i>' : ''}</span>`
       + `<span class="og-pread"><span><i></i>Free chlorine <b>${esc(p.free)}</b></span><span><i class="is-total"></i>Total chlorine <b>${esc(p.total)}</b></span></span></span>`).join('')
     + '</div>' : '';
-  const card = poolsCard || outCard || lvCard || (img.sample ? `<div class="og-card"><span class="og-lk">${esc(img.sample.k)}</span><span class="og-lv"><b>${esc(img.sample.n)}</b><small>${esc(img.sample.u)}</small></span>${img.sample.rows.map(([l, v]) => `<span class="og-lr"><span>${esc(l)}</span><b>${esc(v)}</b></span>`).join('')}</div>`
+  // The chlorine smell guide's myth-and-truth card (img.myth: { k, myth: [label, words], truth: [label, words] }); its
+  // tags and footer are left out at this size.
+  const my = img.myth;
+  const mythCard = my ? `<div class="og-card"><span class="og-mk">${esc(my.k)}</span>`
+    + `<span class="og-mbox"><span class="og-mlab"><i>×</i>${esc(my.myth[0])}</span><span class="og-mval">${esc(my.myth[1])}</span></span>`
+    + `<span class="og-mbox is-truth"><span class="og-mlab"><i>✓</i>${esc(my.truth[0])}</span><span class="og-mval">${esc(my.truth[1])}</span></span></div>` : '';
+  const card = mythCard || poolsCard || outCard || lvCard || (img.sample ? `<div class="og-card"><span class="og-lk">${esc(img.sample.k)}</span><span class="og-lv"><b>${esc(img.sample.n)}</b><small>${esc(img.sample.u)}</small></span>${img.sample.rows.map(([l, v]) => `<span class="og-lr"><span>${esc(l)}</span><b>${esc(v)}</b></span>`).join('')}</div>`
     : img.card ? `<div class="og-card">${img.card.map(part).join('')}</div>` : '');
   const kit = img.kit ? kitHtml(img.kit) : img.pool ? `<span class="og-pool-glow"></span><div class="og-pool">${img.pool === 'cloudy' ? CLOUDY_POOL_SVG : img.pool === 'mustard' ? MUSTARD_SVG : greenPoolStill()}</div>` : img.calc ? `<div class="og-calc">${calcHtml(img.calc)}</div>` : img.cpo ? `<div class="og-cpo">${renderToStaticMarkup(createElement(CpoPathCard, { still: true }))}</div>` : '';
   const url = img.url ? `<p class="og-url">${esc(img.url)}</p>` : '';

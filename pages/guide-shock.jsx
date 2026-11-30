@@ -55,6 +55,21 @@ const FAQ = [
 ];
 
 // Its image (the share image) is added in entry-server.jsx from ROUTE_META, where the PNG's path lives.
+const A = ({ href, children }) => <a className="gd-a" href={href}>{children}</a>;
+
+// The main procedure ("How to shock a pool"): the page's steps and the HowTo's. [bold lead-in, the rest as text, the rest as page markup if it links]
+const SHOCK_STEPS = [
+  ["Test the water.", "You need chlorine, pH and stabilizer."],
+  ["Lower the pH to about 7.2.", "Chlorine works harder at a lower pH, and shock pushes pH up. See how to lower pH.",
+    <>Chlorine works harder at a lower pH, and shock pushes pH up. See <A href={PH_GUIDE_PATH}>how to lower pH</A>.</>],
+  ["Work out your dose.", "Use the calculator at the top of the page."],
+  ["Wait for dusk.", "Sunlight burns off chlorine. Shock in the evening and it works all night."],
+  ["Turn the pump on,", "and leave it running overnight."],
+  ["Add the shock.", "Pour liquid chlorine slowly around the edge of the deep end. Dissolve cal hypo in a bucket of pool water first, then pour that in."],
+  ["Brush the walls and floor.", ""],
+  ["Retest in the morning.", "If you are fighting algae, bring chlorine back up to shock level and repeat until the water is clear."],
+];
+
 export const structuredData = [
   {
     '@context': 'https://schema.org',
@@ -70,6 +85,14 @@ export const structuredData = [
     inLanguage: 'en-US',
     publisher: { '@id': `${ORIGIN}/#organization` },
     isPartOf: { '@id': `${ORIGIN}/#website` },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    '@id': `${PAGE_URL}#how`,
+    name: 'How to shock a pool',
+    url: `${PAGE_URL}#how`,
+    step: SHOCK_STEPS.map(([t, d], i) => ({ '@type': 'HowToStep', position: i + 1, name: t.replace(/[.,]$/, ''), text: d ? `${t} ${d}` : t, url: `${PAGE_URL}#how` })),
   },
   {
     '@context': 'https://schema.org',
@@ -126,7 +149,6 @@ function Table({ cols, rows, stack, num = [] }) {
   );
 }
 
-const A = ({ href, children }) => <a className="gd-a" href={href}>{children}</a>;
 
 export default function GuideShockPage() {
   return (
@@ -183,7 +205,7 @@ export default function GuideShockPage() {
                 <p><b>Three things.</b> It kills algae and bacteria. It burns off <A href="/guides/free-chlorine-vs-total-chlorine">combined chlorine</A>, the used-up chlorine that causes the pool smell and stinging eyes. And it clears the organic waste that makes water dull or cloudy.</p>
                 <h3 className="gd-sub">Is pool shock the same as chlorine?</h3>
                 <p><b>Almost always, yes.</b> Most pool shock is chlorine in a stronger or faster form. The bag says shock. What is in it is chlorine. The one exception is non-chlorine shock, covered below.</p>
-                <div className="gd-note"><p><b>That strong chlorine smell is not too much chlorine.</b> It is used-up chlorine, called combined chlorine, and it means the pool needs more. Shocking is how you get rid of it.</p></div>
+                <div className="gd-note"><p><b><A href="/guides/why-does-my-pool-smell-like-chlorine">That strong chlorine smell</A> is not too much chlorine.</b> It is used-up chlorine, called combined chlorine, and it means the pool needs more. Shocking is how you get rid of it.</p></div>
               </section>
 
               <section id="which" aria-labelledby="which-title">
@@ -216,8 +238,8 @@ export default function GuideShockPage() {
                 <h2 id="when-title">When and how often to shock a pool</h2>
                 <p><b>Shock when the water needs it, not by the calendar.</b> A pool that holds the right chlorine level all week may go a long time without one.</p>
                 <ul className="gd-list">
-                  <li><b>Algae.</b> Green, yellow or black, anywhere in the pool. See <A href={GREEN_GUIDE_PATH}>our green pool guide</A>.</li>
-                  <li><b>A strong chlorine smell or stinging eyes.</b> That is combined chlorine. Shock when it tests above 0.5 ppm.</li>
+                  <li><b>Algae.</b> Green, yellow or black, anywhere in the pool. See <A href={GREEN_GUIDE_PATH}>our green pool guide</A>, or the <A href="/guides/mustard-algae">mustard algae guide</A> for yellow.</li>
+                  <li><b><A href="/guides/why-does-my-pool-smell-like-chlorine">A strong chlorine smell</A> or stinging eyes.</b> That is <A href="/guides/free-chlorine-vs-total-chlorine">combined chlorine</A>. Shock when it tests above 0.5 ppm.</li>
                   <li><b>Cloudy water</b> that the filter is not clearing.</li>
                   <li><b>After a heavy day.</b> A pool party, a big storm, or a heat wave.</li>
                   <li><b>When chlorine has been at zero.</b> Opening the pool, or coming home to a pool that ran out.</li>
@@ -240,6 +262,7 @@ export default function GuideShockPage() {
                 <Table num={[1]} cols={['Stabilizer level', 'Raise free chlorine to']} rows={SHOCK_TABLE} />
                 <p><b>Do not know your stabilizer level?</b> Test it before you shock. See <A href={STAB_GUIDE_PATH}>how to test stabilizer</A>. Guessing is how people shock three times and still have a green pool.</p>
                 <h3 className="gd-sub">Step 2. Work out the dose for your pool</h3>
+                <p>Don&apos;t know your gallons? Use the <A href="/tools/pool-volume-calculator">pool volume calculator</A>.</p>
                 {/* TODO-STRENGTHS: these rows come from landing/guides/shockMath.js (PRODUCT_TABLE). */}
                 <Table num={[1]} cols={['Product', 'Raises 10,000 gallons by about']} rows={PRODUCT_TABLE} />
                 {/* TODO-SHOCK: the example's figures come from landing/guides/shockMath.js (EXAMPLE). */}
@@ -255,14 +278,7 @@ export default function GuideShockPage() {
                 <Part n={5} />
                 <h2 id="how-title">How to shock a pool</h2>
                 <ol className="gd-steps">
-                  <li><b>Test the water.</b> You need chlorine, pH and stabilizer.</li>
-                  <li><b>Lower the pH to about 7.2.</b> Chlorine works harder at a lower pH, and shock pushes pH up. See <A href={PH_GUIDE_PATH}>how to lower pH</A>.</li>
-                  <li><b>Work out your dose.</b> Use the calculator at the top of the page.</li>
-                  <li><b>Wait for dusk.</b> Sunlight burns off chlorine. Shock in the evening and it works all night.</li>
-                  <li><b>Turn the pump on,</b> and leave it running overnight.</li>
-                  <li><b>Add the shock.</b> Pour liquid chlorine slowly around the edge of the deep end. Dissolve cal hypo in a bucket of pool water first, then pour that in.</li>
-                  <li><b>Brush the walls and floor.</b></li>
-                  <li><b>Retest in the morning.</b> If you are fighting algae, bring chlorine back up to shock level and repeat until the water is clear.</li>
+                  {SHOCK_STEPS.map(([t, d, node]) => <li key={t}><b>{t}</b>{d && <> {node || d}</>}</li>)}
                 </ol>
                 {/* TODO-TRICK: placeholder. The owner supplies their own method for this box. */}
                 <div className="gd-note"><p><b>The trick is ...</b></p></div>

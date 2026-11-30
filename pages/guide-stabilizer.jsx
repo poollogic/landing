@@ -30,6 +30,19 @@ const PAGE_URL = `${ORIGIN}${STAB_GUIDE_PATH}`;
 const AI_SETTINGS_URL = 'https://app.poolnautics.app/settings/ai-assistants';
 
 // Its image (the share image) is added in entry-server.jsx from ROUTE_META, where the PNG's path lives.
+// The FAQ's questions and answers: drawn on the page and listed in the FAQPage, so the two always match.
+const FAQ = [
+  ["Is pool stabilizer the same as conditioner and cyanuric acid?", "Yes. Stabilizer, conditioner, cyanuric acid and CYA are the same chemical under different names."],
+  ["How much stabilizer should I add to my pool?", "About 13 ounces of granular stabilizer per 10,000 gallons raises the level by 10 ppm. Test first, check the dose against the label on your product, then add only what gets you to 40 to 50 ppm."],
+  ["Do chlorine tablets have stabilizer in them?", "Yes. Trichlor tablets add about 6 ppm of stabilizer for every 10 ppm of chlorine. That is why tablet pools drift high over a season."],
+  ["Does pool shock have stabilizer?", "Some does. Dichlor shock adds about 9 ppm of stabilizer for every 10 ppm of chlorine. Cal hypo and liquid chlorine add none."],
+  ["Can I lower stabilizer without draining?", "Not reliably. Reducers exist but are expensive and do not work in every pool. Replacing part of the water is the dependable fix."],
+  ["Do indoor pools need stabilizer?", "Usually not. Its main job is to protect chlorine from sunlight, so a pool with no direct sun gets no benefit. If yours sits under skylights or beside large windows, a low level of 20 to 30 ppm can help. Public indoor pools should check their health code first, because some states do not allow it indoors at all."],
+  ["How do I add stabilizer to my pool?", "Put the dose in a piece of pantyhose or a mesh bag, tie it off, and hang it in the skimmer with the pump running. Do not pour granules straight into the pool, and retest in about a week."],
+  ["Is high stabilizer unsafe to swim in?", "Stabilizer itself is not the hazard. The risk is that a high level slows chlorine down, so germs and algae survive longer. Keep chlorine in step with it, and replace water if the level is past 100 ppm."],
+  ["Do hot tubs need stabilizer?", "Usually not much. Most hot tubs stay covered, so sunlight is not the problem. Dichlor, the common hot tub chlorine, adds stabilizer with every dose, so the level builds fast. Many health codes limit or ban it in public spas."],
+];
+
 export const structuredData = [
   {
     '@context': 'https://schema.org',
@@ -45,6 +58,12 @@ export const structuredData = [
     inLanguage: 'en-US',
     publisher: { '@id': `${ORIGIN}/#organization` },
     isPartOf: { '@id': `${ORIGIN}/#website` },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    '@id': `${PAGE_URL}#faq`,
+    mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
   },
   {
     '@context': 'https://schema.org',
@@ -163,7 +182,7 @@ export default function GuideStabilizerPage() {
                 <h2 id="what-title">What pool stabilizer does</h2>
                 <p>Sunlight destroys chlorine. In an outdoor pool with no stabilizer, a third or more of the chlorine can be gone after a single hour of strong sun. With 30 ppm of stabilizer, that loss drops to about 3%.</p>
                 <p>Stabilizer protects it. Cyanuric acid holds on to chlorine loosely in the water, so the sun cannot break it down as fast and one dose lasts far longer.</p>
-                <p>There is a cost. Chlorine that is being held by stabilizer works more slowly. The more stabilizer in the water, the more chlorine you need to do the same job. That is why the goal is the right amount, not as much as possible.</p>
+                <p>There is a cost. Chlorine that is being held by stabilizer works more slowly. The more stabilizer in the water, the more chlorine you need to do the same job. See <a className="gd-a" href="/tools/pool-chlorine-level">what your chlorine level should be</a> for your stabilizer. That is why the goal is the right amount, not as much as possible.</p>
                 <div className="gd-note"><p><b>Four names, one chemical.</b> Pool stabilizer, pool conditioner, cyanuric acid and CYA all mean the same thing.</p></div>
               </section>
 
@@ -306,24 +325,12 @@ export default function GuideStabilizerPage() {
               <section id="questions" className="gd-faq" aria-labelledby="questions-title">
                 <span className="gd-num">FAQ</span>
                 <h2 id="questions-title">Common questions</h2>
-                <h3>Is pool stabilizer the same as conditioner and cyanuric acid?</h3>
-                <p>Yes. Stabilizer, conditioner, cyanuric acid and CYA are the same chemical under different names.</p>
-                <h3>How much stabilizer should I add to my pool?</h3>
-                <p>About 13 ounces of granular stabilizer per 10,000 gallons raises the level by 10 ppm. Test first, check the dose against the label on your product, then add only what gets you to 40 to 50 ppm.</p>
-                <h3>Do chlorine tablets have stabilizer in them?</h3>
-                <p>Yes. Trichlor tablets add about 6 ppm of stabilizer for every 10 ppm of chlorine. That is why tablet pools drift high over a season.</p>
-                <h3>Does pool shock have stabilizer?</h3>
-                <p>Some does. Dichlor shock adds about 9 ppm of stabilizer for every 10 ppm of chlorine. Cal hypo and liquid chlorine add none.</p>
-                <h3>Can I lower stabilizer without draining?</h3>
-                <p>Not reliably. Reducers exist but are expensive and do not work in every pool. Replacing part of the water is the dependable fix.</p>
-                <h3>Do indoor pools need stabilizer?</h3>
-                <p>Usually not. Its main job is to protect chlorine from sunlight, so a pool with no direct sun gets no benefit. If yours sits under skylights or beside large windows, a low level of 20 to 30 ppm can help. Public indoor pools should check their health code first, because some states do not allow it indoors at all.</p>
-                <h3>How do I add stabilizer to my pool?</h3>
-                <p>Put the dose in a piece of pantyhose or a mesh bag, tie it off, and hang it in the skimmer with the pump running. Do not pour granules straight into the pool, and retest in about a week.</p>
-                <h3>Is high stabilizer unsafe to swim in?</h3>
-                <p>Stabilizer itself is not the hazard. The risk is that a high level slows chlorine down, so germs and algae survive longer. Keep chlorine in step with it, and replace water if the level is past 100 ppm.</p>
-                <h3>Do hot tubs need stabilizer?</h3>
-                <p>Usually not much. Most hot tubs stay covered, so sunlight is not the problem. Dichlor, the common hot tub chlorine, adds stabilizer with every dose, so the level builds fast. Many health codes limit or ban it in public spas.</p>
+                {FAQ.map(([q, a]) => (
+                  <React.Fragment key={q}>
+                    <h3>{q}</h3>
+                    <p>{a}</p>
+                  </React.Fragment>
+                ))}
               </section>
               <div className="gd-sources">
                 <p className="gd-sources-h">Sources</p>

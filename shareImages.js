@@ -434,6 +434,18 @@ export const SHARE_IMAGES = {
     },
     alt: 'Two pools with the same total chlorine and very different free chlorine',
   },
+  // The seventeenth guide (/guides/why-does-my-pool-smell-like-chlorine, the owner's brief of Nov 29, 2026): the light
+  // layout on the guides' hero background (#f8fafc), 60px from every edge, with the hero's myth-and-truth card at
+  // share-image scale (landing/guides/smell/SmellCard.jsx's words), its tags and footer left out.
+  guideSmell: {
+    file: 'why-does-my-pool-smell-like-chlorine',
+    light: true,
+    headline: 'Why does my\npool smell\nlike chlorine?',
+    sub: 'It needs more, not less',
+    url: 'getpoolnautics.com',
+    myth: { k: 'The chlorine smell', myth: ['What most people think', 'Too much chlorine'], truth: ['What it really is', 'Chlorine that is used up'] },
+    alt: 'The chlorine smell is used-up chlorine, not too much chlorine',
+  },
   // The chlorine level tool (/tools/pool-chlorine-level, the owner's brief of Nov 29, 2026): the light layout, with the
   // page's answer panel (landing/tools-chlorine-level/levelMath.js's figures at 40 ppm of stabilizer).
   toolChlorineLevel: {

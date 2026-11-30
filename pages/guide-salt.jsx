@@ -37,6 +37,15 @@ const CHLORINE_LEVEL = '/tools/pool-chlorine-level';
 
 const A = ({ href, children }) => <a className="gd-a" href={href}>{children}</a>;
 
+// Part 7's before and after photos (public/images/guides/, each a WebP with a JPG fallback, 1600 × 1200), from the
+// owner's brief of 2026-11-29: [file, label, alt]. Also in the Article's "image" list (entry-server.jsx) and the
+// sitemap. Not the share image.
+export const PHOTO_DIR = '/images/guides';
+export const CELL_PHOTOS = [
+  ['salt-cell-scaled-before-cleaning', 'Before', 'A salt cell held in a hand, its barrel packed with thick white calcium scale'],
+  ['salt-cell-clean-after-cleaning', 'After', 'The same style of salt cell after cleaning, with clear plates and no scale'],
+];
+
 const SHORTCUTS = [
   ['raise', 'Chlorine low', ArrowDown],
   ['lower', 'Chlorine high', ArrowUp],
@@ -269,7 +278,7 @@ export default function GuideSaltPage() {
                 <h2 id="test-title">Test before you change it</h2>
                 <p>The number on the control box is not a chlorine reading. Always test the water before you touch the setting.</p>
                 <ul className="gd-list">
-                  <li><b>Free chlorine.</b> This is what tells you whether to go up or down.</li>
+                  <li><b>Free chlorine.</b> This is what tells you whether to go up or down. Test free chlorine, not total. <A href="/guides/free-chlorine-vs-total-chlorine">Here is the difference</A>.</li>
                   <li><b>Salt.</b> Test it yourself with a strip or a meter. The reading on the box drifts, and it reads low in cold water or when the cell is scaled.</li>
                   <li><b>Stabilizer.</b> Without enough, the sun burns chlorine off as fast as the cell makes it. Salt pools usually run 60 to 80 ppm. See the <A href={STAB_GUIDE_PATH}>stabilizer guide</A>.</li>
                   <li><b>pH.</b> Salt systems push pH up over time. Check it at the same visit. See the <A href={PH_GUIDE_PATH}>pH guide</A>.</li>
@@ -345,6 +354,20 @@ export default function GuideSaltPage() {
                 <h2 id="clean-title">How to clean a salt cell</h2>
                 <p>Scale on the plates is the most common reason a cell stops making chlorine. It also throws off the salt reading. Look inside the cell about every three months, or whenever the inspect-cell light comes on, which on most systems is around every 500 hours of running.</p>
                 <p>Only clean it if you can see scale. Acid wears the coating on the plates a little each time, so a clean cell should be left alone.</p>
+                <figure className="sc-photos">
+                  <div className="sc-pair">
+                    {CELL_PHOTOS.map(([file, label, alt]) => (
+                      <div className="sc-photo" key={file}>
+                        <picture>
+                          <source type="image/webp" srcSet={`${PHOTO_DIR}/${file}.webp`} />
+                          <img src={`${PHOTO_DIR}/${file}.jpg`} width="1600" height="1200" loading="lazy" decoding="async" alt={alt} />
+                        </picture>
+                        <span className="sc-tag">{label}</span>
+                      </div>
+                    ))}
+                  </div>
+                  <figcaption>A scaled cell cannot make chlorine, whatever the output is set to. Photos from a Poolnautics partner company&apos;s route.</figcaption>
+                </figure>
                 <ol className="gd-steps">
                   {CLEAN.map(([t, d]) => <li key={t}><b>{t}</b> {d}</li>)}
                 </ol>

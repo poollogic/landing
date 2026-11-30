@@ -3,7 +3,7 @@
 // From the owner's brief of 2026-11-29. og:type is article. The share image is shareImages.js's guideFreeTotal entry
 // (public/og/free-chlorine-vs-total-chlorine.png).
 export const FT_GUIDE_PATH = '/guides/free-chlorine-vs-total-chlorine';
-export const FT_GUIDE_TITLE = "Free Chlorine vs Total Chlorine: What's the Difference? | Poolnautics";
+export const FT_GUIDE_TITLE = "Free Chlorine vs Total Chlorine: What's the Difference?";
 export const FT_GUIDE_DESCRIPTION = "A pool can smell of chlorine and have almost none that works. See the difference between free and total chlorine, and what to do when they don't match.";
 export const FT_GUIDE_OG_TITLE = "Free Chlorine vs Total Chlorine: What's the Difference?";
 // The guide's h1, in its two tones (the second line is the softer one), and the paragraph under it: on the page,

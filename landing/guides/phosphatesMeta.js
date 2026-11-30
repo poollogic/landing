@@ -3,7 +3,7 @@
 // From the owner's brief of 2026-11-28 (phosphates-guide-ide-prompt.md). og:type is article. The share image is
 // shareImages.js's guidePhosphates entry (public/og/phosphates-in-pool.png).
 export const PHOS_GUIDE_PATH = '/guides/phosphates-in-pool';
-export const PHOS_GUIDE_TITLE = 'Phosphates in Your Pool: Do You Need Phosphate Remover? | Poolnautics';
+export const PHOS_GUIDE_TITLE = 'Phosphates in Your Pool: Do You Need Phosphate Remover?';
 export const PHOS_GUIDE_DESCRIPTION = 'Pool store says your phosphates are high? You may not need remover at all. See what level is worth treating and how much to add if it is.';
 export const PHOS_GUIDE_OG_TITLE = 'Phosphates in Your Pool: Do You Need Phosphate Remover?';
 // The guide's h1, in its two tones (the second line is the softer one), and the paragraph under it: on the

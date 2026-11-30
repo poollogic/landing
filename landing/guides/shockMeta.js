@@ -3,7 +3,7 @@
 // owner's brief of 2026-11-29. og:type is article. The share image is shareImages.js's guideShock entry
 // (public/og/how-to-shock-a-pool.png).
 export const SHOCK_GUIDE_PATH = '/guides/how-to-shock-a-pool';
-export const SHOCK_GUIDE_TITLE = 'How to Shock a Pool: Shock Calculator and When You Can Swim | Poolnautics';
+export const SHOCK_GUIDE_TITLE = 'How to Shock a Pool: Shock Calculator and When You Can Swim';
 export const SHOCK_GUIDE_DESCRIPTION = "Use the pool shock calculator to get your dose by pool size and stabilizer level. Plus which shock to use, how to add it, and when it's safe to swim.";
 export const SHOCK_GUIDE_OG_TITLE = 'How to Shock a Pool: Shock Calculator and When You Can Swim';
 // The guide's h1, in its two tones (the second line is the softer one), and the paragraph under it: on the

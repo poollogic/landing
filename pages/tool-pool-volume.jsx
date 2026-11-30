@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { ArrowRight, ChevronLeft } from 'lucide-react';
 import '../landing/landing.css';
 import '../landing/hero.css';
@@ -6,7 +6,7 @@ import '../landing/tools/tools.css';
 import Nav from '../landing/Nav.jsx';
 import { Footer } from '../components/site-chrome.jsx';
 import PoolVolumeCalculator from '../landing/tools/PoolVolumeCalculator.jsx';
-import { ABOVE_GROUND, IN_GROUND } from '../landing/tools/poolVolume.js';
+import { ABOVE_GROUND, IN_GROUND, compute, initialState, roundGallons } from '../landing/tools/poolVolume.js';
 import { POOL_VOLUME_DESCRIPTION, POOL_VOLUME_H1, POOL_VOLUME_PATH, TOOLS_PATH } from '../landing/tools/toolsMeta.js';
 import { SHOCK_GUIDE_PATH } from '../landing/guides/shockMeta.js';
 import { ctaHref } from '../landing/onboarding.js';
@@ -56,6 +56,13 @@ const FAQ = [
   ['What is the formula for pool volume?', FORMULA_LEAD],
 ];
 
+// The two calculators first, carrying the calculator's rounded gallons (?gallons=N), then the guides.
+const TOOL_LINKS = [
+  ['/tools/pool-chlorine-calculator', 'Chlorine calculator', 'How much chlorine to add, and how long it lasts'],
+  ['/tools/pool-stabilizer-calculator', 'Stabilizer calculator', 'How much to add, or how much water to replace'],
+];
+// The calculator's default answer, so the server and the first render carry the same gallons.
+const DEFAULT_GALLONS = (() => { const t = compute(initialState()).total; return t != null ? roundGallons(t) : null; })();
 const GUIDE_LINKS = [
   [SHOCK_GUIDE_PATH, 'How to shock a pool', 'Shock calculator by gallons and stabilizer'],
   [STAB_GUIDE_PATH, 'Pool stabilizer', 'How much to add and the right level'],
@@ -132,6 +139,7 @@ function SizeTable({ head, rows }) {
 }
 
 export default function ToolPoolVolumePage() {
+  const [gallons, setGallons] = useState(DEFAULT_GALLONS);
   return (
     <div className="mktg tools-page pv-page relative min-h-screen font-sans antialiased">
       <Nav tone="light" overlay />
@@ -139,7 +147,7 @@ export default function ToolPoolVolumePage() {
         <section className="tl-top pv-top">
           <a className="tl-back" href={TOOLS_PATH}><ChevronLeft size={16} strokeWidth={2} aria-hidden="true" />More tools</a>
           <h1>{POOL_VOLUME_H1}</h1>
-          <PoolVolumeCalculator />
+          <PoolVolumeCalculator onGallons={setGallons} />
         </section>
 
         <div className="pv-more">
@@ -153,8 +161,11 @@ export default function ToolPoolVolumePage() {
           </div>
 
           <h2>What to do with your gallons</h2>
-          <p>Every chemical dose starts with pool volume. These guides use it.</p>
+          <p>Every chemical dose starts with pool volume. These tools and guides use it.</p>
           <ul className="pv-links">
+            {TOOL_LINKS.map(([href, title, line]) => (
+              <li key={href}><a href={gallons ? `${href}?gallons=${gallons}` : href}><b>{title}</b><span>{line}</span></a></li>
+            ))}
             {GUIDE_LINKS.map(([href, title, line]) => (
               <li key={href}><a href={href}><b>{title}</b><span>{line}</span></a></li>
             ))}

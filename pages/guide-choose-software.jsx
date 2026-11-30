@@ -24,6 +24,17 @@ const ORIGIN = 'https://getpoolnautics.com';
 const PAGE_URL = `${ORIGIN}${CHOOSE_GUIDE_PATH}`;
 
 // Its image (the share image) is added in entry-server.jsx from ROUTE_META, where the PNG's path lives.
+// The FAQ's questions and answers: drawn on the page and listed in the FAQPage, so the two always match.
+const FAQ = [
+  ["What is the best pool service software?", "There isn’t one best product for everyone. The best pool service software for you depends on your size, how you bill, and whether weekly service or repairs make up most of your work. Shortlist two or three and run the same trial on each."],
+  ["What’s the best pool service software for a small business?", "For one or two trucks, look for billing that runs itself, a simple route, reports your customers receive, and a price that doesn’t punish you for being small. Skip tools built for large teams until you are one."],
+  ["How much does pool service software cost?", "Typically around 1% of your monthly recurring billing. Vendors charge per pool, per technician or by customer tier, so work out the total at your size and at twice your size."],
+  ["Do I need software built for pool service?", "If weekly service is most of your revenue, yes. General field service tools usually lack chemical readings and handle repeating routes poorly."],
+  ["Does pool service software work with QuickBooks?", "Some products connect to QuickBooks Online and some don’t. Ask what moves across and in which direction. If there’s no connection, ask to see the export your accountant would receive."],
+  ["How long does it take to switch pool software?", "Anywhere from an afternoon to a few weeks, depending on how much history you bring and who does the import. Plan the move around your billing cycle."],
+  ["Should I pay monthly or yearly?", "Yearly plans are usually cheaper. Start monthly, and switch to yearly once you’re sure."],
+];
+
 export const structuredData = [
   {
     '@context': 'https://schema.org',
@@ -36,6 +47,12 @@ export const structuredData = [
     inLanguage: 'en-US',
     publisher: { '@id': `${ORIGIN}/#organization` },
     isPartOf: { '@id': `${ORIGIN}/#website` },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    '@id': `${PAGE_URL}#faq`,
+    mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
   },
   {
     '@context': 'https://schema.org',
@@ -402,13 +419,7 @@ export default function GuideChooseSoftwarePage() {
                 <Part n={11} />
                 <h2 id="faq-title">Common questions</h2>
                 <ul className="gd-list">
-                  <li><b>What is the best pool service software?</b> There isn’t one best product for everyone. The best pool service software for you depends on your size, how you bill, and whether weekly service or repairs make up most of your work. Shortlist two or three and run the same trial on each.</li>
-                  <li><b>What’s the best pool service software for a small business?</b> For one or two trucks, look for billing that runs itself, a simple route, reports your customers receive, and a price that doesn’t punish you for being small. Skip tools built for large teams until you are one.</li>
-                  <li><b>How much does pool service software cost?</b> Typically around 1% of your monthly recurring billing. Vendors charge per pool, per technician or by customer tier, so work out the total at your size and at twice your size.</li>
-                  <li><b>Do I need software built for pool service?</b> If weekly service is most of your revenue, yes. General field service tools usually lack chemical readings and handle repeating routes poorly.</li>
-                  <li><b>Does pool service software work with QuickBooks?</b> Some products connect to QuickBooks Online and some don’t. Ask what moves across and in which direction. If there’s no connection, ask to see the export your accountant would receive.</li>
-                  <li><b>How long does it take to switch pool software?</b> Anywhere from an afternoon to a few weeks, depending on how much history you bring and who does the import. Plan the move around your billing cycle.</li>
-                  <li><b>Should I pay monthly or yearly?</b> Yearly plans are usually cheaper. Start monthly, and switch to yearly once you’re sure.</li>
+                  {FAQ.map(([q, a]) => <li key={q}><b>{q}</b> {a}</li>)}
                 </ul>
               </section>
 

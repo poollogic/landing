@@ -20,7 +20,9 @@ test('the bands', () => {
   assert.equal(checkReadings('3', '3').state, 'good');
   assert.equal(checkReadings('3', '3.2').state, 'good');
   assert.equal(checkReadings('3', '3.3').state, 'watch');
-  assert.equal(checkReadings('3', '3.4').state, 'act');
+  assert.equal(checkReadings('3', '3.4').state, 'watch');
+  assert.equal(checkReadings('3', '3.5').state, 'watch');
+  assert.equal(checkReadings('3', '3.6').state, 'act');
   assert.equal(checkReadings('0.5', '3').line, 'Add about 25 ppm of free chlorine to break it down.');
   assert.equal(checkReadings('0', '0').state, 'good');
 });

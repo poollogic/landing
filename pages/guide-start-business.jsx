@@ -24,6 +24,15 @@ const ORIGIN = 'https://getpoolnautics.com';
 const PAGE_URL = `${ORIGIN}${START_GUIDE_PATH}`;
 
 // Its image (the share image) is added in entry-server.jsx from ROUTE_META, where the PNG's path lives.
+// The FAQ's questions and answers: drawn on the page and listed in the FAQPage, so the two always match.
+const FAQ = [
+  ["Is a pool cleaning business profitable?", "It can be, because the income repeats and the startup cost is low. Profit comes down to three things: what you charge, what chemicals cost you, and how close together your stops are."],
+  ["How much does it cost to start a pool cleaning business?", "Published estimates run from about $2,000 to $15,000. Starting with your own truck puts you near the low end."],
+  ["Do you need a license to clean pools?", "It depends on your state and county. Routine residential cleaning often needs no special license, while repairs and public pools usually do. Check before you start."],
+  ["What is CPO certification?", "It’s the Certified Pool & Spa Operator credential from the Pool & Hot Tub Alliance: about 16 hours of training, an exam, and renewal every five years."],
+  ["How much is a pool route worth?", "Brokers commonly price routes at around 8 to 12 times monthly billing, so a route billing $8,000 a month might sell for $64,000 to $96,000."],
+];
+
 export const structuredData = [
   {
     '@context': 'https://schema.org',
@@ -36,6 +45,12 @@ export const structuredData = [
     inLanguage: 'en-US',
     publisher: { '@id': `${ORIGIN}/#organization` },
     isPartOf: { '@id': `${ORIGIN}/#website` },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    '@id': `${PAGE_URL}#faq`,
+    mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
   },
   {
     '@context': 'https://schema.org',
@@ -279,7 +294,7 @@ export default function GuideStartBusinessPage() {
                   <li><b>Public and commercial pools.</b> Technicians need an approved course of 16 hours or more under the state health code.</li>
                   <li><b>Repairs and equipment.</b> Replacing a pump or heater takes a pool/spa servicing contractor license from the DBPR.</li>
                   <li><b>Local paperwork.</b> You’ll need a local business tax receipt, and some counties, such as Miami-Dade, register pool cleaners.</li>
-                  <li><b>CPO certification.</b> The Certified Pool &amp; Spa Operator course from the Pool &amp; Hot Tub Alliance runs about 16 hours with an exam and lasts five years. Local rules decide whether public pools require it. For residential work it’s optional, and worth having.</li>
+                  <li><b><a className="gd-a" href="/guides/cpo-certification">CPO certification</a>.</b> The Certified Pool &amp; Spa Operator course from the Pool &amp; Hot Tub Alliance runs about 16 hours with an exam and lasts five years. Local rules decide whether public pools require it. For residential work it’s optional, and worth having.</li>
                 </ul>
                 <p>
                   Sources: <Ext href="https://www2.myfloridalicense.com/services-requiring-a-dbpr-license/">Florida DBPR</Ext>, the{' '}
@@ -372,6 +387,7 @@ export default function GuideStartBusinessPage() {
                     <a className="gd-a" href="/tech-app">technician app</a> and <a className="gd-a" href="/pool-route-software">routes</a>.
                   </p>
                 </div>
+                <p>Our guide to <a className="gd-a" href="/guides/how-to-choose-pool-service-software">choosing pool service software</a> covers what to look for.</p>
               </section>
 
               <section id="checklist" aria-labelledby="checklist-title">
@@ -395,11 +411,7 @@ export default function GuideStartBusinessPage() {
                 <Part n={9} />
                 <h2 id="faq-title">Common questions</h2>
                 <ul className="gd-list">
-                  <li><b>Is a pool cleaning business profitable?</b> It can be, because the income repeats and the startup cost is low. Profit comes down to three things: what you charge, what chemicals cost you, and how close together your stops are.</li>
-                  <li><b>How much does it cost to start a pool cleaning business?</b> Published estimates run from about $2,000 to $15,000. Starting with your own truck puts you near the low end.</li>
-                  <li><b>Do you need a license to clean pools?</b> It depends on your state and county. Routine residential cleaning often needs no special license, while repairs and public pools usually do. Check before you start.</li>
-                  <li><b>What is CPO certification?</b> It’s the Certified Pool &amp; Spa Operator credential from the Pool &amp; Hot Tub Alliance: about 16 hours of training, an exam, and renewal every five years.</li>
-                  <li><b>How much is a pool route worth?</b> Brokers commonly price routes at around 8 to 12 times monthly billing, so a route billing $8,000 a month might sell for $64,000 to $96,000.</li>
+                  {FAQ.map(([q, a]) => <li key={q}><b>{q}</b> {a}</li>)}
                 </ul>
               </section>
 

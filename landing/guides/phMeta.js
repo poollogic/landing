@@ -3,7 +3,7 @@
 // brief of 2026-11-28. og:type is article. The share image is shareImages.js's guidePh entry
 // (public/og/pool-ph.png).
 export const PH_GUIDE_PATH = '/guides/pool-ph';
-export const PH_GUIDE_TITLE = 'How to Lower or Raise Pool pH, and the Right Level | Poolnautics';
+export const PH_GUIDE_TITLE = 'How to Lower or Raise Pool pH, and the Right Level';
 export const PH_GUIDE_DESCRIPTION = "Pool pH should sit at 7.4 to 7.6. Here's how to lower it with muriatic acid or raise it with soda ash, with doses by pool size and the steps to add them.";
 export const PH_GUIDE_OG_TITLE = 'How to Lower or Raise Pool pH, and the Right Level';
 // The guide's h1, in its two tones (the second line is the softer one), and the paragraph under it: on the

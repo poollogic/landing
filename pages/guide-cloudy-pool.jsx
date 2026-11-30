@@ -79,6 +79,22 @@ const FAQ = [
 ];
 
 // Its image (the share image) is added in entry-server.jsx from ROUTE_META, where the PNG's path lives.
+const A = ({ href, children }) => <a className="gd-a" href={href}>{children}</a>;
+
+// The main procedure ("How to clear a cloudy pool"): the page's steps and the HowTo's. [bold lead-in, the rest as text, the rest as page markup if it links]
+const CLEAR_STEPS = [
+  ["Test the water.", "Chlorine, pH, alkalinity and stabilizer. Add calcium hardness if your kit has it."],
+  ["Fix chlorine first.", "If it is low, or it will not hold overnight, shock the pool. Nothing else will work until chlorine is right.",
+    <>If it is low, or <A href="/guides/free-chlorine-vs-total-chlorine">it will not hold overnight</A>, <A href={SHOCK_GUIDE_PATH}>shock the pool</A>. Nothing else will work until chlorine is right.</>],
+  ["Bring pH into range.", "Aim for 7.4 to 7.6. See our pH guide.",
+    <>Aim for 7.4 to 7.6. See <A href={PH_GUIDE_PATH}>our pH guide</A>.</>],
+  ["Clean the filter.", "Backwash a sand or DE filter. Hose off or replace a cartridge. Note the pressure when it is clean."],
+  ["Run the pump around the clock.", "Do not turn it off until the water is clear."],
+  ["Brush and vacuum.", "Brushing lifts what has settled so the filter can catch it."],
+  ["Clean the filter again", "whenever the pressure climbs 8 to 10 psi above its clean reading."],
+  ["Give it time.", "If it is still hazy after a day or two with good chlorine and a clean filter, add a clarifier."],
+];
+
 export const structuredData = [
   {
     '@context': 'https://schema.org',
@@ -94,6 +110,14 @@ export const structuredData = [
     inLanguage: 'en-US',
     publisher: { '@id': `${ORIGIN}/#organization` },
     isPartOf: { '@id': `${ORIGIN}/#website` },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    '@id': `${PAGE_URL}#clear`,
+    name: H.clear,
+    url: `${PAGE_URL}#clear`,
+    step: CLEAR_STEPS.map(([t, d], i) => ({ '@type': 'HowToStep', position: i + 1, name: t.replace(/[.,]$/, ''), text: d ? `${t} ${d}` : t, url: `${PAGE_URL}#clear` })),
   },
   {
     '@context': 'https://schema.org',
@@ -140,7 +164,6 @@ function Table({ cols, rows, stack, labels, caption }) {
   );
 }
 
-const A = ({ href, children }) => <a className="gd-a" href={href}>{children}</a>;
 
 export default function GuideCloudyPoolPage() {
   return (
@@ -181,7 +204,7 @@ export default function GuideCloudyPoolPage() {
                 <h2>The short version</h2>
                 <ol>
                   <li>Cloudy water is tiny particles the filter has not caught, or chlorine that is too low to keep the water clean.</li>
-                  <li>Test first. Low chlorine is the most common cause, and it turns into a green pool if you leave it.</li>
+                  <li>Test first. Low chlorine is the most common cause, and it turns into <A href="/guides/green-pool">a green pool</A> if you leave it.</li>
                   <li>If chlorine is fine, look at the filter next, then at pH and calcium.</li>
                   <li>Fix the cause, then run the filter around the clock until the water clears.</li>
                   <li>A clarifier helps the filter. A flocculant is faster but takes more work.</li>
@@ -233,14 +256,7 @@ export default function GuideCloudyPoolPage() {
                 <h2 id="clear-title">{H.clear}</h2>
                 <p><b>Fix the cause first. Then let the filter do the clearing.</b> No product clears a pool on its own. The filter removes the particles, and everything else helps it.</p>
                 <ol className="gd-steps">
-                  <li><b>Test the water.</b> Chlorine, pH, alkalinity and stabilizer. Add calcium hardness if your kit has it.</li>
-                  <li><b>Fix chlorine first.</b> If it is low, or <A href="/guides/free-chlorine-vs-total-chlorine">it will not hold overnight</A>, <A href={SHOCK_GUIDE_PATH}>shock the pool</A>. Nothing else will work until chlorine is right.</li>
-                  <li><b>Bring pH into range.</b> Aim for 7.4 to 7.6. See <A href={PH_GUIDE_PATH}>our pH guide</A>.</li>
-                  <li><b>Clean the filter.</b> Backwash a sand or DE filter. Hose off or replace a cartridge. Note the pressure when it is clean.</li>
-                  <li><b>Run the pump around the clock.</b> Do not turn it off until the water is clear.</li>
-                  <li><b>Brush and vacuum.</b> Brushing lifts what has settled so the filter can catch it.</li>
-                  <li><b>Clean the filter again</b> whenever the pressure climbs 8 to 10 psi above its clean reading.</li>
-                  <li><b>Give it time.</b> If it is still hazy after a day or two with good chlorine and a clean filter, add a clarifier.</li>
+                  {CLEAR_STEPS.map(([t, d, node]) => <li key={t}><b>{t}</b>{d && <> {node || d}</>}</li>)}
                 </ol>
                 {/* TODO-TRICK: placeholder. The owner supplies their own method for this box. */}
                 <div className="gd-note"><p><b>The trick is ...</b></p></div>

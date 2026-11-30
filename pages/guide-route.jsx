@@ -34,6 +34,21 @@ const ORIGIN = 'https://getpoolnautics.com';
 const PAGE_URL = `${ORIGIN}${ROUTE_GUIDE_PATH}`;
 
 // Its image (the share image) is added in entry-server.jsx from ROUTE_META, where the PNG's path lives.
+// The FAQ's questions and answers: drawn on the page and listed in the FAQPage, so the two always match.
+const FAQ = [
+  ["What is a pool route?", "A pool route is a list of customers who pay a pool company for regular service, usually every week. When a route is sold, the buyer takes over those accounts: the names, addresses, monthly rates and service days."],
+  ["How much does a pool route cost?", "Most are priced at about 6 to 12 times the route's monthly service billing. A route that bills $7,000 a month would usually be offered between $42,000 and $84,000."],
+  ["How is a pool route valued?", "By multiplying the monthly recurring service billing by a multiple. Repairs and one-time jobs are normally left out. Pool condition, customer tenure, how customers pay and how close the stops are decide where in the range it lands."],
+  ["Is buying a pool route worth it?", "It can be. You get paying customers on day one instead of building one account at a time. It is worth it when the billing is real, the pools are in good shape, and what is left after your costs pays the price back in a time you are comfortable with."],
+  ["Is buying a pool company different from buying a pool route?", "A route is only the customer accounts. A pool business for sale can also include trucks, equipment, employees, the company name and repair work. The route is priced the same way either way, and everything else is valued separately."],
+  ["How many pools are in a route?", "It varies. Sale data from 2026 puts the median route for sale at about 50 accounts."],
+  ["Do customers leave when a route is sold?", "Some do. That is what the guarantee period is for. Long-time customers, a proper introduction from the seller and no sudden changes keep the number low."],
+  ["Should I use a pool route broker?", "A broker adds a contract, a guarantee and a process, and usually a higher price. A private sale can cost less, and you take on more of the checking yourself."],
+  ["What is a guarantee period?", "A set time after the sale, often around 90 days, when the seller replaces or refunds accounts that cancel."],
+  ["Are repairs included in the price?", "Normally no. The price is based on recurring service only."],
+  ["Is it better to buy a route or build one?", "Buying costs money and saves time. Building costs time and saves money. Many owners do both: buy a tight base, then add pools in the same neighborhoods."],
+];
+
 export const structuredData = [
   {
     '@context': 'https://schema.org',
@@ -49,6 +64,12 @@ export const structuredData = [
     inLanguage: 'en-US',
     publisher: { '@id': `${ORIGIN}/#organization` },
     isPartOf: { '@id': `${ORIGIN}/#website` },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    '@id': `${PAGE_URL}#faq`,
+    mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
   },
   {
     '@context': 'https://schema.org',
@@ -269,28 +290,12 @@ export default function GuideRoutePage() {
 
               <section id="questions" className="gd-faq" aria-labelledby="questions-title">
                 <h2 id="questions-title">Common questions about buying a pool route</h2>
-                <h3>What is a pool route?</h3>
-                <p>A pool route is a list of customers who pay a pool company for regular service, usually every week. When a route is sold, the buyer takes over those accounts: the names, addresses, monthly rates and service days.</p>
-                <h3>How much does a pool route cost?</h3>
-                <p>Most are priced at about 6 to 12 times the route's monthly service billing. A route that bills $7,000 a month would usually be offered between $42,000 and $84,000.</p>
-                <h3>How is a pool route valued?</h3>
-                <p>By multiplying the monthly recurring service billing by a multiple. Repairs and one-time jobs are normally left out. Pool condition, customer tenure, how customers pay and how close the stops are decide where in the range it lands.</p>
-                <h3>Is buying a pool route worth it?</h3>
-                <p>It can be. You get paying customers on day one instead of building one account at a time. It is worth it when the billing is real, the pools are in good shape, and what is left after your costs pays the price back in a time you are comfortable with.</p>
-                <h3>Is buying a pool company different from buying a pool route?</h3>
-                <p>A route is only the customer accounts. A pool business for sale can also include trucks, equipment, employees, the company name and repair work. The route is priced the same way either way, and everything else is valued separately.</p>
-                <h3>How many pools are in a route?</h3>
-                <p>It varies. Sale data from 2026 puts the median route for sale at about 50 accounts.</p>
-                <h3>Do customers leave when a route is sold?</h3>
-                <p>Some do. That is what the guarantee period is for. Long-time customers, a proper introduction from the seller and no sudden changes keep the number low.</p>
-                <h3>Should I use a pool route broker?</h3>
-                <p>A broker adds a contract, a guarantee and a process, and usually a higher price. A private sale can cost less, and you take on more of the checking yourself.</p>
-                <h3>What is a guarantee period?</h3>
-                <p>A set time after the sale, often around 90 days, when the seller replaces or refunds accounts that cancel.</p>
-                <h3>Are repairs included in the price?</h3>
-                <p>Normally no. The price is based on recurring service only.</p>
-                <h3>Is it better to buy a route or build one?</h3>
-                <p>Buying costs money and saves time. Building costs time and saves money. Many owners do both: buy a tight base, then add pools in the same neighborhoods.</p>
+                {FAQ.map(([q, a]) => (
+                  <React.Fragment key={q}>
+                    <h3>{q}</h3>
+                    <p>{a}</p>
+                  </React.Fragment>
+                ))}
               </section>
             </article>
           </div>

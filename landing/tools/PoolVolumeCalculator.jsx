@@ -117,7 +117,9 @@ function SpaDiagram() {
   );
 }
 
-export default function PoolVolumeCalculator() {
+// onGallons: told the rounded gallons (or null with no answer) whenever they change, for the page's links to the
+// chlorine and stabilizer calculators.
+export default function PoolVolumeCalculator({ onGallons }) {
   const [state, setState] = useState(initialState);
   const [barHidden, setBarHidden] = useState(false);
   const touched = useRef(false);
@@ -151,6 +153,8 @@ export default function PoolVolumeCalculator() {
   const open = (ref) => (e) => { opener.current = e.currentTarget; ref.current?.showModal(); };
   const returnFocus = () => opener.current?.focus();
 
+  const rounded = r.total != null ? roundGallons(r.total) : null;
+  useEffect(() => { onGallons?.(rounded); }, [rounded, onGallons]);
   // A shared result: read it back once, after the first render (which matches the server's).
   useEffect(() => {
     const s = fromQuery(window.location.search);

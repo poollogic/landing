@@ -3,7 +3,7 @@
 // From the owner's brief of 2026-11-29. og:type is article. The share image is shareImages.js's guideCloudy entry
 // (public/og/cloudy-pool-water.png).
 export const CLOUDY_GUIDE_PATH = '/guides/cloudy-pool-water';
-export const CLOUDY_GUIDE_TITLE = 'Cloudy Pool Water? Why It Happens and How to Clear It | Poolnautics';
+export const CLOUDY_GUIDE_TITLE = 'Cloudy Pool Water? Why It Happens and How to Clear It';
 export const CLOUDY_GUIDE_DESCRIPTION = "Cloudy pool water comes from low chlorine, a struggling filter, or water out of balance. Here's how to find your cause and clear it.";
 export const CLOUDY_GUIDE_OG_TITLE = 'Cloudy Pool Water? Why It Happens and How to Clear It';
 // The guide's h1, in its two tones (the second line is the softer one), and the paragraph under it: on the

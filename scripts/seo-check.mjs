@@ -99,6 +99,8 @@ const ROUTES = [
   { path: '/guides/how-to-adjust-a-salt-chlorine-generator', html: 'guides/how-to-adjust-a-salt-chlorine-generator.html', strictStatic: true, jsonLd: ['Article', 'BreadcrumbList', 'FAQPage', 'HowTo'], hero: 'header.gd-hero', stable: ['.gd-eyebrow', 'h1', '.gd-lede', '.gd-in', '.so-card'] },
   // The sixteenth guide (pages/guide-free-total.jsx): the same template, the two-pool card (.ft-card) in the hero, an FAQPage.
   { path: '/guides/free-chlorine-vs-total-chlorine', html: 'guides/free-chlorine-vs-total-chlorine.html', strictStatic: true, jsonLd: ['Article', 'BreadcrumbList', 'FAQPage'], hero: 'header.gd-hero', stable: ['.gd-eyebrow', 'h1', '.gd-lede', '.gd-in', '.ft-card'] },
+  // The seventeenth guide (pages/guide-smell.jsx): the same template, the myth-and-truth card (.smc-card) in the hero, an FAQPage and a HowTo.
+  { path: '/guides/why-does-my-pool-smell-like-chlorine', html: 'guides/why-does-my-pool-smell-like-chlorine.html', strictStatic: true, jsonLd: ['Article', 'BreadcrumbList', 'FAQPage', 'HowTo'], hero: 'header.gd-hero', stable: ['.gd-eyebrow', 'h1', '.gd-lede', '.gd-in', '.smc-card'] },
   // The tools (pages/tools.jsx, pages/tool-pool-volume.jsx): the page top is the back link, h1, one line and, on the
   // calculator, the calculator itself; a WebApplication and an FAQPage.
   { path: '/tools', html: 'tools.html', strictStatic: true, jsonLd: ['CollectionPage', 'BreadcrumbList'], hero: 'main > section.tix-top', stable: ['h1', '.tix-lede', '.tix-feature', '.tix-cards'] },

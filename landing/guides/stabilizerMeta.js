@@ -4,7 +4,7 @@
 // og:type is article. The share image is shareImages.js's guideStabilizer entry
 // (public/og/pool-stabilizer-cyanuric-acid.png).
 export const STAB_GUIDE_PATH = '/guides/pool-stabilizer-cyanuric-acid';
-export const STAB_GUIDE_TITLE = 'Pool Stabilizer (CYA): Right Level, How to Raise or Lower It | Poolnautics';
+export const STAB_GUIDE_TITLE = 'Pool Stabilizer (CYA): Right Level, How to Raise or Lower It';
 export const STAB_GUIDE_DESCRIPTION = 'Too little stabilizer and the sun eats your chlorine. Too much and the chlorine stops working. Here\'s the right level and how to fix either one.';
 export const STAB_GUIDE_OG_TITLE = 'Pool Stabilizer (CYA): Right Level, How to Raise or Lower It';
 // The guide's h1, in its two tones (the second line is the softer one), and the paragraph under it: on the

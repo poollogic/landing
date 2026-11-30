@@ -51,6 +51,24 @@ const FAQ = [
 ];
 
 // Its image (the share image) is added in entry-server.jsx from ROUTE_META, where the PNG's path lives.
+const A = ({ href, children }) => <a className="gd-a" href={href}>{children}</a>;
+
+// The main procedure ("How to clear a green pool", The steps): the page's steps and the HowTo's. [bold lead-in, the rest as text, the rest as page markup if it links]
+const CLEAR_STEPS = [
+  ["Test the water.", "You need three numbers: chlorine, pH and stabilizer. The stabilizer reading decides how much shock you need."],
+  ["Scoop out the debris.", "Leaves and dirt eat chlorine. Net out what you can before you add any."],
+  ["Brush everything.", "Walls, floor, steps and corners. Brushing breaks algae loose so the chlorine can reach it."],
+  ["Lower the pH to about 7.2.", "Chlorine works harder at a lower pH. See how to lower pH.",
+    <>Chlorine works harder at a lower pH. See <A href={PH_GUIDE_PATH}>how to lower pH</A>.</>],
+  ["Shock the pool.", "Add enough chlorine to reach shock level. How much shock is covered below. Do it at dusk so the sun does not burn it off.",
+    <>Add enough chlorine to reach shock level. <A href="#shock">How much shock</A> is covered below. Do it at dusk so the sun does not burn it off.</>],
+  ["Run the filter around the clock.", "Do not turn the pump off until the water is clear."],
+  ["Test and add chlorine again.", "Algae uses chlorine up fast. Test morning and evening and bring it back to shock level each time."],
+  ["Brush every day, and clean the filter often.", "Backwash or rinse it whenever the pressure climbs 8 to 10 psi above its clean reading."],
+  ["Rebalance when it is clear.", "Let chlorine drift back down, then set alkalinity and pH.",
+    <>Let chlorine drift back down, then set <A href={ALK_GUIDE_PATH}>alkalinity</A> and <A href={PH_GUIDE_PATH}>pH</A>.</>],
+];
+
 export const structuredData = [
   {
     '@context': 'https://schema.org',
@@ -66,6 +84,14 @@ export const structuredData = [
     inLanguage: 'en-US',
     publisher: { '@id': `${ORIGIN}/#organization` },
     isPartOf: { '@id': `${ORIGIN}/#website` },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    '@id': `${PAGE_URL}#clear`,
+    name: 'How to clear a green pool',
+    url: `${PAGE_URL}#clear`,
+    step: CLEAR_STEPS.map(([t, d], i) => ({ '@type': 'HowToStep', position: i + 1, name: t.replace(/[.,]$/, ''), text: d ? `${t} ${d}` : t, url: `${PAGE_URL}#clear` })),
   },
   {
     '@context': 'https://schema.org',
@@ -121,7 +147,6 @@ function Table({ cols, rows, stack, num = [] }) {
   );
 }
 
-const A = ({ href, children }) => <a className="gd-a" href={href}>{children}</a>;
 
 export default function GuideGreenPoolPage() {
   return (
@@ -165,7 +190,7 @@ export default function GuideGreenPoolPage() {
                   <li>Chlorine is the cure. Algaecide alone will not clear it.</li>
                   <li>Brush, lower pH to about 7.2, then shock hard and keep chlorine high until the water clears.</li>
                   <li>Run the filter around the clock and clean it often.</li>
-                  <li>Expect green, then cloudy, then clear. Light green can clear in a day or two. Dark green takes most of a week.</li>
+                  <li>Expect green, then cloudy, then clear. Light green can clear in a day or two. Dark green takes most of a week. Stuck at cloudy? See <A href="/guides/cloudy-pool-water">how to clear cloudy pool water</A>.</li>
                   <li>Do not swim until you can see the bottom and <A href="/tools/pool-chlorine-level">chlorine is back to normal</A>.</li>
                 </ol>
               </div>
@@ -188,7 +213,7 @@ export default function GuideGreenPoolPage() {
                   cols={['Kind', 'What it looks like', 'What is different']}
                   rows={[
                     ['Green algae', 'Green water, or slimy green patches on the walls', 'The most common kind, and the easiest to kill. This guide covers it'],
-                    ['Yellow or mustard algae', 'Dusty yellow-brown patches, usually on the shady side', 'Brushes off easily and comes right back. It needs more chlorine, held longer'],
+                    [<><A href="/guides/mustard-algae">Yellow or mustard algae</A></>, 'Dusty yellow-brown patches, usually on the shady side', 'Brushes off easily and comes right back. It needs more chlorine, held longer'],
                     ['Black algae', 'Dark spots the size of a coin, rooted in plaster or grout', 'The hardest to kill. It needs hard brushing and repeated treatment'],
                   ]}
                 />
@@ -227,15 +252,7 @@ export default function GuideGreenPoolPage() {
                 </ul>
                 <h3 className="gd-sub">The steps</h3>
                 <ol className="gd-steps">
-                  <li><b>Test the water.</b> You need three numbers: chlorine, pH and stabilizer. The stabilizer reading decides how much shock you need.</li>
-                  <li><b>Scoop out the debris.</b> Leaves and dirt eat chlorine. Net out what you can before you add any.</li>
-                  <li><b>Brush everything.</b> Walls, floor, steps and corners. Brushing breaks algae loose so the chlorine can reach it.</li>
-                  <li><b>Lower the pH to about 7.2.</b> Chlorine works harder at a lower pH. See <A href={PH_GUIDE_PATH}>how to lower pH</A>.</li>
-                  <li><b>Shock the pool.</b> Add enough chlorine to reach shock level. <A href="#shock">How much shock</A> is covered below. Do it at dusk so the sun does not burn it off.</li>
-                  <li><b>Run the filter around the clock.</b> Do not turn the pump off until the water is clear.</li>
-                  <li><b>Test and add chlorine again.</b> Algae uses chlorine up fast. Test morning and evening and bring it back to shock level each time.</li>
-                  <li><b>Brush every day, and clean the filter often.</b> Backwash or rinse it whenever the pressure climbs 8 to 10 psi above its clean reading.</li>
-                  <li><b>Rebalance when it is clear.</b> Let chlorine drift back down, then set <A href={ALK_GUIDE_PATH}>alkalinity</A> and <A href={PH_GUIDE_PATH}>pH</A>.</li>
+                  {CLEAR_STEPS.map(([t, d, node]) => <li key={t}><b>{t}</b>{d && <> {node || d}</>}</li>)}
                 </ol>
                 <div className="gd-note"><p><b>What you will see.</b> Green turns to a cloudy gray-green, then a cloudy blue, then clear. The cloudiness is dead algae. The filter has to catch all of it, which is why the last stage takes the longest.</p></div>
                 {/* TODO-PHOTOS: slot for the owner's real before, during and after photos (not stock images). They go
