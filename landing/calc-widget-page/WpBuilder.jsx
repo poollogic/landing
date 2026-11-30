@@ -51,8 +51,15 @@ function Preview({ b }) {
         <span className="wp-site-lines" aria-hidden="true"><i /><i /></span>
         {/* The code exactly as pasted (pointing at this site's /embed route): the preview is the real widget. */}
         <div className="wp-site-embed" ref={host} dangerouslySetInnerHTML={{ __html: b.previewCode }} />
-        <span className="wp-site-fill" aria-hidden="true">{Array.from({ length: 14 }, (_, i) => <i key={i} />)}</span>
-        <span className="wp-site-foot" aria-hidden="true"><i /><i /><i /></span>
+        {/* The rest of the made-up page: a heading, three lines and three cards, showing as much as fits (clipped, no fade). */}
+        <span className="wp-site-fill" aria-hidden="true">
+          <span className="wp-fill-in">
+            <i className="is-h" />
+            <span className="wp-fill-lines"><i /><i /><i /></span>
+            <span className="wp-fill-cards">{[0, 1, 2].map((k) => <span key={k}><i className="is-block" /><i /><i /></span>)}</span>
+          </span>
+        </span>
+        <span className="wp-site-foot" aria-hidden="true">{[0, 1, 2, 3].map((k) => <span key={k}><i className="is-h" /><i /><i /></span>)}</span>
       </div>
     </div>
   );

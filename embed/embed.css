@@ -25,7 +25,7 @@ html::-webkit-scrollbar-thumb { border-radius: 3px; background: var(--emb-inp-li
 *, *::before, *::after { box-sizing: border-box; }
 body { font-family: Satoshi, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; color: var(--emb-ink); -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; }
 button, input { font: inherit; color: inherit; }
-:focus-visible { outline: 2px solid var(--emb-accent); outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--emb-focus, var(--emb-accent)); outline-offset: 2px; }
 .emb-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
 .emb { display: flex; flex-direction: column; gap: 14px; font-variant-numeric: tabular-nums; }
@@ -44,7 +44,7 @@ button, input { font: inherit; color: inherit; }
 .emb-row.is-one { grid-template-columns: minmax(0, 1fr); }
 .emb-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .emb-inp { display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 14px; border: 1px solid var(--emb-inp-line); border-radius: 10px; background: var(--emb-inp-bg); }
-.emb-inp:focus-within { border-color: var(--emb-accent); box-shadow: 0 0 0 3px var(--emb-ring); }
+.emb-inp:focus-within { border-color: var(--emb-focus, var(--emb-accent)); box-shadow: 0 0 0 3px var(--emb-ring); }
 .emb-inp input { flex: 1; width: 100%; min-width: 0; height: 100%; padding: 0; border: 0; outline: 0; background: none; font-size: 16px; font-weight: 500; -moz-appearance: textfield; }
 .emb-inp input::-webkit-outer-spin-button, .emb-inp input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 .emb-inp span { flex: none; font-size: 14px; color: var(--emb-muted); }
@@ -56,10 +56,17 @@ button, input { font: inherit; color: inherit; }
 /* Segmented choices: the small units switch, and the shape buttons */
 .emb-seg { display: flex; gap: 4px; padding: 3px; border: 1px solid var(--emb-inp-line); border-radius: 10px; background: var(--emb-chip); }
 .emb-seg button { flex: 1; min-height: 32px; padding: 0 12px; border: 0; border-radius: 7px; background: none; font-size: 14px; font-weight: 500; color: var(--emb-muted); cursor: pointer; }
-.emb-seg button.is-on { background: var(--emb-accent); color: var(--emb-on-accent); }
+/* Selected: a tint of the accent with an accent border, navy text (white when dark), the icon in the accent. */
+.emb-seg button.is-on { background: var(--emb-sel); box-shadow: inset 0 0 0 1.5px var(--emb-sel-line); color: #0b1220; }
+:root[data-theme='dark'] .emb-seg button.is-on { color: #fff; }
+.emb-seg button.is-on svg { color: var(--emb-sel-icon); }
 .emb-seg button:focus-visible { outline-offset: 1px; }
 .emb-seg.is-small { flex: none; }
-.emb-seg.is-small button { min-height: 28px; padding: 0 11px; font-size: 13.5px; }
+.emb-seg.is-small button { min-height: 28px; padding: 0 11px; font-size: 13.5px; color: #5b6680; }
+/* The units switches never use the accent: white with navy text when light, #2f405f with white text when dark. */
+.emb-seg.is-small button.is-on { background: #fff; box-shadow: 0 1px 2px rgba(11, 18, 32, .18); color: #0b1220; font-weight: 600; }
+:root[data-theme='dark'] .emb-seg.is-small button { color: #a9b6cc; }
+:root[data-theme='dark'] .emb-seg.is-small button.is-on { background: #2f405f; box-shadow: none; color: #fff; }
 .emb-seg.emb-shapes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .emb-shapes button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 58px; padding: 6px 2px; font-size: 12.5px; line-height: 1.2; }
 .emb-shapes button span { max-width: 100%; overflow-wrap: anywhere; }
@@ -67,12 +74,14 @@ button, input { font: inherit; color: inherit; }
   .emb-shapes button { font-size: 11px; }
 }
 
-/* The text button that opens the measuring help */
+/* The text button that opens the measuring help: under the title, 8px below it (the 14px gap less 6) and 14px above
+   the shape tabs. The spa's "How do I measure my spa?" sits in the spa section. */
 .emb-link { align-self: flex-start; margin-top: -4px; padding: 0; border: 0; background: none; font-size: 14px; font-weight: 500; color: var(--emb-ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--emb-inp-line); cursor: pointer; }
 .emb-link:hover { text-decoration-color: currentColor; }
 
 /* The spa switch */
-.emb-spa { display: flex; flex-direction: column; gap: 14px; padding-top: 14px; border-top: 1px solid var(--emb-line); }
+/* The spa: no line above it (owner, 2026-11-30); 16px from the fields above and from the result below (the 14px gap + 2). */
+.emb-spa { display: flex; flex-direction: column; gap: 14px; margin: 2px 0; }
 .emb-sw-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .emb-sw-t { font-size: 15px; font-weight: 500; }
 .emb-switch { position: relative; flex: none; width: 44px; height: 26px; padding: 0; border: 0; border-radius: 999px; background: var(--emb-inp-line); cursor: pointer; }
@@ -105,3 +114,4 @@ button, input { font: inherit; color: inherit; }
 .emb-pop-steps { margin: 0; padding: 0 0 0 20px; font-size: 14px; line-height: 1.55; }
 .emb-pop-steps li + li { margin-top: 6px; }
 .emb-pop-ok { width: 100%; height: 44px; margin-top: 14px; border: 0; border-radius: 10px; background: var(--emb-accent); color: var(--emb-on-accent); font-size: 15px; font-weight: 700; cursor: pointer; }
+.emb-link.is-top { margin-top: -6px; text-align: left; }

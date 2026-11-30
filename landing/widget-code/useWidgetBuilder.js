@@ -23,6 +23,10 @@ export function useWidgetBuilder(initialCalc = 'volume') {
   // The live preview: the same code, pointing at this site's own /embed route (so it works on any host).
   const previewCode = embedCode(opts, '');
 
+  // The code box always shows the start of the code: on first render and whenever it changes (calculator, color,
+  // theme, units or the link fallback).
+  useEffect(() => { const el = document.getElementById('widget-code-text'); if (el) el.scrollTop = 0; }, [shown]);
+
   const pickSwatch = (hex) => { setColor(hex); setHexText(hex); };
   const typeHex = (v) => { setHexText(v); const h = validHex(v); if (h) setColor(h); };
   const copy = async () => {

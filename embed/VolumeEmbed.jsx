@@ -84,6 +84,7 @@ export default function VolumeEmbed({ units }) {
         <h1 className="emb-title">Pool volume calculator</h1>
         <Seg label="Measurements in" className="is-small" options={[['ft', 'ft', 'Feet'], ['m', 'm', 'Meters']]} value={state.unit} onPick={(to) => setState((s) => switchUnit(s, to))} />
       </div>
+      <button type="button" className="emb-link is-top" onClick={() => poolHelp.current?.showModal()}>How do I measure my pool?</button>
       <Seg label="Pool shape" className="emb-shapes" value={state.shape} onPick={(key) => setState((s) => ({ ...s, shape: key }))}
         options={SHAPES.map(({ key, label }) => [key, <><svg width="22" height="21" viewBox="0 0 22 21" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" aria-hidden="true">{ICON[key]}</svg><span>{label}</span></>])} />
       {LAYOUT[state.shape].map((rw, i) => (
@@ -92,7 +93,6 @@ export default function VolumeEmbed({ units }) {
           {cells(rw.cells)}
         </React.Fragment>
       ))}
-      <button type="button" className="emb-link" onClick={() => poolHelp.current?.showModal()}>How do I measure my pool?</button>
 
       <div className="emb-spa">
         <div className="emb-sw-row">

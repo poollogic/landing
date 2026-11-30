@@ -12,7 +12,8 @@ export const SWATCHES = ['2e85ff', '0ea5a4', '10b981', '0b1220', '7c3aed', 'dc26
 
 // height: the iframe height in the pasted code (no script on the host page, so it can't grow; past it, the embed
 // scrolls inside the frame): the taller of each embed's default state at 360px and at 560px wide, spa off, fonts loaded.
-// Measured 2026-11-30: volume 590 and 590, stabilizer 457 and 417, shock 406 and 367 (the same in liters and dark).
+// Measured 2026-11-30: volume 577 and 577 (after the help link moved and the spa line went), stabilizer 457 and 417,
+// shock 406 and 367 (the same in liters and dark).
 // Re-measure if an embed changes.
 export const CALCS = {
   volume: {
@@ -24,7 +25,7 @@ export const CALCS = {
     heading: 'How many gallons is my pool?',
     tool: '/tools/pool-volume-calculator',
     page: '/tools/pool-volume-calculator-widget',
-    height: 590,
+    height: 577,
   },
   stabilizer: {
     key: 'stabilizer',

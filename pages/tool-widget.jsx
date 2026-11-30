@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { ArrowRight, ChevronLeft } from 'lucide-react';
+import { ArrowRight, ChevronLeft, Sun, Zap } from 'lucide-react';
 import '../landing/landing.css';
 import '../landing/hero.css';
 import '../landing/calc-widget/calc-widget.css';
@@ -22,6 +22,14 @@ import { TRIAL_DAYS } from '../aiFacts.js';
 const ORIGIN = 'https://getpoolnautics.com';
 const PAGE_URL = `${ORIGIN}${WIDGET_PATH}`;
 const SIGNUP = 'https://app.poolnautics.app/signup?theme=dark';
+
+// Each card's icon: plain line drawings, 22px, 1.7px stroke, navy. The volume one is the pool outline of the volume
+// widget's Rectangle tab (embed/VolumeEmbed.jsx).
+const ICONS = {
+  volume: <svg width="22" height="22" viewBox="0 0 22 21" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="5" width="16" height="11" rx="1.5" /></svg>,
+  stabilizer: <Sun size={22} strokeWidth={1.7} aria-hidden="true" />,
+  shock: <Zap size={22} strokeWidth={1.7} aria-hidden="true" />,
+};
 
 const CARDS = [
   ['volume', 'Pool volume calculator widget', 'Works out how many gallons or liters a pool holds. Rectangle, round, oval, L-shape and kidney pools, with an attached spa if there is one.'],
@@ -59,7 +67,7 @@ const BUILDERS = [
     'Paste the embed code into the Custom Code box.',
     'Leave Forced Height blank, preview it, then Publish.',
   ], 'Changes save as you go. If the calculator looks cut off, type a height into Forced Height, such as 600.'],
-  ['Another builder, or someone else runs my site', 'How to add it on Webflow, Shopify or any other website', [
+  ['Other', 'How to add it on Webflow, Shopify or any other website', [
     'Look for a block called HTML, Embed, Code or Custom code in your page editor.',
     'Paste the embed code into it and save.',
     'If someone else looks after your website, send them the code. It is a few lines of standard HTML and takes a couple of minutes.',
@@ -186,6 +194,7 @@ export default function ToolWidgetPage() {
           <ul className="cw-cards">
             {CARDS.map(([k, h3, p]) => (
               <li key={k}>
+                <span className="cw-card-icon">{ICONS[k]}</span>
                 <h3><a href={WIDGET_PAGES[k].path}>{h3}</a></h3>
                 <p>{p}</p>
                 <a className="cw-getcode" href="#builder" onClick={getCode(k)}>Get the code ↑</a>
