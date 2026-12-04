@@ -489,7 +489,9 @@
   background: rgba(46, 133, 255, .14); box-shadow: inset 0 0 0 1px rgba(46, 133, 255, .35);
   font-size: 13px; font-weight: 600; color: #cfe0ff; font-variant-numeric: tabular-nums;
 }
-.ai-page .claude-dialog-step h3 { padding-top: 3px; font-size: 16px; line-height: 1.4; font-weight: 600; color: #f8fafc; }
+/* Step titles are <p>, not headings (#setup has its own "Sign in and pick an access level" heading);
+   this outranks the description rule below. */
+.ai-page .claude-dialog-step .claude-dialog-step-t { margin-top: 0; padding-top: 3px; font-size: 16px; line-height: 1.4; font-weight: 600; color: #f8fafc; text-wrap: wrap; }
 .ai-page .claude-dialog-step p { margin-top: 4px; font-size: 14.5px; line-height: 1.55; color: #94a3b8; text-wrap: pretty; }
 .ai-page .claude-dialog-copy { margin-top: 10px; display: flex; gap: 8px; }
 .ai-page .claude-dialog-copy { align-items: flex-start; }

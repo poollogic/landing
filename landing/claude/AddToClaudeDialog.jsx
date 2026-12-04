@@ -125,7 +125,7 @@ const AddToClaudeDialog = forwardRef(function AddToClaudeDialog(_, ref) {
           <li className="claude-dialog-step">
             <span className="claude-dialog-n" aria-hidden="true">1</span>
             <div>
-              <h3>Copy your connector link</h3>
+              <p className="claude-dialog-step-t">Copy your connector link</p>
               <div className="claude-dialog-copy">
                 {/* Read-only text, not a field, so the whole link shows (on a phone, on two lines: it
                     breaks before /api). The <wbr> isn't copied. */}
@@ -138,14 +138,14 @@ const AddToClaudeDialog = forwardRef(function AddToClaudeDialog(_, ref) {
           <li className="claude-dialog-step">
             <span className="claude-dialog-n" aria-hidden="true">2</span>
             <div>
-              <h3>Add it in Claude</h3>
+              <p className="claude-dialog-step-t">Add it in Claude</p>
               <p>Open Customize, then Connectors, add a connector and paste the link.</p>
             </div>
           </li>
           <li className="claude-dialog-step">
             <span className="claude-dialog-n" aria-hidden="true">3</span>
             <div>
-              <h3>Sign in and pick an access level</h3>
+              <p className="claude-dialog-step-t">Sign in and pick an access level</p>
               <p>An owner or admin chooses how far Claude can go: read only, make changes, or send to customers.</p>
             </div>
           </li>

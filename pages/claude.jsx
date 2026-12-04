@@ -359,7 +359,7 @@ export default function ClaudePage() {
           <div className="container">
             <div className="claude-stop-head" data-reveal="">
               <h2 id="stop-heading" className="section-title ai-title-light">
-                <span className="claude-stop-word">STOP!</span>
+                <span className="claude-stop-word">STOP!</span>{' '}
                 <span className="claude-stop-q">Are you just here to automate your recurring invoices?</span>
               </h2>
               <p className="section-sub ai-sub-light claude-stop-sub">
@@ -384,7 +384,7 @@ export default function ClaudePage() {
               </ol>
               <p className="claude-stop-incl"><strong>Included in every plan.</strong> No add-on and no <span className="claude-nowrap">per-invoice fee.</span></p>
               <div className="claude-stop-actions">
-                <a href="/pricing" className={`claude-quiet-link ${FOCUS}`}>See pricing <span aria-hidden="true">→</span></a>
+                <a href="/pricing" className={`claude-quiet-link ${FOCUS}`}>See all plans <span aria-hidden="true">→</span></a>
               </div>
             </div>
           </div>
