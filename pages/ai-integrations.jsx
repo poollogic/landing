@@ -120,6 +120,10 @@ const AUTOMATION_FAQ = [
     a: 'Yes. Recurring invoices go out on schedule, and customers on autopay are charged automatically. Overdue reminders go out on schedule, late fees follow your rules, and a failed autopay payment is retried, with the customer emailed a link to update their card if it still can’t go through.',
   },
   {
+    q: 'Can pool service payments be automated?',
+    a: 'Yes. Poolnautics bills each customer on their own day, monthly, quarterly or yearly, and charges customers on autopay automatically. Overdue reminders and late fees follow your rules, and a failed autopay payment is retried. Recurring billing and autopay are included in every plan.',
+  },
+  {
     q: 'Does Poolnautics have a built-in AI chatbot?',
     a: 'Poolnautics provides built-in automations and integrations for connecting external AI assistants. You can bring your preferred AI rather than being locked into a proprietary chatbot.',
   },
@@ -141,9 +145,9 @@ export const structuredData = [
     '@id': `${PAGE_URL}#webpage`,
     url: PAGE_URL,
     name: 'Pool Service Automation Software with AI',
-    description: 'Pool service software that automates billing, lead follow-ups and reminders on its own. Connect ChatGPT, Claude or Grok to your pool business. 30-day trial.',
+    description: 'Pool service automation software with payment automation, lead follow-ups and reminders built in. Connect ChatGPT, Claude or Grok. 30-day trial.',
     inLanguage: 'en-US',
-    dateModified: '2026-11-22',
+    dateModified: '2026-12-04',
     isPartOf: { '@id': `${ORIGIN}/#website` },
     about: { '@id': `${ORIGIN}/#software` },
   },
@@ -306,8 +310,15 @@ export default function AiIntegrationsPage() {
                 eyebrow: 'Automations',
                 // "follow-up" never breaks across lines.
                 title: <>Pool service billing and <span className="whitespace-nowrap">follow-up</span> automations, built in.</>,
+                // "pool service payment automation": the phrase Search Console already matches this page to
+                // (owner, 2026-12-04), linked to the billing page.
                 subtitle: [
-                  'If a text fails, it’s sent again. Nothing goes out twice. Nothing goes out during quiet hours. You don’t set any of that up.',
+                  <>
+                    <a href="/pool-service-billing" className={`ai-sub-link-light ${FOCUS}`}>Pool service payment automation</a> is
+                    built in too: recurring invoices, autopay, overdue reminders and late fees run on their own. If a text
+                    fails, it’s sent again. Nothing goes out twice. Nothing goes out during quiet hours. You don’t set any
+                    of that up.
+                  </>,
                   'An automation here is just a process that’s been standardized: lead follow-up, onboarding, turning estimates into jobs, recurring invoices, fleet.',
                 ],
                 className: 'mb-0',
