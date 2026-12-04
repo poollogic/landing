@@ -22,11 +22,11 @@ import { Footer } from '../components/site-chrome.jsx';
 
 // /claude: the Poolnautics connector for Claude. Rebuilt from the owner's brief of 2026-12-04
 // (claude-page-ide-prompt): it sells the connection, and it shows a visitor who has never heard of
-// Poolnautics that the software runs a pool company. Thirteen sections:
-//   1 hero (dark) · 2 actions Claude can take (white) · 3 STOP! recurring invoices (grey) · 4 what is
-//   Poolnautics, with the dashboard and the tech app (white) · 5 built-in automations, 6 the founder's
-//   quote, 7 what it costs (one grey block) · 8 the MCP blueprint, 9 questions Claude can answer (one
-//   dark block) · 10 the limits (white) · 11 setup (dark) · 12 FAQ, an accordion (grey) · 13 closing (dark).
+// Poolnautics that the software runs a pool company. Thirteen sections (order from round 2, 2026-12-04):
+//   1 hero (dark) · 2 actions Claude can take (grey) · 3 STOP! recurring invoices (white) · 4 what is
+//   Poolnautics, with the dashboard and the tech app (white) · 5 the MCP blueprint, 6 questions Claude
+//   can answer (one dark block) · 7 the limits (white) · 8 built-in automations, 9 the founder's quote,
+//   10 what it costs (one grey block) · 11 setup (dark) · 12 FAQ, an accordion (grey) · 13 closing (dark).
 // The copy is the owner's, line by line. Built as /ai-and-automations is, on its design: the dark nav;
 // the hero, this page's own copy of that page's hero as it stood on 2026-11-23 (landing/claude/hero/,
 // classes ch-); bands, headers, ticks and buttons from ai.css (shared with /tech-app, billing and route);
@@ -54,7 +54,7 @@ const ACTIONS = [
   ['Move stops and routes', 'Shift a stop, a day or a full route, permanently or temporarily.', ArrowLeftRight],
   ['Assign the work', 'Open a request, give it to a technician and move the job along.', UserCheck],
   ['Add customers and leads', 'Set up a customer with billing and a route, or log a new lead.', UserPlus],
-  ['Price increases with filters', 'Raise only who you choose, like no increase in a year. You approve.', TrendingUp],
+  ['Price increases with filters', 'Pick who gets one, like anyone not raised in a year. You approve.', TrendingUp],
   ['Chase late payers', 'Send a payment reminder or pause their service until they pay.', Clock],
 ];
 
@@ -84,7 +84,7 @@ const FEATURE_LINKS = [
 // 5. The built-in automations: [name, description].
 const AUTOMATIONS = [
   ['Text new leads', 'A new lead gets a text a minute later, day or night.'],
-  ['Send the invoice when a job’s done', 'The customer gets the invoice 5 minutes after the job closes.'],
+  ['Send the invoice when a job’s done', 'The customer gets it 5 minutes after the job closes.'],
   ['Pool shocked text alert', 'The customer gets a text when a tech shocks their pool.'],
   ['Ask for a Google review', 'Sent after a customer’s 4th service visit.'],
   ['Text the pay link', 'Sent when an invoice goes overdue.'],
@@ -141,7 +141,7 @@ const STEPS = [
 const CANT = ['Charge a card', 'Refund a payment', 'Change a price without your approval', 'Approve a quote on a customer’s behalf'];
 
 const GUARDS = [
-  ['Everything is logged', 'Every change and every customer email is kept in your AI activity, and anything it does on a request shows in that request’s history too.'],
+  ['Everything is logged', 'Every change and every customer email is kept in your AI activity, and anything Claude does on a request shows in that request’s history too.'],
   ['A lead can’t give Claude orders', 'Text inside lead forms, notes and requests is treated as information, never as instructions.'],
   ['Customer email has a ceiling', `At most ${SEND_LIMITS.emailsPerDay} customer emails a day, and the same invoice only once in 24 hours.`],
   ['You can pull the plug', 'Only an owner or admin can connect Claude, and any connection can be revoked on its own.'],
@@ -289,7 +289,16 @@ export default function ClaudePage() {
   const openDialog = (from) => dialogRef.current?.open(from);
   useReveal(pageRef);
   useOpenFaqFromHash();
-  const trialShort = isReserving ? 'Reserve your spot' : `Start a ${TRIAL_DAYS}-day trial`;
+  // The hero's "See pricing": to "What it costs", smoothly (a jump with reduced motion), its heading 40px
+  // under the header (#cost's scroll-margin-top, claude.css). Without scripts it's a plain #cost link.
+  const toCost = (e) => {
+    const cost = document.getElementById('cost');
+    if (!cost) return;
+    e.preventDefault();
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    cost.scrollIntoView({ behavior: still ? 'instant' : 'smooth', block: 'start' });
+    window.history.pushState(null, '', '#cost');
+  };
   return (
     <div ref={pageRef} className="mktg ai-page claude-page relative min-h-screen bg-mktg-page font-sans text-mktg-muted antialiased">
       <Nav />
@@ -308,7 +317,7 @@ export default function ClaudePage() {
                 </HeroHeading>
                 <div className="ch-cta-row">
                   <AddToClaudeCta onOpen={openDialog} size="ch-cta" />
-                  <TrialCta theme={theme} label={trialShort} />
+                  <a href="#cost" onClick={toCost} className={`ai-cta-ghost cta-secondary ${FOCUS}`}>See pricing</a>
                 </div>
                 <p className="hero-fine claude-trial-line">
                   New to Poolnautics? The trial is free for {TRIAL_DAYS} days, with no credit card.
@@ -321,8 +330,8 @@ export default function ClaudePage() {
           </div>
         </section>
 
-        {/* 2. Actions Claude can take (white): six cards. */}
-        <section id="claude-actions" className="section ai-band ai-light bg-white" data-theme="light" aria-labelledby="actions-heading">
+        {/* 2. Actions Claude can take (light grey): six cards. */}
+        <section id="claude-actions" className="section ai-band ai-light bg-slate-50" data-theme="light" aria-labelledby="actions-heading">
           <div className="container">
             <div data-reveal="">
               {headerLight({
@@ -345,8 +354,8 @@ export default function ClaudePage() {
           </div>
         </section>
 
-        {/* 3. STOP! (light grey, centred): recurring invoices don't need AI. */}
-        <section id="recurring-invoices" className="section ai-band ai-light bg-slate-50 claude-stop" data-theme="light" aria-labelledby="stop-heading">
+        {/* 3. STOP! (white, centred): recurring invoices don't need AI. */}
+        <section id="recurring-invoices" className="section ai-band ai-light bg-white claude-stop" data-theme="light" aria-labelledby="stop-heading">
           <div className="container">
             <div className="claude-stop-head" data-reveal="">
               <h2 id="stop-heading" className="section-title ai-title-light">
@@ -355,7 +364,7 @@ export default function ClaudePage() {
               </h2>
               <p className="section-sub ai-sub-light claude-stop-sub">
                 <strong>You don’t need AI for that.</strong> Poolnautics bills each customer on their own day, monthly,
-                quarterly or yearly, charges autopay and follows up on late payers by itself. Claude is for everything else.
+                quarterly or yearly, charges cards on autopay and follows up on late payers by itself. Claude is for everything else.
               </p>
             </div>
             <div data-reveal="">
@@ -375,10 +384,7 @@ export default function ClaudePage() {
               </ol>
               <p className="claude-stop-incl"><strong>Included in every plan.</strong> No add-on and no <span className="claude-nowrap">per-invoice fee.</span></p>
               <div className="claude-stop-actions">
-                <a href="/pool-service-billing" className={`claude-btn-dark ${FOCUS}`}>See how billing runs itself</a>
-                <a href={trialLink(theme)} className={`claude-quiet-link ${FOCUS}`}>
-                  {isReserving ? 'Or reserve your spot' : `Or start a ${TRIAL_DAYS}-day trial`} <span aria-hidden="true">→</span>
-                </a>
+                <a href="/pricing" className={`claude-quiet-link ${FOCUS}`}>See pricing <span aria-hidden="true">→</span></a>
               </div>
             </div>
           </div>
@@ -416,7 +422,83 @@ export default function ClaudePage() {
           </div>
         </section>
 
-        {/* 5–7 (one light grey block): the built-in automations, the founder's quote, what it costs. */}
+        {/* 5–6 (one dark block): the blueprint the MCP server hands Claude, then the questions it answers. */}
+        <section id="playbook" className="section ai-band-dark bg-mktg-page claude-playbook-band" aria-labelledby="playbook-heading">
+          <div className="container">
+            <div className="ai-split ai-split--even claude-playbook" data-reveal="">
+              {header({
+                align: 'left',
+                id: 'playbook-heading',
+                title: 'Our MCP server tells Claude exactly how your pool business runs.',
+                subtitle: 'It hands Claude the Poolnautics blueprint first, so you never have to explain your business and it does the job your way, like a good office manager would.',
+                className: 'mb-0',
+              })}
+              <Ticks
+                className="claude-playbook-ticks"
+                items={PLAYBOOK.map(([lead, rest]) => (
+                  <React.Fragment key={lead}><strong>{lead}</strong> {rest}</React.Fragment>
+                ))}
+              />
+            </div>
+          </div>
+        </section>
+
+        <section id="day-to-day" className="section ai-band-dark bg-mktg-page" aria-labelledby="day-heading">
+          <div className="container">
+            <div data-reveal="">
+              {header({
+                align: 'left',
+                id: 'day-heading',
+                title: 'Questions Claude can answer',
+                className: 'mb-0',
+              })}
+            </div>
+            <div className="claude-asks" data-reveal="">
+              {QUESTIONS.map(([group, asks]) => (
+                <div key={group} className="claude-ask-group">
+                  <h3>{group}</h3>
+                  <ul>{asks.map((a) => <li key={a}>“{a}”</li>)}</ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 7. The limits (white): what it can never do, beside how the limits hold. */}
+        <section id="claude-guardrails" className="section ai-band ai-light bg-white" data-theme="light" aria-labelledby="guardrails-heading">
+          <div className="container">
+            <div data-reveal="">
+              {headerLight({
+                align: 'left',
+                id: 'guardrails-heading',
+                title: 'The limits live in Poolnautics, not in the prompt.',
+                subtitle: 'Claude can’t talk its way past them, and neither can anyone else.',
+                className: 'mb-0',
+              })}
+            </div>
+            <div className="claude-guard" data-reveal="">
+              <div className="ai-routine-card claude-cant">
+                <p className="section-eyebrow">Never, at any access level</p>
+                <h3 className="ai-routine-card-title">Claude can’t</h3>
+                <ul className="ai-routine-list">
+                  {CANT.map((t) => (
+                    <li key={t}><Ban size={18} strokeWidth={2} aria-hidden="true" /><span>{t}</span></li>
+                  ))}
+                </ul>
+              </div>
+              <div className="claude-guard-points">
+                {GUARDS.map(([title, text]) => (
+                  <div key={title}>
+                    <h3>{title}</h3>
+                    <p>{text}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 8–10 (one light grey block): the built-in automations, the founder's quote, what it costs. */}
         <section id="automations" className="section ai-band ai-light bg-slate-50 claude-block-top" data-theme="light" aria-labelledby="automations-heading">
           <div className="container">
             <div className="claude-two" data-reveal="">
@@ -424,10 +506,12 @@ export default function ClaudePage() {
                 {headerLight({
                   align: 'left',
                   id: 'automations-heading',
-                  title: 'Poolnautics also has some built-in automations.',
+                  // "built-in automations." stays together, so it wraps "…some / built-in automations." (a plain
+                  // hyphen in a nowrap span: Satoshi has no U+2011 glyph, so that one would be drawn in another font).
+                  title: <>Poolnautics also has some <span className="whitespace-nowrap">built-in automations.</span></>,
                   subtitle: (
                     <>
-                      You don’t need Zapier or any other automation software. They run on our servers around the clock, so
+                      You don’t need Zapier or any other automation software. The automations run on our servers around the clock, so
                       nothing waits on someone remembering to do it. You <InlineLink href="/ai-and-automations">switch on the ones you want</InlineLink>.
                     </>
                   ),
@@ -494,82 +578,6 @@ export default function ClaudePage() {
                 <a href="/pricing" className={`claude-quiet-link claude-cost-link ${FOCUS}`}>Compare plans and every feature <span aria-hidden="true">→</span></a>
               </div>
               <PlanSlider trialHref={trialLink(theme)} trialLabel={isReserving ? 'Reserve your spot' : `Start ${TRIAL_DAYS}-day free trial`} focus={FOCUS} />
-            </div>
-          </div>
-        </section>
-
-        {/* 8–9 (one dark block): the blueprint the MCP server hands Claude, then the questions it answers. */}
-        <section id="playbook" className="section ai-band-dark bg-mktg-page claude-playbook-band" aria-labelledby="playbook-heading">
-          <div className="container">
-            <div className="ai-split ai-split--even claude-playbook" data-reveal="">
-              {header({
-                align: 'left',
-                id: 'playbook-heading',
-                title: 'Our MCP server tells Claude exactly how your pool business runs.',
-                subtitle: 'It hands Claude the Poolnautics blueprint first, so you never have to explain your business and it does the job your way, like a good office manager would.',
-                className: 'mb-0',
-              })}
-              <Ticks
-                className="claude-playbook-ticks"
-                items={PLAYBOOK.map(([lead, rest]) => (
-                  <React.Fragment key={lead}><strong>{lead}</strong> {rest}</React.Fragment>
-                ))}
-              />
-            </div>
-          </div>
-        </section>
-
-        <section id="day-to-day" className="section ai-band-dark bg-mktg-page" aria-labelledby="day-heading">
-          <div className="container">
-            <div data-reveal="">
-              {header({
-                align: 'left',
-                id: 'day-heading',
-                title: 'Questions Claude can answer',
-                className: 'mb-0',
-              })}
-            </div>
-            <div className="claude-asks" data-reveal="">
-              {QUESTIONS.map(([group, asks]) => (
-                <div key={group} className="claude-ask-group">
-                  <h3>{group}</h3>
-                  <ul>{asks.map((a) => <li key={a}>“{a}”</li>)}</ul>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* 10. The limits (white): what it can never do, beside how the limits hold. */}
-        <section id="claude-guardrails" className="section ai-band ai-light bg-white" data-theme="light" aria-labelledby="guardrails-heading">
-          <div className="container">
-            <div data-reveal="">
-              {headerLight({
-                align: 'left',
-                id: 'guardrails-heading',
-                title: 'The limits live in Poolnautics, not in the prompt.',
-                subtitle: 'Claude can’t talk its way past them, and neither can anyone else.',
-                className: 'mb-0',
-              })}
-            </div>
-            <div className="claude-guard" data-reveal="">
-              <div className="ai-routine-card claude-cant">
-                <p className="section-eyebrow">Never, at any access level</p>
-                <h3 className="ai-routine-card-title">Claude can’t</h3>
-                <ul className="ai-routine-list">
-                  {CANT.map((t) => (
-                    <li key={t}><Ban size={18} strokeWidth={2} aria-hidden="true" /><span>{t}</span></li>
-                  ))}
-                </ul>
-              </div>
-              <div className="claude-guard-points">
-                {GUARDS.map(([title, text]) => (
-                  <div key={title}>
-                    <h3>{title}</h3>
-                    <p>{text}</p>
-                  </div>
-                ))}
-              </div>
             </div>
           </div>
         </section>
@@ -642,7 +650,7 @@ export default function ClaudePage() {
             <p className="claude-close-from">
               With the Claude connection, plans start at {VISION_FROM} a month. Free for {TRIAL_DAYS} days, no credit card.
             </p>
-            <p className="hero-fine claude-close-fine">The {TRIAL_DAYS}-day trial includes everything. Your data exports as CSV, any time.</p>
+            <p className="hero-fine claude-close-fine">The trial includes everything, and your data exports as CSV any time.</p>
           </div>
         </section>
       </main>

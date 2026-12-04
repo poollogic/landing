@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { BRACKETS } from '../../pricingPlans.js';
 
-// /claude's "What it costs" card (owner's brief, 2026-12-04): how many active customers, and the Vision
-// plan's price for them, billed yearly and month to month. The prices are /pricing's own list
+// /claude's "What it costs" card (owner's brief, 2026-12-04; dark from round 2): how many active
+// customers, and the Vision plan's price for them, billed yearly and month to month, and per customer. The prices are /pricing's own list
 // (pricingPlans.js) and its yearly rule (a year costs 9 months' price, shown per month), so the two pages
 // can't disagree. Eight stops: each bracket's top, then more than 2,500 (priced for the route).
 
@@ -15,6 +15,12 @@ const usd = (n) => `$${n.toLocaleString('en-US', { minimumFractionDigits: Number
 const vision = (stop, yearly) => {
   const monthly = BRACKETS[stop][2];
   return yearly ? Math.round(monthly * 75) / 100 : monthly;
+};
+/** Vision billed yearly, per customer a month at the stop's top: in cents (whole, rounded), so 59.25 / 50
+ *  is 118.5¢ → $1.19, not a float's $1.18. Under $1 it's whole cents ("80¢"), else dollars ("$1.19"). */
+export const perCustomer = (stop) => {
+  const cents = Math.round((BRACKETS[stop][2] * 75) / STOPS[stop]);
+  return cents < 100 ? `${cents}¢` : `$${(cents / 100).toFixed(2)}`;
 };
 /** The lowest price with the Claude connection: Vision, up to 50 customers, billed yearly ($59.25). */
 export const VISION_FROM = usd(vision(0, true));
@@ -57,6 +63,7 @@ export default function PlanSlider({ trialHref, trialLabel, focus }) {
           <>
             <p className="claude-plan-price"><b>{usd(vision(stop, true))}</b><span>/mo billed yearly</span></p>
             <p className="claude-plan-alt">or {usd(vision(stop, false))} month to month</p>
+            <p className="claude-plan-per">As low as <b>{perCustomer(stop)}</b> per customer a month.</p>
           </>
         )}
       </div>
