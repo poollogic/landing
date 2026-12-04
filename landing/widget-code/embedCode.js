@@ -73,7 +73,7 @@ export function embedCode(opts, origin = ORIGIN) {
   return [
     `<div style="max-width:560px;padding:24px 24px 18px;${box}">`,
     `<iframe src="${embedSrc(opts, origin)}" title="${c.title}" width="100%" height="${c.height}" style="border:0" loading="lazy"></iframe>`,
-    `<p style="margin:14px 0 0;font:13px system-ui,sans-serif;color:${dark ? '#a9b6cc' : '#5b6680'};text-align:right">Powered by <a href="${ORIGIN}${c.tool}" target="_blank" rel="noopener"><img src="${origin}/embed/${dark ? 'logo-white.svg' : 'logo.svg'}" alt="Poolnautics" height="14" style="display:inline;width:auto;height:14px;border:0;vertical-align:-2px"></a></p>`,
+    `<p style="margin:14px 0 0;font:13px system-ui,sans-serif;color:${dark ? '#a9b6cc' : '#5b6680'};text-align:right">Powered by <a href="${ORIGIN}${c.tool}" target="_blank" rel="noopener nofollow"><img src="${origin}/embed/${dark ? 'logo-white.svg' : 'logo.svg'}" alt="Poolnautics" height="14" style="display:inline;width:auto;height:14px;border:0;vertical-align:-2px"></a></p>`,
     '</div>',
   ].join('\n');
 }
