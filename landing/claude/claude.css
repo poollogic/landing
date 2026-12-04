@@ -1,6 +1,7 @@
 /* /claude's own pieces (pages/claude.jsx, landing/claude/AddToClaudeDialog.jsx). The hero is its own
    copy of /ai-and-automations' hero (hero/claudeHero.css: .ch-hero, its grid, scaling, beam and smoke);
-   here, only its eyebrow and trial line. Everything else (nav, bands, headers, ticks, cards, FAQ, buttons,
+   here, its eyebrow, headline size and trial line; then this page's own sections (owner's brief of
+   2026-12-04). Everything else (nav, bands, headers, ticks, cards, FAQ, buttons,
    type and colours) is the shared design: ai.css, hero.css, landing.css. Scoped to .ai-page like
    ai.css, so the shared files loading after this one don't win. */
 
@@ -23,27 +24,340 @@
   .ai-page .claude-logos-claude { font-size: 14px; }
   .ai-page .claude-logos-plus { font-size: 12px; }
 }
-.ai-page .claude-trial-line a {
-  color: #cbd5e1; text-decoration: underline; text-decoration-color: rgba(148, 163, 184, .5); text-underline-offset: 3px;
-  transition: color .2s, text-decoration-color .2s;
+/* The headline (owner, 2026-12-04): from 1024px, 41px on two even lines ("Automate your pool service /
+   business with Claude MCP"). Phones and tablets keep claudeHero.css's sizes. */
+@media (min-width: 1024px) {
+  .ai-page .ch-hero .hero-title { font-size: 41px; line-height: 1.06; text-wrap: balance; }
 }
-.ai-page .claude-trial-line a:hover { color: #f8fafc; text-decoration-color: var(--brand-blue); }
 
-/* ---------- 3. Where Claude fits (below the blueprint): .ai-define's columns, the answer level with the heading ---------- */
-.ai-page .claude-fits .section-title { color: theme('colors.slate.900'); }
-@media (min-width: 1000px) {
-  .ai-page .claude-fits .ai-define-answer .section-sub { margin-top: 0; }
+/* ---------- The page's rhythm (owner's brief, 2026-12-04) ----------
+   Sections: 112px above and below (ai.css), 72px on phones. Blocks that read as one share the gap:
+   5, 6 and 7 (light grey) are 112px apart, with no padding on 6; 8 and 9 (dark), none above 9.
+   A new section's heading is 48px from its content. */
+@media (max-width: 639.98px) {
+  .ai-page.claude-page { --section-pad-y: 72px; }
 }
-.ai-page .claude-fits .ai-link { margin-top: 20px; }
+.ai-page .claude-block-mid { padding-block: 0; }
+.ai-page #day-to-day { padding-top: 0; }
 
-/* ---------- 2. The Poolnautics blueprint (#playbook): ticks with a bold lead-in ---------- */
+/* Links inside a paragraph: the paragraph's colour, no underline; underlined in blue on hover. */
+/* (ai.css's ".ai-page .section-sub a" makes them white and underlined: this outranks it.) */
+.ai-page.claude-page a.claude-inline-link { color: inherit; text-decoration: none; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+.ai-page.claude-page a.claude-inline-link:hover { text-decoration: underline; text-decoration-color: var(--brand-blue); }
+/* A quiet text link ("Or start a 30-day trial →", "Compare plans and every feature →"). */
+.ai-page .claude-quiet-link {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px;
+  font-size: 15px; font-weight: 600; color: #0f172a; transition: color .2s;
+}
+.ai-page .claude-quiet-link:hover { color: var(--brand-blue); }
+/* The dark button on a light band ("See how billing runs itself"): the main button's size (hero.css). */
+.ai-page .claude-btn-dark {
+  display: inline-flex; align-items: center; justify-content: center; height: 52px; padding: 0 24px;
+  border-radius: 10px; background: #0f172a; color: #fff; font-size: 15px; font-weight: 600;
+  transition: background-color .2s;
+}
+.ai-page .claude-btn-dark:hover { background: #1e293b; }
+@media (min-width: 1024px) {
+  .ai-page .claude-btn-dark { height: var(--cta-height); padding: 0 var(--cta-pad-x); border-radius: var(--cta-radius); font-size: var(--cta-font-size); }
+}
+.ai-page .claude-nowrap { white-space: nowrap; }
+
+/* ---------- 2. Actions Claude can take: six cards ---------- */
+.ai-page .claude-head-wide, .ai-page .claude-head-wide .section-sub { max-width: 940px; } /* the line under it on one line */
+.ai-page .claude-actions { margin-top: 48px; display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 640px) { .ai-page .claude-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 901px) { .ai-page .claude-actions { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.ai-page .claude-action { padding: 26px; border: 1px solid #e9eef4; border-radius: 16px; background: #f8fafc; }
+.ai-page .claude-action-icon {
+  display: grid; place-items: center; width: 42px; height: 42px; margin-bottom: 18px;
+  border: 1px solid #e2e8f0; border-radius: 11px; background: #fff; color: var(--brand-blue);
+}
+.ai-page .claude-action h3 { font-size: 18px; line-height: 1.35; font-weight: 600; letter-spacing: -.01em; color: #0f172a; }
+.ai-page .claude-action p { margin-top: 8px; font-size: 15px; line-height: 1.6; color: #475569; text-wrap: pretty; }
+/* Phones: the icon beside the title, so the six cards don't run over two screens. */
+@media (max-width: 639.98px) {
+  .ai-page .claude-action { display: grid; grid-template-columns: 38px minmax(0, 1fr); column-gap: 14px; align-items: center; padding: 18px; }
+  .ai-page .claude-action-icon { width: 38px; height: 38px; margin: 0; border-radius: 10px; }
+  .ai-page .claude-action p { grid-column: 1 / -1; margin-top: 10px; }
+}
+
+/* ---------- 3. STOP! recurring invoices: centred ---------- */
+.ai-page .claude-stop { text-align: center; }
+.ai-page .claude-stop-head { max-width: 920px; margin-inline: auto; } /* the question on one line on desktop */
+.ai-page .claude-stop-word {
+  display: block; margin-bottom: 6px;
+  font-size: clamp(52px, 7vw, 84px); line-height: 1; font-weight: 700; letter-spacing: -.045em; color: rgb(230, 0, 49);
+}
+.ai-page .claude-stop-q { display: block; text-wrap: balance; }
+.ai-page .claude-stop-sub { max-width: 680px; margin-inline: auto; text-wrap: pretty; }
+.ai-page .claude-stop-sub strong { font-weight: 600; color: #0f172a; }
+/* One invoice, start to finish: three columns split by hairlines, a circled arrow on each line. */
+.ai-page .claude-steps-card {
+  margin-top: 48px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid #e2e8f0; border-radius: 18px; background: #fff;
+  box-shadow: 0 30px 60px -30px rgba(15, 23, 42, .2);
+}
+.ai-page .claude-bstep { position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 0; padding: 36px 28px; }
+.ai-page .claude-bstep + .claude-bstep { border-left: 1px solid #e2e8f0; }
+.ai-page .claude-bstep-arrow {
+  position: absolute; top: 50%; left: 0; display: grid; place-items: center; width: 28px; height: 28px;
+  border: 1px solid #e2e8f0; border-radius: 999px; background: #fff; color: var(--brand-blue);
+  transform: translate(-50%, -50%);
+}
+.ai-page .claude-bstep-k { font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #56657f; }
+.ai-page .claude-bstep-v {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 28px; line-height: 1.2; font-weight: 700; letter-spacing: -.02em; color: #0f172a; font-variant-numeric: tabular-nums;
+}
+.ai-page .claude-paid {
+  padding: 3px 9px; border-radius: 999px; background: rgba(34, 197, 94, .14);
+  font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0; color: rgb(21, 125, 60);
+}
+.ai-page .claude-bstep-note { font-size: 15px; line-height: 1.5; color: #475569; text-wrap: balance; }
+@media (max-width: 639.98px) {
+  .ai-page .claude-steps-card { grid-template-columns: minmax(0, 1fr); }
+  .ai-page .claude-bstep { padding: 26px 20px; }
+  .ai-page .claude-bstep + .claude-bstep { border-left: 0; border-top: 1px solid #e2e8f0; }
+  .ai-page .claude-bstep-arrow { display: none; }
+}
+.ai-page .claude-stop-incl { margin-top: 28px; font-size: 16px; line-height: 1.6; color: #475569; }
+.ai-page .claude-stop-incl strong { font-weight: 600; color: #0f172a; }
+.ai-page .claude-stop-actions { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 28px; }
+
+/* ---------- 4. What is Poolnautics: the product shot, three points, the feature pages ---------- */
+.ai-page .claude-what-head, .ai-page .claude-what-head .section-sub { max-width: 900px; }
+.ai-page .claude-what-head .section-eyebrow { margin-bottom: var(--eyebrow-to-title); }
+
+/* The shot (ProductShot.jsx): the light dashboard, with the phone over its bottom-right corner.
+   The dashboard is a size container: the preview lays the app out 1280px wide and zooms it to the
+   box's width (preview.css, --dz). Desktop: 860px wide; the phone at 80%. */
+.ai-page .claude-shot { position: relative; margin-top: 48px; }
+.ai-page .claude-shot-dash { container-type: inline-size; }
+.ai-page .claude-shot-dash .pl-preview {
+  border-radius: 14px;
+  box-shadow: 0 0 0 1px #e2e8f0, 0 30px 60px -30px rgba(15, 23, 42, .28);
+}
+.ai-page .claude-shot-dash .pl-preview::after { display: none; }
+/* The browser's toolbar, light: white with a hairline under it, the address a light grey pill. */
+.ai-page .claude-shot-dash .light .pl-browserbar,
+.ai-page .claude-shot-dash .pl-preview.light .pl-browserbar {
+  background: #fff; border-bottom: 1px solid rgba(15, 23, 42, .08); box-shadow: none; color: #6b7280;
+}
+.ai-page .claude-shot-dash .pl-preview.light .pl-bb-address { background: #f1f2f4; color: #1f2937; }
+.ai-page .claude-shot-phone .bz-phone { height: auto; }
+.ai-page .claude-shot-phone .bz-screen { height: auto; aspect-ratio: 540 / 1175; background: #f4f4f4; }
+.ai-page .claude-shot-phone .bz-screen img { display: block; width: 100%; height: 100%; }
+.ai-page .claude-shot-phone .bz-phone--embedded {
+  box-shadow: var(--bz-rim), 0 30px 60px -24px rgba(15, 23, 42, .45);
+}
+
+@media (min-width: 640px) {
+  .ai-page .claude-shot { padding-bottom: var(--claude-phone-drop); }
+  .ai-page .claude-shot-phone { position: absolute; bottom: 0; }
+  .ai-page .claude-shot-phone .bz-phone { zoom: var(--claude-phone-zoom); }
+}
+@media (min-width: 1024px) {
+  .ai-page .claude-shot { --claude-phone-zoom: .8; --claude-phone-drop: 56px; }
+  .ai-page .claude-shot-dash { width: min(860px, calc(100% - 80px)); }
+  .ai-page .claude-shot-phone { left: calc(min(860px, 100% - 80px) - 140px); }
+}
+/* Tablets (640px to 1023px): the dashboard smaller, laid out as on desktop, the phone still over it. */
+@media (min-width: 640px) and (max-width: 1023.98px) {
+  .ai-page .claude-shot { --claude-phone-zoom: .62; --claude-phone-drop: 40px; }
+  .ai-page .claude-shot-dash { width: calc(100% - 96px); }
+  .ai-page .claude-shot-phone { left: calc(100% - 96px - 112px); }
+
+  /* preview.css's desktop rules (min-width: 1024px), repeated for this dashboard, as the homepage hero
+     does for tablets (hero.css, "Homepage hero, tablets"), and its phone rules undone. */
+  .ai-page .claude-shot-dash .pl-preview {
+    --dz: tan(atan2(100cqw, 1280px));
+    display: flex; flex-direction: column; height: auto; aspect-ratio: 16 / 10; border-radius: 14px;
+  }
+  .ai-page .claude-shot-dash .pl-preview .pl-frame { flex: 1; min-height: 0; height: auto; zoom: var(--dz); background: var(--shell-bg); }
+  .ai-page .claude-shot-dash .pl-rail { display: flex; }
+  .ai-page .claude-shot-dash .pl-main { padding: 8px 8px 8px 0; }
+  .ai-page .claude-shot-dash .pl-panel { padding: 0 24px 24px; border: 1px solid var(--panel-edge); border-radius: 12px; }
+  .ai-page .claude-shot-dash .pl-kpi-grid { display: flex; flex-wrap: wrap; gap: 12px; }
+  .ai-page .claude-shot-dash .pl-kpi { padding: 12px 18px; min-height: 0; }
+  .ai-page .claude-shot-dash .pl-charts { margin-top: 48px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; column-gap: clamp(48px, 11%, 106px); }
+  .ai-page .claude-shot-dash .pl-charts-hero { row-gap: 48px; column-gap: 96px; }
+  .ai-page .claude-shot-dash .pl-card { border: 0; border-radius: 0; background: none; }
+  .ai-page .claude-shot-dash .pl-card-head { padding: 0; }
+  .ai-page .claude-shot-dash .pl-card-body { padding: 8px 0 0; }
+  .ai-page .claude-shot-dash .pl-preview .pl-routes { margin-top: 48px; gap: 22px; }
+  .ai-page .claude-shot-dash .pl-route-row { grid-template-columns: 190px minmax(0, 1fr) 120px; column-gap: 18px; }
+  .ai-page .claude-shot-dash .pl-route-name { font-size: 14px; }
+  .ai-page .claude-shot-dash .pl-route-status { font-size: 12.5px; }
+  .ai-page .claude-shot-dash .pl-route-count b { font-size: 15.5px; }
+  .ai-page .claude-shot-dash .pl-route-total { font-size: 13.5px; }
+  .ai-page .claude-shot-dash .pl-route-pct { display: inline; }
+}
+/* The browser toolbar: a little shorter on tablets, its address narrower. Under 768px it isn't drawn
+   (laptop.css styles it from 768px). */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .ai-page .claude-shot-dash .pl-browserbar { height: 34px; }
+  .ai-page .claude-shot-dash .pl-bb-address { width: 240px; }
+}
+/* Phones: the dashboard in its own phone layout, cut off under the first chart with a fade, and the
+   phone centred below it, over the fade. */
+@media (max-width: 639.98px) {
+  .ai-page .claude-shot-dash {
+    position: relative; height: 640px; overflow: hidden;
+    border: 1px solid #e2e8f0; border-radius: 18px; background: #fff;
+  }
+  .ai-page .claude-shot-dash .pl-preview { box-shadow: none; border-radius: 0; }
+  .ai-page .claude-shot-dash::after {
+    content: ''; position: absolute; inset: auto 0 0; height: 160px; z-index: 3; pointer-events: none;
+    background: linear-gradient(rgba(255, 255, 255, 0), #fff 85%);
+  }
+  .ai-page .claude-shot-phone { position: relative; z-index: 4; width: max-content; margin: -130px auto 0; }
+  .ai-page .claude-shot-phone .bz-phone { zoom: .66; }
+}
+
+/* The three points: a hairline over each, no icon; three lines each on desktop. */
+.ai-page .claude-points { margin-top: 56px; display: grid; gap: 28px 40px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 640px) { .ai-page .claude-points { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.ai-page .claude-points li { padding-top: 20px; border-top: 1px solid #e2e8f0; }
+.ai-page .claude-points h3 { font-size: 18px; line-height: 1.35; font-weight: 600; letter-spacing: -.01em; color: #0f172a; }
+.ai-page .claude-points p { margin-top: 8px; font-size: 15px; line-height: 1.6; color: #475569; text-wrap: pretty; }
+/* The feature pages: small outlined pills after a plain label. */
+.ai-page .claude-pills { margin-top: 48px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.ai-page .claude-pills-k { margin-right: 6px; font-size: 14px; font-weight: 500; color: #56657f; }
+.ai-page .claude-pill {
+  display: inline-flex; align-items: center; min-height: 38px; padding: 0 15px;
+  border: 1px solid #e2e8f0; border-radius: 999px; background: #fff;
+  font-size: 14px; font-weight: 500; color: #0f172a; transition: border-color .2s, color .2s;
+}
+.ai-page .claude-pill:hover { border-color: var(--brand-blue); color: var(--brand-blue); }
+@media (pointer: coarse) { .ai-page .claude-pill { min-height: 44px; } }
+@media (max-width: 639.98px) { .ai-page .claude-pills-k { flex-basis: 100%; } }
+
+/* ---------- 5 and 7: text left, a white panel right; one column to 900px ---------- */
+.ai-page .claude-two { display: grid; gap: 48px; }
+.ai-page .claude-two > * { min-width: 0; }
+@media (min-width: 901px) { .ai-page .claude-two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; align-items: start; } }
+
+/* 5. The phone systems question, a native dropdown between two hairlines. */
+.ai-page .claude-drop { margin-top: 32px; border-block: 1px solid #e2e8f0; }
+.ai-page .claude-drop summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px;
+  list-style: none; cursor: pointer; font-size: 16px; font-weight: 600; color: #0f172a; transition: color .2s;
+}
+.ai-page .claude-drop summary::-webkit-details-marker { display: none; }
+.ai-page .claude-drop summary:hover { color: var(--brand-blue); }
+.ai-page .claude-drop summary svg { flex: none; color: #64748b; transition: transform .25s ease; }
+.ai-page .claude-drop[open] summary svg { transform: rotate(180deg); }
+.ai-page .claude-drop p { padding-bottom: 18px; font-size: 15px; line-height: 1.6; color: #475569; }
+.ai-page .claude-drop strong { font-weight: 600; color: #0f172a; }
+/* The five automations: a check, the name in bold, one line. */
+.ai-page .claude-autos {
+  padding: 8px 28px; border: 1px solid #e2e8f0; border-radius: 18px; background: #fff;
+  box-shadow: 0 30px 60px -30px rgba(15, 23, 42, .2);
+}
+.ai-page .claude-autos li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 14px; padding: 20px 0; }
+.ai-page .claude-autos li + li { border-top: 1px solid #eef2f6; }
+.ai-page .claude-autos svg { margin-top: 3px; color: var(--brand-blue); }
+.ai-page .claude-autos h3 { font-size: 16px; line-height: 1.4; font-weight: 600; color: #0f172a; }
+.ai-page .claude-autos p { margin-top: 2px; font-size: 15px; line-height: 1.55; color: #475569; }
+@media (max-width: 639.98px) { .ai-page .claude-autos { padding: 4px 20px; } }
+
+/* ---------- 6. The founder's quote: one white card, the name and results left, the quote right ---------- */
+.ai-page .claude-founder {
+  margin: 0; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 56px; padding: 44px 52px;
+  border: 1px solid #e2e8f0; border-radius: 18px; background: #fff; box-shadow: 0 30px 60px -30px rgba(15, 23, 42, .2);
+}
+.ai-page .claude-founder-side { display: flex; flex-direction: column; }
+.ai-page .claude-founder-mark { height: 44px; font-size: 76px; line-height: 1; font-weight: 700; color: var(--brand-blue); }
+.ai-page .claude-founder-who { margin-top: 14px; display: flex; flex-direction: column; gap: 4px; }
+.ai-page .claude-founder-who b { font-size: 17px; line-height: 1.35; font-weight: 700; color: #0f172a; }
+.ai-page .claude-founder-who span { font-size: 14px; line-height: 1.5; color: #56657f; }
+.ai-page .claude-founder-results { margin-top: 22px; padding-top: 22px; border-top: 1px solid #e2e8f0; display: flex; flex-direction: column; gap: 16px; }
+.ai-page .claude-founder-result { display: flex; flex-direction: column; gap: 2px; }
+.ai-page .claude-founder-fig { font-size: 22px; line-height: 1.25; font-weight: 700; letter-spacing: -.015em; color: #0f172a; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ai-page .claude-founder-fig .is-before { color: #94a3b8; }
+.ai-page .claude-founder-what { font-size: 13.5px; line-height: 1.45; color: #56657f; }
+.ai-page .claude-founder-quote { margin: 0; display: grid; gap: 18px; }
+.ai-page .claude-founder-quote p { font-size: 17px; line-height: 1.62; color: #334155; text-wrap: pretty; }
+/* Tablets: the name left and both results right, on one row; the quote below. */
+@media (max-width: 900px) {
+  .ai-page .claude-founder { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 36px 40px; }
+  .ai-page .claude-founder-side { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'mark mark' 'who results'; align-items: end; column-gap: 32px; }
+  .ai-page .claude-founder-mark { grid-area: mark; }
+  .ai-page .claude-founder-who { grid-area: who; }
+  .ai-page .claude-founder-results { grid-area: results; flex-direction: row; gap: 32px; margin-top: 0; padding-top: 0; border-top: 0; }
+}
+/* Phones: stacked, the two results side by side. */
+@media (max-width: 639.98px) {
+  .ai-page .claude-founder { padding: 28px 22px; }
+  .ai-page .claude-founder-side { display: flex; flex-direction: column; align-items: stretch; }
+  .ai-page .claude-founder-results { margin-top: 20px; padding-top: 20px; border-top: 1px solid #e2e8f0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .ai-page .claude-founder-fig { font-size: 20px; }
+  .ai-page .claude-founder-quote p { font-size: 16px; }
+}
+
+/* ---------- 7. What it costs: the list left, the price card right ---------- */
+.ai-page .claude-cost-bold { margin-top: 24px; font-size: 16px; line-height: 1.55; font-weight: 600; color: #0f172a; }
+.ai-page .claude-cost-ticks { margin-top: 14px; }
+.ai-page .claude-cost-ticks li { font-size: 15.5px; }
+.ai-page .claude-cost-link { margin-top: 16px; }
+/* The card (PlanSlider.jsx). */
+.ai-page .claude-plan {
+  padding: 32px; border: 1px solid #e2e8f0; border-radius: 18px; background: #fff;
+  box-shadow: 0 30px 60px -30px rgba(15, 23, 42, .28);
+}
+.ai-page .claude-plan-q { display: block; font-size: 16px; line-height: 1.4; font-weight: 600; color: #0f172a; }
+.ai-page .claude-plan-readout { margin-top: 6px; font-size: 15px; line-height: 1.5; color: #475569; }
+.ai-page .claude-plan-readout b { font-size: 18px; font-weight: 700; color: #0f172a; font-variant-numeric: tabular-nums; }
+/* The range: a 6px track filled in blue to the thumb (--f, 0 to 1), in a 44px-tall input. */
+.ai-page .claude-plan-range {
+  --thumb: 22px;
+  display: block; width: 100%; height: 44px; margin: 10px 0 0; padding: 0; background: none;
+  -webkit-appearance: none; appearance: none; cursor: pointer;
+}
+.ai-page .claude-plan-range::-webkit-slider-runnable-track {
+  height: 6px; border-radius: 999px;
+  /* Filled to the thumb's centre, which runs from 11px to 100% - 11px. */
+  background: linear-gradient(90deg, var(--brand-blue) 0 calc(11px + (100% - 22px) * var(--f)), #e2e8f0 0 100%);
+}
+.ai-page .claude-plan-range::-moz-range-track { height: 6px; border-radius: 999px; background: #e2e8f0; }
+.ai-page .claude-plan-range::-moz-range-progress { height: 6px; border-radius: 999px; background: var(--brand-blue); }
+.ai-page .claude-plan-range::-webkit-slider-thumb {
+  -webkit-appearance: none; width: var(--thumb); height: var(--thumb); margin-top: -8px; border: 3px solid #fff; border-radius: 50%;
+  background: var(--brand-blue); box-shadow: 0 0 0 1px rgba(46, 133, 255, .35), 0 2px 6px rgba(15, 23, 42, .25);
+}
+.ai-page .claude-plan-range::-moz-range-thumb {
+  width: 16px; height: 16px; border: 3px solid #fff; border-radius: 50%;
+  background: var(--brand-blue); box-shadow: 0 0 0 1px rgba(46, 133, 255, .35), 0 2px 6px rgba(15, 23, 42, .25);
+}
+.ai-page .claude-plan-range:focus { outline: none; }
+.ai-page .claude-plan-range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px rgba(46, 133, 255, .35); }
+.ai-page .claude-plan-range:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 4px rgba(46, 133, 255, .35); }
+/* The stops' labels, each centred under its place on the track (the thumb's centre runs 11px in from
+   either end). Phones label four: 50, 250, 1,000 and 2,500+. */
+.ai-page .claude-plan-ticks { display: flex; justify-content: space-between; padding-inline: 11px; margin-top: -4px; }
+.ai-page .claude-plan-ticks span { display: flex; justify-content: center; width: 0; white-space: nowrap; font-size: 12.5px; color: #64748b; font-variant-numeric: tabular-nums; }
+@media (max-width: 479.98px) {
+  .ai-page .claude-plan-ticks span.is-phone-hidden { visibility: hidden; }
+}
+.ai-page .claude-plan-out { margin-top: 26px; padding-top: 22px; border-top: 1px solid #e2e8f0; }
+.ai-page .claude-plan-k { font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #56657f; }
+.ai-page .claude-plan-price { margin-top: 8px; display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; }
+.ai-page .claude-plan-price b { font-size: 40px; line-height: 1.1; font-weight: 700; letter-spacing: -.025em; color: #0f172a; font-variant-numeric: tabular-nums; }
+.ai-page .claude-plan-price span { font-size: 15px; color: #56657f; }
+.ai-page .claude-plan-alt { margin-top: 4px; font-size: 15px; line-height: 1.5; color: #56657f; }
+.ai-page .claude-plan .claude-plan-cta { margin-top: 26px; width: 100%; justify-content: center; }
+@media (max-width: 639.98px) { .ai-page .claude-plan { padding: 26px 22px; } }
+
+/* ---------- 8. The MCP blueprint (dark): ticks with a white lead-in ---------- */
 .ai-page .claude-playbook-ticks { margin-top: 0; gap: 16px; }
-.ai-page .claude-playbook-ticks strong { font-weight: 600; color: theme('colors.slate.900'); }
+.ai-page .claude-playbook-band .claude-playbook-ticks li { color: rgba(226, 232, 240, .72); }
+.ai-page .claude-playbook-ticks strong { font-weight: 600; color: #fff; }
+.ai-page .claude-playbook-band .section-sub { font-size: 18px; line-height: 1.6; color: rgb(148, 163, 184); }
 @media (max-width: 1023.98px) {
   .ai-page .claude-playbook-ticks { margin-top: 8px; }
 }
 
-/* ---------- 4. The day-to-day: six plain groups ---------- */
+/* ---------- 9. Questions Claude can answer: six plain groups ---------- */
 .ai-page .claude-asks { margin-top: var(--head-to-content); display: grid; gap: 40px 48px; }
 @media (min-width: 640px) { .ai-page .claude-asks { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1024px) { .ai-page .claude-asks { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
@@ -53,15 +367,14 @@
 }
 .ai-page .claude-ask-group ul { margin-top: 14px; display: grid; gap: 10px; }
 .ai-page .claude-ask-group li { font-size: 16px; line-height: 1.5; color: #94a3b8; text-wrap: pretty; }
-.ai-page .claude-asks-note { margin-top: 40px; color: #94a3b8; }
 
-/* ---------- 5. Setup: three steps, the number in the icon tile ---------- */
+/* ---------- 11. Setup: three steps, the number in the icon tile ---------- */
 .ai-page .claude-steps { margin-top: var(--head-to-content); }
 @media (min-width: 900px) { .ai-page .ai-pillars.claude-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 600px) and (max-width: 899.98px) { .ai-page .ai-pillars.claude-steps { grid-template-columns: minmax(0, 1fr); } }
 .ai-page .claude-step-n { font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; }
 
-/* ---------- 6. Guardrails: the "can't" card beside four points ---------- */
+/* ---------- 10. The limits: the "can't" card beside four points ---------- */
 .ai-page .claude-guard { margin-top: var(--head-to-content); display: grid; gap: 40px; }
 @media (min-width: 1024px) { .ai-page .claude-guard { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 64px; align-items: start; } }
 .ai-page .claude-cant .ai-routine-list { margin-bottom: 0; }
@@ -70,11 +383,32 @@
 .ai-page .claude-guard-points h3 { font-size: 18px; line-height: 1.4; font-weight: 600; letter-spacing: -.01em; color: theme('colors.slate.900'); }
 .ai-page .claude-guard-points p { margin-top: 6px; font-size: 16px; line-height: 1.6; color: #475569; text-wrap: pretty; }
 
-/* ---------- 7. FAQ: a link in an answer ---------- */
-.ai-page .claude-qa a { color: theme('colors.slate.900'); text-decoration: underline; text-decoration-color: var(--brand-blue); text-underline-offset: 3px; }
+/* ---------- 12. FAQ: an accordion, one column, a chevron on the right ---------- */
+.ai-page .claude-faq { max-width: 860px; margin-top: var(--head-to-content); border-bottom: 1px solid #e2e8f0; }
+.ai-page .claude-faq-row { border-top: 1px solid #e2e8f0; scroll-margin-top: 96px; }
+.ai-page .claude-faq-row summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 64px; padding: 18px 0;
+  list-style: none; cursor: pointer;
+}
+.ai-page .claude-faq-row summary::-webkit-details-marker { display: none; }
+.ai-page .claude-faq-row h3 { font-size: 18px; line-height: 1.45; font-weight: 600; letter-spacing: -.01em; color: #0f172a; transition: color .2s; }
+.ai-page .claude-faq-row summary:hover h3 { color: var(--brand-blue); }
+.ai-page .claude-faq-row summary svg { flex: none; color: #64748b; transition: transform .25s ease; }
+.ai-page .claude-faq-row[open] summary svg { transform: rotate(180deg); }
+.ai-page .claude-faq-row p { max-width: 720px; padding: 0 40px 24px 0; font-size: 16px; line-height: 1.65; color: var(--subhead-on-light); text-wrap: pretty; }
+.ai-page .claude-faq-row p a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+.ai-page .claude-faq-row p a:hover { text-decoration: underline; text-decoration-color: var(--brand-blue); }
+@media (max-width: 639.98px) {
+  .ai-page .claude-faq-row h3 { font-size: 16.5px; }
+  .ai-page .claude-faq-row p { padding-right: 0; font-size: 15.5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ai-page :is(.claude-faq-row, .claude-drop) summary svg { transition: none; }
+}
 
-/* ---------- 8. Closing ---------- */
-.ai-page .claude-close-fine { text-align: center; }
+/* ---------- 13. Closing ---------- */
+.ai-page .claude-close-from { margin-top: 28px; font-size: 15px; line-height: 1.55; color: #cbd5e1; text-align: center; text-wrap: balance; }
+.ai-page .claude-close-fine { margin-top: 8px; text-align: center; }
 
 /* ---------- The "Add to Claude" popup (AddToClaudeDialog.jsx) ----------
    A <dialog> in the top layer: a dark card over the dimmed, slightly blurred page. The element itself

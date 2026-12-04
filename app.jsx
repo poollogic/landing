@@ -190,8 +190,9 @@ export const ROUTE_META = {
   },
   // The Claude connector (pages/claude.jsx). Pre-rendered.
   claude: {
-    title: 'Claude Connector for Pool Service Software | Poolnautics',
-    description: 'The Poolnautics connector for Claude. Send quotes, reassign requests, chase late invoices and check routes from Claude on your desk or your phone, inside limits you set.',
+    // No " | Poolnautics" on purpose (owner, 2026-12-04).
+    title: 'Automate Your Pool Service Business with Claude AI',
+    description: 'Poolnautics + Claude MCP automates quotes, invoices, late-payment reminders and route checks. Put an end to the monotony of running a pool company.',
     ...shareImage('claude'),
     path: '/claude',
   },
