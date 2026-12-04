@@ -103,7 +103,10 @@ export const FEATURE_GROUPS = [
       'Connect ChatGPT, Claude or Grok',
       'API & webhooks',
     ],
-    link: { label: 'See AI & automations', href: '/ai-and-automations' },
+    link: [
+      { label: 'See AI & automations', href: '/ai-and-automations' },
+      { label: 'See the Claude connector', href: '/claude' },
+    ],
   },
   {
     id: 'reports',
