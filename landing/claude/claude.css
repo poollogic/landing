@@ -27,7 +27,11 @@
 /* The headline (owner, 2026-12-04): from 1024px, 41px on two even lines ("Automate your pool service /
    business with Claude MCP"). Phones and tablets keep claudeHero.css's sizes. */
 @media (min-width: 1024px) {
-  .ai-page .ch-hero .hero-title { font-size: 41px; line-height: 1.06; text-wrap: balance; }
+  .ai-page .ch-hero .hero-title { max-width: 560px; font-size: 41px; line-height: 1.06; text-wrap: balance; }
+  /* The first line ("Automate your pool service") is 489px at 41px: the copy column never goes under
+     500px, so it fits on two (from about 1150px, 1.08fr is wider anyway). The chat takes what's left,
+     still 64px away. */
+  .ai-page .ch-hero-grid { grid-template-columns: minmax(500px, 1.08fr) minmax(0, 1fr); }
 }
 
 /* ---------- The page's rhythm (owner's brief, 2026-12-04) ----------
@@ -37,8 +41,9 @@
 @media (max-width: 639.98px) {
   .ai-page.claude-page { --section-pad-y: 72px; }
 }
-.ai-page .claude-block-mid { padding-block: 0; }
-.ai-page #day-to-day { padding-top: 0; }
+/* ai.css's section padding rule names IDs inside :is(), so it carries an ID's weight: these name one too. */
+.ai-page.claude-page #automations + .claude-block-mid { padding-block: 0; } /* the founder's quote */
+.ai-page.claude-page #day-to-day { padding-top: 0; }
 
 /* Links inside a paragraph: the paragraph's colour, no underline; underlined in blue on hover. */
 /* (ai.css's ".ai-page .section-sub a" makes them white and underlined: this outranks it.) */
