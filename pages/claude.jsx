@@ -3,6 +3,7 @@ import { ArrowLeftRight, ArrowRight, Ban, Check, ChevronDown, Clock, FileText, T
 import '../landing/landing.css';
 import '../landing/hero.css';
 import '../landing/ai/ai.css';
+import '../landing/chat-scale.css';
 import '../landing/claude/hero/claudeHero.css';
 import '../landing/claude/claude.css';
 import Nav from '../landing/Nav.jsx';

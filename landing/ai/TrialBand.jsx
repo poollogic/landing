@@ -23,8 +23,8 @@ export default function TrialBand({ theme, light = false, focus = '' }) {
             by your rules, so you don’t have to.
           </p>
           <div className="ai-trial-band-cta">
-            <PrimaryCta theme={theme} label="Start your free trial" />
-            <a href="/pricing" className={`ai-trial-band-pricing cta-secondary ${focus}`}>See pricing</a>
+            <PrimaryCta theme={theme} label="Start free trial" />
+            <a href="/pricing" className={`ai-btn-light cta-secondary ${focus}`}>See pricing</a>
           </div>
           <p className="ai-trial-band-fine">Free for {TRIAL_DAYS} days. No card needed. Export your data any time.</p>
         </div>

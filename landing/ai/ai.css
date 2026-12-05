@@ -1033,7 +1033,7 @@
 .ai-page .ai-gr-panel { scroll-margin-top: theme('spacing.24'); }
 /* Tall enough for the longest answer ("Send Jimmy McGill his invoice") from 360px up; it's taller where
    the window is narrow and its lines wrap more. In the window's own px (before its 0.9 zoom). */
-.ai-page .ai-gr-panel.ai-chat { height: 576px; }
+.ai-page .ai-gr-panel.ai-chat { height: 576px; zoom: .9; }
 @media (max-width: 439.98px) { .ai-page .ai-gr-panel.ai-chat { height: 616px; } }
 @media (max-width: 399.98px) { .ai-page .ai-gr-panel.ai-chat { height: 636px; } }
 .ai-page .ai-gr-steps { display: grid; gap: 6px; }
@@ -1553,14 +1553,67 @@
 }
 .ai-page .ai-trial-band--light .ai-trial-band-sub { max-width: 620px; margin: 16px auto 0; font-size: 18px; line-height: 1.6; color: #56657f; text-wrap: pretty; }
 .ai-page .ai-trial-band--light .ai-trial-band-cta { margin-top: 28px; flex-wrap: wrap; gap: 12px; }
-.ai-page .ai-trial-band-pricing {
-  display: inline-flex; align-items: center; justify-content: center; height: 56px; padding: 0 24px; border-radius: var(--ai-r-button);
-  background: #fff; box-shadow: inset 0 0 0 1px #dbe2ea; font-size: 16px; font-weight: 600; color: #0f172a;
-  transition: box-shadow .2s;
-}
-.ai-page .ai-trial-band-pricing:hover { box-shadow: inset 0 0 0 1px #b8c4d3; }
 .ai-page .ai-trial-band-fine { margin-top: 16px; font-size: 14px; line-height: 1.5; color: #7a889d; text-wrap: balance; }
 @media (max-width: 640px) {
   .ai-page .ai-trial-band--light .ai-trial-band-cta { flex-direction: column; align-items: stretch; }
   .ai-page .ai-trial-band--light .ai-trial-band-cta > * { width: 100%; max-width: none; justify-content: center; }
+}
+
+/* ---------- Final polish (owner's brief, 2026-12-05): Guardrails, right edges, buttons, links ---------- */
+
+/* Guardrails' panel from 1024px: the same size as /claude's hero chat (.ch-chat: 540px x 632px at the
+   shared scale, chat-scale.css, and at most its 507.7px column). Its layout is that window's at 0.905
+   (up to 488.7px x 572px), zoomed back up by the same 0.905, so its text comes out a touch larger than /claude's 14.5px would (about 13.6px on a
+   screen ~810px tall, where both windows are about 450px x 537px). The grid takes the container's full
+   width, so the panel's right edge meets the container's. */
+@media (min-width: 1024px) {
+  .ai-page.ai-auto-page .ai-gr { max-width: none; }
+  .ai-page.ai-auto-page .ai-gr-panel.ai-chat {
+    /* /claude's window is 540px at the scale, but never wider than its column (507.7px from 1280px):
+       the same two limits here, in this panel's own px (its zoom is the scale / .905). */
+    width: min(488.7px, calc(459.5px / min(var(--ch-zw, 1), var(--ch-zh, 1))));
+    max-width: none; height: 572px; margin: 0; justify-self: end;
+    zoom: calc(min(var(--ch-zw, 1), var(--ch-zh, 1)) / .905);
+  }
+  .ai-page.ai-auto-page .ai-tech-visual { justify-content: flex-end; }
+  .ai-page.ai-auto-page .ai-tech-visual .ai-tp { margin-right: -8px; } /* its 8px padding: the phone itself meets the edge */
+}
+
+/* "Already on Poolnautics?" and "Connect your AI": under the request list from 1024px, left-aligned with
+   it; below that the left column's wrapper steps aside (display: contents) and the line goes under the
+   panel, centred across the grid, the text over the button at 640px and below. */
+.ai-page .ai-gr-connect { display: flex; align-items: center; gap: 16px; }
+.ai-page .ai-gr-connect p { font-size: 16px; line-height: 1.5; color: #56657f; }
+@media (min-width: 1024px) {
+  .ai-page .ai-gr-connect { margin-top: 28px; }
+}
+@media (max-width: 1023.98px) {
+  .ai-page .ai-gr-left { display: contents; }
+  .ai-page .ai-gr-connect { order: 1; grid-column: 1 / -1; justify-content: center; margin-top: 8px; }
+}
+@media (max-width: 640px) {
+  .ai-page .ai-gr-connect { flex-direction: column; gap: 12px; }
+}
+
+/* One button system: the blue primary (with its arrow) and the outlined secondary (never an arrow), both
+   48px tall, 24px side padding, 10px corners, 15px semibold, at every width. */
+.ai-page.ai-auto-page main :is(.hero-cta.ai-cta, .ai-cta-ghost, .ai-btn-light) {
+  height: 48px; min-height: 0; margin-top: 0; padding: 0 24px; border-radius: 10px; font-size: 15px; font-weight: 600; line-height: 1.25;
+}
+.ai-page.ai-auto-page main .hero-cta.ai-cta > .hero-cta-label { display: inline; }
+.ai-page .ai-btn-light {
+  display: inline-flex; align-items: center; justify-content: center; white-space: nowrap;
+  background: #fff; box-shadow: inset 0 0 0 1px #dbe2ea; color: #0f172a; transition: box-shadow .2s;
+}
+.ai-page .ai-btn-light:hover { box-shadow: inset 0 0 0 1px #b8c4d3; }
+
+/* One link system. Standalone links: semibold with the arrow, no underline, blue text on hover. */
+.ai-page.ai-auto-page .ai-link { text-decoration: none; transition: color .2s; }
+.ai-page.ai-auto-page .ai-link:hover { color: #2e85ff; }
+/* Links inside a sentence: a step stronger than the text, underlined on hover only. */
+.ai-page.ai-auto-page a.ai-hero-name { text-decoration: none; }
+.ai-page.ai-auto-page a.ai-hero-name:hover { color: rgb(226, 232, 240); text-decoration: underline; text-decoration-color: currentColor; text-underline-offset: 3px; }
+/* The hero's two buttons share the row on phones: 12px sides there (beats the system rule above). */
+@media (max-width: 640px) {
+  .ai-page.ai-auto-page .ai-hero--auto .ai-hero-actions > :is(.ai-cta, .ai-cta-ghost) { padding: 0 12px; }
 }

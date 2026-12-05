@@ -155,6 +155,9 @@ export default function Guardrails({ cta = null }) {
         />
 
         <div className="ai-gr" data-reveal="">
+          {/* The list, then the button the page passes in (pages/ai-integrations.jsx ConnectAiCta): under the
+              list from 1024px; below that the wrapper steps aside and the button goes under the panel (ai.css). */}
+          <div className="ai-gr-left">
           <fieldset className="ai-pick ai-gr-pick">
             <legend className="ai-pick-label">Try asking <span>Tap one</span></legend>
             {ASKS.map((a, i) => (
@@ -172,10 +175,11 @@ export default function Guardrails({ cta = null }) {
               </label>
             ))}
           </fieldset>
+          {cta}
+          </div>
 
           <AiChat
             theme="light"
-            scale={0.9}
             as="div"
             id="ai-gr-panel"
             rootRef={panelRef}
@@ -202,9 +206,6 @@ export default function Guardrails({ cta = null }) {
             </div>
           </AiChat>
         </div>
-
-        {/* The button the page passes in, under the demo (pages/ai-integrations.jsx ConnectAiCta). */}
-        {cta}
       </div>
     </section>
   );

@@ -1,0 +1,37 @@
+/* The assistant window's scale, shared by /claude's hero chat (.ch-hero-grid → .ch-hero-visual,
+   claudeHero.css) and /ai-and-automations' Guardrails panel (.ai-gr → .ai-gr-panel, ai.css), so the two
+   are always the same size. Both use zoom: min(var(--ch-zw, 1), var(--ch-zh, 1)) from 1024px.
+   - Width (--ch-zw), 960px to 1180px: the 1180px layout scaled to fit, in 20px steps.
+   - Height (--ch-zh), from 960px wide: 20px steps of screen height, so /claude's 632px window keeps
+     room above and below it on screens 640px to 940px tall. */
+@media (min-width: 960px) {
+  @media (max-height: 939.98px) { .ai-page :is(.ch-hero-grid, .ai-gr) { --ch-zh: .978; } }
+  @media (max-height: 919.98px) { .ai-page :is(.ch-hero-grid, .ai-gr) { --ch-zh: .956; } }
+  @media (max-height: 899.98px) { .ai-page :is(.ch-hero-grid, .ai-gr) { --ch-zh: .935; } }
+  @media (max-height: 879.98px) { .ai-page :is(.ch-hero-grid, .ai-gr) { --ch-zh: .913; } }
+  @media (max-height: 859.98px) { .ai-page :is(.ch-hero-grid, .ai-gr) { --ch-zh: .892; } }
+  @media (max-height: 839.98px) { .ai-page :is(.ch-hero-grid, .ai-gr) { --ch-zh: .87; } }
+  @media (max-height: 819.98px) { .ai-page :is(.ch-hero-grid, .ai-gr) { --ch-zh: .849; } }
+  @media (max-height: 799.98px) { .ai-page :is(.ch-hero-grid, .ai-gr) { --ch-zh: .827; } }
+  @media (max-height: 779.98px) { .ai-page :is(.ch-hero-grid, .ai-gr) { --ch-zh: .806; } }
+  @media (max-height: 759.98px) { .ai-page :is(.ch-hero-grid, .ai-gr) { --ch-zh: .784; } }
+  @media (max-height: 739.98px) { .ai-page :is(.ch-hero-grid, .ai-gr) { --ch-zh: .763; } }
+  @media (max-height: 719.98px) { .ai-page :is(.ch-hero-grid, .ai-gr) { --ch-zh: .739; } }
+  @media (max-height: 699.98px) { .ai-page :is(.ch-hero-grid, .ai-gr) { --ch-zh: .712; } }
+  @media (max-height: 679.98px) { .ai-page :is(.ch-hero-grid, .ai-gr) { --ch-zh: .686; } }
+  @media (max-height: 659.98px) { .ai-page :is(.ch-hero-grid, .ai-gr) { --ch-zh: .66; } }
+  @media (max-height: 639.98px) { .ai-page :is(.ch-hero-grid, .ai-gr) { --ch-zh: .634; } }
+}
+@media (min-width: 960px) and (max-width: 1179.98px) {
+  @media (max-width: 1179.98px) { .ai-page :is(.ch-hero-grid, .ai-gr) { --ch-zw: .966; } }
+  @media (max-width: 1159.98px) { .ai-page :is(.ch-hero-grid, .ai-gr) { --ch-zw: .948; } }
+  @media (max-width: 1139.98px) { .ai-page :is(.ch-hero-grid, .ai-gr) { --ch-zw: .931; } }
+  @media (max-width: 1119.98px) { .ai-page :is(.ch-hero-grid, .ai-gr) { --ch-zw: .913; } }
+  @media (max-width: 1099.98px) { .ai-page :is(.ch-hero-grid, .ai-gr) { --ch-zw: .895; } }
+  @media (max-width: 1079.98px) { .ai-page :is(.ch-hero-grid, .ai-gr) { --ch-zw: .877; } }
+  @media (max-width: 1059.98px) { .ai-page :is(.ch-hero-grid, .ai-gr) { --ch-zw: .859; } }
+  @media (max-width: 1039.98px) { .ai-page :is(.ch-hero-grid, .ai-gr) { --ch-zw: .841; } }
+  @media (max-width: 1019.98px) { .ai-page :is(.ch-hero-grid, .ai-gr) { --ch-zw: .823; } }
+  @media (max-width: 999.98px) { .ai-page :is(.ch-hero-grid, .ai-gr) { --ch-zw: .805; } }
+  @media (max-width: 979.98px) { .ai-page :is(.ch-hero-grid, .ai-gr) { --ch-zw: .787; } }
+}

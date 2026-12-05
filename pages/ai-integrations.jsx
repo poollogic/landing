@@ -3,6 +3,7 @@ import { ArrowRight, BookOpen, Hash, Mail, MessageSquare } from 'lucide-react';
 import '../landing/landing.css';
 import '../landing/hero.css';
 import '../landing/ai/ai.css';
+import '../landing/chat-scale.css';
 import Nav from '../landing/Nav.jsx';
 import QuoteToPaid from '../landing/ai/QuoteToPaid.jsx';
 import EventFeed from '../landing/ai/EventFeed.jsx';
@@ -211,14 +212,13 @@ function DocsCta() {
   );
 }
 
-/** Guardrails' button, under the demo: where an owner connects their AI (the hero's button, centered). */
+/** Guardrails' line under the request list: where an owner already on Poolnautics connects their AI.
+ *  The light secondary button, no arrow (ai.css, "Buttons and links"). */
 function ConnectAiCta() {
   return (
-    <div className="ai-cta-row ai-cta-row--center ai-cta-row--section" data-reveal="">
-      <a href={CONNECT_AI_URL} className={`hero-cta ai-cta ${FOCUS}`}>
-        <span className="hero-cta-label">Connect your AI</span>
-        <ArrowRight size={18} strokeWidth={1.8} aria-hidden="true" />
-      </a>
+    <div className="ai-gr-connect">
+      <p>Already on Poolnautics?</p>
+      <a href={CONNECT_AI_URL} className={`ai-btn-light cta-secondary ${FOCUS}`}>Connect your AI</a>
     </div>
   );
 }

@@ -98,54 +98,6 @@
   margin-top: 0; }
   .ai-page .ch-hero-visual .ch-chat {
   margin-right: 0; }
-  @media (max-height: 939.98px) {
-  .ai-page .ch-hero-grid {
-  --ch-zh: .978; } }
-  @media (max-height: 919.98px) {
-  .ai-page .ch-hero-grid {
-  --ch-zh: .956; } }
-  @media (max-height: 899.98px) {
-  .ai-page .ch-hero-grid {
-  --ch-zh: .935; } }
-  @media (max-height: 879.98px) {
-  .ai-page .ch-hero-grid {
-  --ch-zh: .913; } }
-  @media (max-height: 859.98px) {
-  .ai-page .ch-hero-grid {
-  --ch-zh: .892; } }
-  @media (max-height: 839.98px) {
-  .ai-page .ch-hero-grid {
-  --ch-zh: .87; } }
-  @media (max-height: 819.98px) {
-  .ai-page .ch-hero-grid {
-  --ch-zh: .849; } }
-  @media (max-height: 799.98px) {
-  .ai-page .ch-hero-grid {
-  --ch-zh: .827; } }
-  @media (max-height: 779.98px) {
-  .ai-page .ch-hero-grid {
-  --ch-zh: .806; } }
-  @media (max-height: 759.98px) {
-  .ai-page .ch-hero-grid {
-  --ch-zh: .784; } }
-  @media (max-height: 739.98px) {
-  .ai-page .ch-hero-grid {
-  --ch-zh: .763; } }
-  @media (max-height: 719.98px) {
-  .ai-page .ch-hero-grid {
-  --ch-zh: .739; } }
-  @media (max-height: 699.98px) {
-  .ai-page .ch-hero-grid {
-  --ch-zh: .712; } }
-  @media (max-height: 679.98px) {
-  .ai-page .ch-hero-grid {
-  --ch-zh: .686; } }
-  @media (max-height: 659.98px) {
-  .ai-page .ch-hero-grid {
-  --ch-zh: .66; } }
-  @media (max-height: 639.98px) {
-  .ai-page .ch-hero-grid {
-  --ch-zh: .634; } }
 }
 .ai-page .ch-hero-copy {
   text-align: left; }
@@ -161,41 +113,8 @@
   max-width: 34rem;
   margin-inline: 0;
   text-wrap: pretty; }
-@media (min-width: 960px) and (max-width: 1179.98px) {
-  @media (max-width: 1179.98px) {
-  .ai-page .ch-hero-grid {
-  --ch-zw: .966; } }
-  @media (max-width: 1159.98px) {
-  .ai-page .ch-hero-grid {
-  --ch-zw: .948; } }
-  @media (max-width: 1139.98px) {
-  .ai-page .ch-hero-grid {
-  --ch-zw: .931; } }
-  @media (max-width: 1119.98px) {
-  .ai-page .ch-hero-grid {
-  --ch-zw: .913; } }
-  @media (max-width: 1099.98px) {
-  .ai-page .ch-hero-grid {
-  --ch-zw: .895; } }
-  @media (max-width: 1079.98px) {
-  .ai-page .ch-hero-grid {
-  --ch-zw: .877; } }
-  @media (max-width: 1059.98px) {
-  .ai-page .ch-hero-grid {
-  --ch-zw: .859; } }
-  @media (max-width: 1039.98px) {
-  .ai-page .ch-hero-grid {
-  --ch-zw: .841; } }
-  @media (max-width: 1019.98px) {
-  .ai-page .ch-hero-grid {
-  --ch-zw: .823; } }
-  @media (max-width: 999.98px) {
-  .ai-page .ch-hero-grid {
-  --ch-zw: .805; } }
-  @media (max-width: 979.98px) {
-  .ai-page .ch-hero-grid {
-  --ch-zw: .787; } }
-}
+/* The chat window's scale steps (--ch-zw, --ch-zh): landing/chat-scale.css, shared with
+   /ai-and-automations' Guardrails panel. */
 @media (min-width: 1024px) {
   .ai-page .ch-hero-visual {
   zoom: min(var(--ch-zw, 1), var(--ch-zh, 1)); }
