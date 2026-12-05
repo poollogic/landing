@@ -83,7 +83,7 @@ const FEATURE_LINKS = [
 
 // 5. The built-in automations: [name, description].
 const AUTOMATIONS = [
-  ['Text new leads', 'A new lead gets a text a minute later, day or night.'],
+  ['Text new leads', 'A new lead gets a text 90 seconds later, day or night.'],
   ['Send the invoice when a job’s done', 'The customer gets it 5 minutes after the job closes.'],
   ['Pool shocked text alert', 'The customer gets a text when a tech shocks their pool.'],
   ['Ask for a Google review', 'Sent after a customer’s 4th service visit.'],
