@@ -210,13 +210,12 @@
   text-wrap: balance; /* two even lines, no word left dangling */
 }
 .hero-sub strong { color: #E2E8F0; font-weight: 500; }
-/* The homepage's headline and subhead in set lines (Hero.jsx): the headline's three and the subhead's two
-   sentences, each span a line of its own, at every width. */
+/* The homepage's headline in set lines (Hero.jsx): three, each span a line of its own, at every width.
+   The subhead wraps as the width allows. */
 .hero--home .hero-title-line { display: block; white-space: nowrap; }
-.hero--home .hero-sub-line { display: block; }
 
-/* The homepage's buttons (Hero.jsx): the trial button and "See pricing", a quiet grey text link with a
-   thin underline beside it, 24px apart; on phones the link goes under the button (below). */
+/* The homepage's buttons (Hero.jsx): the trial button and "See pricing", the secondary button beside it,
+   24px apart (sizes and colours: home-roles.css, "Buttons"); on phones it goes under the button (below). */
 .hero-actions {
   display: flex;
   align-items: center;
@@ -225,17 +224,6 @@
   margin-top: 34px;
 }
 .hero-actions > .hero-cta { margin-top: 0; }
-.hero-pricing {
-  padding-bottom: 2px;
-  border-bottom: 1px solid rgba(226, 232, 240, .4);
-  font-size: 15px;
-  font-weight: 500;
-  color: rgba(226, 232, 240, .72);
-  text-decoration: none;
-  transition: color .15s ease, border-color .15s ease;
-}
-.hero-pricing:hover { color: #fff; border-bottom-color: #fff; }
-.hero-pricing:focus-visible { outline: 2px solid #93C5FD; outline-offset: 4px; border-radius: 2px; }
 /* The offer: two green ticks, one per line, under both. Centred as a pair below lg (the ticks stay lined
    up with each other); in line with the copy from lg. */
 .hero-ticks {
@@ -252,21 +240,17 @@
 }
 .hero-ticks > li { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
 .hero-ticks svg { display: block; flex: none; width: 16px; height: 16px; color: #10b981; }
-/* "We'll move your customers over": a link to /switch-pool-service-software, the tick's own colour with a
-   quiet underline (as "See pricing"'s), white on hover. */
+/* "We'll move your customers over": a link to /switch-pool-service-software, in the page's in-sentence
+   style (the owner's brief, 2026-12-05): the tick's own colour a step stronger, no underline until hover. */
 .hero-tick-link {
   color: inherit;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-decoration-color: rgba(226, 232, 240, .35);
+  font-weight: 600;
+  text-decoration: none;
   text-underline-offset: 4px;
-  transition: color .15s ease, text-decoration-color .15s ease;
+  text-decoration-thickness: 1px;
 }
-.hero-tick-link:hover { color: #fff; text-decoration-color: #fff; }
+.hero-tick-link:hover { text-decoration: underline; }
 .hero-tick-link:focus-visible { outline: 2px solid #93C5FD; outline-offset: 4px; border-radius: 2px; }
-@media (prefers-reduced-motion: reduce) {
-  .hero-pricing, .hero-tick-link { transition: none; }
-}
 
 .hero-cta {
   display: inline-flex;
@@ -483,17 +467,17 @@
 }
 @media (max-width: 599.98px) {
   .hero--home .hero-actions { flex-direction: column; gap: 18px; width: 100%; }
-  .hero--home .hero-actions > .hero-cta { width: 100%; max-width: none; justify-content: center; }
+  .hero--home .hero-actions > :is(.hero-cta, .cta-secondary) { width: 100%; max-width: none; justify-content: center; }
 
   /* Phones, where the header's trial button is hidden: its travelling light (nav.css, .nav-trial::before)
-     goes round this button instead. A 1.5px ring just outside its edge, on its 12px corners (+1.5px),
+     goes round this button instead. A 1.5px ring just outside its edge, on its 10px corners (+1.5px),
      with one soft highlight. Out of the flow and untappable, so the button keeps its size and taps. */
   .hero--home .hero-actions > .hero-cta { position: relative; }
   .hero--home .hero-actions > .hero-cta::before {
     content: '';
     position: absolute;
     inset: -1.5px;
-    border-radius: 13.5px;
+    border-radius: 11.5px; /* the button's 10px corners, + 1.5px */
     padding: 1.5px;
     pointer-events: none;
     background: conic-gradient(from var(--ang),
@@ -764,13 +748,10 @@
    of the hero before the next section. A slow blue glow drifts behind that strip. */
 @media (max-width: 639.98px) {
   .hero.hero--home { padding-top: 84px; padding-bottom: 64px; }
-  /* The headline in three set lines ("Pool service software / built to run and grow / your pool business")
-     and the subhead in two, one sentence each. Each line keeps a 3% margin in the 16px-gutter column:
-     the headline's longest is 9.47 times its font size, so it's 36px from 390px wide down to 30px at
-     320px; the subhead's first sentence is 20.4 times its size, so it's 16px from 365px wide. */
+  /* The headline in three set lines ("Pool service software / built to run and grow / your pool business").
+     Each line keeps a 3% margin in the 16px-gutter column: the headline's longest is 9.47 times its font
+     size, so it's 36px from 390px wide down to 30px at 320px. The subhead wraps. */
   .lp-home .hero--home .hero-title { font-size: clamp(30px, calc((100vw - 32px) / 9.75), 36px); }
-  .lp-home .hero--home .hero-sub { font-size: clamp(14px, calc((100vw - 32px) / 20.8), 16px); }
-  .hero--home .hero-sub-line { white-space: nowrap; }
   .hero--home .hero-copy {
     min-height: calc(100vh - 84px - 92px);
     min-height: calc(100svh - 84px - 92px);

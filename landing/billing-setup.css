@@ -1,0 +1,111 @@
+/* "Recurring invoices" (#billing-setup, BillingSetupSection.jsx): two equal cards, 940px together,
+   with a circled chevron between them; they stack at 900px and below, the chevron pointing down. The
+   controls are the flow card's (.hf-ctl, .hf-switch in flow-card.css). Background, padding and heading
+   spacing: home-roles.css, "Homepage rebuild". The controls' styles load with the flow card. */
+
+.bs-section .section-sub { max-width: 680px; text-wrap: balance; }
+.bs-inner { max-width: var(--container-max); margin: 0 auto; }
+
+.bs-pair {
+  max-width: 940px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr);
+  align-items: stretch;
+  column-gap: 16px;
+  text-align: left;
+}
+.bs-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 26px 28px 24px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  box-shadow: 0 30px 60px -30px rgba(15, 23, 42, .22);
+}
+/* The circled chevron between the cards. */
+.bs-arrow {
+  position: relative;
+  align-self: center;
+  width: 28px;
+  height: 28px;
+  box-sizing: border-box;
+  border: 1px solid #e2e8f0;
+  border-radius: 50%;
+  background: #fff;
+}
+.bs-arrow::after {
+  content: '';
+  position: absolute;
+  left: 9px;
+  top: 10.2px;
+  width: 6px;
+  height: 6px;
+  border-top: 1.6px solid #2e85ff;
+  border-right: 1.6px solid #2e85ff;
+  transform: rotate(45deg);
+}
+
+.bs-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid #eef2f6; }
+.bs-who { display: inline-flex; align-items: center; gap: 12px; min-width: 0; }
+.bs-avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #eaf2ff;
+  color: #2e85ff;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.bs-name { font-size: 16px; line-height: 1.35; font-weight: 600; color: #0f172a; }
+.bs-eyebrow { font-size: 11.5px; line-height: 16px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #56657f; white-space: nowrap; }
+
+/* Left card: five rows, the label left and the control right. */
+.bs-rows { margin: 0; }
+.bs-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 13px 0; }
+.bs-row + .bs-row { border-top: 1px solid #f1f4f8; }
+.bs-row:last-child { padding-bottom: 0; }
+.bs-row dt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.bs-row dd { margin: 0; display: flex; align-items: center; min-height: 34px; }
+.bs-label { font-size: 15px; line-height: 1.4; color: #475569; }
+.bs-note { font-size: 12.5px; line-height: 1.4; color: #7a889d; }
+.bs-status { font-size: 14px; font-weight: 600; color: rgb(22, 163, 74); }
+
+/* Right card: the invoice. */
+.bs-paid { padding: 3px 10px; border-radius: 8px; background: rgba(22, 163, 74, .14); color: rgb(21, 128, 61); font-size: 12.5px; line-height: 1.4; font-weight: 600; }
+.bs-meta { margin: 14px 0 0; font-size: 13.5px; line-height: 1.5; color: #7a889d; }
+.bs-lines { margin: 14px 0 0; }
+.bs-line { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; font-size: 15px; line-height: 1.45; color: #475569; }
+.bs-line dt { min-width: 0; }
+.bs-line dd { margin: 0; font-weight: 600; color: #0f172a; font-variant-numeric: tabular-nums; }
+.bs-total { margin-top: 6px; padding-top: 14px; border-top: 1px solid #e2e8f0; font-size: 17px; font-weight: 600; color: #0f172a; }
+/* Pinned to the card's foot. */
+.bs-next {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid #eef2f6;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+.bs-invoice > .bs-meta:nth-last-child(2) { margin-bottom: 20px; }
+.bs-next-k { color: #56657f; }
+.bs-pills { display: inline-flex; flex-wrap: wrap; gap: 8px; }
+.bs-pill { padding: 3px 10px; border: 1px solid #e9eef4; border-radius: 8px; background: #f8fafc; color: #0f172a; font-size: 13.5px; }
+
+/* 900px and below: stacked, the chevron pointing down with 14px above and below it. */
+@media (max-width: 900px) {
+  .bs-pair { grid-template-columns: minmax(0, 1fr); row-gap: 14px; max-width: 560px; }
+  .bs-arrow { justify-self: center; transform: rotate(90deg); }
+}
+@media (max-width: 640px) {
+  .bs-card { padding: 22px 20px; }
+}

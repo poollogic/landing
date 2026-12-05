@@ -1,0 +1,59 @@
+/* "Hands-on or hands-off" (#explore, ExploreSection.jsx): dark, a faint blue glow rising from the
+   bottom edge, the heading centred over one panel of six links (3 × 2; 2 columns at 900px and below, 1
+   at 640px and below), 1px lines between the cells. Padding and heading spacing: home-roles.css,
+   "Homepage rebuild". */
+
+.ex-section {
+  background:
+    radial-gradient(60% 70% at 50% 100%, rgba(59, 130, 246, .14), rgba(0, 0, 0, 0) 70%),
+    rgb(17, 19, 24);
+  text-align: center;
+}
+.ex-inner { max-width: var(--container-max); margin: 0 auto; }
+.ex-section .section-title { max-width: 760px; margin-inline: auto; color: #fff; }
+.ex-section .section-sub { max-width: 560px; margin-inline: auto; color: #9aa6b8; text-wrap: balance; }
+
+/* The panel: each cell draws a 1px line on its right and bottom edges; the panel clips the ones on its
+   own edges, so only the lines between cells show. */
+.ex-grid {
+  max-width: 940px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .1);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, .03);
+  text-align: left;
+}
+.ex-grid > li { display: flex; box-shadow: 1px 0 0 rgba(255, 255, 255, .08), 0 1px 0 rgba(255, 255, 255, .08); }
+.ex-link {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 22px 26px;
+  color: #fff;
+  text-decoration: none;
+  transition: background-color .2s ease;
+}
+.ex-title { font-size: 16px; line-height: 1.4; font-weight: 600; color: #fff; transition: color .2s ease; }
+.ex-arrow { display: inline-block; margin-left: 6px; color: #64748b; transition: color .2s ease, transform .2s ease; }
+.ex-line { font-size: 14px; line-height: 1.5; color: #9aa6b8; text-wrap: pretty; }
+.ex-link:hover { background: rgba(255, 255, 255, .04); }
+.ex-link:hover :is(.ex-title, .ex-arrow) { color: #6aa8ff; }
+.ex-link:hover .ex-arrow { transform: translateX(3px); }
+.ex-link:focus-visible { outline: 2px solid #93c5fd; outline-offset: -2px; }
+
+@media (max-width: 900px) {
+  .ex-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .ex-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ex-link, .ex-title, .ex-arrow { transition: none; }
+  .ex-link:hover .ex-arrow { transform: none; }
+}

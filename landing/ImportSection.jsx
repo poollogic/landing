@@ -1,11 +1,12 @@
 import React from 'react';
+import { ArrowRight } from 'lucide-react';
 import ImportDemo from './ImportDemo.jsx';
 import SectionHeader from './SectionHeader.jsx';
 import './import.css';
 
-// Section 4: instant migration, on dark. Copy, the looping import demo (a white card, unchanged on the
-// dark ground), a closing line and a link to the switching page. Route acquisition follows in its own
-// section (RouteSection.jsx).
+// Instant migration (#switching), light (#f8fafc) since the owner's brief (2026-12-05). Copy, the looping
+// import demo (a white card with the homepage's card border and shadow), two closing lines and a link to
+// the switching page.
 
 export default function ImportSection() {
   return (
@@ -25,7 +26,10 @@ export default function ImportSection() {
         <div className="im-closing">
           <p className="im-closing-a">You set prices, billing cycles and the first invoice date as you import.</p>
           <p className="im-closing-b">The first invoices go out on the day you choose.</p>
-          <a href="/switch-pool-service-software" className="im-closing-link">See how switching works</a>
+          <a href="/switch-pool-service-software" className="home-link im-closing-link">
+            See how switching works
+            <ArrowRight size={16} strokeWidth={2.2} aria-hidden="true" />
+          </a>
         </div>
       </div>
     </section>

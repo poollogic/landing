@@ -3,7 +3,9 @@
 // SoftwareApplication JSON-LD (#software in index.html, written in at build time by vite.config.js).
 // Plain data, no JSX: vite.config.js imports it too. Order matters, of the groups and of each group's
 // features. A link is an in-page section id (#collections …) or a page (billing's goes to /pool-service-billing);
-// a group may have two (an array).
+// a group may have two (an array). The owner's brief (2026-12-05) added the jump to #billing, price
+// increases (with the price adjuster, in Getting paid), mileage tracking, and moved route transfers to
+// /pool-route-software (the homepage's route section is gone).
 
 import { QUICKBOOKS_SYNC_SHOWN } from './quickbooksSync.js';
 
@@ -22,7 +24,10 @@ export const FEATURE_GROUPS = [
       // QuickBooks: flip to available when Intuit approves production keys; hidden for now (quickbooksSync.js).
       ...(QUICKBOOKS_SYNC_SHOWN ? ['QuickBooks Online integration (coming soon)'] : []),
     ],
-    link: { label: 'See the pool billing software', href: '/pool-service-billing' },
+    link: [
+      { label: 'See how billing works', href: '#billing' },
+      { label: 'See the pool billing software', href: '/pool-service-billing' },
+    ],
   },
   {
     id: 'paid',
@@ -35,7 +40,10 @@ export const FEATURE_GROUPS = [
       'Automatic pause for non-payers',
       '“Vanishing Discount” price adjuster',
     ],
-    link: { label: 'See how collections work', href: '#collections' },
+    link: [
+      { label: 'See how collections work', href: '#collections' },
+      { label: 'See price increases', href: '/pool-service-price-increases' },
+    ],
   },
   {
     id: 'routes',
@@ -79,7 +87,10 @@ export const FEATURE_GROUPS = [
       'Vehicle documents & expirations',
       'Mileage export for taxes',
     ],
-    link: { label: 'See fleet tracking', href: '/pool-service-fleet-management' },
+    link: [
+      { label: 'See fleet tracking', href: '/pool-service-fleet-management' },
+      { label: 'See mileage tracking', href: '/pool-service-mileage-tracking' },
+    ],
   },
   {
     id: 'comms',
@@ -119,7 +130,7 @@ export const FEATURE_GROUPS = [
       'Route handover tool',
       'Free migration from other software',
     ],
-    link: { label: 'See route transfers', href: '#routes' },
+    link: { label: 'See route transfers', href: '/pool-route-software#handover' },
   },
 ];
 

@@ -12,6 +12,7 @@ import ClaudeChat from '../landing/claude/hero/ClaudeChat.jsx';
 import HeroFx from '../landing/claude/hero/HeroFx.jsx';
 import AddToClaudeDialog from '../landing/claude/AddToClaudeDialog.jsx';
 import ProductShot from '../landing/claude/ProductShot.jsx';
+import FounderQuote from '../landing/FounderQuote.jsx';
 import PlanSlider, { VISION_FROM } from '../landing/claude/PlanSlider.jsx';
 import { Wordmark } from '../components/brand-logo.jsx';
 import useReveal from '../landing/ai/useReveal.js';
@@ -91,16 +92,7 @@ const AUTOMATIONS = [
   ['Text the pay link', 'Sent when an invoice goes overdue.'],
 ];
 
-// 6. The founder's results: [before, after, label].
-const RESULTS = [
-  ['30%', '3%', 'customers paying late'],
-  ['30+', 'under 2', 'hours a week'],
-];
-const QUOTE = [
-  'My background is web development, so I know what good software looks like. I tried to get by with a few of the big names and a handful of Zapier automations, and it was obvious there was a massive gap. Nobody was automating the monotony.',
-  'We shouldn’t be sending the exact same invoices by hand every single month, asking techs to log their truck’s mileage, or putting together a long email list because a tech has to shift his route by a day and you don’t want him chased out of the yard by your customer’s crazy wolf hybrid.',
-  'So any time something was eating up our admin hours and we could come up with a scalable solution, we built it into Poolnautics. Every piece was built out around my own pool company or somebody else’s, so it’s not only tested, it’s proven.',
-];
+// 6. The founder's quote: landing/FounderQuote.jsx (shared with the homepage).
 
 // 7. What every plan includes, under "Some pool software charges extra for the basics."
 const COSTS = [
@@ -540,26 +532,7 @@ export default function ClaudePage() {
 
         <section className="section ai-band ai-light bg-slate-50 claude-block-mid" data-theme="light" aria-label="From the founder">
           <div className="container">
-            <figure className="claude-founder" data-reveal="">
-              <figcaption className="claude-founder-side">
-                <span className="claude-founder-mark" aria-hidden="true">“</span>
-                <span className="claude-founder-who">
-                  <b>Jonathan Timms</b>
-                  <span>Founder of Poolnautics, owner of a pool service company</span>
-                </span>
-                <span className="claude-founder-results">
-                  {RESULTS.map(([before, after, what]) => (
-                    <span key={what} className="claude-founder-result">
-                      <span className="claude-founder-fig"><span className="is-before">{before} →</span> {after}</span>
-                      <span className="claude-founder-what">{what}</span>
-                    </span>
-                  ))}
-                </span>
-              </figcaption>
-              <blockquote className="claude-founder-quote">
-                {QUOTE.map((p) => <p key={p.slice(0, 20)}>{p}</p>)}
-              </blockquote>
-            </figure>
+            <FounderQuote data-reveal="" />
           </div>
         </section>
 

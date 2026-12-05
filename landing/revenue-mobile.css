@@ -199,3 +199,6 @@
   .rvm-tap { display: none; }
   .rvm-sw i, .rvm-chev { transition: none; }
 }
+
+/* ---------- #collections below 1024px (RevenuePhone): the one phone, still ---------- */
+.rvp-fit { position: relative; width: 262px; height: 586px; margin: 0 auto; }

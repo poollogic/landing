@@ -134,7 +134,7 @@ export default function LateInvoicesView({ lateFees = false, autoPause = false, 
             <div data-row="auto-pause">
               <Row
                 label={<>Automatic pause<InfoTip /><span className="pl-set-tag">Vision</span></>}
-                hint="Customers who stop paying are paused for you, billing and service, and resume by themselves once they pay. The route slot is held, and you’re told how long each went without service."
+                hint="Customers who stop paying are paused for you, billing and service. You’re told when they pay, and you resume them. The route slot is held, and you’re told how long each went without service."
               >
                 <Switch on={autoPause} demo="auto-pause" />
               </Row>

@@ -393,7 +393,7 @@ export default function RouteSoftwarePage() {
         </section>
 
         {/* 8. Handing over a route (dark): the homepage's handover card. */}
-        <section className="pa-section pa-dark ra-section" aria-labelledby="rp-handover-title">
+        <section id="handover" className="pa-section pa-dark ra-section" aria-labelledby="rp-handover-title">
           <div className="container">
             <div className="pa-inner">
               <div className="pa-split">

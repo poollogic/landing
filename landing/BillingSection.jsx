@@ -1,92 +1,46 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { ArrowRight } from 'lucide-react';
+import React from 'react';
 import SectionHeader from './SectionHeader.jsx';
+import FlowCard from './FlowCard.jsx';
 import './billing-section.css';
 
-// "Billing on autopilot" (#billing): between "Other pool software…" (#platform) and the day timeline. A still
-// section: the header, one card that reads left to right (what the owner sets, what Poolnautics
-// sends, what the customer pays) and three points under it. Replaces the pinned scroll section with
-// the laptop (BillingScrollMorph.jsx, kept in the repo but no longer on the page).
-//
-// The card plays once as it comes into view (billing-section.css): the columns rise in left to right,
-// each arrow after the column before it, then the Paid tag. The pre-rendered page draws it finished;
-// the animation is only set up when the card is still below the window, so nothing on screen blinks
-// out, and never with reduced motion.
+// "Automated billing" (#billing), after "What you can cross off" (#platform). The owner's brief
+// (2026-12-05): an invoice's life in the flow card (FlowCard.jsx, shared with #repairs), from the day
+// it's sent to the day service is paused, with what is set per customer and what is set once for the
+// company; three points and the fine print under it. Still: nothing here moves.
+// (The section before this one, a three-column card, and the pinned laptop before that,
+// BillingScrollMorph.jsx, are no longer on the page.)
 
 const STEPS = [
-  { label: 'You set', value: '$145 / month', note: 'Monthly, starting Dec 14' },
-  { label: 'Poolnautics sends', value: 'Sent Dec 14', note: 'Emailed to the customer in the 8:30 AM billing run' },
-  // No card fee in the example: what they pay is the rate.
-  { label: 'They pay', value: '$145.00', tag: 'Paid', note: 'One tap, or automatically on autopay' },
+  { label: 'Invoice sent', value: 'Dec 5', line: 'Starting on the first invoice date you pick.', caption: 'Set per customer', tone: 'customer', control: { kind: 'text', text: '$160 monthly' } },
+  { label: 'Due', value: 'Dec 20', line: 'By your payment terms.', caption: 'Set once, company-wide', control: { kind: 'select', text: 'Net 15' } },
+  { label: 'Reminder', value: 'Dec 21', line: 'A polite email if it’s still unpaid.', caption: 'Set once, company-wide', control: { kind: 'switch', text: 'On' } },
+  { label: 'Late fee', value: 'Dec 27', line: 'Added to the invoice, and the customer is told.', caption: 'Set once, company-wide', control: { kind: 'text', text: '$15 after 7 days' } },
+  { label: 'Service paused', value: 'Jan 3', line: 'They’re warned 3 days before it happens.', caption: 'Set once, company-wide', control: { kind: 'text', text: 'After 14 days' } },
 ];
-const POINTS = ['Monthly, quarterly or yearly', 'Chemicals added to the invoice, if you want', 'Saved cards charged automatically'];
 
-const Tick = () => (
-  <svg className="ba-tick" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
+const POINTS = ['Paid on autopay? It ends at step one', 'Late fees and pauses are optional', 'Card fees passed on through Stripe'];
+
+export const Tick = () => (
+  <svg className="hb-tick" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
     <path d="M5 12.5l4.5 4.5L19 7.5" />
   </svg>
 );
 
 export default function BillingSection() {
-  const cardRef = useRef(null);
-  const [anim, setAnim] = useState('none'); // 'none' (drawn finished) | 'armed' | 'in'
-
-  useEffect(() => {
-    const el = cardRef.current;
-    if (!el || !('IntersectionObserver' in window)) return undefined;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
-    if (el.getBoundingClientRect().top < window.innerHeight) return undefined; // already on screen
-    setAnim('armed');
-    // Once about 45% of the card is in view.
-    const io = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return;
-      io.disconnect();
-      setAnim('in');
-    }, { threshold: 0.45 });
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
-  const cls = anim === 'none' ? '' : anim === 'armed' ? ' ba-anim' : ' ba-anim is-in';
   return (
-    <section id="billing" className="ba-section" aria-labelledby="billing-heading">
-      <div className="ba-inner">
+    <section id="billing" className="hb-section" aria-labelledby="billing-heading">
+      <div className="hb-inner">
         <SectionHeader
           id="billing-heading"
-          eyebrow="Billing on autopilot"
-          title="Pool billing software you set once and never think about again."
-          subtitle="Give each customer a rate and their own billing day. The invoices go out by themselves from then on. No more billing everyone on the 1st."
+          eyebrow="Automated billing"
+          title={<>Pool billing software that follows your rules, <br className="h-br" />from the invoice to the late fee.</>}
+          subtitle="Give each customer an amount, a billing frequency and a first invoice date. Everything after that follows rules you set once for the whole company."
         />
-
-        {/* The card, with its "Included in every plan" pill on the top edge: beside the list, not in
-            it, so the list is the three steps. */}
-        <div className="ba-card-wrap">
-          <p className="ba-pill">Included in every plan</p>
-          {/* role="list": Safari drops a list's semantics once its markers are styled away. */}
-          <ol ref={cardRef} className={`ba-card${cls}`} role="list">
-            {STEPS.map((s, i) => (
-              <li key={s.label} className="ba-step" style={{ '--i': i }}>
-                {i > 0 && (
-                  <span className="ba-divider" aria-hidden="true">
-                    <span className="ba-arrow"><ArrowRight size={14} strokeWidth={2.6} /></span>
-                  </span>
-                )}
-                <div className="ba-col">
-                  <span className="ba-label">{s.label}</span>
-                  <span className="ba-value">
-                    {s.value}
-                    {s.tag && <span className="ba-tag">{s.tag}</span>}
-                  </span>
-                  <span className="ba-note">{s.note}</span>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-
-        <ul className="ba-points" role="list">
+        <FlowCard steps={STEPS} />
+        <ul className="hb-points" role="list">
           {POINTS.map((p) => <li key={p}><Tick /><span>{p}</span></li>)}
         </ul>
+        <p className="hb-fine">Automatic pause is on the Vision plan. Card fees depend on your state’s rules. Everything else is in every plan.</p>
       </div>
     </section>
   );

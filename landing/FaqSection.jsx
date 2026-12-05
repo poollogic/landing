@@ -1,17 +1,29 @@
 import React, { useEffect } from 'react';
 import { ChevronDown } from 'lucide-react';
 import SectionHeader from './SectionHeader.jsx';
+import { BRACKETS } from '../pricingPlans.js';
 import './faq.css';
 
 // The homepage FAQ. Every answer is confirmed against the app (October 2026).
 // Pricing and fees are left out on purpose until the new plans are live. The
 // same list feeds the homepage's FAQPage data, written into its pre-rendered
 // <head> (entry-server.jsx), so crawlers that don't run scripts get it too.
+// An item's `a` is its answer as plain text (the structured data); `node`, when there is one, is the same
+// words with a link in them, for the page.
+
+// The lowest price: Insight, up to 50 active customers, billed yearly, worked out as /pricing does (a year
+// costs 9 months' price, shown per month), from the same list (pricingPlans.js).
+const LOWEST = `$${(Math.round(BRACKETS[0][1] * 75) / 100).toFixed(2)}`;
 
 export const FAQS = [
   {
+    q: 'How much does Poolnautics cost?',
+    a: `Plans start at ${LOWEST} a month for up to 50 active customers, with unlimited technicians on every plan. Your price depends on how many active customers you have. See pricing for your exact rate.`,
+    node: <>Plans start at {LOWEST} a month for up to 50 active customers, with unlimited technicians on every plan. Your price depends on how many active customers you have. <a className="home-inline" href="/pricing">See pricing</a> for your exact rate.</>,
+  },
+  {
     q: 'How long does it take to switch?',
-    a: 'A typical customer list imports in a couple of minutes. Exports from Jobber and QuickBooks are recognized automatically; files from Skimmer, Pool Brain, Pooltrackr or any spreadsheet work too: Poolnautics suggests a match for each column and you confirm it. You set prices, billing cycles and the first invoice date as you import, and invoices go out automatically on the date you choose.',
+    a: 'Migration is free, and we can import your customers for you. If you’d rather do it yourself, a typical customer list imports in a couple of minutes. Exports from Jobber and QuickBooks are recognized automatically; files from Skimmer, Pool Brain, Pooltrackr or any spreadsheet work too: Poolnautics suggests a match for each column and you confirm it. You set prices, billing cycles and the first invoice date as you import, and invoices go out automatically on the date you choose.',
   },
   {
     q: 'What comes over when I import?',
@@ -43,7 +55,7 @@ export const FAQS = [
   },
   {
     q: 'Does it chase late payments?',
-    a: 'Yes. Overdue reminders are automatic on every plan, starting the day after an invoice is due. You can also have late fees added automatically after a grace period, never twice. On Vision, Poolnautics can pause service for overdue accounts and resume it once they pay.',
+    a: 'Yes. Overdue reminders are automatic on every plan, starting the day after an invoice is due. You can also have late fees added automatically after a grace period, never twice. On Vision, Poolnautics can pause service for overdue accounts, with a warning to the customer 3 days before. Service doesn’t restart by itself: you’re told when they pay, and you resume them when you’re ready.',
   },
   {
     q: 'Does the technician app work without signal?',
@@ -125,7 +137,7 @@ export default function FaqSection({
                 <span>{f.q}</span>
                 <ChevronDown size={18} strokeWidth={2} aria-hidden="true" />
               </summary>
-              <p>{f.a}{f.more && <><br /><span className="fq-more">{f.more}</span></>}</p>
+              <p>{f.node ?? f.a}{f.more && <><br /><span className="fq-more">{f.more}</span></>}</p>
             </details>
           ))}
         </div>

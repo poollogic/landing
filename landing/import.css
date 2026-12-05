@@ -4,8 +4,10 @@
    faint #94a3b8; hairlines #e5e7eb / #eef0f3 / #f1f3f6; green #16a34a;
    dark button #232325. */
 
-.im-section { overflow-x: clip; background: #111318; }
-.im-section .section-title { color: #fff; } /* the eyebrow and subhead take the on-dark tokens (home-roles.css) */
+.im-section { overflow-x: clip; background: #f8fafc; } /* light since the owner's brief (2026-12-05) */
+.im-section .section-title { color: #0f172a; }
+/* The demo card on the light section: the homepage's card shadow (its 1px #e2e8f0 border is the demo's own). */
+.im-section .demo { box-shadow: 0 30px 60px -30px rgba(15, 23, 42, .22); }
 .im-demo-slot { max-width: 1040px; width: 100%; margin: 0 auto; text-align: left; }
 
 /* ---------- The import demo (a 1040px design, scaled to fit) ---------- */
@@ -242,19 +244,7 @@
 
 /* ---------- Closing line ---------- */
 .im-closing { margin-top: 56px; text-align: center; }
-.im-closing-a { font-size: 16px; color: #94a3b8; }
-/* The link to /switch-pool-service-software: a quiet text link, as the homepage hero's "See pricing". */
-.im-closing-link {
-  display: inline-block;
-  margin-top: 20px;
-  padding-bottom: 2px;
-  border-bottom: 1px solid rgba(226, 232, 240, .4);
-  font-size: 15px;
-  font-weight: 500;
-  color: rgba(226, 232, 240, .72);
-  transition: color .15s ease, border-color .15s ease;
-}
-.im-closing-link:hover { color: #fff; border-bottom-color: #fff; }
-.im-closing-link:focus-visible { outline: 2px solid #93C5FD; outline-offset: 4px; border-radius: 2px; }
-@media (prefers-reduced-motion: reduce) { .im-closing-link { transition: none; } }
-.im-closing-b { margin-top: 6px; font-size: 17px; font-weight: 600; color: #f1f5f9; }
+.im-closing-a { font-size: 16px; color: #56657f; }
+/* The link to /switch-pool-service-software: the homepage's standalone link (.home-link, home-roles.css). */
+.im-closing-link { margin-top: 20px; font-size: 15px; }
+.im-closing-b { margin-top: 6px; font-size: 17px; font-weight: 600; color: #0f172a; }

@@ -280,7 +280,7 @@ function Billing({ step, tap }) {
           <FieldRow dim={!late} t="Grace period" v="10" d="Days past the due date before a fee applies. 0 for none." />
           <SwitchRow dim={!late} id="auto" tap={tap} on={auto} t="Auto-apply late fees" d="Applied in the daily billing run once the grace period is up. Off, you add them by hand." />
           <div className="rvm-sec" ref={overdueRef}>Overdue</div>
-          <SwitchRow info id="pause" tap={tap} on={pause} t="Automatic pause" d="Customers who stop paying are paused for you, billing and service, and resume by themselves once they pay. The route slot is held." />
+          <SwitchRow info id="pause" tap={tap} on={pause} t="Automatic pause" d="Customers who stop paying are paused for you, billing and service. You’re told when they pay, and you resume them. The route slot is held." />
           <FieldRow dim={!pause} t="Pause after" v="30" d="How many days past due an invoice can get before its customer is paused." />
           <div className="rvm-sec">Chemical costs</div>
           <div className="rvm-row is-switch" ref={endRef}><span className="rvm-row-t">Chemical pricing</span><span className="rvm-btn">Manage</span><span className="rvm-row-d">Per-unit cost of what goes in the water.</span></div>
@@ -446,6 +446,26 @@ export default function RevenueMobileStory({ features }) {
               </PhoneFrame>
             </div>
           </motion.div>
+        </div>
+      </div>
+    </MotionConfig>
+  );
+}
+
+/** #collections below 1024px since the owner's brief (2026-12-05): the same phone, standing still, on
+ *  the dashboard with its billing banner open. No scroll track, no steps, nothing moves. A picture,
+ *  hidden from assistive tech (the section's heading and sub say what it shows). */
+export function RevenuePhone() {
+  return (
+    <MotionConfig reducedMotion="user">
+      <div className="rvp-fit" aria-hidden="true">
+        <div className="rvm-scale" inert="">
+          <PhoneFrame className="bz-phone--embedded rvm-phone" statusBar="light">
+            <div className="rvm-app">
+              <div className="rvm-screen"><Dashboard open tap={null} /></div>
+              <TabBar active={0} tap={null} />
+            </div>
+          </PhoneFrame>
         </div>
       </div>
     </MotionConfig>

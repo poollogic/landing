@@ -84,22 +84,19 @@ const Hero = () => {
           <span className="hero-title-line">your pool business</span>
         </h1>
 
-        {/* Two sentences, one per line, at every width. */}
-        <p className="hero-sub">
-          <span className="hero-sub-line">Other pool software takes your time.</span>{' '}
-          <span className="hero-sub-line">Poolnautics was built to give it back.</span>
-        </p>
+        {/* Wraps as the width allows (the owner's brief, 2026-12-05: no set lines, or it runs off a phone). */}
+        <p className="hero-sub">Billing, routes, repairs and your techs in one place. You decide how much of it runs without you.</p>
 
-        {/* The trial button and "See pricing", a quiet text link beside it (under it on phones). */}
+        {/* The trial button and "See pricing", the secondary button beside it (under it on phones). */}
         <div className="hero-actions">
           <a
             href={ctaHref(theme)}
             className="hero-cta focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-400"
           >
-            <span className="hero-cta-label">{isReserving ? 'Reserve your spot' : 'Start your free trial'}</span>
+            <span className="hero-cta-label">{isReserving ? 'Reserve your spot' : 'Start free trial'}</span>
             <ArrowRight size={18} strokeWidth={1.8} aria-hidden="true" />
           </a>
-          <a href="/pricing" className="hero-pricing">See pricing</a>
+          <a href="/pricing" className="cta-secondary home-btn-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-400">See pricing</a>
         </div>
         {/* The offer, one tick per line, under both. */}
         <ul className="hero-ticks">

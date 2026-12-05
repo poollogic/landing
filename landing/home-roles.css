@@ -13,13 +13,13 @@
 }
 
 /* Statement headlines; their spans (one per line, or a second colour) take the same size and weight. */
-.lp-home :is(.op-title, .dt-title, .founder-title, .rsv-statement) {
+.lp-home :is(.op-title, .dt-title) {
   font-size: var(--statement-size);
   font-weight: var(--statement-weight);
   line-height: var(--statement-leading);
   letter-spacing: var(--statement-tracking);
 }
-.lp-home :is(.op-title, .dt-title, .founder-title, .rsv-statement) span { font-size: inherit; font-weight: inherit; }
+.lp-home :is(.op-title, .dt-title) span { font-size: inherit; font-weight: inherit; }
 
 .lp-home .section-title {
   font-size: var(--section-title-size);
@@ -53,8 +53,7 @@
 /* Emphasis inside a subhead keeps its colour, at the subhead's weight. */
 .lp-home :is(.hero-sub, .dt-sub, .section-sub) :is(strong, b, em) { font-weight: var(--subhead-weight); }
 
-/* .rvm-text h3: the Financial Watchdog's feature titles on phones (the desktop steps: revenue.css). */
-.lp-home :is(.rp-card-title, .ta-list h3, .fl-points h3, .rvm-text h3, .op-card-title) {
+.lp-home :is(.ta-list h3, .fl-points h3, .op-card-title) {
   font-size: var(--card-title-size);
   font-weight: var(--card-title-weight);
   line-height: var(--card-title-leading);
@@ -72,47 +71,123 @@
   line-height: var(--label-leading);
 }
 
-/* On the dark sections: the hero, the day, the Financial Watchdog, Instant migration, the reserve card and routes. */
-.lp-home :is(.hero, #day, #collections, #switching, #reviews, #reserve, #routes) :is(.hero-sub, .dt-sub, .section-sub) { color: var(--subhead-on-dark); }
-.lp-home :is(.hero, #day, #collections, #switching, #reviews, #reserve, #routes) :is(.section-eyebrow, .hero-eyebrow) { color: var(--eyebrow-on-dark); }
+/* On the dark sections: the hero, the day and the Financial Watchdog (#explore sets its own: explore.css). */
+.lp-home :is(.hero, #day, #collections, #reviews) :is(.hero-sub, .dt-sub, .section-sub) { color: var(--subhead-on-dark); }
+.lp-home :is(.hero, #day, #collections, #reviews) :is(.section-eyebrow, .hero-eyebrow) { color: var(--eyebrow-on-dark); }
 
 /* The dark sections' headings, desktop: one size (the AI page's), whatever their role elsewhere. */
 @media (min-width: 1024px) {
-  .lp-home :is(#day .dt-title, #collections .section-title, #switching .section-title, #reserve .rsv-statement, #routes .section-title) {
+  .lp-home :is(#day .dt-title, #collections .section-title, #switching .section-title) {
     font-size: 36px;
     line-height: 1.11;
     letter-spacing: -0.02em;
   }
 }
 
-/* ---------- Spacing ---------- */
-/* The standard sections (#platform and #day keep their own). */
-.lp-home :is(#billing, #collections, #technicians, #repairs, #fleet, #reviews, #switching, #founder, #reserve, #routes, #faq) {
-  padding-top: var(--section-pad-y);
-  padding-bottom: var(--section-pad-y);
+/* ---------- Spacing (the owner's brief, 2026-12-05) ----------
+   Every section under the hero: 112px top and bottom, 72px at 640px and below. #founder follows Fleet
+   on the same background with no top padding (Fleet's bottom padding is the one gap), and #collections
+   has none under its dashboard on desktop (its cropped stage meets Fleet). Eyebrow to heading 14px,
+   heading to sub-line 16px, heading block to content 48px. */
+.lp-home main > section:not(.hero) {
+  --home-pad: 112px;
+  padding-top: var(--home-pad);
+  padding-bottom: var(--home-pad);
+  /* A jump (#explore's links, /#section) stops with the heading 88px down, clear of the 64px header. */
+  scroll-margin-top: max(0px, calc(88px - var(--home-pad)));
 }
-/* Below lg: every section after the hero 80px top and bottom, #platform and #day included (their own
-   rules in one-platform.css and day.css are less specific). The hero keeps no padding at its foot. */
-@media (max-width: 1023.98px) {
-  .lp-home :is(#platform, #billing, #day, #technicians, #collections, #repairs, #fleet, #reviews, #switching, #founder, #reserve, #routes, #faq) {
-    padding-top: 80px;
-    padding-bottom: 80px;
-  }
+@media (max-width: 640px) {
+  .lp-home main > section:not(.hero) { --home-pad: 72px; }
 }
-/* Header → content (the FAQ's two-column header keeps its own). */
-.lp-home :is(#billing, #collections, #technicians, #repairs, #fleet, #switching, #routes) .section-head { margin-bottom: var(--head-to-content); }
-/* Desktop #collections (RevenueSection.jsx): the steps 48px under the heading, and no padding under
-   the stage, whose window meets the next section. */
+.lp-home main > section#founder { padding-top: 0; }
 @media (min-width: 1024px) {
-  .lp-home #collections { padding-bottom: 0; }
-  .lp-home #collections .section-head { margin-bottom: 48px; }
+  .lp-home main > section#collections { padding-bottom: 0; }
 }
-.lp-home .section-head .section-eyebrow { margin-bottom: var(--eyebrow-to-title); }
-.lp-home .section-head .section-sub { margin-top: var(--title-to-subhead); }
-/* Desktop: every section's intro line 16px under its heading, 672px wide at most under a centred one. */
+/* The new sections' sides: the site's gutter (the older ones set theirs in their own stylesheets). */
+.lp-home :is(#billing, #billing-setup, #autopay, #explore, #repairs) { padding-inline: var(--gutter); }
+
+.lp-home .section-head .section-eyebrow { margin-bottom: 14px; }
+.lp-home .section-head .section-sub { margin-top: 16px; }
+.lp-home main .section-head { margin-bottom: 48px; }
+.lp-home main .fq .section-head,
+.lp-home main #autopay .section-head { margin-bottom: 0; } /* the FAQ's grid gap and #autopay's list keep their own */
+/* Desktop: a centred section's intro line 672px wide at most (the brief's own widths win where it gives one). */
 @media (min-width: 1024px) {
-  .lp-home :is(#day .dt-sub, #reserve .hero-sub) { margin-top: 16px; }
-  .lp-home :is(#day .dt-sub, :is(#billing, #collections, #technicians, #repairs, #fleet, #reviews, #switching, #routes) .section-head--center .section-sub) { max-width: 672px; }
+  .lp-home #day .dt-sub { margin-top: 16px; }
+  .lp-home :is(#day .dt-sub, :is(#collections, #technicians, #fleet, #reviews, #switching) .section-head--center .section-sub) { max-width: 672px; }
+}
+
+/* Two-line headings: a real space before the <br> (so the words never join), and from 640px down no
+   break at all, the heading balanced instead. */
+@media (max-width: 640px) {
+  .lp-home br.h-br { display: none; }
+  .lp-home :is(.section-title, .op-title) { text-wrap: balance; }
+}
+
+/* ---------- Backgrounds (the brief's section 1) ---------- */
+.lp-home :is(#billing, #autopay, #founder) { background: #f8fafc; }
+.lp-home :is(#billing-setup, #repairs) { background: #fff; }
+/* The headings on the light sections. */
+.lp-home :is(#billing, #billing-setup, #autopay, #repairs) .section-title { color: #0f172a; text-wrap: balance; }
+.lp-home :is(#billing, #billing-setup, #repairs) .section-title { max-width: 820px; margin-inline: auto; }
+.lp-home :is(#billing, #billing-setup, #repairs) { text-align: center; }
+/* #switching, light: the eyebrow, the paragraph and the first closing line grey. */
+.lp-home #switching .section-eyebrow { color: #56657f; }
+.lp-home #switching .section-sub { color: #56657f; }
+
+/* ---------- Buttons: two styles (the brief's section 2) ----------
+   Primary: the blue .hero-cta with its arrow. Secondary: .cta-secondary, outlined, never an arrow;
+   .home-btn-dark on the dark sections (light ones have none yet). Both 48px tall, 10px corners, 15px
+   semibold, at every width. */
+.lp-home main :is(.hero-cta, .cta-secondary) {
+  height: 48px;
+  min-height: 0;
+  padding: 0 24px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.lp-home main .cta-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color .2s, box-shadow .2s;
+}
+.lp-home main .home-btn-dark { color: #fff; background: rgba(255, 255, 255, .04); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14); }
+.lp-home main .home-btn-dark:hover { background: rgba(255, 255, 255, .08); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .24); }
+
+/* ---------- Links: two styles, nothing underlined or blue at rest (the brief's section 2) ----------
+   Standalone (a link on its own line): semibold, the heading colour, its arrow after it, blue on hover.
+   In-sentence: the sentence's colour a step stronger, underlined on hover only. */
+.lp-home .home-link,
+.lp-home .fc-link,
+.lp-home .ta-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: #0f172a;
+  text-decoration: none;
+  transition: color .2s ease;
+}
+.lp-home :is(.home-link, .fc-link, .ta-link) > svg { flex: none; transition: transform .2s ease; }
+.lp-home :is(.home-link, .fc-link, .ta-link):hover { color: #2e85ff; text-decoration: none; }
+.lp-home :is(.home-link, .fc-link, .ta-link):hover > svg { transform: translateX(2px); }
+.lp-home :is(.home-link, .fc-link, .ta-link):focus-visible { outline: 2px solid #2e85ff; outline-offset: 3px; border-radius: 4px; }
+.lp-home .home-inline,
+.lp-home #faq .fq-sub a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+.lp-home :is(.home-inline, #faq .fq-sub a):hover { text-decoration: underline; }
+@media (prefers-reduced-motion: reduce) {
+  .lp-home :is(.home-link, .fc-link, .ta-link), .lp-home :is(.home-link, .fc-link, .ta-link) > svg, .lp-home main .cta-secondary { transition: none; }
 }
 
 /* ---------- Drawing only what's near the screen ----------

@@ -62,7 +62,7 @@
 .rv-crop {
   position: relative;
   max-width: 920px;
-  margin: 72px auto 0;
+  margin: 0 auto;
   aspect-ratio: 1000 / 517.26; /* 0.639 − 112/920 = 0.51726 of the width */
   overflow: hidden;
 }

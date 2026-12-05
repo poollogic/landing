@@ -52,7 +52,7 @@ export default function QuestionsSection() {
         <div className="qa-head">
           <p className="section-eyebrow">Before you choose</p>
           <h2 id="qa-title" className="section-title">
-            Seven questions to ask any pool software.<br />Including us.
+            Seven questions to ask any pool software. <br className="h-br" />Including us.
           </h2>
           <p className="section-sub">
             Any software looks good on a features page or during a demo. These are the questions that matter the day

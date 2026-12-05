@@ -19,9 +19,10 @@ export const FEATURE_GROUPS = [
   ['Routes & jobs', [
     { label: 'Routes & scheduling', href: '/pool-route-software', Icon: Route },
     { label: 'Repairs on autopilot', href: '/workflow', Icon: Wrench },
-    // The homepage's Route acquisition section (buy, sell and transfer routes). The owner moved it back here from
-    // More (2026-11-29), with Tools in its old place.
-    { label: 'Selling a pool route', href: '/#routes', Icon: ArrowLeftRight },
+    // Buying, selling and handing over a route: /pool-route-software's handover section (the homepage's
+    // route section went in the owner's brief, 2026-12-05). The owner moved it back here from More
+    // (2026-11-29), with Tools in its old place.
+    { label: 'Selling a pool route', href: '/pool-route-software#handover', Icon: ArrowLeftRight },
   ]],
   ['Technicians', [
     { label: 'Technician app', href: '/tech-app', Icon: Smartphone },

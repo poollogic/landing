@@ -2,9 +2,9 @@ import React, { useEffect, useRef, useState } from 'react';
 import FeatureCard from './FeatureCard.jsx';
 import './one-platform.css';
 
-// "Here’s where the time comes from.": straight after the hero (whose subhead says other pool software
-// takes your time and Poolnautics gives it back). What owners still do by hand with other pool software,
-// in three cards, then the card that says Poolnautics handles all of it, with every feature
+// "Most pool service software still leaves a lot for you to handle." (#platform), straight after the hero
+// (heading and sub-line from the owner's brief, 2026-12-05). What owners still do by hand with other pool
+// software, in three cards, then the card that says Poolnautics handles all of it, with every feature
 // (FeatureCard.jsx). Names no competitor.
 //
 // It plays once as it comes into view (one-platform.css): the copy rises, the X markers pop in one
@@ -58,11 +58,11 @@ export default function OnePlatformSection() {
     <section ref={ref} id="platform" className={`op-section${cls}`} aria-labelledby="op-heading">
       <div className="op-inner">
         <h2 id="op-heading" className="op-title op-rise">
-          Here’s where the time comes from.
+          Most pool service software still leaves a lot for you to handle.
         </h2>
 
         <div className="op-rise op-still">
-          <p className="op-sub">Cross these off your job description.</p>
+          <p className="op-sub">When you switch to Poolnautics, you can cross these off your job description.</p>
           <div className="op-cards">
             {CARDS.map((card, c) => (
               <div key={card.title} className="op-card">

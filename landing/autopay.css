@@ -1,0 +1,99 @@
+/* "Autopay" (#autopay, AutopaySection.jsx): the copy left, the invoice email right, 72px apart and
+   centred on each other; one column at 900px and below (the email centred under the copy, 48px below).
+   Background, padding and heading type: home-roles.css, "Homepage rebuild". */
+
+.ap-inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  column-gap: 72px;
+}
+.ap-section .section-head { margin-bottom: 0; }
+.ap-section .section-sub { max-width: 460px; }
+
+/* The four ways: a rule above each row and one under the last; the term in a 150px column. */
+.ap-ways { margin: 28px 0 0; max-width: 470px; border-bottom: 1px solid #e2e8f0; }
+.ap-way { display: grid; grid-template-columns: 150px minmax(0, 1fr); column-gap: 16px; padding: 14px 0; border-top: 1px solid #e2e8f0; }
+.ap-way dt { font-size: 15px; line-height: 1.45; font-weight: 600; color: #0f172a; }
+.ap-way dd { margin: 0; font-size: 15px; line-height: 1.45; color: #56657f; }
+
+/* The email. */
+.ap-email {
+  justify-self: end;
+  width: 100%;
+  max-width: 440px;
+  margin: 0;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  box-shadow: 0 30px 60px -30px rgba(15, 23, 42, .22);
+}
+.ap-email-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  border-bottom: 1px solid #eef2f6;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #56657f;
+}
+.ap-email-top b { font-weight: 600; color: #0f172a; }
+.ap-email-body { padding: 30px 26px 26px; text-align: center; }
+.ap-due-soon { margin: 0; font-size: 16px; line-height: 1.4; font-weight: 600; color: #2e85ff; }
+.ap-k { margin: 18px 0 0; font-size: 11.5px; line-height: 16px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #7a889d; }
+.ap-amount { margin: 4px 0 0; font-size: 40px; line-height: 1.15; font-weight: 700; letter-spacing: -.02em; color: #0f172a; font-variant-numeric: tabular-nums; }
+.ap-by { margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: #56657f; }
+.ap-by b { font-weight: 600; color: #0f172a; }
+.ap-pay {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 46px;
+  margin-top: 20px;
+  border-radius: 10px;
+  background: #2e85ff;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+}
+.ap-banner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 24px;
+  padding: 16px 18px;
+  border: 1px solid #bfdbfe;
+  border-radius: 12px;
+  background: #eff6ff;
+  box-shadow: 0 0 0 4px rgba(46, 133, 255, .12);
+  text-align: left;
+}
+.ap-banner-copy { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.ap-banner-copy b { font-size: 14.5px; line-height: 1.4; font-weight: 600; color: #0f172a; }
+.ap-banner-copy span { font-size: 13px; line-height: 1.45; color: #56657f; }
+.ap-setup {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 8px;
+  background: #2e85ff;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* 900px and below: one column, the copy first, the email centred 48px under it. */
+@media (max-width: 900px) {
+  .ap-inner { grid-template-columns: minmax(0, 1fr); row-gap: 48px; max-width: 560px; }
+  .ap-email { justify-self: center; }
+}
+/* 640px and below: each row's term over its description. */
+@media (max-width: 640px) {
+  .ap-way { grid-template-columns: minmax(0, 1fr); row-gap: 2px; }
+}

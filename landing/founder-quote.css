@@ -1,0 +1,48 @@
+/* The founder's quote (FounderQuote.jsx): one white card, the name and results left, the quote right.
+   /claude's (its section 6) and the homepage's (#founder), one component. These are /claude's sizes; the
+   homepage's own (the owner's brief, 2026-12-05) follow at the end. */
+:is(.ai-page, .lp-home) .claude-founder {
+  margin: 0; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 56px; padding: 44px 52px;
+  border: 1px solid #e2e8f0; border-radius: 18px; background: #fff; box-shadow: 0 30px 60px -30px rgba(15, 23, 42, .2);
+}
+:is(.ai-page, .lp-home) .claude-founder-side { display: flex; flex-direction: column; }
+:is(.ai-page, .lp-home) .claude-founder-mark { height: 44px; font-size: 76px; line-height: 1; font-weight: 700; color: var(--brand-blue, #2e85ff); }
+:is(.ai-page, .lp-home) .claude-founder-who { margin-top: 14px; display: flex; flex-direction: column; gap: 4px; }
+:is(.ai-page, .lp-home) .claude-founder-who b { font-size: 17px; line-height: 1.35; font-weight: 700; color: #0f172a; }
+:is(.ai-page, .lp-home) .claude-founder-who span { font-size: 14px; line-height: 1.5; color: #56657f; }
+:is(.ai-page, .lp-home) .claude-founder-results { margin-top: 22px; padding-top: 22px; border-top: 1px solid #e2e8f0; display: flex; flex-direction: column; gap: 16px; }
+:is(.ai-page, .lp-home) .claude-founder-result { display: flex; flex-direction: column; gap: 2px; }
+:is(.ai-page, .lp-home) .claude-founder-fig { font-size: 22px; line-height: 1.25; font-weight: 700; letter-spacing: -.015em; color: #0f172a; font-variant-numeric: tabular-nums; white-space: nowrap; }
+:is(.ai-page, .lp-home) .claude-founder-fig .is-before { color: #94a3b8; }
+:is(.ai-page, .lp-home) .claude-founder-what { font-size: 13.5px; line-height: 1.45; color: #56657f; }
+:is(.ai-page, .lp-home) .claude-founder-quote { margin: 0; display: grid; gap: 18px; }
+:is(.ai-page, .lp-home) .claude-founder-quote p { font-size: 17px; line-height: 1.62; color: #334155; text-wrap: pretty; }
+/* Tablets: the name left and both results right, on one row; the quote below. */
+@media (max-width: 900px) {
+  :is(.ai-page, .lp-home) .claude-founder { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 36px 40px; }
+  :is(.ai-page, .lp-home) .claude-founder-side { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'mark mark' 'who results'; align-items: end; column-gap: 32px; }
+  :is(.ai-page, .lp-home) .claude-founder-mark { grid-area: mark; }
+  :is(.ai-page, .lp-home) .claude-founder-who { grid-area: who; }
+  :is(.ai-page, .lp-home) .claude-founder-results { grid-area: results; flex-direction: row; gap: 32px; margin-top: 0; padding-top: 0; border-top: 0; }
+}
+/* Phones: stacked, the two results side by side. */
+@media (max-width: 639.98px) {
+  :is(.ai-page, .lp-home) .claude-founder { padding: 28px 22px; }
+  :is(.ai-page, .lp-home) .claude-founder-side { display: flex; flex-direction: column; align-items: stretch; }
+  :is(.ai-page, .lp-home) .claude-founder-results { margin-top: 20px; padding-top: 20px; border-top: 1px solid #e2e8f0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  :is(.ai-page, .lp-home) .claude-founder-fig { font-size: 20px; }
+  :is(.ai-page, .lp-home) .claude-founder-quote p { font-size: 16px; }
+}
+
+/* ---------- The homepage's card (#founder): the brief's sizes ---------- */
+.lp-home .claude-founder { grid-template-columns: 220px minmax(0, 1fr); gap: 56px; padding: 48px; box-shadow: 0 30px 60px -30px rgba(15, 23, 42, .22); }
+.lp-home .claude-founder-who b { font-weight: 600; }
+.lp-home .claude-founder-fig { font-size: 24px; font-weight: 600; }
+.lp-home .claude-founder-quote p { line-height: 1.65; }
+@media (max-width: 900px) {
+  .lp-home .claude-founder { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 32px 24px; }
+}
+/* Phones: the results at /claude's 20px. At 24px, "30+ → under 2" ran past the card's edge at 400px. */
+@media (max-width: 639.98px) {
+  .lp-home .claude-founder-fig { font-size: 20px; }
+}
