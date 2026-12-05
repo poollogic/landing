@@ -183,8 +183,8 @@ export const ROUTE_META = {
   },
   // Pre-rendered at build time (entry-server.jsx), so this is also what the served HTML carries.
   aiIntegrations: {
-    title: 'Pool Service Automation Software with AI | Poolnautics',
-    description: 'Pool service automation software with payment automation, lead follow-ups and reminders built in. Connect ChatGPT, Claude or Grok. 30-day trial.',
+    title: 'All-in-One Pool Service Automation Software | Poolnautics',
+    description: 'Imagine a pool business where recurring billing, late notices, late fees and so much more quietly run without you doing anything. Start your free trial.',
     ...shareImage('aiIntegrations'),
     path: '/ai-and-automations',
   },

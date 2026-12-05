@@ -1,22 +1,18 @@
 import React, { useRef } from 'react';
-import {
-  ArrowRight, BookOpen, Bot, Hash, Mail, MessageSquare, Webhook, Workflow, Inbox,
-} from 'lucide-react';
+import { ArrowRight, BookOpen, Hash, Mail, MessageSquare } from 'lucide-react';
 import '../landing/landing.css';
 import '../landing/hero.css';
 import '../landing/ai/ai.css';
 import Nav from '../landing/Nav.jsx';
 import QuoteToPaid from '../landing/ai/QuoteToPaid.jsx';
 import EventFeed from '../landing/ai/EventFeed.jsx';
-import Automations from '../landing/ai/Automations.jsx';
+import AutoTabs from '../landing/ai/AutoTabs.jsx';
 import McpDiagram from '../landing/ai/McpDiagram.jsx';
 import LeadFlow from '../landing/ai/LeadFlow.jsx';
 import TechPhone from '../landing/ai/TechPhone.jsx';
-import Stance from '../landing/ai/Stance.jsx';
-import Routine from '../landing/ai/Routine.jsx';
 import Guardrails from '../landing/ai/Guardrails.jsx';
 import Morning from '../landing/ai/Morning.jsx';
-import TrialBand from '../landing/ai/TrialBand.jsx'; // the dark band under the hero (also /pool-service-mileage-tracking's close)
+import TrialBand from '../landing/ai/TrialBand.jsx'; // its light band, third (the dark one closes the mileage and fleet pages)
 import Code, { formatJson } from '../landing/ai/Code.jsx';
 import useReveal from '../landing/ai/useReveal.js';
 import { usePreviewTheme } from '../landing/preview/previewTheme.js';
@@ -38,15 +34,15 @@ import {
 // Blocks with data-reveal fade up on scroll (useReveal).
 
 const ORIGIN = 'https://getpoolnautics.com';
-// Published so far (2026-11-14 order): the hero, "The routine runs itself", Automations, the stance,
-// "The short answer", Connect your AI (#connect-ai), then (not live yet) Guardrails and the technician
-// app, then Lead capture (#leads, live); the rest follows them here, hidden. True
-// brings back the rest of the page, with its FAQ in the JSON-LD and every pillar's link to its
-// section. The live FAQ (AUTOMATION_FAQ, #automation-faq) is always on, with its own FAQPage JSON-LD:
+// The page (owner's brief, 2026-12-05): the hero (dark), the six automations (AutoTabs.jsx), the trial
+// band (light), Connect your AI (#connect-ai), Guardrails, the technician app, Lead capture (#leads), the
+// FAQ (#automation-faq) and the closing section (Morning.jsx). Taken off the page then, kept in the repo:
+// "The routine runs itself" (Routine.jsx), the follow-ups demo (FollowUpsDemo.jsx), the stance
+// (Stance.jsx) and "The short answer" (WhatIsAiReady.jsx). The unpublished rest follows them here,
+// hidden. True brings it back, with its FAQ in the JSON-LD. The live FAQ (AUTOMATION_FAQ, #automation-faq) is always on, with its own FAQPage JSON-LD:
 // merge the two FAQs before publishing the rest, so the page has one. To preview the whole page
 // locally without publishing it: VITE_AI_FULL_PAGE=1 npx vite.
 const FULL_PAGE = import.meta.env.VITE_AI_FULL_PAGE === '1';
-const PUBLISHED = new Set(['#automations', '#connect-ai', '#leads']); // the pillars' sections that are live
 const PAGE_URL = `${ORIGIN}/ai-and-automations`;
 
 const FAQ = [
@@ -147,7 +143,7 @@ export const structuredData = [
     name: 'Pool Service Automation Software with AI',
     description: 'Pool service automation software with payment automation, lead follow-ups and reminders built in. Connect ChatGPT, Claude or Grok. 30-day trial.',
     inLanguage: 'en-US',
-    dateModified: '2026-12-04',
+    dateModified: '2026-12-05',
     isPartOf: { '@id': `${ORIGIN}/#website` },
     about: { '@id': `${ORIGIN}/#software` },
   },
@@ -169,14 +165,6 @@ export const structuredData = [
     '@type': 'FAQPage',
     mainEntity: AUTOMATION_FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
   },
-];
-
-// [icon, tag, title, text, the section it links to]
-const PILLARS = [
-  [Workflow, 'No-code', 'Automatic follow-ups', 'Texts, emails and alerts go out on their own, with waits, conditions and quiet hours.', '#automations'],
-  [Bot, 'MCP server', 'Your AI, connected', 'Your AI is handed the Poolnautics blueprint, so there’s nothing to teach it.', '#connect-ai'],
-  [Inbox, 'Forms + ads', 'Leads from anywhere', 'Your lead link catches forms and ad leads, tags the source and starts the follow-up.', '#leads'],
-  [Webhook, 'Signed webhooks', 'Every event streams out', 'New leads, finished visits and failed payments, sent to Zapier, n8n or your own app.', '#webhooks'],
 ];
 
 const CHECKLIST = [
@@ -236,25 +224,6 @@ function ConnectAiCta() {
 }
 const CONNECT_AI_URL = 'https://app.poolnautics.app/settings/ai-assistants';
 
-/* ---------- The hero's "connect your AI" chips ---------- */
-
-// Each company's official logo file, stored in this repo (public/brand/), never hotlinked or redrawn.
-// TODO(owner): add the files and set `logo` (e.g. '/brand/claude.svg'). Until then each chip shows
-// its name only (no placeholder); a logo goes 18px square before the name.
-// TODO(owner): ChatGPT's and Grok's destinations aren't decided; until they are, those chips aren't links.
-const AI_CHIPS = [
-  { name: 'Claude', href: '/claude', logo: null },
-  { name: 'ChatGPT', href: null, logo: null },
-  { name: 'Grok', href: null, logo: null },
-];
-
-function AiChip({ name, href, logo }) {
-  const mark = logo ? <img src={logo} alt="" width={18} height={18} fetchPriority="high" className="ai-hero-chip-mark" /> : null;
-  return href
-    ? <a href={href} className={`ai-hero-chip ${FOCUS}`}>{mark}{name}</a>
-    : <span className="ai-hero-chip">{mark}{name}</span>;
-}
-
 /* ---------- The page ---------- */
 
 export default function AiIntegrationsPage() {
@@ -262,124 +231,80 @@ export default function AiIntegrationsPage() {
   const pageRef = useRef(null);
   useReveal(pageRef);
   return (
-    <div ref={pageRef} className="mktg ai-page relative min-h-screen bg-mktg-page font-sans text-mktg-muted antialiased">
-      <Nav tone="light" overlay current="/ai-and-automations" />
+    <div ref={pageRef} className="mktg ai-page ai-auto-page relative min-h-screen bg-mktg-page font-sans text-mktg-muted antialiased">
+      <Nav current="/ai-and-automations" />
       <main>
-        {/* 1. Hero (light grey): the copy, then the AIs you can connect, left; "Approved quote to paid invoice"
-            (QuoteToPaid.jsx), right. The dark hero's grid and breakpoints, on #F8FAFC (ai.css, "Light hero").
-            /claude keeps the dark hero, in its own copy (landing/claude/hero/). */}
-        <section className="hero ai-hero ai-hero--light relative overflow-x-clip" data-theme="light" aria-labelledby="ai-hero-title">
+        {/* 1. Hero (dark, the homepage's ground): the copy, the two buttons and two small lines, left; "Approved
+            quote to paid invoice" (QuoteToPaid.jsx) and its caption, right. Stacked below 1024px (ai.css, "Hero"). */}
+        <section className="hero ai-hero ai-hero--auto relative overflow-x-clip" aria-labelledby="ai-hero-title">
           <div className="container">
             <div className="ai-hero-grid">
               <div className="ai-hero-copy animate-mktg-fade-up motion-reduce:animate-none">
-                <HeroHeading id="ai-hero-title" title="Pool Service Automation Software That Handles the Routine for You">
-                  Pool service software with a built-in MCP server and automations: lead follow-ups, overdue reminders
-                  and failed-payment links.
+                <HeroHeading id="ai-hero-title" title="Pool service software that was created for automation">
+                  No more running billing by hand on the 1st or telling a customer they’re late. Poolnautics was built to
+                  eliminate the monotony.
                 </HeroHeading>
-                <div className="ai-hero-connect">
-                  <p className="ai-hero-connect-label" id="ai-hero-connect-label">You can also connect your AI through our MCP</p>
-                  <ul className="ai-hero-chips" aria-labelledby="ai-hero-connect-label">
-                    {AI_CHIPS.map((c) => <li key={c.name}><AiChip {...c} /></li>)}
-                  </ul>
+                <div className="ai-hero-actions">
+                  <PrimaryCta theme={theme} label="Start free trial" />
+                  <a href="/pricing" className={`ai-cta-ghost cta-secondary ${FOCUS}`}>See pricing</a>
+                </div>
+                <div className="ai-hero-small">
+                  <p>Free for {TRIAL_DAYS} days, with no credit card.</p>
+                  <p>
+                    Works with <a href="/claude" className={`ai-hero-name ${FOCUS}`}>Claude</a>,{' '}
+                    <span className="ai-hero-name">ChatGPT</span> and <span className="ai-hero-name">Grok</span>.
+                  </p>
                 </div>
               </div>
               <div className="ai-hero-visual animate-mktg-fade-up motion-reduce:animate-none [animation-delay:150ms]">
-                <QuoteToPaid />
+                <figure className="ai-q2p-figure">
+                  <QuoteToPaid />
+                  <figcaption className="ai-q2p-caption">Quote to paid. <strong>Nobody in the office touched it.</strong></figcaption>
+                </figure>
               </div>
             </div>
           </div>
         </section>
 
-        {/* 2. The trial band (dark), right under the hero. */}
-        <TrialBand theme={theme} />
-
-        {/* 3. The stance (white): your AI, the blueprint, the protection layer (Stance.jsx). */}
-        <Stance />
-
-        {/* 4. The routine runs itself (light grey): what runs on its own beside what you'd ask your AI for (Routine.jsx). */}
-        <Routine />
-
-        {/* 5. Automations (white): pick a built-in follow-up on the left, see it run on the right (Automations.jsx). */}
-        <section id="automations" className="section ai-light bg-white" data-theme="light" aria-labelledby="automations-heading">
+        {/* 2. Automations (white): six built-in automations, one tab each (AutoTabs.jsx). */}
+        <section id="automations" className="section ai-light ai-autos bg-white" data-theme="light" aria-labelledby="automations-heading">
           <div className="container">
-            <Automations
-              focus={FOCUS}
-              header={headerLight({
-                align: 'left',
-                id: 'automations-heading',
-                eyebrow: 'Automations',
-                // "follow-up" never breaks across lines.
-                title: <>Pool service billing and <span className="whitespace-nowrap">follow-up</span> automations, built in.</>,
-                // "pool service payment automation": the phrase Search Console already matches this page to
-                // (owner, 2026-12-04), linked to the billing page.
-                subtitle: [
-                  <>
-                    <a href="/pool-service-billing" className={`ai-sub-link-light ${FOCUS}`}>Pool service payment automation</a> is
-                    built in too: recurring invoices, autopay, overdue reminders and late fees run on their own. If a text
-                    fails, it’s sent again. Nothing goes out twice. Nothing goes out during quiet hours. You don’t set any
-                    of that up.
-                  </>,
-                  'An automation here is just a process that’s been standardized: lead follow-up, onboarding, turning estimates into jobs, recurring invoices, fleet.',
-                ],
-                className: 'mb-0',
-              })}
-            />
+            {headerLight({
+              align: 'left',
+              id: 'automations-heading',
+              title: 'The work you repeat every month, already automated.',
+              // "pool service payment automation": the phrase Search Console matches this page to (owner,
+              // 2026-12-04), linked to the billing page.
+              subtitle: (
+                <>
+                  <a href="/pool-service-billing" className={`ai-auto-link ${FOCUS}`}>Pool service payment automation</a> comes
+                  built in, along with the job handoffs and customer follow-ups that fill an office day. Set each rule once
+                  and it keeps running, with no AI involved.
+                </>
+              ),
+              className: 'mb-0',
+            })}
+            <AutoTabs focus={FOCUS} />
+            <p className="ai-auto-foot">
+              <strong>This is a sample, not the full list.</strong> Pool-shocked texts, review requests and more are built
+              in too.
+            </p>
           </div>
         </section>
 
-        {/* 6. The definition, then the four pillars (each links to its section): dark. */}
-        <section id="what-is-ai-ready" className="section bg-mktg-page" aria-labelledby="what-is-heading">
-          <div className="container">
-            <div className="ai-define" data-reveal="">
-              {header({
-                align: 'left',
-                id: 'what-is-heading',
-                eyebrow: 'The short answer',
-                title: 'What is AI-ready pool service software?',
-                className: 'mb-0',
-              })}
-              <div className="ai-define-answer">
-                <p className="ai-define-lead">
-                  Software your AI assistant can safely work inside. It reads your business data, sends every event to
-                  your other tools, and runs your follow-ups on its own.
-                </p>
-              </div>
-            </div>
-            <ul className="ai-pillars" data-reveal="">
-              {PILLARS.map(([Icon, tag, title, text, href]) => {
-                const body = (
-                  <>
-                    <span className="ai-pillar-top">
-                      <span className="ai-pillar-icon"><Icon size={20} strokeWidth={1.75} aria-hidden="true" /></span>
-                      <span className="ai-pillar-tag">{tag}</span>
-                    </span>
-                    <h3>{title}</h3>
-                    <p>{text}</p>
-                  </>
-                );
-                return (
-                  <li key={title}>
-                    {/* A link only once its section is published. */}
-                    {FULL_PAGE || PUBLISHED.has(href)
-                      ? <a href={href} className={`ai-pillar ${FOCUS}`}>{body}</a>
-                      : <div className="ai-pillar">{body}</div>}
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        </section>
+        {/* 3. The trial band (light grey). */}
+        <TrialBand theme={theme} light focus={FOCUS} />
 
-        {/* 7. Connecting an assistant (MCP): the levels, the hub and what each level can do (McpDiagram.jsx). */}
+        {/* 4. Connecting an assistant (MCP): the levels, the hub and what each level can do (McpDiagram.jsx). */}
         <section id="connect-ai" className="section ai-connect" aria-labelledby="connect-heading">
           <div className="container">
             <div className="section-head section-head--center ai-connect-head" data-reveal="">
-              <p className="section-eyebrow ai-eyebrow">AI assistant · MCP</p>
+              <p className="section-eyebrow ai-eyebrow">Your AI assistant</p>
               <h2 id="connect-heading" className="section-title text-mktg-primary">
                 Connect Claude, ChatGPT or Grok <span className="ai-break">to your pool service software</span>
               </h2>
               <p className="section-sub text-mktg-muted">
-                You choose how far your assistant can go.
+                For everything that isn’t routine, ask your AI. You choose how far it can go.
               </p>
               <p className="ai-works">
                 <span className="ai-works-label">Works with</span>
@@ -399,10 +324,10 @@ export default function AiIntegrationsPage() {
           </div>
         </section>
 
-        {/* 8. Guardrails (white): ask it for something it shouldn't do (Guardrails.jsx), then where to connect your AI. */}
+        {/* 5. Guardrails (white): ask it for something it shouldn't do (Guardrails.jsx), then where to connect your AI. */}
         <Guardrails cta={<ConnectAiCta />} />
 
-        {/* 9. The technician app (light grey): no AI, on purpose. */}
+        {/* 6. The technician app (light grey): no AI, on purpose. */}
         <section id="technician-app" className="section ai-light ai-tech bg-slate-50" data-theme="light" aria-labelledby="tech-app-heading">
           <div className="container">
             <div className="ai-split ai-split--tech">
@@ -427,7 +352,7 @@ export default function AiIntegrationsPage() {
           </div>
         </section>
 
-        {/* 10. Leads in (live since 2026-11-14), under the technician app. */}
+        {/* 7. Leads in (dark), under the technician app. */}
         <section id="leads" className="section bg-mktg-page" aria-labelledby="leads-heading">
           <div className="container">
             <div data-reveal="">

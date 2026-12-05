@@ -3,15 +3,34 @@ import { Check } from 'lucide-react';
 import { PrimaryCta } from './shared.jsx';
 import { TRIAL_DAYS } from '../../aiFacts.js';
 
-// The dark trial band: "Not on Poolnautics yet?", the trial button and three ticks. Under the hero on
-// /ai-and-automations (pages/ai-integrations.jsx); the closing section of /pool-service-mileage-tracking and
-// /pool-service-fleet-management (landing/feature-page/FeaturePage.jsx). Styles: ai.css (.ai-trial-band*), so
-// the page must be an .ai-page.
+// The trial band. Dark: "Not on Poolnautics yet?", the trial button and three ticks, closing
+// /pool-service-mileage-tracking and /pool-service-fleet-management (landing/feature-page/FeaturePage.jsx).
+// Light (below): /ai-and-automations' third section (pages/ai-integrations.jsx). Styles: ai.css
+// (.ai-trial-band*), so the page must be an .ai-page.
 
-// The trial buttons on /ai-and-automations: the nav's, this band's and the closing section's (Morning.jsx); no others.
 const TRIAL_TICKS = [`Free for ${TRIAL_DAYS} days`, 'No card needed', 'Export your data any time'];
 
-export default function TrialBand({ theme }) {
+/** light: /ai-and-automations' band (owner's brief, 2026-12-05): flat light grey, its own heading and
+ *  paragraph, the trial button beside "See pricing", and one line of fine print in place of the ticks. */
+export default function TrialBand({ theme, light = false, focus = '' }) {
+  if (light) {
+    return (
+      <section className="ai-trial-band ai-trial-band--light" data-theme="light" aria-labelledby="trial-band-heading">
+        <div className="container">
+          <h2 id="trial-band-heading" className="ai-trial-band-title">How much of last week went to chasing overdue invoices?</h2>
+          <p className="ai-trial-band-sub">
+            No more excuses, exceptions or awkward conversations. Poolnautics follows up on every late payer politely and
+            by your rules, so you don’t have to.
+          </p>
+          <div className="ai-trial-band-cta">
+            <PrimaryCta theme={theme} label="Start your free trial" />
+            <a href="/pricing" className={`ai-trial-band-pricing cta-secondary ${focus}`}>See pricing</a>
+          </div>
+          <p className="ai-trial-band-fine">Free for {TRIAL_DAYS} days. No card needed. Export your data any time.</p>
+        </div>
+      </section>
+    );
+  }
   return (
     <section className="ai-trial-band" aria-labelledby="trial-band-heading">
       <div className="container">

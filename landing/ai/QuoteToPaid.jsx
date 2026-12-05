@@ -4,7 +4,7 @@ import { Zap } from 'lucide-react';
 // /ai-and-automations' hero, right column: "Approved quote to paid invoice", five cards on a rail.
 // People's steps (the customer, the technician) are full-width cards; the automatic steps are inset
 // cards, each joined to the rail on the right by a curved branch with a dot where it meets the card.
-// Built at 440px; the hero shows it at 93% (ai.css, "Light hero").
+// On the dark hero since 2026-12-05 (owner's brief): about 360px wide from 1024px (ai.css, "Hero").
 //
 // The lines are one SVG behind the cards (the dots one above them), drawn from the cards' measured positions (in the stack's
 // own CSS px, so it's right at any zoom) and redrawn whenever the stack resizes. The grey rail and
@@ -20,13 +20,12 @@ import { Zap } from 'lucide-react';
 
 const STEPS = [
   { who: 'Customer', time: '9:02 AM', title: 'Approves the quote', detail: 'DE filter clean, $185.00, approved online' },
-  { auto: true, who: 'Automatic', time: '9:02 AM', title: 'Work order lands in the tech’s app' },
+  { auto: true, who: 'Automated', time: '9:02 AM', title: 'Work order lands in the tech’s app' },
   { who: 'Technician', time: '2:14 PM', title: 'Marks the job complete', detail: 'Finished in the mobile app, with photos' },
-  { auto: true, who: 'Automatic', time: '2:15 PM', title: 'Invoice goes to the customer' },
+  { auto: true, who: 'Automated', time: '2:19 PM', title: 'Invoice goes to the customer' },
   { who: 'Customer', time: '2:31 PM', title: 'Pays the invoice', paid: { amount: '$185.00', tag: 'Paid by card' } },
 ];
 const LAST = STEPS.length - 1;
-const GAP_AFTER = 1; // the "5 hours later" gap comes after this step (between cards 2 and 3)
 
 const LABEL = 'Example automation: the customer approves a quote, the work order lands in the technician’s app automatically, the technician marks the job complete, the invoice goes to the customer automatically, and the customer pays';
 
@@ -69,7 +68,7 @@ function measure(stack) {
   });
   const rail = `M${x} ${top}V${bottom}`;
   const grey = rail + Object.values(branches).map((b) => b.d).join('');
-  return { w, h, x, top, bottom, branches, stops, rail, grey, gapY: (cards[GAP_AFTER].bottom + cards[GAP_AFTER + 1].top) / 2 };
+  return { w, h, x, top, bottom, branches, stops, rail, grey };
 }
 
 export default function QuoteToPaid() {
@@ -163,29 +162,22 @@ export default function QuoteToPaid() {
           </svg>
         )}
         {STEPS.map((s, i) => (
-          <React.Fragment key={s.title}>
-            <div data-step={i} className={`ai-q2p-card${s.auto ? ' is-auto' : ''}${s.paid ? ' is-paid' : ''} is-${stateOf(i)}`}>
-              <div className="ai-q2p-body">
-                <p className="ai-q2p-top">
-                  <span className="ai-q2p-who">{s.auto && <Zap size={11} strokeWidth={2.4} aria-hidden="true" />}{s.who}</span>
-                  <span className="ai-q2p-time">{s.time}</span>
+          <div key={s.title} data-step={i} className={`ai-q2p-card${s.auto ? ' is-auto' : ''}${s.paid ? ' is-paid' : ''} is-${stateOf(i)}`}>
+            <div className="ai-q2p-body">
+              <p className="ai-q2p-top">
+                <span className="ai-q2p-who">{s.auto && <Zap size={11} strokeWidth={2.4} aria-hidden="true" />}{s.who}</span>
+                <span className="ai-q2p-time">{s.time}</span>
+              </p>
+              <p className="ai-q2p-title">{s.title}</p>
+              {s.detail && <p className="ai-q2p-detail">{s.detail}</p>}
+              {s.paid && (
+                <p className="ai-q2p-paid">
+                  <span className="ai-q2p-amount">{s.paid.amount}</span>
+                  <span className="ai-q2p-tag">{s.paid.tag}</span>
                 </p>
-                <p className="ai-q2p-title">{s.title}</p>
-                {s.detail && <p className="ai-q2p-detail">{s.detail}</p>}
-                {s.paid && (
-                  <p className="ai-q2p-paid">
-                    <span className="ai-q2p-amount">{s.paid.amount}</span>
-                    <span className="ai-q2p-tag">{s.paid.tag}</span>
-                  </p>
-                )}
-              </div>
+              )}
             </div>
-            {/* On the rail, in the middle of the gap; placed once the cards are measured (absolute, so
-                nothing moves when it appears). */}
-            {i === GAP_AFTER && (
-              <span className="ai-q2p-later" style={geo ? { top: geo.gapY, right: RAIL_IN } : { visibility: 'hidden' }}>5 hours later</span>
-            )}
-          </React.Fragment>
+          </div>
         ))}
       </div>
     </div>

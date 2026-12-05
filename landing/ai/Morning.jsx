@@ -76,7 +76,7 @@ export default function Morning({ theme }) {
           <div className="ai-morning-action">
             {/* Its own wording while the site takes reservations; the usual trial button otherwise. */}
             <PrimaryCta theme={theme} label={isReserving ? 'Reserve my spot' : undefined} />
-            <p className="ai-morning-fine">The 30-day trial includes everything. Your data exports as CSV, any time.</p>
+            <p className="ai-morning-fine">The trial includes everything, and your data exports as CSV any time.</p>
           </div>
         </div>
       </div>
