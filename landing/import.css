@@ -9,6 +9,8 @@
 /* The demo card on the light section: the homepage's card shadow (its 1px #e2e8f0 border is the demo's own). */
 .im-section .demo { box-shadow: 0 30px 60px -30px rgba(15, 23, 42, .22); }
 .im-demo-slot { max-width: 1040px; width: 100%; margin: 0 auto; text-align: left; }
+/* The homepage's demo before it mounts (Deferred.jsx): the 1040 × 560 design's shape at the column's width. */
+.im-demo-ph:empty { aspect-ratio: 1040 / 560; }
 
 /* ---------- The import demo (a 1040px design, scaled to fit) ---------- */
 

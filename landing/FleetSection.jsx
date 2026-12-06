@@ -1,6 +1,7 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
 import { Check, ChevronDown } from 'lucide-react';
 import SectionHeader from './SectionHeader.jsx';
+import Deferred from './Deferred.jsx';
 import './fleet.css';
 
 // "Fleet on autopilot": between Repairs (#repairs) and Instant Migration (#switching). One card drawn
@@ -287,7 +288,8 @@ export default function FleetSection() {
           titleClassName="text-slate-900"
         />
 
-        <FleetCard />
+        {/* An empty box of the card's height until it mounts (Deferred.jsx, fleet.css .fl-card-ph). */}
+        <Deferred className="fl-card-ph">{() => <FleetCard />}</Deferred>
 
         <ul className="fl-points">
           {POINTS.map((p) => (

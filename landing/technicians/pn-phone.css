@@ -274,9 +274,15 @@
 .pn-strip__view::after { content: ""; position: absolute; z-index: 6; left: 50%; margin-left: -5px; border-left: 5px solid transparent; border-right: 5px solid transparent; }
 .pn-strip__view::before { top: 0; border-top: 7px solid var(--pn-needle); }
 .pn-strip__view::after { bottom: 0; border-bottom: 7px solid var(--pn-needle); }
-.pn-strip__ruler { position: absolute; top: 0; left: 50%; height: 100%; will-change: transform; }
-.pn-strip__ruler > i { position: absolute; top: 50%; width: 1.25px; height: 10px; margin: -5px 0 0 -0.625px; border-radius: 1px; background: var(--pn-ink); opacity: 0.15; }
-.pn-strip__ruler > i.m { width: 1.5px; height: 17px; margin: -8.5px 0 0 -0.75px; opacity: 0.22; }
+/* The small marks are the ruler's background (pnPhone.js, tickLayers): its width, images and sizes are
+   set there; here, their colours (the ink at 22% and 15%, as the old <i> marks' opacity) and placing,
+   each layer centred on the ruler's middle line and repeated along it. */
+.pn-strip__ruler {
+  --pn-tick-m: color-mix(in srgb, var(--pn-ink) 22%, transparent);
+  --pn-tick-s: color-mix(in srgb, var(--pn-ink) 15%, transparent);
+  position: absolute; top: 0; left: 50%; height: 100%; will-change: transform;
+  background-repeat: repeat-x; background-position: 0 50%;
+}
 .pn-strip__ruler > b { position: absolute; top: 50%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; color: var(--pn-ink); font-size: 12px; font-weight: 600; line-height: 14.5px; letter-spacing: -0.3px; white-space: nowrap; }
 .pn-strip__ruler > b i { display: block; width: 2px; height: 28px; margin-bottom: 4px; border-radius: 1px; background: var(--pn-ink); opacity: 0.3; }
 .pn-strip__range { display: flex; justify-content: space-between; padding: 0 4px; margin-top: 5px; color: var(--pn-ink-2); font-size: 11px; font-weight: 500; font-variant-numeric: tabular-nums; }

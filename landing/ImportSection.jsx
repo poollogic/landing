@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import ImportDemo from './ImportDemo.jsx';
+import Deferred from './Deferred.jsx';
 import SectionHeader from './SectionHeader.jsx';
 import './import.css';
 
@@ -20,7 +21,8 @@ export default function ImportSection() {
         />
 
         <div className="im-demo-slot">
-          <ImportDemo />
+          {/* An empty box of the demo's shape until it mounts (Deferred.jsx, import.css .im-demo-ph). */}
+          <Deferred className="im-demo-ph">{() => <ImportDemo />}</Deferred>
         </div>
 
         <div className="im-closing">

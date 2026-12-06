@@ -21,6 +21,29 @@ export default function initPnPhones(scope) {
   var TONE = { "In Range": "is-ok", "Acceptable": "is-acc", "High": "is-bad", "Low": "is-bad", "Critical": "is-crit" };
 
   function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+  function gcd(a, b) { return b ? gcd(b, a % b) : a; }
+  // A ruler's small marks, painted as its background instead of one <i> per mark (there were 1,155 of
+  // them on the homepage). The pattern repeats every lcm(2, majorEvery) marks: a labelled mark (its own
+  // <b>) at 0, then a taller mark on each even step and a short one on each odd step. One layer per mark
+  // size, each mark centred on its step (i × IW), in the ink colour at the opacity it had as an <i>
+  // (pn-phone.css: --pn-tick-*).
+  function tickLayers(majorEvery) {
+    var period = (2 * majorEvery) / gcd(2, majorEvery);
+    var layers = [["m", 1.5, 17], ["s", 1.25, 10]].map(function (t) {
+      var stops = [];
+      for (var k = 1; k < period; k++) {
+        if (k % majorEvery === 0 || (k % 2 === 0) !== (t[0] === "m")) continue;
+        var a = (k * IW - t[1] / 2).toFixed(3), b = (k * IW + t[1] / 2).toFixed(3);
+        var c = "var(--pn-tick-" + t[0] + ")";
+        stops.push("transparent " + a + "px", c + " " + a + "px", c + " " + b + "px", "transparent " + b + "px");
+      }
+      return stops.length ? { img: "linear-gradient(to right, " + stops.join(", ") + ")", size: period * IW + "px " + t[2] + "px" } : null;
+    }).filter(Boolean);
+    return {
+      backgroundImage: layers.map(function (l) { return l.img; }).join(", "),
+      backgroundSize: layers.map(function (l) { return l.size; }).join(", ")
+    };
+  }
   function lookup(table, v) {
     var n = table.length - 1;
     if (v <= table[0][0]) return table[0][1];
@@ -136,11 +159,14 @@ export default function initPnPhones(scope) {
       strip.setAttribute("aria-valuemax", values[last]);
       strip.innerHTML = '<div class="pn-strip__view"><div class="pn-strip__ruler"></div></div>';
       var ruler = strip.firstChild.firstChild;
+      // The labelled marks stay elements (they carry text); the rest are the background (tickLayers).
       ruler.innerHTML = values.map(function (v, i) {
-        var at = ' style="left:' + i * IW + 'px"';
-        if (i % majorEvery === 0) return "<b" + at + "><i></i>" + v.toFixed(decimals) + "</b>";
-        return "<i" + (i % 2 === 0 ? ' class="m"' : "") + at + "></i>";
+        return i % majorEvery === 0 ? '<b style="left:' + i * IW + 'px"><i></i>' + v.toFixed(decimals) + "</b>" : "";
       }).join("");
+      var ticks = tickLayers(majorEvery);
+      ruler.style.width = last * IW + 1 + "px";
+      ruler.style.backgroundImage = ticks.backgroundImage;
+      ruler.style.backgroundSize = ticks.backgroundSize;
 
       var r = readings[el.dataset.key] = {
         el: el, strip: strip, values: values, decimals: decimals, index: index, status: null,

@@ -15,6 +15,7 @@ import RevenueSection from './RevenueSection.jsx';
 import FounderSection from './FounderSection.jsx';
 import ImportSection from './ImportSection.jsx';
 import FaqSection from './FaqSection.jsx';
+import { MOUNT_EVENT } from './Deferred.jsx';
 
 // The homepage below the hero, in its own chunk so the hero paints without
 // waiting for it. pages/landing.jsx starts loading it straight away.
@@ -32,11 +33,15 @@ function measureSections() {
   const next = () => {
     const el = queue.shift();
     if (!el) return;
-    el.style.contentVisibility = 'visible';
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      el.style.contentVisibility = '';
-      idle(next);
-    }));
+    // Its deferred pictures (Deferred.jsx) mount first, so the height it keeps is the real one.
+    el.dispatchEvent(new Event(MOUNT_EVENT));
+    requestAnimationFrame(() => {
+      el.style.contentVisibility = 'visible';
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        el.style.contentVisibility = '';
+        idle(next);
+      }));
+    });
   };
   idle(next);
 }

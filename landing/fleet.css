@@ -239,3 +239,13 @@
   .fl-pill { padding: 3px 7px; font-size: 11px; }
   .fl-truck-sub { display: block; font-size: 12px; font-weight: 400; color: rgb(107, 113, 125); }
 }
+
+/* The card's box before it mounts (Deferred.jsx): its height at each width, measured every 5px from 320px
+   (its tiles and table wrap on narrow phones, so it's taller there). Change the card, measure again. */
+.fl-card-ph:empty { height: 699.7px; }
+@media (min-width: 400px) { .fl-card-ph:empty { height: 663.7px; } }
+@media (min-width: 405px) { .fl-card-ph:empty { height: 645.7px; } }
+@media (min-width: 450px) { .fl-card-ph:empty { height: 601.7px; } }
+@media (min-width: 565px) { .fl-card-ph:empty { height: 609.4px; } }
+@media (min-width: 610px) { .fl-card-ph:empty { height: 566.9px; } }
+@media (min-width: 710px) { .fl-card-ph:empty { height: 490.9px; } }

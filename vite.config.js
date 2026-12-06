@@ -22,6 +22,10 @@ const MARKETING_FONTS = ['/fonts/Satoshi-Regular.woff2', '/fonts/Satoshi-Medium.
 const PAGE_FONTS = { '/': ['/fonts/Inter-latin.woff2'], '/pool-service-billing': ['/fonts/Inter-latin.woff2'], '/pool-route-software': ['/fonts/Inter-latin.woff2'], '/switch-pool-service-software': ['/fonts/Inter-latin.woff2'] }; // /pool-service-billing: its month chips, settings and invoice; /pool-route-software: its route board; /switch-pool-service-software: its importer
 // Fonts a page starts downloading straight away, with the main script: the homepage's h1 (.hero-title, 700).
 const EARLY_FONTS = { '/': ['/fonts/Satoshi-Bold.woff2'] };
+// Pages that preload only their EARLY_FONTS: the homepage carries its first screen's CSS in the page, so
+// the browser finds Satoshi 400/500 and Inter at its first layout, before these later preloads were added
+// (performance pass, 2026-12-05).
+const EARLY_FONTS_ONLY = new Set(['/']);
 const SITE_FONTS = ['/fonts/Geist.woff2']; // the rest of the site
 // Pre-rendered pages drawn in Geist (the site's own pages, not the marketing ones): they get Geist, not Satoshi.
 const GEIST_PAGES = new Set(['/partners', '/partners/kit', '/partners/terms', '/terms', '/privacy', '/technician-terms', '/delete-account']);
@@ -87,7 +91,7 @@ function routePreloads() {
         const routes = { '*': { js: [], css: [], font: SITE_FONTS } };
         for (const [path, page] of Object.entries(ROUTE_PAGES)) {
           const early = EARLY_FONTS[path] ?? [];
-          const font = (GEIST_PAGES.has(path) ? SITE_FONTS : [...MARKETING_FONTS, ...(PAGE_FONTS[path] ?? [])]).filter((f) => !early.includes(f));
+          const font = EARLY_FONTS_ONLY.has(path) ? [] : (GEIST_PAGES.has(path) ? SITE_FONTS : [...MARKETING_FONTS, ...(PAGE_FONTS[path] ?? [])]).filter((f) => !early.includes(f));
           routes[path] = { ...depsOf(page), font, early };
         }
         const script = `(function(){var R=${JSON.stringify(routes)};var p=location.pathname.replace(/\\/+$/,'')||'/';var r=R[p]||R['*'],h=document.head;
@@ -144,7 +148,18 @@ function previewLikePages() {
   };
 }
 
-export default defineConfig({
+// Two vendor chunks (performance pass, 2026-12-05): every lucide icon the site uses in one chunk ("icons"),
+// instead of one ~0.4KB chunk per icon shared between pages (the homepage's first screen fetched 13 of
+// them, ~1.4KB each with headers); and React in its own ("react"), which the icons need, so the icons
+// chunk and the main bundle don't import each other. Browser build only: the server build
+// (entry-server.jsx) keeps Rollup's own split.
+const VENDOR = [
+  ['react', /[\\/]node_modules[\\/](react|react-dom|scheduler)[\\/]/],
+  ['icons', /[\\/]node_modules[\\/]lucide-react[\\/]/],
+];
+const vendorChunks = (id) => VENDOR.find(([, re]) => re.test(id))?.[0];
+
+export default defineConfig(({ isSsrBuild }) => ({
   plugins: [react(), featureListJsonLd(), routePreloads(), previewLikePages()],
   build: {
     // ".r2" in every built file name: new URLs for all JS and CSS, so nothing
@@ -154,10 +169,11 @@ export default defineConfig({
         entryFileNames: 'assets/[name]-[hash].r2.js',
         chunkFileNames: 'assets/[name]-[hash].r2.js',
         assetFileNames: 'assets/[name]-[hash].r2[extname]',
+        ...(isSsrBuild ? {} : { manualChunks: vendorChunks }),
       },
     },
     target: 'es2020',
     cssMinify: true,
     chunkSizeWarningLimit: 600,
   },
-});
+}));

@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import SectionHeader from './SectionHeader.jsx';
 import DashboardPreview from './preview/DashboardPreview.jsx';
 import { RevenuePhone } from './RevenueMobileStory.jsx';
+import Deferred from './Deferred.jsx';
 import './revenue.css';
 
 // "Financial watchdog" (#collections), dark. Desktop (≥ 1024px): THE dashboard preview, the hero's own
@@ -27,7 +28,8 @@ const useMedia = (query, server) => useSyncExternalStore(
   () => server,
 );
 
-function Dashboard() {
+/** The stage and the dashboard in it; its banner opens and closes with the scroll. */
+function Stage() {
   const stageRef = useRef(null);
   const [bannerOpen, setBannerOpen] = useState(false);
 
@@ -56,14 +58,15 @@ function Dashboard() {
   }, []);
 
   return (
-    /* The stage keeps its size (and the dashboard its scale); .rv-crop hides its foot. */
-    <div className="rv-crop">
-      <div ref={stageRef} className="rv-stage">
-        <DashboardPreview stage browserBar={false} theme="dark" staticRail banner={{ open: bannerOpen }} />
-      </div>
+    <div ref={stageRef} className="rv-stage">
+      <DashboardPreview stage browserBar={false} theme="dark" staticRail banner={{ open: bannerOpen }} />
     </div>
   );
 }
+
+/* The stage keeps its size (and the dashboard its scale); .rv-crop hides its foot. The crop is in the
+   pre-rendered HTML, sized by its aspect ratio; the dashboard mounts as the section comes near. */
+const Dashboard = () => <div className="rv-crop"><Deferred>{() => <Stage />}</Deferred></div>;
 
 export default function RevenueSection() {
   const wide = useMedia(WIDE, true);

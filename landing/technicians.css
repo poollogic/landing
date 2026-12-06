@@ -57,3 +57,9 @@
   .ta-list { max-width: 520px; margin: 0 auto; }
   .ta-get { max-width: 520px; margin-inline: auto; }
 }
+
+/* The phone's column before the phone mounts (Deferred.jsx): the height the phone gives it, at each of
+   its sizes (--pn-zoom .6 up to 860px, .7 from 861px, .56 from 1024px). */
+.ta-phone-col:empty { height: 590.4px; }
+@media (min-width: 861px) { .ta-phone-col:empty { height: 688.8px; } }
+@media (min-width: 1024px) { .ta-phone-col:empty { height: 551px; } }

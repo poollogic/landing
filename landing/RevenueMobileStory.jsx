@@ -6,6 +6,7 @@ import {
   SlidersHorizontal, Ticket, UserCog, Users,
 } from 'lucide-react';
 import PhoneFrame from './PhoneFrame.jsx';
+import Deferred from './Deferred.jsx';
 import { PreviewCharts } from './preview/PreviewPanel.jsx';
 import './preview/preview.css';
 import './revenue-mobile.css';
@@ -456,18 +457,21 @@ export default function RevenueMobileStory({ features }) {
  *  the dashboard with its billing banner open. No scroll track, no steps, nothing moves. A picture,
  *  hidden from assistive tech (the section's heading and sub say what it shows). */
 export function RevenuePhone() {
+  // The box (262 × 586, revenue-mobile.css) is there from the start; the phone mounts as it comes near.
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="rvp-fit" aria-hidden="true">
-        <div className="rvm-scale" inert="">
-          <PhoneFrame className="bz-phone--embedded rvm-phone" statusBar="light">
-            <div className="rvm-app">
-              <div className="rvm-screen"><Dashboard open tap={null} /></div>
-              <TabBar active={0} tap={null} />
-            </div>
-          </PhoneFrame>
-        </div>
-      </div>
-    </MotionConfig>
+    <div className="rvp-fit" aria-hidden="true">
+      <Deferred>{() => (
+        <MotionConfig reducedMotion="user">
+          <div className="rvm-scale" inert="">
+            <PhoneFrame className="bz-phone--embedded rvm-phone" statusBar="light">
+              <div className="rvm-app">
+                <div className="rvm-screen"><Dashboard open tap={null} /></div>
+                <TabBar active={0} tap={null} />
+              </div>
+            </PhoneFrame>
+          </div>
+        </MotionConfig>
+      )}</Deferred>
+    </div>
   );
 }

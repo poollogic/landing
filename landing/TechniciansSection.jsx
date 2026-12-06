@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import SectionHeader from './SectionHeader.jsx';
 import { ArrowRight } from 'lucide-react';
 import AppStoreBadge from './AppStoreBadge.jsx';
+import Deferred from './Deferred.jsx';
 import initPnPhones from './technicians/pnPhone.js';
 import PN_ICONS from './technicians/pn-icons.html?raw';
 import PN_PHONE_READINGS from './technicians/pn-phone-readings.html?raw';
@@ -12,18 +13,27 @@ import './technicians.css';
 // service report's first page (the readings) in a phone beside three points. The phone, its icons and
 // its script are the approved design (poolnautics-service-report.html), copied unchanged into
 // landing/technicians/ and placed as they are: the phone and its icons are in the pre-rendered HTML,
-// and the script draws the rulers and works the controls once the page has hydrated. React never
-// re-renders them, so the script's changes stay. The customer in the phone is fictional.
+// and the script draws the rulers and works the controls once it mounts. React never re-renders them,
+// so the script's changes stay. The customer in the phone is fictional. The phone and its icons aren't in
+// the pre-rendered HTML: an empty column of the same size is (Deferred.jsx; sizes in technicians.css),
+// and the phone mounts as the section comes near.
 // Inter comes from the homepage's own @font-face (preview/preview.css).
 
-export default function TechniciansSection() {
+/** The phone and the icons it draws with (a 0 × 0 sprite, as in the design file), set up once mounted. */
+function PnPhone() {
   const ref = useRef(null);
   useEffect(() => { initPnPhones(ref.current); }, []); // once per phone (it marks each one done)
-
   return (
-    <section ref={ref} id="technicians" className="ta-section" aria-labelledby="technicians-heading">
-      {/* The icons the phone draws with: a 0 × 0 sprite, as in the design file. */}
-      <div dangerouslySetInnerHTML={{ __html: PN_ICONS }} />
+    <div ref={ref} style={{ display: 'contents' }}>
+      <div style={{ display: 'contents' }} dangerouslySetInnerHTML={{ __html: PN_ICONS }} />
+      <div style={{ display: 'contents' }} dangerouslySetInnerHTML={{ __html: PN_PHONE_READINGS }} />
+    </div>
+  );
+}
+
+export default function TechniciansSection() {
+  return (
+    <section id="technicians" className="ta-section" aria-labelledby="technicians-heading">
       <div className="ta-inner">
         <SectionHeader
           id="technicians-heading"
@@ -34,7 +44,7 @@ export default function TechniciansSection() {
         />
 
         <div className="ta-grid">
-          <div className="ta-phone-col" dangerouslySetInnerHTML={{ __html: PN_PHONE_READINGS }} />
+          <Deferred className="ta-phone-col">{() => <PnPhone />}</Deferred>
 
           <div className="ta-copy">
             <ul className="ta-list">

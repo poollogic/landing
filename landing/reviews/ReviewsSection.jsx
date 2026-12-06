@@ -18,9 +18,11 @@ export default function ReviewsSection() {
   const marker = useRef(null); // where the section goes
   const before = useRef(null); // { next, top }: what followed it, and where, just before it went in
 
+  // The reviews (their code, stylesheet and the public_reviews request) load once the section's place
+  // comes within 600px of the window, not with the page (performance pass, 2026-12-05).
   useEffect(() => {
     let live = true;
-    Promise.all([import('./data.js'), import('./ReviewCard.jsx'), import('./reviews.css')])
+    const load = () => Promise.all([import('./data.js'), import('./ReviewCard.jsx'), import('./reviews.css')])
       .then(([data, card]) => data.newestReviews(3).then((reviews) => {
         if (!live || reviews.length < 3) return;
         const next = marker.current?.nextElementSibling;
@@ -30,7 +32,15 @@ export default function ReviewsSection() {
         setLoaded({ reviews, ReviewCard: card.default });
       }))
       .catch(() => {}); // no reviews section rather than a broken one
-    return () => { live = false; };
+    const el = marker.current;
+    if (!el || !('IntersectionObserver' in window)) { load(); return () => { live = false; }; }
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      load();
+    }, { rootMargin: '600px 0px' });
+    io.observe(el);
+    return () => { live = false; io.disconnect(); };
   }, []);
 
   useLayoutEffect(() => {
