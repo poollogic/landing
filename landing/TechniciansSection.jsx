@@ -1,33 +1,48 @@
-import React, { useEffect, useRef } from 'react';
+import React from 'react';
 import SectionHeader from './SectionHeader.jsx';
 import { ArrowRight } from 'lucide-react';
 import AppStoreBadge from './AppStoreBadge.jsx';
-import Deferred from './Deferred.jsx';
-import initPnPhones from './technicians/pnPhone.js';
 import PN_ICONS from './technicians/pn-icons.html?raw';
-import PN_PHONE_READINGS from './technicians/pn-phone-readings.html?raw';
 import './technicians/pn-phone.css';
 import './technicians.css';
 
-// "Technicians on autopilot": between the day timeline (#day) and the Financial Watchdog (#collections). The
-// service report's first page (the readings) in a phone beside three points. The phone, its icons and
-// its script are the approved design (poolnautics-service-report.html), copied unchanged into
-// landing/technicians/ and placed as they are: the phone and its icons are in the pre-rendered HTML,
-// and the script draws the rulers and works the controls once it mounts. React never re-renders them,
-// so the script's changes stay. The customer in the phone is fictional. The phone and its icons aren't in
-// the pre-rendered HTML: an empty column of the same size is (Deferred.jsx; sizes in technicians.css),
-// and the phone mounts as the section comes near.
-// Inter comes from the homepage's own @font-face (preview/preview.css).
+// "Technicians on autopilot": between the day timeline (#day) and the Financial Watchdog (#collections). A
+// phone beside three points. The phone is the approved frame (technicians/pn-phone.css: its frame, Dynamic
+// Island and status bar, whose icons come from the pn-icons sprite) with a real screenshot of the tech app
+// on its screen: today's route (owner, 2026-12-06; public/images/tech-app-route.webp, the iOS status bar
+// cropped off, 738 × 1492). It replaced the hand-built service report, which /pool-route-software still
+// shows (technicians/pn-phone-readings.html and pnPhone.js stay for it). The image fills the screen under
+// the status bar, sized by CSS before it loads, so nothing moves when it arrives.
 
-/** The phone and the icons it draws with (a 0 × 0 sprite, as in the design file), set up once mounted. */
+/** The phone: the frame, the island and the status bar, then the screenshot. */
 function PnPhone() {
-  const ref = useRef(null);
-  useEffect(() => { initPnPhones(ref.current); }, []); // once per phone (it marks each one done)
   return (
-    <div ref={ref} style={{ display: 'contents' }}>
+    <>
+      {/* The icons the status bar draws with: a 0 × 0 sprite, as in the design file. */}
       <div style={{ display: 'contents' }} dangerouslySetInnerHTML={{ __html: PN_ICONS }} />
-      <div style={{ display: 'contents' }} dangerouslySetInnerHTML={{ __html: PN_PHONE_READINGS }} />
-    </div>
+      <div className="pn-phone ta-pn-front">
+        <div className="pn-screen">
+          <div className="pn-island" />
+          <div className="pn-status">
+            <span>9:41</span>
+            <span className="pn-status__right">
+              <svg width="19" height="12"><use href="#pn-signal" /></svg>
+              <svg width="17" height="12"><use href="#pn-wifi" /></svg>
+              <svg width="27" height="13"><use href="#pn-battery" /></svg>
+            </span>
+          </div>
+          <img
+            className="ta-pn-shot"
+            src="/images/tech-app-route.webp"
+            width="738"
+            height="1492"
+            loading="lazy"
+            decoding="async"
+            alt="Poolnautics technician app showing today's route: 2 of 9 stops complete, a Map This Route button, and a list of customer stops with addresses"
+          />
+        </div>
+      </div>
+    </>
   );
 }
 
@@ -44,7 +59,7 @@ export default function TechniciansSection() {
         />
 
         <div className="ta-grid">
-          <Deferred className="ta-phone-col">{() => <PnPhone />}</Deferred>
+          <div className="ta-phone-col"><PnPhone /></div>
 
           <div className="ta-copy">
             <ul className="ta-list">
