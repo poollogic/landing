@@ -140,7 +140,7 @@ const ev = async (expression) => {
 // Runs in the page: the subtree's markup and the CSS rules it uses, scoped under `scope`.
 const CAPTURE = String.raw`(scope, rootSel, marks) => {
   const root = document.querySelector(rootSel);
-  // Marks: a class on a part the homepage styles (the email's autopay box gets a glow). A class changes
+  // Marks: a class on a part the homepage styles (the email's autopay box, its header). A class changes
   // nothing on its own.
   for (const [text, closest, cls] of marks) {
     const hit = [...root.querySelectorAll('*')].find((e) => e.children.length === 0 && e.textContent.includes(text));
@@ -292,7 +292,13 @@ const mobile = await capture({
 writeFileSync(join(work, 'email.html'), emailHtml);
 const email = await capture({
   url: 'file://' + join(work, 'email.html'), width: 390, height: 900, rootSel: 'body', scope: 'pn-mail',
-  marks: [['Save time', 'table', 'pn-autopay-box']],
+  // The homepage styles these (autopay.css): the autopay box (a glow, one row), the card's header and the
+  // cell around the card (less space above, in the phone only).
+  marks: [
+    ['Set up autopay', 'table', 'pn-autopay-box'],
+    ['Beachside Pool Care', 'td', 'pn-mail-head'],
+    ['Beachside Pool Care', 'td:has(> table)', 'pn-mail-outer'],
+  ],
 });
 
 // Custom properties nothing reads (the web app's whole palette and type scale come with :root): dropped,
