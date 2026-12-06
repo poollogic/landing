@@ -3,10 +3,10 @@
 // (poollogic-web-app: src/components/Dashboard.tsx, dashboard/exampleData.ts).
 
 export const IDENTITY = {
-  company: 'Bayside Pool Co.',
+  company: 'Beachside Pool Care', // the homepage's one demo company (owner, 2026-12-05), as on /pool-service-billing
   name: 'Alex Rivera',
   firstName: 'Alex',
-  email: 'alex@baysidepool.co',
+  email: 'alex@beachsidepoolcare.com',
 };
 
 /** The dashboard's title and date: one date wherever the preview appears, the chart captions'

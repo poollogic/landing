@@ -1,111 +1,106 @@
-/* "Recurring invoices" (#billing-setup, BillingSetupSection.jsx): two equal cards, 940px together,
-   with a circled chevron between them; they stack at 900px and below, the chevron pointing down. The
-   controls are the flow card's (.hf-ctl, .hf-switch in flow-card.css). Background, padding and heading
-   spacing: home-roles.css, "Homepage rebuild". The controls' styles load with the flow card. */
+/* "What does automated billing mean?" (#billing-setup, BillingSetupSection.jsx), white: the heading block,
+   a laptop and a phone showing the real invoice page (Snapshot.jsx), then a row of ticks and a link.
+   Background, padding and heading spacing: home-roles.css.
 
-.bs-section .section-sub { max-width: 680px; text-wrap: balance; }
-.bs-inner { max-width: var(--container-max); margin: 0 auto; }
+   The devices are one composition, 797 × 504 at desktop: a 660px laptop (screen 612 × 408, 3:2) and, in
+   front, a 225 × 504 phone overlapping the laptop's right edge by 88px (over the screen's empty margin,
+   right of the zoom buttons) on the same baseline. It's zoomed as a whole to fit its column (a size
+   container: 100cqw / 797px), so it shrinks on tablets and never stretches. Under 768px: the phone only. */
 
-.bs-pair {
-  max-width: 940px;
+.bs-section .section-sub { max-width: 760px; text-wrap: balance; }
+.bs-inner { max-width: var(--content-wide); margin: 0 auto; }
+
+.bsd-fit { container-type: inline-size; margin: 0 auto 44px; }
+.bsd-stage {
+  position: relative;
+  width: 797px;
+  height: 504px;
   margin: 0 auto;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr);
-  align-items: stretch;
-  column-gap: 16px;
+  zoom: min(1, tan(atan2(100cqw, 797px)));
   text-align: left;
 }
-.bs-card {
+
+/* ---------- The laptop ---------- */
+.bsd-laptop { position: absolute; left: 0; bottom: 0; width: 660px; }
+.bsd-lid {
+  position: relative;
+  width: 632px;
+  height: 430px;
+  margin: 0 auto;
+  padding: 10px 10px 12px;
+  border-radius: 18px 18px 6px 6px;
+  background: #0c0e12;
+  box-shadow: inset 0 0 0 1px #2b2e35, 0 0 0 1px #a9aeb6;
+}
+.bsd-cam {
+  position: absolute;
+  top: 3.5px;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: #262a32;
+}
+.bsd-screen { position: relative; width: 612px; height: 408px; overflow: hidden; border-radius: 4px; background: #fff; }
+/* The browser and page at 1344 × 896, scaled to the 612px screen. */
+.bsd-web {
   display: flex;
   flex-direction: column;
-  min-width: 0;
-  padding: 26px 28px 24px;
+  width: 1344px;
+  height: 896px;
+  transform: scale(calc(612 / 1344));
+  transform-origin: 0 0;
   background: #fff;
-  border: 1px solid #e2e8f0;
-  border-radius: 18px;
-  box-shadow: 0 30px 60px -30px rgba(15, 23, 42, .22);
 }
-/* The circled chevron between the cards. */
-.bs-arrow {
+/* The hero's toolbar (laptop.css), light, with a white address field. */
+.bsd-web .bsd-browserbar .pl-bb-address { background: #fff; box-shadow: 0 0 0 1px rgba(15, 23, 42, .1); }
+/* The page under it, cut off just under Pay now. */
+.bsd-page { flex: 1; min-height: 0; overflow: hidden; }
+.bsd-base {
   position: relative;
-  align-self: center;
-  width: 28px;
-  height: 28px;
-  box-sizing: border-box;
-  border: 1px solid #e2e8f0;
-  border-radius: 50%;
+  height: 13px;
+  border-radius: 2px 2px 14px 14px / 2px 2px 10px 10px;
+  background: linear-gradient(#eceef1, #c9ccd2 55%, #a7abb2);
+  box-shadow: 0 18px 28px -14px rgba(15, 23, 42, .4);
+}
+.bsd-notch {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 84px;
+  height: 5px;
+  margin-left: -42px;
+  border-radius: 0 0 7px 7px;
+  background: linear-gradient(#b4b8bf, #d3d6db);
+}
+
+/* ---------- The phone (the .bz-phone frame, phone.css), 262 × 586 zoomed to 225 × 504 ---------- */
+.bsd-phone { position: absolute; top: 0; right: 0; zoom: calc(225 / 262); }
+.bsd-phone .bz-phone { box-shadow: var(--bz-rim), 0 28px 44px -16px rgba(15, 23, 42, .45); }
+/* Its screen: a white status bar, then the page laid out 430px wide and scaled to the 244px screen
+   (the status bar's 33.8px is 59.5px of that). */
+.bsd-mweb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 430px;
+  height: calc(568px * 430 / 244);
+  padding-top: 59.5px;
+  transform: scale(calc(244 / 430));
+  transform-origin: 0 0;
   background: #fff;
 }
-.bs-arrow::after {
-  content: '';
-  position: absolute;
-  left: 9px;
-  top: 10.2px;
-  width: 6px;
-  height: 6px;
-  border-top: 1.6px solid #2e85ff;
-  border-right: 1.6px solid #2e85ff;
-  transform: rotate(45deg);
-}
+.bsd-mpage { height: 100%; overflow: hidden; }
 
-.bs-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid #eef2f6; }
-.bs-who { display: inline-flex; align-items: center; gap: 12px; min-width: 0; }
-.bs-avatar {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: #eaf2ff;
-  color: #2e85ff;
-  font-size: 12.5px;
-  font-weight: 600;
-}
-.bs-name { font-size: 16px; line-height: 1.35; font-weight: 600; color: #0f172a; }
-.bs-eyebrow { font-size: 11.5px; line-height: 16px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #56657f; white-space: nowrap; }
+/* ---------- Under the devices ---------- */
+.bs-points { margin-top: 0; }
+.bs-link { margin-top: 28px; font-size: 16px; }
+.bs-inner { text-align: center; }
 
-/* Left card: five rows, the label left and the control right. */
-.bs-rows { margin: 0; }
-.bs-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 13px 0; }
-.bs-row + .bs-row { border-top: 1px solid #f1f4f8; }
-.bs-row:last-child { padding-bottom: 0; }
-.bs-row dt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.bs-row dd { margin: 0; display: flex; align-items: center; min-height: 34px; }
-.bs-label { font-size: 15px; line-height: 1.4; color: #475569; }
-.bs-note { font-size: 12.5px; line-height: 1.4; color: #7a889d; }
-.bs-status { font-size: 14px; font-weight: 600; color: rgb(22, 163, 74); }
-
-/* Right card: the invoice. */
-.bs-paid { padding: 3px 10px; border-radius: 8px; background: rgba(22, 163, 74, .14); color: rgb(21, 128, 61); font-size: 12.5px; line-height: 1.4; font-weight: 600; }
-.bs-meta { margin: 14px 0 0; font-size: 13.5px; line-height: 1.5; color: #7a889d; }
-.bs-lines { margin: 14px 0 0; }
-.bs-line { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; font-size: 15px; line-height: 1.45; color: #475569; }
-.bs-line dt { min-width: 0; }
-.bs-line dd { margin: 0; font-weight: 600; color: #0f172a; font-variant-numeric: tabular-nums; }
-.bs-total { margin-top: 6px; padding-top: 14px; border-top: 1px solid #e2e8f0; font-size: 17px; font-weight: 600; color: #0f172a; }
-/* Pinned to the card's foot. */
-.bs-next {
-  margin-top: auto;
-  padding-top: 16px;
-  border-top: 1px solid #eef2f6;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 12px;
-  font-size: 13.5px;
-  line-height: 1.4;
-}
-.bs-invoice > .bs-meta:nth-last-child(2) { margin-bottom: 20px; }
-.bs-next-k { color: #56657f; }
-.bs-pills { display: inline-flex; flex-wrap: wrap; gap: 8px; }
-.bs-pill { padding: 3px 10px; border: 1px solid #e9eef4; border-radius: 8px; background: #f8fafc; color: #0f172a; font-size: 13.5px; }
-
-/* 900px and below: stacked, the chevron pointing down with 14px above and below it. */
-@media (max-width: 900px) {
-  .bs-pair { grid-template-columns: minmax(0, 1fr); row-gap: 14px; max-width: 560px; }
-  .bs-arrow { justify-self: center; transform: rotate(90deg); }
-}
-@media (max-width: 640px) {
-  .bs-card { padding: 22px 20px; }
+/* ---------- Under 768px: the phone only, centred ---------- */
+@media (max-width: 767.98px) {
+  .bsd-stage { width: 225px; height: 504px; zoom: min(1, tan(atan2(100cqw, 225px))); }
+  .bsd-laptop { display: none; }
+  .bsd-fit { margin-bottom: 36px; }
 }

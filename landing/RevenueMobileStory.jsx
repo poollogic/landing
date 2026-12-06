@@ -323,7 +323,7 @@ function MoreSheet({ show, tap }) {
             <span className="rvm-grab" />
             <div className="rvm-me">
               <span className="rvm-avatar">A</span>
-              <span className="rvm-me-t"><b>Alex Rivera</b><small>Owner · Bayside Pool Co.</small></span>
+              <span className="rvm-me-t"><b>Alex Rivera</b><small>Owner · Beachside Pool Care</small></span>
               <span className="rvm-round"><Moon size={18} strokeWidth={1.75} aria-hidden /></span>
               <span className="rvm-round"><LogOut size={18} strokeWidth={1.75} aria-hidden /></span>
             </div>

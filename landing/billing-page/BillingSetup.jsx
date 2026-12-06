@@ -1,5 +1,6 @@
 import React, { useId, useState } from 'react';
 import { RATE } from './billingDemo.js'; // the page's $145, shared with the chemicals snippet further down
+import BeachsideEmblem from '../BeachsideEmblem.jsx';
 
 // /pool-service-billing's settings section: a customer's billing settings (left) and the invoice they
 // produce (right), a copy of the customer invoice page on portal.poolnautics.app drawn as a sheet of US
@@ -46,24 +47,7 @@ const Chevron = () => (
 );
 
 // The company's logo on the invoice: an emblem (sun over waves in a ring) and its name.
-const Emblem = ({ id }) => (
-  <svg viewBox="0 0 60 60" width="58" height="58" aria-hidden="true">
-    <defs>
-      <clipPath id={`${id}c`}><circle cx="30" cy="30" r="27" /></clipPath>
-      <linearGradient id={`${id}s`} x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stopColor="#e8f4ff" /><stop offset="1" stopColor="#bfe0fb" />
-      </linearGradient>
-    </defs>
-    <circle cx="30" cy="30" r="29" fill="#0e2a4d" />
-    <g clipPath={`url(#${id}c)`}>
-      <rect width="60" height="60" fill={`url(#${id}s)`} />
-      <circle cx="30" cy="27" r="9" fill="#f6b73c" />
-      <path d="M-2 30c5.3-4 10.7-4 16 0s10.7 4 16 0 10.7-4 16 0 10.7 4 16 0V62H-2z" fill="#49a6ee" />
-      <path d="M-10 38c5.3-4 10.7-4 16 0s10.7 4 16 0 10.7-4 16 0 10.7 4 16 0 10.7-4 16 0V62h-80z" fill="#1f6fc4" />
-      <path d="M-2 46c5.3-4 10.7-4 16 0s10.7 4 16 0 10.7-4 16 0 10.7 4 16 0V62H-2z" fill="#0e2a4d" />
-    </g>
-  </svg>
-);
+const Emblem = ({ id }) => <BeachsideEmblem id={id} />;
 
 function Invoice({ frequency, terms, autopay, surcharge, uid }) {
   const f = FREQUENCIES[frequency];

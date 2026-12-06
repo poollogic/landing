@@ -1,14 +1,13 @@
 import React, { useRef, useState, useSyncExternalStore } from 'react';
 import { ArrowRight, ChevronDown } from 'lucide-react';
-import { Wordmark } from '../components/brand-logo.jsx';
 import { FEATURE_GROUPS } from './featureGroups.js';
 import './feature-card.css';
 
-// "Poolnautics handles all of it": every feature, in eight groups (featureGroups.js, which also feeds
-// the homepage's featureList JSON-LD), under the pain cards in OnePlatformSection.jsx. Styles:
-// feature-card.css. The card ends at the groups: no footer or button (the hero has the button).
+// Every feature, in eight groups (featureGroups.js, which also feeds the homepage's featureList JSON-LD),
+// under #platform's heading (OnePlatformSection.jsx), which says what the card's own title row used to.
+// Styles: feature-card.css. The card is just the groups: no title row, footer or button.
 //
-// One set of panels, two layouts. Up to 1040px (where the pain cards above stack) each group is a
+// One set of panels, two layouts. Up to 1040px each group is a
 // button row (aria-expanded) over its panel, at most one open at a time, all closed at first. Wider, a
 // rail of the eight names (a tablist) sits
 // beside the panels, which become its tabpanels: hovering or clicking a name selects it, and one is
@@ -16,7 +15,7 @@ import './feature-card.css';
 // hidden. The page renders the phone roles on the server (no window there) and switches to the tab
 // roles once it's running on a wide screen.
 
-// The tabs' breakpoint: the pain cards' (one-platform.css), not lg. Below it they stack 720px wide.
+// The tabs' breakpoint (not lg: at 1024–1040px the 720px accordion card can't hold the rail).
 const WIDE = '(min-width: 1041px)';
 const subscribeLg = (fn) => {
   const mq = window.matchMedia(WIDE);
@@ -76,13 +75,6 @@ export default function FeatureCard() {
 
   return (
     <div className="fc">
-      <p className="fc-head">
-        <Wordmark style={{ display: 'inline-block' }} />
-        <span className="sr-only">Poolnautics</span>{' '}
-        {/* The words before "handles all of it" show only where the long line fits (feature-card.css). */}
-        <span className="fc-handles"><span className="fc-handles-more">is the pool company software that </span>handles all of it</span>
-      </p>
-
       <div className="fc-body">
         {/* Wide screens: the names, as tabs. Hidden on narrower ones (the groups' own buttons are there). */}
         <div className="fc-rail" role="tablist" aria-label="Features" aria-orientation="vertical">

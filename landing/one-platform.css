@@ -1,116 +1,17 @@
-/* "Here’s where the time comes from." (OnePlatformSection.jsx), after the hero. Plain: white, no icons, shadows on the
-   cards or hover effects. Desktop above 1040px, tablet 761–1040px, phone 760px and below. */
-
+/* The feature panel (#platform, OnePlatformSection.jsx), after the hero: white, the standard heading and
+   subhead centred over the feature card (feature-card.css), at the content width. Padding: the homepage's
+   section rule (home-roles.css); the sides here. */
 .op-section {
-  padding: 112px var(--gutter); /* the site's gutter (index.html); phones keep their own, below */
+  padding-inline: var(--gutter);
   background: #fff;
   text-align: center;
 }
-.op-inner { max-width: 980px; margin: 0 auto; }
-
-/* Type: the statement, subhead, label and card-title roles (home-roles.css). */
-.op-title {
-  margin: 0;
-  color: #0f172a;
-  text-wrap: balance;
-}
-/* A long gap before the list, so the section reads in two beats: the statement, then the list. */
-.op-sub {
-  margin: 68px 0 20px;
-  color: #0f172a;
-}
-
-.op-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.op-card {
-  padding: 22px 24px 24px;
-  border: 1px solid #e2e8f0;
-  border-radius: 18px;
-  background: #f8fafc;
-  text-align: left;
-}
-.op-card-title {
-  margin: 0 0 16px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid #e2e8f0;
-  letter-spacing: -0.01em;
-  color: #0f172a;
-}
-.op-list { display: flex; flex-direction: column; gap: 13px; margin: 0; padding: 0; list-style: none; }
-.op-list li {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 15px;
-  font-weight: 400;
-  line-height: 1.35;
-  color: #475569;
-}
-.op-x {
-  width: 18px;
-  height: 18px;
-  flex: none;
-  display: grid;
-  place-items: center;
-  border-radius: 5px;
-  background: #fee2e2;
-}
-.op-x svg { display: block; }
-
-.op-line {
-  width: 1px;
-  height: 30px;
-  margin: 0 auto;
-  background: linear-gradient(#e2e8f0, #94a3b8);
-}
-/* Tablet: cards stacked, each card's four items in two columns. */
-@media (max-width: 1040px) {
-  .op-section { padding: 112px var(--gutter) 96px; }
-  .op-sub { margin-top: 56px; }
-  .op-cards { grid-template-columns: minmax(0, 1fr); max-width: 720px; margin: 0 auto; gap: 14px; }
-  .op-card { padding: 22px 28px 24px; }
-  .op-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; row-gap: 14px; }
-  .op-list li { white-space: nowrap; }
-}
-
+.op-inner { max-width: var(--content-wide); margin: 0 auto; }
+.op-section .section-sub { max-width: 800px; margin-inline: auto; text-wrap: pretty; }
 /* Under 768px the sides keep the fixed padding they had before the site gutter: 32px, then 20px on phones. */
 @media (max-width: 767.98px) {
   .op-section { padding-inline: 32px; }
 }
-/* Phone: one column throughout. */
 @media (max-width: 760px) {
-  .op-section { padding: 88px 20px 76px; }
-  .op-sub { margin-top: 48px; }
-  .op-cards { gap: 12px; }
-  .op-card { padding: 20px 20px 22px; border-radius: 16px; }
-  .op-list { display: flex; gap: 14px; }
-  .op-list li { font-size: 15.5px; line-height: 1.4; }
-  .op-line { height: 24px; }
-}
-@media (max-width: 340px) {
-  .op-list li { font-size: 15px; }
-}
-
-/* ---------- Plays once on the way in (only set up below the window, never with reduced motion) ---------- */
-.op-anim:not(.is-in) .op-rise { opacity: 0; transform: translateY(14px); }
-.op-anim:not(.is-in) .op-x { opacity: 0; transform: scale(0) rotate(-45deg); }
-.op-anim:not(.is-in) .op-line { transform: scaleY(0); }
-.op-anim:not(.is-in) .fc { opacity: 0; transform: translateY(12px); }
-
-.op-anim .op-line { transform-origin: top; }
-.op-anim.is-in .op-rise { transition: opacity .6s ease, transform .6s ease; }
-.op-anim.is-in .op-title { transition-delay: .06s; }
-.op-anim.is-in .op-still { transition-delay: .22s; }
-.op-anim.is-in .op-x {
-  transition: transform .4s cubic-bezier(.3, 1.6, .5, 1), opacity .2s ease;
-  transition-delay: var(--d);
-}
-.op-anim.is-in .op-line { transition: transform .35s ease 1.45s; }
-.op-anim.is-in .fc {
-  transition: opacity .5s ease 1.7s, transform .6s cubic-bezier(.2, .9, .3, 1.2) 1.7s;
-}
-
-/* Below lg: the cards closer together, with less padding (after the tablet and phone rules, so it wins). */
-@media (max-width: 1023.98px) {
-  .op-cards { gap: 10px; }
-  .op-card { padding: 16px 18px; }
+  .op-section { padding-inline: 20px; }
 }

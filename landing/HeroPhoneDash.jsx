@@ -4,7 +4,7 @@ import { HERO_DATE } from './preview/data.js';
 
 // The homepage hero's phone below 768px (hero.css, "Phones: the iPhone"): the app's phone dashboard (web
 // app, src/components/dashboard/phone/PhoneHome.tsx) in its light theme, open in Safari on an iPhone,
-// with Bayside Pool Co.'s demo day, dated HERO_DATE (preview/data.js). Everything inside the screen is
+// with Beachside Pool Care's demo day, dated HERO_DATE (preview/data.js). Everything inside the screen is
 // laid out at an iPhone's 393 × 852 points with the app's own sizes (52px rows, 14px names, 13px
 // section labels, 18px icons) and scaled down as a whole to the screen's width, so it keeps the real
 // proportions. Nothing in it moves. Always rendered, so the pre-rendered page is the same at every

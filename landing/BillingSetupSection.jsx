@@ -1,38 +1,21 @@
 import React from 'react';
+import { ArrowRight } from 'lucide-react';
 import SectionHeader from './SectionHeader.jsx';
-import './flow-card.css'; // the controls (.hf-ctl, .hf-switch)
+import PhoneFrame from './PhoneFrame.jsx';
+import { BrowserBar } from './preview/DashboardPreview.jsx';
+import Snapshot from './Snapshot.jsx';
+import { Tick } from './BillingSection.jsx';
+import './billing-section.css'; // the tick row (.hb-points)
 import './billing-setup.css';
 
-// "Recurring invoices" (#billing-setup), after #billing. The owner's brief (2026-12-05): a customer's
-// billing setup (left) and the invoice it produces (right), with a circled chevron between them. Both
-// cards are pictures of the app (demo data), not working inputs: the controls are hidden from screen
-// readers, which hear each row's value as text. Styles: billing-setup.css.
+// "What does automated billing mean?" (#billing-setup), after #billing. The owner's brief (2026-12-05/06):
+// the invoice a customer opens, on a laptop and on a phone, centred on white; three ticks and a link
+// under them. Both screens show the real invoice page (PublicBillingView in the web app), drawn from the
+// product's own code with demo data (Snapshot.jsx, scripts/product-snapshots.mjs): Beachside Pool Care
+// billing Kim Wexler, INV-1042. Styles: billing-setup.css. The devices are a picture: hidden from screen
+// readers, which get the heading, the ticks and the link.
 
-const SETUP = [
-  { label: 'Amount', control: { kind: 'text', text: '$160.00' } },
-  { label: 'Frequency', control: { kind: 'select', text: 'Monthly' } },
-  { label: 'First invoice', control: { kind: 'text', text: 'Dec 5' } },
-  { label: 'Card fee', note: 'Your company rate, 3%', control: { kind: 'switch', text: 'On' } },
-  { label: 'Autopay', note: 'Set by the customer or by you', control: { kind: 'status', text: 'On' } },
-];
-
-const LINES = [
-  ['Monthly pool service', '$160.00'],
-  ['Card fee, 3%', '$4.80'],
-];
-const SCHEDULED = ['Jan 5', 'Feb 5', 'Mar 5'];
-
-function Control({ kind, text }) {
-  if (kind === 'status') return <span className="bs-status">{text}</span>;
-  return (
-    <>
-      {kind === 'switch'
-        ? <span className="hf-switch" aria-hidden="true" />
-        : <span className={`hf-ctl${kind === 'select' ? ' is-select' : ''}`} aria-hidden="true">{text}</span>}
-      <span className="sr-only">{text}</span>
-    </>
-  );
-}
+const POINTS = ['Your logo, color, and details', 'Pay by card, bank (ACH) or check', 'Autopay setup from the Pay now button'];
 
 export default function BillingSetupSection() {
   return (
@@ -40,56 +23,45 @@ export default function BillingSetupSection() {
       <div className="bs-inner">
         <SectionHeader
           id="billing-setup-heading"
-          eyebrow="Recurring invoices"
-          title={<>Set a customer up once. <br className="h-br" />Their invoices send themselves.</>}
-          subtitle="Three fields start their billing. From then on, every invoice is made and sent without you, and paid too if they’re on autopay."
+          title="What does automated billing mean?"
+          subtitle="It means your customers get their monthly, quarterly or yearly invoice on time, every time, without you doing a thing. Set a customer up once and it’s paid too if they’re on autopay. And yes, it’s included in every plan."
         />
 
-        <div className="bs-pair">
-          <div className="bs-card">
-            <div className="bs-head">
-              <span className="bs-who">
-                <span className="bs-avatar" aria-hidden="true">KW</span>
-                <span className="bs-name">Kim Wexler</span>
-              </span>
-              <span className="bs-eyebrow">Billing setup</span>
-            </div>
-            <dl className="bs-rows">
-              {SETUP.map((r) => (
-                <div key={r.label} className="bs-row">
-                  <dt>
-                    <span className="bs-label">{r.label}</span>
-                    {r.note && <span className="bs-note">{r.note}</span>}
-                  </dt>
-                  <dd><Control {...r.control} /></dd>
+        <div className="bsd-fit" aria-hidden="true">
+          <div className="bsd-stage">
+            {/* The laptop: a generic one, drawn here. Its screen shows the browser and the invoice page,
+                laid out 1344px wide and scaled to the screen. */}
+            <div className="bsd-laptop">
+              <div className="bsd-lid">
+                <span className="bsd-cam" />
+                <div className="bsd-screen">
+                  <div className="bsd-web light">
+                    <BrowserBar url="portal.poolnautics.app" className="bsd-browserbar" />
+                    <Snapshot name="invoice-desktop" width={1344} className="bsd-page" />
+                  </div>
                 </div>
-              ))}
-            </dl>
-          </div>
-
-          <span className="bs-arrow" aria-hidden="true" />
-
-          <div className="bs-card bs-invoice">
-            <div className="bs-head">
-              <span className="bs-name">Invoice INV-1042</span>
-              <span className="bs-paid">Paid</span>
+              </div>
+              <div className="bsd-base"><span className="bsd-notch" /></div>
             </div>
-            <p className="bs-meta">Sent Dec 5 to Kim Wexler</p>
-            <dl className="bs-lines">
-              {LINES.map(([what, amount]) => (
-                <div key={what} className="bs-line"><dt>{what}</dt><dd>{amount}</dd></div>
-              ))}
-              <div className="bs-line bs-total"><dt>Total</dt><dd>$164.80</dd></div>
-            </dl>
-            <p className="bs-meta">Charged to the card on file by autopay.</p>
-            <div className="bs-next">
-              <span className="bs-next-k">Already scheduled</span>
-              <span className="bs-pills">
-                {SCHEDULED.map((d) => <span key={d} className="bs-pill">{d}</span>)}
-              </span>
+
+            {/* The phone: the invoice page as a phone shows it, details open, laid out 430px wide. */}
+            <div className="bsd-phone">
+              <PhoneFrame className="bz-phone--embedded" statusBar="dark">
+                <div className="bsd-mweb">
+                  <Snapshot name="invoice-mobile" width={430} className="bsd-mpage" />
+                </div>
+              </PhoneFrame>
             </div>
           </div>
         </div>
+
+        <ul className="hb-points bs-points" role="list">
+          {POINTS.map((p) => <li key={p}><Tick /><span>{p}</span></li>)}
+        </ul>
+        <a href="/pool-service-billing" className="home-link bs-link">
+          See everything billing does
+          <ArrowRight size={16} strokeWidth={2.2} aria-hidden="true" />
+        </a>
       </div>
     </section>
   );

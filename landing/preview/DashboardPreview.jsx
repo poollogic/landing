@@ -41,11 +41,12 @@ const BarIcon = ({ name, size = 14, strokeWidth = 1.75, className }) => (
 
 /**
  * lg and up: the browser's toolbar across the top of the laptop's screen (laptop.css). Decoration:
- * hidden from screen readers, and display:none below lg, where there's no laptop.
+ * hidden from screen readers, and display:none below lg, where there's no laptop. Also the homepage's
+ * invoice laptop (#billing-setup, BillingSetupSection.jsx), light, with its own address.
  */
-function BrowserBar() {
+export function BrowserBar({ url = 'poolnautics.app', className = '' }) {
   return (
-    <div className="pl-browserbar" aria-hidden="true">
+    <div className={`pl-browserbar ${className}`} aria-hidden="true">
       <div className="pl-bb-group">
         <span className="pl-bb-lights"><i /><i /><i /></span>
         <BarIcon name="panel" />
@@ -54,7 +55,7 @@ function BrowserBar() {
       <div className="pl-bb-address">
         <BarIcon name="lock" size={10} strokeWidth={2} />
         {/* Drawn from the attribute (laptop.css), so it isn't text on the page for crawlers. */}
-        <span className="pl-bb-url" data-url="poolnautics.app" />
+        <span className="pl-bb-url" data-url={url} />
         <BarIcon name="reload" className="pl-bb-reload" size={11} strokeWidth={2} />
       </div>
       <div className="pl-bb-group pl-bb-right">

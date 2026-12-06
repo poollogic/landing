@@ -4,20 +4,20 @@ import SectionHeader from './SectionHeader.jsx';
 import FlowCard from './FlowCard.jsx';
 import './repairs.css';
 
-// "Repairs on autopilot" (#repairs), white, after #technicians. The owner's brief (2026-12-05): a repair
-// in the flow card (FlowCard.jsx, the same as #billing's), from the tech's report to the job billed, each
-// step's strip saying who acts or where it's set; then the Vision note, the closing lines and the link to
-// /workflow. Still: nothing here moves.
+// Repairs (#repairs), white, after #technicians. The owner's brief (2026-12-05/06): a repair as a dot
+// timeline (FlowCard.jsx, the same as #billing's), from the tech's report to the job billed; then two
+// lines of body text, the link to /workflow and, last, the Vision note. Still: nothing here moves.
 
 // The feature page for requests, diagnostics and work orders.
 const WORK_ORDERS_HREF = '/workflow';
 
+const BLUE = '#2e85ff';
 const STEPS = [
-  { label: 'Reported', value: 'Worn filter', line: 'Your tech sends it in from the pool.', caption: 'Your tech', control: { kind: 'bold', text: 'From the tech app' } },
-  { label: 'Priced', value: '$125', line: 'Sent as a quote or an invoice, whichever you chose.', control: { kind: 'select', text: 'Invoice first' } },
-  { label: 'Approved or paid', value: 'One tap', line: 'From their phone. Either one schedules the work.', caption: 'Your customer', control: { kind: 'bold', text: 'No login, no call' } },
-  { label: 'Assigned', value: 'To Gabriel', line: 'The work order lands on the tech you picked.', caption: 'Set per job', tone: 'customer', control: { kind: 'select', text: 'Gabriel' } },
-  { label: 'Billed', value: 'Job done', line: 'Quoted jobs are invoiced now. Invoiced jobs are already paid.', control: { kind: 'switch', text: 'On' } },
+  { label: 'Reported', value: 'Worn filter', line: 'Your tech sends it in from the pool.', dot: BLUE },
+  { label: 'Priced', value: '$125', line: 'Sent as a quote or an invoice. You choose which.', dot: BLUE },
+  { label: 'Approved or paid', value: 'One tap', line: 'From their phone, with no login and no call.', dot: BLUE },
+  { label: 'Assigned', value: 'To Gabriel', line: 'The work order lands on the tech you pick.', dot: BLUE },
+  { label: 'Billed', value: 'Job done', line: 'Invoiced on completion, or already paid.', dot: '#10b981', ink: '#047857' },
 ];
 
 export default function RepairsSection() {
@@ -26,21 +26,21 @@ export default function RepairsSection() {
       <div className="rp-inner">
         <SectionHeader
           id="repairs-heading"
-          eyebrow="Repairs on autopilot"
-          title={<>Invoice the $125 filter. <br className="h-br" />Quote the $2,500 pump.</>}
-          subtitle="Choose whether you quote or invoice before work is scheduled, and do it differently on any job you like. An approved quote or a paid invoice sends the job straight to your tech."
+          title={<>Send the quote or the invoice. <br className="h-br" />The rest happens quietly, without you.</>}
+          subtitle="Invoice the $125 filter up front, or quote the $2,500 pump. Once it’s paid or approved, the job goes to your tech. A quoted job is invoiced when the work is done."
         />
-        <FlowCard steps={STEPS} className="hf-card--repairs" />
-        <p className="rp-fine">Sending the invoice when a job is done is on the Vision plan.</p>
+        <FlowCard steps={STEPS} />
 
         <div className="rp-close">
-          <p className="rp-close-1">A finished job that never gets billed is the easiest way for a pool company to lose money.</p>
-          <p className="rp-close-2">Here, billing it doesn’t depend on anyone remembering.</p>
+          {/* Body text in the subhead's style: one heading per section, and it's at the top. */}
+          <p className="section-sub">A finished job that never gets billed is the easiest way for a pool company to lose money.</p>
+          <p className="section-sub">Here, billing doesn’t depend on anyone remembering.</p>
           <a href={WORK_ORDERS_HREF} className="home-link rp-link">
             Learn more about work orders
             <ArrowRight size={16} strokeWidth={2.2} aria-hidden="true" />
           </a>
         </div>
+        <p className="rp-fine">Sending the invoice when a job is done is on the Vision plan.</p>
       </div>
     </section>
   );

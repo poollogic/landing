@@ -1,18 +1,9 @@
-/* "Repairs on autopilot" (#repairs, RepairsSection.jsx), white: the heading block, the flow card
-   (flow-card.css) and, under it, the Vision note, the closing lines and the link. Background, padding
-   and heading spacing: home-roles.css, "Homepage rebuild". */
-
-.rp-inner { max-width: var(--container-max); margin: 0 auto; text-align: center; }
-.rp-section .section-sub { max-width: 680px; text-wrap: balance; }
-
-/* Desktop: each step's line given the same height (three lines), so the strips' top edges are level. */
-@media (min-width: 1001px) {
-  .hf-card--repairs .hf-d { min-height: 63px; }
-}
-
-.rp-fine { margin: 20px auto 0; font-size: 13px; line-height: 1.5; color: #7a889d; text-align: center; }
-
-.rp-close { margin-top: 40px; text-align: center; }
-.rp-close-1 { max-width: 760px; margin: 0 auto; font-size: 16px; line-height: 1.6; color: #56657f; text-wrap: balance; }
-.rp-close-2 { margin: 4px auto 0; font-size: 16px; line-height: 1.6; font-weight: 600; color: #0f172a; text-wrap: balance; }
+/* Repairs (#repairs, RepairsSection.jsx), white: the heading block, the dot timeline (flow-card.css) and,
+   under it, two lines of body text, the link and the Vision note. Background, padding and heading
+   spacing: home-roles.css. */
+.rp-inner { max-width: var(--content-wide); margin: 0 auto; text-align: center; }
+.rp-section .section-head .section-sub { max-width: 720px; margin-inline: auto; text-wrap: balance; }
+.rp-close { margin-top: 44px; text-align: center; }
+.rp-close .section-sub { max-width: 760px; margin: 0 auto; text-wrap: balance; }
 .rp-link { margin-top: 24px; font-size: 16px; }
+.rp-fine { margin: 20px auto 0; font-size: 13px; line-height: 1.5; color: #7a889d; text-align: center; }

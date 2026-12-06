@@ -13,13 +13,13 @@
 }
 
 /* Statement headlines; their spans (one per line, or a second colour) take the same size and weight. */
-.lp-home :is(.op-title, .dt-title) {
+.lp-home .dt-title {
   font-size: var(--statement-size);
   font-weight: var(--statement-weight);
   line-height: var(--statement-leading);
   letter-spacing: var(--statement-tracking);
 }
-.lp-home :is(.op-title, .dt-title) span { font-size: inherit; font-weight: inherit; }
+.lp-home .dt-title span { font-size: inherit; font-weight: inherit; }
 
 .lp-home .section-title {
   font-size: var(--section-title-size);
@@ -53,7 +53,7 @@
 /* Emphasis inside a subhead keeps its colour, at the subhead's weight. */
 .lp-home :is(.hero-sub, .dt-sub, .section-sub) :is(strong, b, em) { font-weight: var(--subhead-weight); }
 
-.lp-home :is(.ta-list h3, .fl-points h3, .op-card-title) {
+.lp-home :is(.ta-list h3, .fl-points h3) {
   font-size: var(--card-title-size);
   font-weight: var(--card-title-weight);
   line-height: var(--card-title-leading);
@@ -63,12 +63,6 @@
   font-size: var(--eyebrow-size);
   font-weight: var(--eyebrow-weight);
   color: var(--eyebrow-on-light);
-}
-
-.lp-home .op-sub {
-  font-size: var(--label-size);
-  font-weight: var(--label-weight);
-  line-height: var(--label-leading);
 }
 
 /* On the dark sections: the hero, the day and the Financial Watchdog (#explore sets its own: explore.css). */
@@ -100,6 +94,11 @@
   .lp-home main > section:not(.hero) { --home-pad: 72px; }
 }
 .lp-home main > section#founder { padding-top: 0; }
+/* #autopay's phone runs off its foot (autopay.css): no bottom padding, on desktop. Narrower, the copy is
+   last and the section keeps its padding under it. */
+@media (min-width: 901px) {
+  .lp-home main > section#autopay { padding-bottom: 0; }
+}
 @media (min-width: 1024px) {
   .lp-home main > section#collections { padding-bottom: 0; }
 }
@@ -121,15 +120,15 @@
    break at all, the heading balanced instead. */
 @media (max-width: 640px) {
   .lp-home br.h-br { display: none; }
-  .lp-home :is(.section-title, .op-title) { text-wrap: balance; }
+  .lp-home .section-title { text-wrap: balance; }
 }
 
 /* ---------- Backgrounds (the brief's section 1) ---------- */
 .lp-home :is(#billing, #autopay, #founder) { background: #f8fafc; }
 .lp-home :is(#billing-setup, #repairs) { background: #fff; }
 /* The headings on the light sections. */
-.lp-home :is(#billing, #billing-setup, #autopay, #repairs) .section-title { color: #0f172a; text-wrap: balance; }
-.lp-home :is(#billing, #billing-setup, #repairs) .section-title { max-width: 820px; margin-inline: auto; }
+.lp-home :is(#platform, #billing, #billing-setup, #autopay, #repairs) .section-title { color: #0f172a; text-wrap: balance; }
+.lp-home :is(#platform, #billing, #billing-setup, #repairs) .section-title { max-width: 820px; margin-inline: auto; }
 .lp-home :is(#billing, #billing-setup, #repairs) { text-align: center; }
 /* #switching, light: the eyebrow, the paragraph and the first closing line grey. */
 .lp-home #switching .section-eyebrow { color: #56657f; }
@@ -177,6 +176,10 @@
 .lp-home :is(.home-link, .fc-link, .ta-link):hover { color: #2e85ff; text-decoration: none; }
 .lp-home :is(.home-link, .fc-link, .ta-link):hover > svg { transform: translateX(2px); }
 .lp-home :is(.home-link, .fc-link, .ta-link):focus-visible { outline: 2px solid #2e85ff; outline-offset: 3px; border-radius: 4px; }
+/* Phones: a standalone link is a 44px tap target (its text centred in it). */
+@media (max-width: 767.98px) {
+  .lp-home :is(.home-link, .fc-link) { min-height: 44px; }
+}
 .lp-home .home-inline,
 .lp-home #faq .fq-sub a {
   color: inherit;

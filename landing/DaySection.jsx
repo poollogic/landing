@@ -3,7 +3,7 @@ import { F, NB, TimelineSection } from './DayTimeline.jsx';
 import { ctaHref, isReserving } from './onboarding.js';
 import { usePreviewTheme } from './preview/previewTheme.js';
 
-// "Meet your new office manager": a day at Bayside Pool Co. (demo data, matching the hero's) as a
+// "Meet your new office manager": a day at Beachside Pool Care (demo data, matching the hero's) as a
 // timeline, after "The only software your pool company needs". The timeline and its scroll lighting
 // are DayTimeline.jsx (shared with /pool-service-billing); this is the section, its day and its closing,
 // which rises in once (.dt-reveal).
@@ -59,7 +59,7 @@ export default function DaySection() {
       headingId="day-heading"
       eyebrow="A day with Poolnautics"
       title={['Meet your new office manager', 'who never calls in sick.']}
-      sub="Pool service management software that does the managing. Here’s its Tuesday at Bayside Pool Co.: billing, routes and trucks, exactly as it handled them."
+      sub="Pool service management software that does the managing. Here’s its Tuesday at Beachside Pool Care: billing, routes and trucks, exactly as it handled them."
       entries={ENTRIES}
     >
       <div className="dt-close dt-reveal">

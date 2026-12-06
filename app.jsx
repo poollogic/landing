@@ -164,9 +164,9 @@ const SITE_OG_IMAGE_ALT = 'Poolnautics: Run your pool route. Don’t let it run 
 // twitter:image and og:image:alt by scripts/prerender.mjs. A page without one keeps the site's /og-image.png.
 export const ROUTE_META = {
   home: {
-    title: 'Pool Service Software: Billing, Routes & Repairs | Poolnautics',
-    description: 'Pool service software from a pool company owner who cut late payments from 30% to 3%. Billing, routes, repairs and techs. Free for 30 days, no card.',
-    ogTitle: 'Pool Service Software: Billing, Routes & Repairs | Poolnautics', // the same as the title (owner, 2026-12-05)
+    title: 'Poolnautics: All-in-One Pool Service Software',
+    description: "Automated recurring billing and late notices. Eliminate overdue accounts. Unlimited techs, and an app they'll like. Built how a pool company runs.",
+    ogTitle: 'Poolnautics: All-in-One Pool Service Software', // the same as the title (owner, 2026-12-05)
     ...shareImage('home'),
     path: '/',
   },

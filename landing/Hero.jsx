@@ -85,7 +85,7 @@ const Hero = () => {
         </h1>
 
         {/* Wraps as the width allows (the owner's brief, 2026-12-05: no set lines, or it runs off a phone). */}
-        <p className="hero-sub">Billing, routes, repairs and your techs in one place. You decide how much of it runs without you.</p>
+        <p className="hero-sub">The all-in-one software for pool companies.</p>
 
         {/* The trial button and "See pricing", the secondary button beside it (under it on phones). */}
         <div className="hero-actions">

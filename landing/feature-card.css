@@ -1,46 +1,22 @@
-/* "Poolnautics handles all of it" (FeatureCard.jsx), under the pain cards in #platform. The pain
-   cards' fill, border and corners (one-platform.css .op-card), the width of their row. Up to 1040px
-   (where the pain cards stack) the groups are dropdowns, one open at a time; wider, a rail of names
-   beside a panel of the selected group. The card ends at the groups (no footer). Ink #0f172a / #1e293b,
-   links #0e1117, muted #64748b / #94a3b8, line #e2e8f0, blue #2563eb (focus rings), green #16a34a. */
+/* The feature card (FeatureCard.jsx) under #platform's heading, at the content width. Up to 1040px the
+   groups are dropdowns, one open at a time, in a 720px card; wider, a rail of names beside a panel of the
+   selected group. The card is just the groups (no title row or footer), with even padding all round.
+   Ink #0f172a / #1e293b, links #0e1117, muted #64748b / #94a3b8, line #e2e8f0, blue #2563eb (focus
+   rings), green #16a34a. */
 
 .fc {
-  margin: 12px 0 0;
-  padding: 0 10px 10px;
+  margin: 0;
+  padding: 10px;
   border: 1px solid #e2e8f0;
   border-radius: 18px;
   background: #f8fafc;
   text-align: left;
 }
 
-/* The pain cards' row is 720px at most, centred, up to 1040px wide (one-platform.css): the same here. */
+/* Up to 1040px: the accordion, 720px at most, centred. */
 @media (max-width: 1040px) {
   .fc { max-width: 720px; margin-inline: auto; }
 }
-
-/* ---------- Header: the wordmark, then "handles all of it", on one baseline, never wrapping ---------- */
-.fc-head {
-  margin: 0 -10px; /* the card's own padding: the header spans the card */
-  padding: 24px 24px 16px;
-  font-size: 20px;
-  line-height: 1.2;
-  white-space: nowrap;
-  color: #0f172a;
-}
-/* The wordmark at 0.96em, its letters on the text's baseline: the bottom 20.6% of its box is the "p"'s
-   descender (brand-logo.jsx: baseline y 87.4 of 35.2–101.0), so it drops by 0.206 × 0.96em. */
-.fc-head svg {
-  width: auto !important;
-  height: .96em !important;
-  vertical-align: -0.198em;
-}
-.fc-head svg path:first-child { fill: #0f172a; }
-.fc-handles { font-weight: 500; color: #0f172a; }
-/* "is the pool company software that": only where the whole line fits on one line. It needs 561px at
-   20px and the header has 100vw − 90px (670px at most) up to 1040px, so it fits from ~651px; 680px leaves
-   room. From 1041px (26px) it needs 730px of 898px. */
-.fc-handles-more { display: none; }
-@media (min-width: 680px) { .fc-handles-more { display: inline; } }
 
 /* ---------- Up to 1040px: dropdowns ---------- */
 .fc-rail { display: none; }
@@ -90,7 +66,7 @@
   line-height: 1.35;
   color: #1e293b;
 }
-/* The pain cards' X tile (.op-x), in green. */
+/* A green tile behind each tick. */
 .fc-tick {
   display: grid;
   place-items: center;
@@ -122,17 +98,14 @@
 .fc-panel-inner > .fc-list:last-child { padding-bottom: 12px; } /* a group with no link */
 
 /* ---------- Wide (1041px and up): the rail and its panel ----------
-   From the pain cards' own breakpoint (one-platform.css: stacked and 720px wide up to 1040px), not
-   lg: at 1024–1040px a 720px card can't hold the rail and two columns of names. */
+   Not lg: at 1024–1040px the 720px card can't hold the rail and two columns of names. */
 @media (min-width: 1041px) {
   .fc { padding: 0; }
-  .fc-head { margin: 0; padding: 38px 40px 26px; font-size: 26px; }
-
-  /* 40px under the rail and the panel's link: about the 38px over the heading. */
+  /* 40px all round: the card has no title row now, so the rail starts as far down as it ends up. */
   .fc-body {
     display: grid;
     grid-template-columns: 250px minmax(0, 1fr);
-    padding: 6px 40px 40px;
+    padding: 40px;
   }
   .fc-rail { display: flex; flex-direction: column; grid-column: 1; grid-row: 1; }
   .fc-tab {
@@ -189,9 +162,10 @@
   }
   .fc-list li { min-height: 0; line-height: 1.3; }
   .fc-panel-inner > .fc-list:last-child { padding-bottom: 0; }
+  /* The link straight under the ticks (not at the panel's foot: a short group left a gap). */
   .fc-link,
-  .fc-list + .fc-link { margin: auto 0 0; padding-top: 12px; font-size: 14.5px; align-self: flex-start; }
-  .fc-list + .fc-links { margin: auto 0 0; padding-top: 12px; align-self: flex-start; }
+  .fc-list + .fc-link { margin: 4px 0 0; padding-top: 12px; font-size: 14.5px; align-self: flex-start; }
+  .fc-list + .fc-links { margin: 4px 0 0; padding-top: 12px; align-self: flex-start; }
   .fc-links > .fc-link { margin: 0; padding-top: 0; }
 }
 @keyframes fc-fade {
