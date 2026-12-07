@@ -1,8 +1,6 @@
-import React, { useId } from 'react';
+import React from 'react';
 import SectionHeader from './SectionHeader.jsx';
 import PhoneFrame from './PhoneFrame.jsx';
-import Snapshot from './Snapshot.jsx';
-import BeachsideEmblem from './BeachsideEmblem.jsx';
 import { ctaHref, isReserving } from './onboarding.js';
 import { usePreviewTheme } from './preview/previewTheme.js';
 import './autopay.css';
@@ -10,9 +8,12 @@ import './autopay.css';
 // "Customers put themselves on autopay." (#autopay), after #billing-setup. The owner's brief
 // (2026-12-05/06): a large phone on the left showing the invoice email in a mail app, running off the
 // bottom of the section; the copy, the four ways a customer gets on autopay and the trial button on the
-// right. The email is the real one (the web app's builder, Snapshot.jsx), from Beachside Pool Care to Kim
-// Wexler, its autopay box ringed in a soft blue glow; the mail app around it is drawn here. The phone is
-// a picture: hidden from screen readers. Styles: autopay.css.
+// right. The phone's screen is a picture (2026-12-07, the owner's brief): the invoice email in the Gmail app,
+// from Beachside Pool Care, its autopay box ringed in a soft blue glow, rendered from HTML at 3× and saved
+// as public/images/autopay-invoice-email.webp (1170 × 2610: the part the cropped phone shows, plus 40px).
+// That HTML (the real email from the web app's builder, Snapshot.jsx, under a Gmail-style header) is in
+// this file's git history before the change. The frame, status bar and island stay HTML; the image's alt
+// text is what screen readers get. Styles: autopay.css.
 
 const WAYS = [
   ['Invoice email', 'A Set up autopay button in every one.'],
@@ -21,46 +22,25 @@ const WAYS = [
   ['From the office', 'You turn it on for them.'],
 ];
 
-// The subject the web app gives an unpaid invoice's email (routes/hono/cron.ts, invoiceEmailSubject).
-const SUBJECT = 'Invoice INV-1042 — $160.00';
-
-const Icon = ({ children }) => (
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{children}</svg>
-);
-
 export default function AutopaySection() {
   const theme = usePreviewTheme();
-  const uid = useId().replace(/:/g, '');
   return (
     <section id="autopay" className="ap-section" aria-labelledby="autopay-heading">
       <div className="ap-inner">
-        <div className="ap-visual" aria-hidden="true">
+        <div className="ap-visual">
           {/* The phone's top part: it's cut off where the section ends (autopay.css). */}
           <div className="ap-crop">
             <div className="ap-phone">
               <PhoneFrame className="bz-phone--embedded" statusBar="dark">
-                <div className="ap-mail">
-                  <div className="ap-mail-nav">
-                    <span className="ap-mail-back">
-                      <svg width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M10 2 2 10l8 8" /></svg>
-                      Inbox
-                    </span>
-                    <span className="ap-mail-tools">
-                      <Icon><path d="M3 6h18" /><path d="M8 6V4h8v2" /><path d="M6 6l1 14h10l1-14" /></Icon>
-                      <Icon><path d="M9 14 4 9l5-5" /><path d="M4 9h11a5 5 0 0 1 5 5v5" /></Icon>
-                    </span>
-                  </div>
-                  <p className="ap-mail-subject">{SUBJECT}</p>
-                  <div className="ap-mail-from">
-                    <span className="ap-mail-avatar"><BeachsideEmblem id={`ap${uid}`} size={40} /></span>
-                    <span className="ap-mail-who">
-                      <b>Beachside Pool Care</b>
-                      <span>to Kim Wexler</span>
-                    </span>
-                    <span className="ap-mail-date">Dec 5</span>
-                  </div>
-                  <Snapshot name="invoice-email" width={390} className="ap-mail-body" />
-                </div>
+                <img
+                  className="ap-mail-img"
+                  src="/images/autopay-invoice-email.webp"
+                  width="1170"
+                  height="2610"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Pool service invoice email on a phone with a Set up autopay button below the Pay Invoice button"
+                />
               </PhoneFrame>
             </div>
           </div>
