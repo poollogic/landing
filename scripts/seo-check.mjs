@@ -38,8 +38,8 @@ const HEROES = 'section.hero, section.pr-hero, section.rf-hero, main > header, m
 const ROUTES = [
   // The homepage: pre-rendered (its dashboard preview is .mockup-holder)
   { path: '/', html: 'index.html', strictStatic: true, jsonLd: ['Organization', 'WebSite', 'SoftwareApplication', 'FAQPage'], stable: ['.hero-title', '.hero-sub', '.hero-actions', '.hero-ticks', '.mockup-holder'] },
-  // AI, automations and integrations: pre-rendered (its hero's timeline is .ai-q2p, with its caption).
-  { path: '/ai-and-automations', html: 'ai-and-automations.html', strictStatic: true, jsonLd: ['WebPage', 'BreadcrumbList', 'FAQPage'], stable: ['.hero-title', '.hero-sub', '.ai-hero-actions', '.ai-hero-small', '.ai-q2p', '.ai-q2p-caption'] },
+  // AI, automations and integrations: pre-rendered (its hero's visual is the toast stack's box, .ai-toasts).
+  { path: '/ai-and-automations', html: 'ai-and-automations.html', strictStatic: true, jsonLd: ['WebPage', 'BreadcrumbList', 'FAQPage'], stable: ['.hero-title', '.hero-sub', '.ai-hero-actions', '.ai-hero-small', '.ai-toasts'] },
   // The Claude connector (pages/claude.jsx): pre-rendered, its own copy of the AI page's hero (landing/claude/hero/, ch- classes).
   { path: '/claude', html: 'claude.html', strictStatic: true, jsonLd: ['WebPage', 'BreadcrumbList', 'FAQPage'], stable: ['.hero-eyebrow', '.hero-title', '.hero-sub', '.ch-cta-row', '.hero-fine', '.ch-chat'] },
   // Pricing: pre-rendered, with its plans and FAQ as structured data. Its hero is the heading block.

@@ -159,7 +159,7 @@
 /* ---------- Light hero (/ai-and-automations, .ai-hero--light) ----------
    The same grid, breakpoints and scaling as the dark hero above (still /tech-app's, billing's and
    route's), on light grey: no beam, smoke or fade, no buttons. Copy left, ending in the "connect your
-   AI" chips; right, "Approved quote to paid invoice" (QuoteToPaid.jsx) at 93%. */
+   AI" chips; right, the visual. */
 .ai-page .hero.ai-hero--light { background: #F8FAFC; }
 .ai-page .ai-hero--light .hero-title { color: #0B1220; }
 /* Two lines on desktop, 20px under the headline. */
@@ -183,68 +183,6 @@
 .ai-page a.ai-hero-chip:hover { border-color: var(--brand-blue); box-shadow: 0 6px 16px -8px rgba(46, 133, 255, .45); transform: translateY(-1px); }
 .ai-page .ai-hero-chip:has(.ai-hero-chip-mark) { padding-left: 11px; } /* with its logo (TODO: the files) */
 .ai-page .ai-hero-chip-mark { display: block; flex: none; width: 18px; height: 18px; object-fit: contain; }
-
-/* The automation: built at 440px, shown at 93% beside the copy, right-aligned to the content edge;
-   stacked, under the copy at up to 440px. */
-.ai-page .ai-q2p { width: 100%; max-width: 440px; }
-@media (min-width: 960px) { .ai-page .ai-q2p { width: 440px; zoom: .93; margin-left: auto; } }
-.ai-page .ai-q2p-stack { position: relative; display: flex; flex-direction: column; }
-.ai-page :is(.ai-q2p-lines, .ai-q2p-dots) { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
-.ai-page .ai-q2p-lines { z-index: 0; }
-.ai-page .ai-q2p-dots { z-index: 2; }
-.ai-page .ai-q2p-line { fill: none; stroke: #CFD8E4; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
-.ai-page .ai-q2p-line.is-blue { stroke: var(--brand-blue); }
-.ai-page .ai-q2p-progress { transition: stroke-dashoffset .55s cubic-bezier(.4, 0, .2, 1), opacity .15s; }
-.ai-page .ai-q2p-branch { opacity: 0; transition: opacity .3s; }
-.ai-page .ai-q2p-branch.is-lit { opacity: 1; }
-.ai-page .ai-q2p-dot { fill: #fff; stroke: #CFD8E4; stroke-width: 1.75; transition: fill .3s, stroke .3s; }
-.ai-page .ai-q2p-dot.is-running { stroke: var(--brand-blue); }
-.ai-page .ai-q2p-dot.is-done { fill: var(--brand-blue); stroke: var(--brand-blue); }
-
-/* People's cards (the customer, the technician): full width. */
-.ai-page .ai-q2p-card {
-  --q2p-shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 16px 30px -22px rgba(15, 23, 42, .3);
-  position: relative; z-index: 1; padding: 14px 18px 15px;
-  border: 1px solid #E1E7F0; border-radius: 16px; background: #fff; box-shadow: var(--q2p-shadow);
-  transition: border-color .3s, box-shadow .3s;
-}
-.ai-page .ai-q2p-card:not([data-step="0"]) { margin-top: 18px; } /* by step, not :first-child: the SVGs come first once drawn */
-.ai-page .ai-q2p-card[data-step="2"] { margin-top: 38px; } /* "5 hours later" */
-/* Automatic steps: inset 34px left and 46px right, flatter. */
-.ai-page .ai-q2p-card.is-auto {
-  --q2p-shadow: 0 0 #0000;
-  margin-left: 34px; margin-right: 46px; padding: 11px 16px 12px;
-  border-color: #E3E8F0; border-radius: 14px;
-}
-.ai-page .ai-q2p-body { transition: opacity .3s; }
-.ai-page .ai-q2p-card.is-waiting .ai-q2p-body { opacity: .5; }
-.ai-page .ai-q2p-card.is-running { border-color: var(--brand-blue); box-shadow: 0 0 0 4px rgba(46, 133, 255, .12), var(--q2p-shadow); }
-.ai-page .ai-q2p-card.is-done { border-color: #B9D6FF; }
-.ai-page .ai-q2p-card.is-paid.is-done {
-  border-color: rgba(16, 185, 129, .45);
-  box-shadow: 0 0 0 4px rgba(16, 185, 129, .08), 0 1px 2px rgba(15, 23, 42, .04), 0 16px 32px -18px rgba(16, 185, 129, .35);
-}
-.ai-page .ai-q2p-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.ai-page .ai-q2p-who {
-  display: inline-flex; align-items: center; gap: 4px;
-  font-size: 10.5px; line-height: 16px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #94A3B8;
-}
-.ai-page .ai-q2p-card.is-auto .ai-q2p-who { color: var(--brand-blue); }
-.ai-page .ai-q2p-time { font-size: 11.5px; line-height: 16px; color: #9AA6B6; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.ai-page .ai-q2p-title { margin-top: 4px; font-size: 16px; line-height: 1.35; font-weight: 600; color: #0B1220; text-wrap: pretty; }
-.ai-page .ai-q2p-card.is-auto .ai-q2p-title { margin-top: 3px; font-size: 14.5px; }
-.ai-page .ai-q2p-detail { margin-top: 4px; font-size: 13px; line-height: 1.45; color: #64748B; }
-.ai-page .ai-q2p-paid { margin-top: 6px; display: flex; align-items: center; gap: 10px; }
-.ai-page .ai-q2p-amount { font-size: 25px; line-height: 1.15; font-weight: 700; letter-spacing: -.02em; color: #0B1220; font-variant-numeric: tabular-nums; }
-.ai-page .ai-q2p-tag { padding: 4px 10px; border-radius: 999px; background: rgba(16, 185, 129, .13); font-size: 11.5px; line-height: 1.2; font-weight: 600; color: #047857; }
-.ai-page .ai-q2p-later {
-  position: absolute; z-index: 2; transform: translate(50%, -50%); white-space: nowrap;
-  padding: 3px 10px; border: 1px solid #E1E7F0; border-radius: 999px; background: #fff;
-  font-size: 11px; line-height: 1.3; font-weight: 600; color: #64748B;
-}
-@media (prefers-reduced-motion: reduce) {
-  .ai-page :is(.ai-q2p-card, .ai-q2p-body, .ai-q2p-progress, .ai-q2p-branch, .ai-q2p-dot) { transition: none; }
-}
 
 /* ---------- 2. The trial band (landing/ai/TrialBand.jsx): dark, centred, under the hero (and closing /pool-service-mileage-tracking) ---------- */
 .ai-page .ai-trial-band {
@@ -736,8 +674,8 @@
 .ai-page .ai-facts code { font-size: 13px; color: #E2E8F0; }
 
 /* ---------- 6. Automations ---------- */
-/* The automation card (AutomationFlow.jsx), on #automations' white, in the hero's card style
-   (.ai-q2p-card). Not clipped, so the delay menu can hang below it. */
+/* The automation card (AutomationFlow.jsx), on #automations' white, in the old hero timeline's card
+   style. Not clipped, so the delay menu can hang below it. */
 .ai-page .ai-flow {
   margin: 0; border: 1px solid #E1E7F0; border-radius: 18px; background: #fff;
   box-shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 20px 40px -26px rgba(15, 23, 42, .3);
@@ -1435,7 +1373,7 @@
   .ai-page .ai-hero--auto .ai-hero-grid { grid-template-columns: minmax(0, 1fr); margin-top: 40px; zoom: 1; }
   .ai-page .ai-hero--auto .ai-hero-grid :is(.hero-title, .hero-sub) { zoom: 1; }
 }
-.ai-page .ai-hero--auto .hero-sub { font-size: 17px; color: rgb(151, 163, 182); }
+.ai-page .ai-hero--auto .hero-sub { font-size: 17px; color: rgb(151, 163, 182); text-wrap: balance; }
 
 /* The two buttons, side by side: 48px, 10px corners, 15px semibold at every width; sharing the row on phones. */
 .ai-page .ai-hero-actions { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }
@@ -1456,35 +1394,6 @@
 .ai-page a.ai-hero-name { text-decoration: underline; text-decoration-color: rgba(203, 213, 225, .35); text-underline-offset: 3px; transition: text-decoration-color .2s, color .2s; }
 .ai-page a.ai-hero-name:hover { color: #fff; text-decoration-color: currentColor; }
 
-/* The timeline (QuoteToPaid.jsx) and its caption: about 360px, right-aligned in its column from 1024px. */
-.ai-page .ai-q2p-figure { margin: 0; }
-.ai-page .ai-hero--auto .ai-q2p { width: 100%; max-width: none; zoom: 1; margin: 0; }
-.ai-page .ai-q2p-caption { margin-top: 18px; font-size: 13.5px; line-height: 1.5; color: rgb(120, 134, 156); text-align: right; }
-.ai-page .ai-q2p-caption strong { font-weight: 600; color: rgb(226, 232, 240); }
-@media (min-width: 1024px) { .ai-page .ai-hero--auto .ai-q2p-figure { width: 360px; margin-left: auto; } }
-@media (max-width: 1023.98px) {
-  .ai-page .ai-hero--auto .ai-q2p-figure { width: 100%; max-width: 360px; margin-inline: auto; }
-  .ai-page .ai-q2p-caption { text-align: center; }
-}
-
-/* Its cards, dark: one fill; blue-edged automated steps; the paid card's green edge once it's paid. */
-.ai-page .ai-hero--auto .ai-q2p-card {
-  --q2p-shadow: 0 18px 40px -24px rgba(0, 0, 0, .9);
-  background: rgb(17, 19, 24); border-color: rgba(148, 163, 184, .16); box-shadow: var(--q2p-shadow);
-}
-.ai-page .ai-hero--auto .ai-q2p-card.is-auto { border-color: rgba(96, 165, 250, .24); }
-.ai-page .ai-hero--auto .ai-q2p-card[data-step="2"] { margin-top: 18px; } /* no "5 hours later" pill */
-.ai-page .ai-hero--auto .ai-q2p-card.is-running { border-color: var(--brand-blue); box-shadow: 0 0 0 4px rgba(46, 133, 255, .16), var(--q2p-shadow); }
-.ai-page .ai-hero--auto .ai-q2p-card.is-paid.is-done { border-color: rgba(34, 197, 94, .45); box-shadow: var(--q2p-shadow); }
-.ai-page .ai-hero--auto :is(.ai-q2p-who, .ai-q2p-time) { color: rgb(120, 134, 156); }
-.ai-page .ai-hero--auto .ai-q2p-card.is-auto .ai-q2p-who { color: rgb(96, 165, 250); }
-.ai-page .ai-hero--auto :is(.ai-q2p-title, .ai-q2p-amount) { color: #fff; }
-.ai-page .ai-hero--auto .ai-q2p-detail { color: rgb(148, 163, 184); }
-.ai-page .ai-hero--auto .ai-q2p-tag { color: rgb(74, 222, 128); background: rgba(34, 197, 94, .16); }
-.ai-page .ai-hero--auto .ai-q2p-line:not(.is-blue) { stroke: rgba(148, 163, 184, .28); }
-.ai-page .ai-hero--auto .ai-q2p-dot { fill: rgb(17, 19, 24); stroke: rgba(148, 163, 184, .4); }
-.ai-page .ai-hero--auto .ai-q2p-dot.is-running { stroke: var(--brand-blue); }
-.ai-page .ai-hero--auto .ai-q2p-dot.is-done { fill: var(--brand-blue); stroke: var(--brand-blue); }
 
 /* ---------- 2. Automations (AutoTabs.jsx, #automations) ---------- */
 .ai-page .ai-autos .section-sub { max-width: 760px; text-wrap: balance; }
@@ -1517,8 +1426,6 @@
 .ai-page .ai-at-arrow svg { display: block; }
 .ai-page .ai-at-result { margin-top: 24px; display: flex; align-items: center; gap: 12px; font-size: 17px; line-height: 1.4; font-weight: 600; color: #0f172a; }
 .ai-page .ai-at-check { display: grid; place-items: center; flex: none; width: 22px; height: 22px; border-radius: 999px; background: rgb(22, 163, 74); color: #fff; }
-.ai-page .ai-auto-foot { margin-top: 22px; font-size: 15px; line-height: 1.6; color: #56657f; }
-.ai-page .ai-auto-foot strong { font-weight: 600; color: #0f172a; }
 
 /* A tab change: the new panel's cards slide in from the left, 90ms apart, then its result. Not on load
    (is-moved comes with the first change); a panel shown again replays (display: none restarts it). */
@@ -1770,4 +1677,53 @@
 }
 @media (max-width: 559.98px) {
   .ai-page .ai-rw-works-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---------- Hero toasts (HeroToasts.jsx, toastStack.js; owner's brief, 2026-12-06) ----------
+   A box of fixed size beside the copy (536px tall, the old timeline's height), the stack's front card
+   centred in it with room above for the cards behind. Each card is absolutely placed; its depth is its
+   data-p (0 = front, 1–3 behind, 4 leaving, -1 entering) and only its transform and opacity change, its
+   darkening an overlay's opacity. Once the hero stacks (below 1024px, the brief's "1000px and below"): the
+   box as tall as the stack, 92px over the front card for the ones behind, 560px wide at most, centred. */
+.ai-page .ai-toasts { position: relative; width: 100%; max-width: 480px; height: 536px; margin-left: auto; }
+.ai-page .ai-toasts-stack { position: absolute; left: 0; right: 0; top: calc(50% - 11px); height: 92px; }
+.ai-page .ai-toast {
+  position: absolute; inset: 0; display: flex; align-items: center; gap: 14px;
+  height: 92px; padding: 20px 22px; border: 1px solid rgba(255, 255, 255, .1); border-radius: 16px; background: #12151d;
+  box-shadow: 0 18px 40px -24px rgba(0, 0, 0, .9);
+  transform-origin: 50% 0; will-change: transform, opacity;
+  transition: transform .95s cubic-bezier(.22, 1, .36, 1), opacity .95s cubic-bezier(.22, 1, .36, 1);
+}
+/* Darker the further back: an overlay over the whole card, its opacity by depth. */
+.ai-page .ai-toast::after {
+  content: ''; position: absolute; inset: -1px; border-radius: inherit; background: #0b0d12; opacity: 0; pointer-events: none;
+  transition: opacity .95s cubic-bezier(.22, 1, .36, 1);
+}
+.ai-page .ai-toast[data-p="0"] { z-index: 5; }
+.ai-page .ai-toast[data-p="1"] { z-index: 4; transform: translateY(-34px) scale(.95); }
+.ai-page .ai-toast[data-p="2"] { z-index: 3; transform: translateY(-56px) scale(.905); }
+.ai-page .ai-toast[data-p="3"] { z-index: 2; transform: translateY(-70px) scale(.865); opacity: .35; }
+.ai-page .ai-toast[data-p="4"] { z-index: 1; transform: translateY(-80px) scale(.83); opacity: 0; }
+.ai-page .ai-toast[data-p="-1"] { z-index: 6; transform: translateY(80px); opacity: 0; }
+.ai-page .ai-toast[data-p="1"]::after { opacity: .38; }
+.ai-page .ai-toast:is([data-p="2"], [data-p="3"], [data-p="4"])::after { opacity: .62; }
+.ai-page .ai-toast > i { display: grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 50%; background: rgba(74, 222, 128, .16); color: #4ade80; }
+.ai-page .ai-toast svg { display: block; width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.ai-page .ai-toast > p { display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 0; margin: 0; }
+.ai-page .ai-toast b { font-size: 17px; line-height: 22px; font-weight: 600; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ai-page .ai-toast p span { font-size: 14.5px; line-height: 20px; color: #9aa6bd; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ai-page .ai-toast time { flex: none; align-self: flex-start; font-size: 12.5px; line-height: 18px; color: #6b7890; font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) {
+  .ai-page :is(.ai-toast, .ai-toast::after) { transition: none; }
+}
+@media (max-width: 1023.98px) {
+  .ai-page .ai-toasts { height: auto; max-width: 560px; margin-inline: auto; padding-top: 92px; }
+  .ai-page .ai-toasts-stack { position: relative; top: 0; }
+}
+@media (max-width: 560px) {
+  .ai-page .ai-toasts-stack, .ai-page .ai-toast { height: 84px; }
+  .ai-page .ai-toast { padding: 16px; gap: 12px; }
+  .ai-page .ai-toast b { font-size: 16px; line-height: 21px; }
+  .ai-page .ai-toast p span { font-size: 13.5px; line-height: 19px; }
+  .ai-page .ai-toast time { font-size: 12px; line-height: 17px; }
 }

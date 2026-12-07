@@ -5,7 +5,7 @@ import '../landing/hero.css';
 import '../landing/ai/ai.css';
 import '../landing/chat-scale.css';
 import Nav from '../landing/Nav.jsx';
-import QuoteToPaid from '../landing/ai/QuoteToPaid.jsx';
+import HeroToasts from '../landing/ai/HeroToasts.jsx';
 import EventFeed from '../landing/ai/EventFeed.jsx';
 import AutoTabs from '../landing/ai/AutoTabs.jsx';
 import McpDiagram from '../landing/ai/McpDiagram.jsx';
@@ -235,15 +235,15 @@ export default function AiIntegrationsPage() {
     <div ref={pageRef} className="mktg ai-page ai-auto-page relative min-h-screen bg-mktg-page font-sans text-mktg-muted antialiased">
       <Nav current="/ai-and-automations" />
       <main>
-        {/* 1. Hero (dark, the homepage's ground): the copy, the two buttons and two small lines, left; "Approved
-            quote to paid invoice" (QuoteToPaid.jsx) and its caption, right. Stacked below 1024px (ai.css, "Hero"). */}
+        {/* 1. Hero (dark, the homepage's ground): the copy, the two buttons and two small lines, left; a stack of
+            "done" toasts (HeroToasts.jsx), right. Stacked below 1024px (ai.css, "Hero"). */}
         <section className="hero ai-hero ai-hero--auto relative overflow-x-clip" aria-labelledby="ai-hero-title">
           <div className="container">
             <div className="ai-hero-grid">
               <div className="ai-hero-copy animate-mktg-fade-up motion-reduce:animate-none">
                 <HeroHeading id="ai-hero-title" title="Pool service software that was created for automation">
-                  No more running billing by hand on the 1st or telling a customer they’re late. Poolnautics was built to
-                  eliminate the monotony.
+                  Automated billing, follow-ups and so much more. Poolnautics was built to eliminate the monotony of a pool
+                  company.
                 </HeroHeading>
                 <div className="ai-hero-actions">
                   <PrimaryCta theme={theme} label="Start free trial" />
@@ -258,10 +258,7 @@ export default function AiIntegrationsPage() {
                 </div>
               </div>
               <div className="ai-hero-visual animate-mktg-fade-up motion-reduce:animate-none [animation-delay:150ms]">
-                <figure className="ai-q2p-figure">
-                  <QuoteToPaid />
-                  <figcaption className="ai-q2p-caption">Quote to paid. <strong>Nobody in the office touched it.</strong></figcaption>
-                </figure>
+                <HeroToasts />
               </div>
             </div>
           </div>
@@ -286,10 +283,6 @@ export default function AiIntegrationsPage() {
               className: 'mb-0',
             })}
             <AutoTabs focus={FOCUS} />
-            <p className="ai-auto-foot">
-              <strong>This is a sample, not the full list.</strong> Pool-shocked texts, review requests and more are built
-              in too.
-            </p>
           </div>
         </section>
 
