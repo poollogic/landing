@@ -10,7 +10,9 @@
 .tix-page :is(a, button):focus-visible { outline: 2px solid var(--tix-ink); outline-offset: 2px; }
 
 /* ---------- Top: h1 and its line ---------- */
-.tix-page .tix-top { box-sizing: border-box; max-width: 1080px; margin: 0 auto; padding: 104px 24px 0; }
+/* The top, the section below the cards and the pro band share the site's container: 1120px of content between the
+   nav's and footer's edges, --gutter at the sides (owner, 2026-12-07, as on the tool pages). */
+.tix-page .tix-top { box-sizing: border-box; max-width: calc(var(--container-max) + 2 * var(--gutter)); margin: 0 auto; padding: 104px var(--gutter) 0; }
 .tix-page .tix-top h1 { margin: 0; font-size: 34px; line-height: 1.18; font-weight: 700; letter-spacing: -.02em; color: var(--tix-ink); }
 .tix-page .tix-lede { margin: 10px 0 30px; font-size: 16px; line-height: 1.5; color: var(--tix-muted); }
 
@@ -62,8 +64,11 @@
 .tix-page .tix-card:is(:hover, :focus-visible) .tix-open svg { transform: translateX(3px); }
 
 /* ---------- Below the cards ---------- */
-.tix-page .tix-more { box-sizing: border-box; max-width: calc(760px + 48px); margin: 0 auto; padding: 64px 24px 0; }
-.tix-page .tix-more section + section { margin-top: 64px; }
+/* Every section heading, and the pro band, sits --tool-section-gap below what comes before it (index.html: 72px,
+   56px under 768px), as on the tool pages. Paragraphs stop at 720px; the table and the steps use the full width. */
+.tix-page .tix-more { box-sizing: border-box; max-width: calc(var(--container-max) + 2 * var(--gutter)); margin: 0 auto; padding: var(--tool-section-gap) var(--gutter) 0; }
+.tix-page .tix-more section + section { margin-top: var(--tool-section-gap); }
+.tix-page .tix-more p { max-width: 720px; }
 .tix-page .tix-more h2 { margin: 0 0 16px; font-size: 24px; line-height: 1.25; font-weight: 700; letter-spacing: -.01em; color: var(--tix-ink); text-wrap: balance; }
 .tix-page .tix-a { font-weight: 600; color: var(--tix-ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(14, 19, 34, .35); }
 .tix-page .tix-a:hover { text-decoration-color: currentColor; }
@@ -82,7 +87,7 @@
 .tix-page .tix-steps li > span { display: block; margin-top: 2px; font-size: 16px; line-height: 1.6; color: var(--tix-body); }
 
 /* ---------- The pool pro band, above the footer ---------- */
-.tix-page .tix-pro-wrap { box-sizing: border-box; max-width: 1080px; margin: 72px auto 0; padding: 0 24px 80px; }
+.tix-page .tix-pro-wrap { box-sizing: border-box; max-width: calc(var(--container-max) + 2 * var(--gutter)); margin: var(--tool-section-gap) auto 0; padding: 0 var(--gutter) 80px; }
 .tix-page .tix-pro { display: flex; align-items: center; justify-content: space-between; gap: 28px; padding: 30px 34px; border-radius: 16px; background: var(--tix-navy); }
 .tix-page .tix-pro-k { margin: 0 0 8px; font-size: 11.5px; line-height: 1.4; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--tix-green); }
 .tix-page .tix-pro-line { max-width: 34em; margin: 0; font-size: 22px; line-height: 1.35; font-weight: 600; letter-spacing: -.01em; color: #fff; text-wrap: balance; }
@@ -109,7 +114,7 @@
 
 /* ---------- Phones: 700px and under ---------- */
 @media (max-width: 700px) {
-  .tix-page .tix-top { padding: 88px 16px 0; }
+  .tix-page .tix-top { padding-top: 88px; }
   .tix-page .tix-top h1 { font-size: 28px; }
   .tix-page .tix-lede { margin-bottom: 24px; font-size: 15.5px; }
   .tix-page .tix-feature { grid-template-columns: minmax(0, 1fr); }
@@ -125,14 +130,12 @@
   .tix-page .tix-part small { font-size: 19px; }
   .tix-page .tix-body h3 { font-size: 17px; }
   .tix-page .tix-body-p, .tix-page .tix-open { font-size: 14.5px; }
-  .tix-page .tix-more { padding: 52px 16px 0; }
-  .tix-page .tix-more section + section { margin-top: 52px; }
   .tix-page .tix-more h2 { font-size: 22px; }
   .tix-page .tix-table { font-size: 14.5px; }
   .tix-page .tix-table thead th { padding: 10px 12px; font-size: 10.5px; letter-spacing: .12em; }
   .tix-page .tix-table :is(tbody th, td) { padding: 12px; }
   .tix-page .tix-table td { width: 42%; }
-  .tix-page .tix-pro-wrap { margin-top: 56px; padding: 0 16px 60px; }
+  .tix-page .tix-pro-wrap { padding-bottom: 60px; }
   .tix-page .tix-pro { padding: 24px 22px; }
   .tix-page .tix-pro-line { font-size: 19px; }
 }
@@ -144,3 +147,10 @@
 .tix-page .tix-widget { margin: 18px 0 0; font-size: 15px; line-height: 1.5; color: var(--tix-muted); }
 .tix-page .tix-widget a { font-weight: 600; color: var(--tix-ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(14, 19, 34, .3); }
 .tix-page .tix-widget a:hover { text-decoration-color: currentColor; }
+
+/* Touch screens: the small text links get a 44px tall tap area; the padding is taken back by a negative margin,
+   so nothing looks or sits any differently (as on the tool pages). */
+@media (pointer: coarse) {
+  .tix-page .tix-widget a { padding-block: 12.5px; } /* inline, so it still wraps with the sentence; inline padding moves nothing */
+  .tix-page .tix-pro-link { padding-block: 11px; margin-block: -11px; }
+}
