@@ -39,7 +39,7 @@ export default function AutopaySection() {
                   height="2610"
                   loading="lazy"
                   decoding="async"
-                  alt="Pool service invoice email on a phone with a Set up autopay button below the Pay Invoice button"
+                  alt="Pool service invoice email with a Set up autopay button"
                 />
               </PhoneFrame>
             </div>

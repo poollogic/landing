@@ -9,6 +9,10 @@
 //
 //   WEB_APP=../poollogic-web-app npm run snapshots      (a checkout of the web app, its node_modules installed)
 //
+// Since 2026-12-07 the homepage shows both as pictures (public/images/invoice-beachside-laptop.webp and
+// autopay-invoice-email.webp), rendered at 3× from what this drew; Snapshot.jsx and landing/snapshots/
+// were removed then (git history). To change either picture: restore them, re-run this, and re-render it.
+//
 // How: the invoice page (PublicBillingView, the real component, in its demo mode: no network, no Stripe)
 // is drawn by the web app's own dev server in headless Chrome, at a desktop width. (The homepage's phone
 // shows a screenshot instead: public/images/invoice-beachside.webp.) The email is built by the web app's own builder

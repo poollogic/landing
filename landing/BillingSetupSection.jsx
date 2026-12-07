@@ -2,8 +2,6 @@ import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import SectionHeader from './SectionHeader.jsx';
 import PhoneFrame from './PhoneFrame.jsx';
-import { BrowserBar } from './preview/DashboardPreview.jsx';
-import Snapshot from './Snapshot.jsx';
 import { Tick } from './BillingSection.jsx';
 import './billing-section.css'; // the tick row (.hb-points)
 import './billing-setup.css';
@@ -11,10 +9,12 @@ import './billing-setup.css';
 // "What does automated billing mean?" (#billing-setup), after #billing. The owner's brief (2026-12-05/06):
 // the invoice a customer opens, on a laptop and on a phone, centred on white; three ticks and a link
 // under them. Both screens show the real invoice page (PublicBillingView in the web app), Beachside Pool
-// Care billing Kim Wexler, INV-1042: the laptop's is drawn from the product's own code with demo data
-// (Snapshot.jsx, scripts/product-snapshots.mjs); the phone's is a screenshot of the same invoice
-// (public/images/invoice-beachside.webp, owner's, 2026-12-06). Styles: billing-setup.css. The laptop is
-// hidden from screen readers, like the site's other mockups; the phone's screenshot has its own alt text.
+// Care billing Kim Wexler, INV-1042, each as a picture with its own alt text. The laptop's
+// (public/images/invoice-beachside-laptop.webp, 1836 × 1224: the browser bar, the Stripe bar and the
+// invoice down to Pay now, 3× the 612px screen) was rendered on 2026-12-07 from the HTML this section drew
+// before (BrowserBar and the invoice-desktop snapshot, Snapshot.jsx; see this file's git history). The
+// phone's is a screenshot (public/images/invoice-beachside.webp, owner's, 2026-12-06). The laptop's lid,
+// camera and base stay HTML, hidden from screen readers. Styles: billing-setup.css.
 
 const POINTS = ['Your logo, color, and details', 'Pay by card, bank (ACH) or check', 'Autopay setup from the Pay now button'];
 
@@ -30,19 +30,22 @@ export default function BillingSetupSection() {
 
         <div className="bsd-fit">
           <div className="bsd-stage">
-            {/* The laptop: a generic one, drawn here. Its screen shows the browser and the invoice page,
-                laid out 1400px wide and scaled to the screen. */}
-            <div className="bsd-laptop" aria-hidden="true">
+            {/* The laptop: a generic one, drawn here, its screen a picture of the browser and the invoice page. */}
+            <div className="bsd-laptop">
               <div className="bsd-lid">
-                <span className="bsd-cam" />
+                <span className="bsd-cam" aria-hidden="true" />
                 <div className="bsd-screen">
-                  <div className="bsd-web light">
-                    <BrowserBar url="portal.poolnautics.app" className="bsd-browserbar" />
-                    <Snapshot name="invoice-desktop" width={1400} className="bsd-page" />
-                  </div>
+                  <img
+                    src="/images/invoice-beachside-laptop.webp"
+                    width="1836"
+                    height="1224"
+                    loading="lazy"
+                    decoding="async"
+                    alt="Pool service invoice on a laptop with Stripe checkout"
+                  />
                 </div>
               </div>
-              <div className="bsd-base"><span className="bsd-notch" /></div>
+              <div className="bsd-base" aria-hidden="true"><span className="bsd-notch" /></div>
             </div>
 
             {/* The phone: a screenshot of the invoice page as a phone shows it, details open, under the
@@ -57,7 +60,7 @@ export default function BillingSetupSection() {
                       height="1980"
                       loading="lazy"
                       decoding="async"
-                      alt="Pool service invoice on a phone with a $160 total, a Pay now button and Stripe checkout"
+                      alt="Pool service invoice on a phone with a Pay now button"
                     />
                   </div>
                 </div>

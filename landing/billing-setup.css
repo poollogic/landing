@@ -1,5 +1,5 @@
 /* "What does automated billing mean?" (#billing-setup, BillingSetupSection.jsx), white: the heading block,
-   a laptop and a phone showing the real invoice page (Snapshot.jsx), then a row of ticks and a link.
+   a laptop and a phone showing the real invoice page (both pictures), then a row of ticks and a link.
    Background, padding and heading spacing: home-roles.css.
 
    The devices are one composition, 797 × 504 at desktop: a 660px laptop (screen 612 × 408, 3:2) and, in
@@ -43,21 +43,9 @@
   background: #262a32;
 }
 .bsd-screen { position: relative; width: 612px; height: 408px; overflow: hidden; border-radius: 4px; background: #fff; }
-/* The browser and page at 1400 × 933 (3:2), scaled to the 612px screen: wide enough that the invoice,
-   down to its Pay now, fits under the toolbar. */
-.bsd-web {
-  display: flex;
-  flex-direction: column;
-  width: 1400px;
-  height: calc(1400px * 2 / 3);
-  transform: scale(calc(612 / 1400));
-  transform-origin: 0 0;
-  background: #fff;
-}
-/* The hero's toolbar (laptop.css), light, with a white address field. */
-.bsd-web .bsd-browserbar .pl-bb-address { background: #fff; box-shadow: 0 0 0 1px rgba(15, 23, 42, .1); }
-/* The page under it, cut off just under Pay now. */
-.bsd-page { flex: 1; min-height: 0; overflow: hidden; }
+/* The picture of the browser and invoice page (BillingSetupSection.jsx), 3:2 like the screen: its height
+   comes from its width and height attributes, so its box is set before it loads. */
+.bsd-screen img { display: block; width: 100%; height: auto; }
 .bsd-base {
   position: relative;
   height: 13px;
