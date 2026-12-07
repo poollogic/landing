@@ -57,7 +57,7 @@ export default function BillingSetupSection() {
                       height="1980"
                       loading="lazy"
                       decoding="async"
-                      alt="Poolnautics customer invoice on a phone: a $160.00 Weekly Pool Service invoice from Beachside Pool Care with a Pay now button and secure checkout by Stripe"
+                      alt="Pool service invoice on a phone with a $160 total, a Pay now button and Stripe checkout"
                     />
                   </div>
                 </div>

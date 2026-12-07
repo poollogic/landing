@@ -38,7 +38,7 @@ function PnPhone() {
             height="1492"
             loading="lazy"
             decoding="async"
-            alt="Poolnautics technician app showing today's route: 2 of 9 stops complete, a Map This Route button, and a list of customer stops with addresses"
+            alt="Pool service technician app showing today's pool route with 2 of 9 stops complete"
           />
         </div>
       </div>
