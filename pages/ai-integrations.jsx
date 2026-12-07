@@ -13,7 +13,8 @@ import LeadFlow from '../landing/ai/LeadFlow.jsx';
 import TechPhone from '../landing/ai/TechPhone.jsx';
 import Guardrails from '../landing/ai/Guardrails.jsx';
 import Morning from '../landing/ai/Morning.jsx';
-import TrialBand from '../landing/ai/TrialBand.jsx'; // its light band, third (the dark one closes the mileage and fleet pages)
+import TrialBand from '../landing/ai/TrialBand.jsx'; // its own band, after the ignored-invoices timeline (the other closes the mileage and fleet pages)
+import { RecurringSection, IgnoredSection, FleetAutoSection, TextsSection, WorksWithSection } from '../landing/ai/AutoSections.jsx';
 import Code, { formatJson } from '../landing/ai/Code.jsx';
 import useReveal from '../landing/ai/useReveal.js';
 import { usePreviewTheme } from '../landing/preview/previewTheme.js';
@@ -266,7 +267,7 @@ export default function AiIntegrationsPage() {
           </div>
         </section>
 
-        {/* 2. Automations (white): six built-in automations, one tab each (AutoTabs.jsx). */}
+        {/* 2. Automations (white): seven built-in automations, one tab each (AutoTabs.jsx). */}
         <section id="automations" className="section ai-light ai-autos bg-white" data-theme="light" aria-labelledby="automations-heading">
           <div className="container">
             {headerLight({
@@ -292,10 +293,16 @@ export default function AiIntegrationsPage() {
           </div>
         </section>
 
-        {/* 3. The trial band (light grey). */}
-        <TrialBand theme={theme} light focus={FOCUS} />
+        {/* 3–8 (owner's brief, 2026-12-06): recurring invoices (light grey), ignored invoices (white), the trial
+            band (dark), fleet (white), customer texts (light grey), what it works with (white). AutoSections.jsx. */}
+        <RecurringSection focus={FOCUS} />
+        <IgnoredSection />
+        <TrialBand theme={theme} page focus={FOCUS} />
+        <FleetAutoSection />
+        <TextsSection />
+        <WorksWithSection />
 
-        {/* 4. Connecting an assistant (MCP): the levels, the hub and what each level can do (McpDiagram.jsx). */}
+        {/* 9. Connecting an assistant (MCP): the levels, the hub and what each level can do (McpDiagram.jsx). */}
         <section id="connect-ai" className="section ai-connect" aria-labelledby="connect-heading">
           <div className="container">
             <div className="section-head section-head--center ai-connect-head" data-reveal="">
@@ -324,10 +331,10 @@ export default function AiIntegrationsPage() {
           </div>
         </section>
 
-        {/* 5. Guardrails (white): ask it for something it shouldn't do (Guardrails.jsx), then where to connect your AI. */}
+        {/* 10. Guardrails (white): ask it for something it shouldn't do (Guardrails.jsx), then where to connect your AI. */}
         <Guardrails cta={<ConnectAiCta />} />
 
-        {/* 6. The technician app (light grey): no AI, on purpose. */}
+        {/* 11. The technician app (light grey): no AI, on purpose. */}
         <section id="technician-app" className="section ai-light ai-tech bg-slate-50" data-theme="light" aria-labelledby="tech-app-heading">
           <div className="container">
             <div className="ai-split ai-split--tech">
@@ -352,7 +359,7 @@ export default function AiIntegrationsPage() {
           </div>
         </section>
 
-        {/* 7. Leads in (dark), under the technician app. */}
+        {/* 12. Leads in (dark), under the technician app. */}
         <section id="leads" className="section bg-mktg-page" aria-labelledby="leads-heading">
           <div className="container">
             <div data-reveal="">

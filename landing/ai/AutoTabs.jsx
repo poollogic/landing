@@ -1,20 +1,20 @@
 import React, { useRef, useState } from 'react';
 import { Check } from 'lucide-react';
 
-// /ai-and-automations' second section (owner's brief, 2026-12-05): six built-in automations, one tab
-// each, each shown as its steps ("When", "Wait", "Then") in a row of cards and the result under them.
-// Every panel is in the pre-rendered HTML (the inactive ones `hidden`), so search engines read all six.
+// /ai-and-automations' second section (owner's briefs, 2026-12-05 and 12-06): seven built-in automations,
+// one tab each, each shown as its steps ("When", "Wait", "Then") in a row of cards and the result under them.
+// Every panel is in the pre-rendered HTML (the inactive ones `hidden`), so search engines read all seven.
 // Changing tabs slides the new panel's cards in from the left one after another, then its result
 // (ai.css, "Automations tabs"); the first panel is drawn in place, and reduced motion moves nothing.
 
 export const AUTOMATION_TABS = [
   {
     id: 'invoices',
-    name: 'Monthly invoices',
+    name: 'Recurring invoices',
     steps: [
-      ['When', 'It’s their billing day', 'Each customer has their own.'],
+      ['When', 'It’s their billing day', 'Monthly, quarterly or yearly, on each customer’s own day.'],
       ['Then', 'The invoice is created', 'From the rate you set once.'],
-      ['Then', 'It’s emailed to them', 'With a link to pay.'],
+      ['Then', 'It’s emailed to them', 'With a link to pay, or a receipt if they’re on autopay.'],
     ],
     result: 'Nobody pressed send.',
   },
@@ -22,9 +22,9 @@ export const AUTOMATION_TABS = [
     id: 'autopay',
     name: 'Autopay',
     steps: [
-      ['When', 'An invoice is due', 'And the customer is on autopay.'],
+      ['When', 'It’s their billing day', 'And the customer is on autopay.'],
       ['Then', 'The card is charged', 'Straight to your own Stripe account.'],
-      ['Then', 'The receipt goes out', 'And the invoice is marked paid.'],
+      ['Then', 'They get a paid receipt', 'The invoice arrives already marked paid.'],
     ],
     result: 'Paid, with nobody in the office involved.',
   },
@@ -64,11 +64,21 @@ export const AUTOMATION_TABS = [
     name: 'New leads',
     steps: [
       ['When', 'A new lead comes in', 'From any form or lead source.'],
-      ['Wait', '90 seconds', 'You choose the delay.'],
-      ['Then', 'They get a text', 'From your own business number.'],
       ['Then', 'The office is notified', 'Right away.'],
+      ['Wait', '90 seconds', 'You choose the delay.'],
+      ['Then', 'They get your text', 'The message you wrote, from your own business number.'],
     ],
     result: 'They heard back before they called someone else.',
+  },
+  {
+    id: 'checkins',
+    name: 'Truck check-ins',
+    steps: [
+      ['When', 'A truck check-in is due', 'Weekly, every two weeks or monthly. You choose.'],
+      ['Then', 'It shows up in the tech’s app', 'They enter the odometer and snap the oil change sticker.'],
+      ['Then', 'The truck’s record updates', 'Mileage logged, and you’re told when an oil change is coming up.'],
+    ],
+    result: 'Nobody chased a tech for an odometer reading.',
   },
 ];
 

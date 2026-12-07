@@ -5,17 +5,18 @@ import { TRIAL_DAYS } from '../../aiFacts.js';
 
 // The trial band. Dark: "Not on Poolnautics yet?", the trial button and three ticks, closing
 // /pool-service-mileage-tracking and /pool-service-fleet-management (landing/feature-page/FeaturePage.jsx).
-// Light (below): /ai-and-automations' third section (pages/ai-integrations.jsx). Styles: ai.css
-// (.ai-trial-band*), so the page must be an .ai-page.
+// The page band (below): /ai-and-automations' own, after its ignored-invoices timeline
+// (pages/ai-integrations.jsx). Styles: ai.css (.ai-trial-band*), so the page must be an .ai-page.
 
 const TRIAL_TICKS = [`Free for ${TRIAL_DAYS} days`, 'No card needed', 'Export your data any time'];
 
-/** light: /ai-and-automations' band (owner's brief, 2026-12-05): flat light grey, its own heading and
- *  paragraph, the trial button beside "See pricing", and one line of fine print in place of the ticks. */
-export default function TrialBand({ theme, light = false, focus = '' }) {
-  if (light) {
+/** page: /ai-and-automations' band (owner's briefs, 2026-12-05 and 12-06): dark with the page's soft blue
+ *  glow, its own heading and paragraph, the trial button beside "See pricing", and one line of fine print
+ *  in place of the ticks. */
+export default function TrialBand({ theme, page = false, focus = '' }) {
+  if (page) {
     return (
-      <section className="ai-trial-band ai-trial-band--light" data-theme="light" aria-labelledby="trial-band-heading">
+      <section className="ai-trial-band ai-trial-band--page" aria-labelledby="trial-band-heading">
         <div className="container">
           <h2 id="trial-band-heading" className="ai-trial-band-title">How much of last week went to chasing overdue invoices?</h2>
           <p className="ai-trial-band-sub">
@@ -24,7 +25,7 @@ export default function TrialBand({ theme, light = false, focus = '' }) {
           </p>
           <div className="ai-trial-band-cta">
             <PrimaryCta theme={theme} label="Start free trial" />
-            <a href="/pricing" className={`ai-btn-light cta-secondary ${focus}`}>See pricing</a>
+            <a href="/pricing" className={`ai-cta-ghost cta-secondary ${focus}`}>See pricing</a>
           </div>
           <p className="ai-trial-band-fine">Free for {TRIAL_DAYS} days. No card needed. Export your data any time.</p>
         </div>
