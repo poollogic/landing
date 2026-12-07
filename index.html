@@ -193,6 +193,9 @@
     --section-y: clamp(64px, 10vw, 128px);
     --section-y-tight: clamp(48px, 6vw, 80px);
     --section-head-gap: 48px; /* section header → its content */
+    /* Tool pages (/tools/*): the space above each section heading below the calculator, and above the
+       pool pro band, from the bottom of what comes before it (owner's brief, 2026-12-07). 72px from 768px. */
+    --tool-section-gap: 56px;
     /* First section under the absolute marketing nav: its height, then a gap. */
     --page-hero-top: calc(var(--header-h, 64px) + clamp(72px, 11vh, 128px));
     /* Vertical breathing room between the sticky Nav (~64px) and the first thing on every sub-page.
@@ -251,7 +254,7 @@
   }
   /* Tablet and desktop: the site's one gutter. 38px at 768, 51px at 1024, 64px from 1280. */
   @media (min-width: 768px) {
-    :root { --gutter: clamp(32px, 5vw, 64px); }
+    :root { --gutter: clamp(32px, 5vw, 64px); --tool-section-gap: 72px; }
   }
   @media (min-width: 640px) {
     :root {

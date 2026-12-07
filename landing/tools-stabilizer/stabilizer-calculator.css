@@ -10,7 +10,9 @@
 .cy-page :is(a, button, input, summary):focus-visible { outline: 2px solid var(--cy-ink); outline-offset: 2px; }
 
 /* Top: back link, h1 */
-.cy-page .cy-top { box-sizing: border-box; max-width: 1080px; margin: 0 auto; padding: 96px 24px 0; }
+/* The top, the section below the card and the pro band share the site's container: 1120px of content between the
+   nav's and footer's edges, --gutter at the sides (owner's brief, 2026-12-07). */
+.cy-page .cy-top { box-sizing: border-box; max-width: calc(var(--container-max) + 2 * var(--gutter)); margin: 0 auto; padding: 96px var(--gutter) 0; }
 .cy-page .cy-back { display: inline-flex; align-items: center; gap: 2px; margin-left: -4px; font-size: 14px; line-height: 1.4; font-weight: 500; color: var(--cy-muted); text-decoration: none; }
 .cy-page .cy-back:hover { color: var(--cy-ink); }
 .cy-page .cy-top h1 { margin: 14px 0 32px; font-size: 30px; line-height: 1.2; font-weight: 700; letter-spacing: -.02em; color: var(--cy-ink); }
@@ -123,11 +125,14 @@
 .cy-page .cy-bar { display: none; }
 
 /* ---------- Below the calculator ---------- */
-.cy-page .cy-more { box-sizing: border-box; max-width: calc(760px + 48px); margin: 0 auto; padding: 56px 24px 0; }
-.cy-page .cy-more h2 { margin: 48px 0 10px; font-size: 24px; line-height: 1.25; font-weight: 700; letter-spacing: -.01em; color: var(--cy-ink); }
+/* Every section heading, and the pro band, sits --tool-section-gap below what comes before it (index.html: 72px,
+   56px under 768px). Paragraphs stop at 720px. */
+.cy-page .cy-more { box-sizing: border-box; max-width: calc(var(--container-max) + 2 * var(--gutter)); margin: 0 auto; padding: var(--tool-section-gap) var(--gutter) 0; }
+.cy-page .cy-more h2 { margin: var(--tool-section-gap) 0 10px; font-size: 24px; line-height: 1.25; font-weight: 700; letter-spacing: -.01em; color: var(--cy-ink); }
 .cy-page .cy-more h2:first-child { margin-top: 0; }
-.cy-page .cy-more > p { margin: 0 0 16px; font-size: 16.5px; line-height: 1.65; color: #3a4460; }
-.cy-page .cy-table { width: 100%; margin-top: 18px; border-collapse: separate; border-spacing: 0; overflow: hidden; border: 1px solid rgba(14, 19, 34, .12); border-radius: 12px; font-size: 15px; line-height: 1.4; }
+.cy-page .cy-more > p { max-width: 720px; margin: 0 0 16px; font-size: 16.5px; line-height: 1.65; color: #3a4460; }
+.cy-page .cy-table-scroll { margin-top: 18px; overflow-x: auto; }
+.cy-page .cy-table { width: 100%; border-collapse: separate; border-spacing: 0; overflow: hidden; border: 1px solid rgba(14, 19, 34, .12); border-radius: 12px; font-size: 15px; line-height: 1.4; }
 .cy-page .cy-table thead th { padding: 10px 16px; background: var(--cy-panel); text-align: right; font-size: 13px; font-weight: 700; color: var(--cy-muted); white-space: nowrap; }
 .cy-page .cy-table thead th:first-child, .cy-page .cy-table tbody th { text-align: left; }
 .cy-page .cy-table tbody th { padding: 10px 16px; border-top: 1px solid rgba(14, 19, 34, .08); font-weight: 500; color: #3a4460; white-space: nowrap; }
@@ -145,7 +150,7 @@
 .cy-page .cy-faq summary::before, .cy-page .cy-faq summary::after { content: ""; position: absolute; right: 6px; top: 50%; width: 14px; height: 2px; margin-top: -1px; border-radius: 1px; background: var(--cy-ink); transition: transform .2s; }
 .cy-page .cy-faq summary::after { transform: rotate(90deg); }
 .cy-page .cy-faq details[open] summary::after { transform: rotate(0deg); }
-.cy-page .cy-faq p { margin: 0; padding: 0 0 20px; font-size: 16.5px; line-height: 1.65; color: #3a4460; }
+.cy-page .cy-faq p { max-width: 720px; margin: 0; padding: 0 0 20px; font-size: 16.5px; line-height: 1.65; color: #3a4460; }
 .cy-page .cy-next { margin: 14px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--cy-rule); }
 .cy-page .cy-next a { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 4px 16px 0; border-bottom: 1px solid var(--cy-rule); text-decoration: none; }
 .cy-page .cy-next b { display: block; font-size: 16px; line-height: 1.35; font-weight: 700; color: var(--cy-ink); }
@@ -154,7 +159,7 @@
 .cy-page .cy-next a:hover svg { transform: translateX(3px); color: var(--cy-ink); }
 
 /* ---------- The pool pro band, above the footer ---------- */
-.cy-page .cy-pro-wrap { box-sizing: border-box; max-width: 1080px; margin: 72px auto 0; padding: 0 24px 80px; }
+.cy-page .cy-pro-wrap { box-sizing: border-box; max-width: calc(var(--container-max) + 2 * var(--gutter)); margin: var(--tool-section-gap) auto 0; padding: 0 var(--gutter) 80px; }
 .cy-page .cy-pro { display: flex; align-items: center; justify-content: space-between; gap: 28px; padding: 30px 34px; border-radius: 16px; background: var(--cy-navy); }
 .cy-page .cy-pro-k { margin: 0 0 8px; font-size: 11.5px; line-height: 1.4; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--cy-green); }
 .cy-page .cy-pro-line { max-width: 34em; margin: 0; font-size: 22px; line-height: 1.35; font-weight: 600; letter-spacing: -.01em; color: #fff; text-wrap: balance; }
@@ -171,7 +176,7 @@
 
 /* ---------- Phones: 700px and under ---------- */
 @media (max-width: 700px) {
-  .cy-page .cy-top { padding: 84px 16px 0; }
+  .cy-page .cy-top { padding-top: 84px; }
   .cy-page .cy-top h1 { margin-bottom: 22px; font-size: 26px; }
   .cy-page .cy-card { grid-template-columns: minmax(0, 1fr); }
   .cy-page :is(.cy-form, .cy-answer) { padding: 20px; }
@@ -188,8 +193,7 @@
   .cy-page .cy-range { top: 12px; height: 46px; left: calc(20% - 10px); width: calc(60% + 20px); }
   .cy-page .cy-range::-webkit-slider-thumb { width: 20px; height: 46px; }
   .cy-page .cy-range::-moz-range-thumb { width: 20px; height: 46px; }
-  .cy-page .cy-more { padding: 48px 16px 0; }
-  .cy-page .cy-pro-wrap { margin-top: 56px; padding: 0 16px 64px; }
+  .cy-page .cy-pro-wrap { padding-bottom: 64px; }
   .cy-page .cy-pro { padding: 24px 22px; }
   .cy-page .cy-pro-line { font-size: 19px; }
   .cy-page .cy-bar { position: fixed; z-index: 40; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px;
@@ -205,15 +209,32 @@
   /* Room under the footer for the bar, so it never covers anything */
   .cy-page .site-footer { padding-bottom: calc(28px + 72px + env(safe-area-inset-bottom, 0px)); }
 }
-@media (max-width: 600px) {
+/* The steps: three a row from 768px, one column (1, 2, 3) under it (owner's brief, 2026-12-07). */
+@media (max-width: 767.98px) {
   .cy-page .cy-steps { grid-template-columns: minmax(0, 1fr); }
+}
+/* Phones under 600px (owner's brief, 2026-12-07): 16px at the sides, as on the homepage, and section headings at
+   21px so the 26px title stays the larger. */
+@media (max-width: 599.98px) {
+  .cy-page :is(.cy-top, .cy-more, .cy-pro-wrap) { padding-inline: 16px; }
+  .cy-page .cy-more h2 { font-size: 21px; }
+}
+/* Touch screens: the small text links get a 44px tall tap area; the padding is taken back by a negative margin,
+   so nothing looks or sits any differently. */
+@media (pointer: coarse) {
+  .cy-page .cy-back { padding-block: 12.25px; margin-block: -12.25px; }
+  .cy-page .cy-embed a { display: inline-block; padding-block: 11.25px; margin-block: -11.25px; }
+  .cy-page .cy-pro-link { padding-block: 11px; margin-block: -11px; }
+}
+@media (max-width: 600px) {
   .cy-page .cy-table { font-size: 13.5px; }
   .cy-page .cy-table :is(thead th, tbody th, td) { padding: 10px 8px; }
   .cy-page .cy-table :is(thead th, tbody th):first-child { padding-left: 12px; }
   .cy-page .cy-table :is(th, td):last-child { padding-right: 12px; }
 }
-/* The narrowest phones (under 360px): the table still fits. */
-@media (max-width: 359.98px) {
+/* The narrowest phones (under 380px; was 360px until 2026-12-07, when a 360px screen scrolled the table 8px): the
+   table still fits from 360px; narrower, it scrolls in its own box. */
+@media (max-width: 379.98px) {
   .cy-page .cy-table { font-size: 12.5px; }
   .cy-page .cy-table :is(thead th, tbody th, td) { padding: 9px 5px; }
   .cy-page .cy-table :is(thead th, tbody th):first-child { padding-left: 9px; }

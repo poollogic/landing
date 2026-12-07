@@ -163,10 +163,9 @@ export function switchUnit(state, to) {
 const tableGal = (shape, sizes, depth) => fmt(roundGallons(surfaceArea(shape, sizes) * depth * GAL_PER_CU_FT));
 export const IN_GROUND = [[10, 20], [12, 24], [14, 28], [15, 30], [16, 32], [18, 36], [20, 40]]
   .map(([w, l]) => [`${w} × ${l} ft`, tableGal('rectangle', { length: l, width: w }, 5)]);
-export const ABOVE_GROUND = [
-  ...[12, 15, 18, 21, 24, 27, 30, 33].map((d) => [`${d} ft round`, tableGal('round', { diameter: d }, 4)]),
-  ...[[12, 24], [15, 30], [18, 33]].map(([w, l]) => [`${w} × ${l} ft oval`, tableGal('oval', { length: l, width: w }, 4)]),
-];
+// Above ground, in two tables (owner's brief, 2026-12-07): the table's heading names the shape, so the rows don't.
+export const ABOVE_GROUND_ROUND = [12, 15, 18, 21, 24, 27, 30, 33].map((d) => [`${d} ft`, tableGal('round', { diameter: d }, 4)]);
+export const ABOVE_GROUND_OVAL = [[12, 24], [15, 30], [18, 33]].map(([w, l]) => [`${w} × ${l} ft`, tableGal('oval', { length: l, width: w }, 4)]);
 
 /* ---------- The shareable result: the shape and its measurements in the query string. ---------- */
 const OWN_KEYS = ['unit', 'shape', 'spa', ...new Set([...Object.values(SHAPE_ROWS).flatMap(fieldsOf), ...DEPTH_FIELDS, ...fieldsOf(SPA_ROWS)].map(([k]) => k))];

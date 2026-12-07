@@ -6,8 +6,8 @@ import '../landing/tools/tools.css';
 import Nav from '../landing/Nav.jsx';
 import { Footer } from '../components/site-chrome.jsx';
 import PoolVolumeCalculator from '../landing/tools/PoolVolumeCalculator.jsx';
-import { ABOVE_GROUND, IN_GROUND, compute, initialState, roundGallons } from '../landing/tools/poolVolume.js';
-import { POOL_VOLUME_DESCRIPTION, POOL_VOLUME_H1, POOL_VOLUME_PATH, TOOLS_PATH } from '../landing/tools/toolsMeta.js';
+import { ABOVE_GROUND_OVAL, ABOVE_GROUND_ROUND, IN_GROUND, compute, initialState, roundGallons } from '../landing/tools/poolVolume.js';
+import { POOL_VOLUME_DESCRIPTION, POOL_VOLUME_H1, POOL_VOLUME_PATH, POOL_VOLUME_TITLE, TOOLS_PATH } from '../landing/tools/toolsMeta.js';
 import { SHOCK_GUIDE_PATH } from '../landing/guides/shockMeta.js';
 import { ctaHref } from '../landing/onboarding.js';
 import { TRIAL_DAYS } from '../aiFacts.js';
@@ -78,7 +78,7 @@ export const structuredData = [
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
     '@id': `${PAGE_URL}#app`,
-    name: 'Pool volume calculator',
+    name: POOL_VOLUME_TITLE,
     url: PAGE_URL,
     description: POOL_VOLUME_DESCRIPTION,
     applicationCategory: 'UtilitiesApplication',
@@ -158,7 +158,8 @@ export default function ToolPoolVolumePage() {
           <p>No tape handy? These are close. In-ground sizes assume a 5 foot average depth. Above-ground sizes assume 4 feet of water.</p>
           <div className="pv-tables">
             <SizeTable head="In-ground" rows={IN_GROUND} />
-            <SizeTable head="Above ground" rows={ABOVE_GROUND} />
+            <SizeTable head="Above ground, round" rows={ABOVE_GROUND_ROUND} />
+            <SizeTable head="Above ground, oval" rows={ABOVE_GROUND_OVAL} />
           </div>
 
           <h2>What to do with your gallons</h2>

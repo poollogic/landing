@@ -1,7 +1,7 @@
 // The pool volume calculator's numbers (landing/tools/poolVolume.js), held to the owner's brief of 2026-11-29.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { ABOVE_GROUND, IN_GROUND, compute, fromQuery, initialState, show, toQuery } from '../landing/tools/poolVolume.js';
+import { ABOVE_GROUND_OVAL, ABOVE_GROUND_ROUND, IN_GROUND, compute, fromQuery, initialState, show, toQuery } from '../landing/tools/poolVolume.js';
 
 test("the brief's check: a 32 × 16 rectangle, 3.5 to 6 ft deep", () => {
   const r = compute(initialState());
@@ -38,7 +38,10 @@ test('under 1,000 gallons rounds to the nearest 10', () => {
 
 test("the size tables are the brief's figures", () => {
   assert.deepEqual(IN_GROUND.map(([, g]) => g), ['7,500', '10,800', '14,700', '16,800', '19,100', '24,200', '29,900']);
-  assert.deepEqual(ABOVE_GROUND.map(([, g]) => g), ['3,400', '5,300', '7,600', '10,400', '13,500', '17,100', '21,100', '25,600', '6,800', '10,600', '14,000']);
+  assert.deepEqual(ABOVE_GROUND_ROUND.map(([, g]) => g), ['3,400', '5,300', '7,600', '10,400', '13,500', '17,100', '21,100', '25,600']);
+  assert.deepEqual(ABOVE_GROUND_OVAL.map(([, g]) => g), ['6,800', '10,600', '14,000']);
+  assert.deepEqual(ABOVE_GROUND_ROUND.map(([s]) => s).slice(0, 1), ['12 ft']);
+  assert.deepEqual(ABOVE_GROUND_OVAL.map(([s]) => s).slice(0, 1), ['12 × 24 ft']);
 });
 
 test('a result survives the query string', () => {

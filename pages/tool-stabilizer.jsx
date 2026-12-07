@@ -7,7 +7,7 @@ import Nav from '../landing/Nav.jsx';
 import { Footer } from '../components/site-chrome.jsx';
 import StabilizerCalculator from '../landing/tools-stabilizer/StabilizerCalculator.jsx';
 import { RAISE_TABLE } from '../landing/tools-stabilizer/stabCalc.js';
-import { STAB_TOOL_DESCRIPTION, STAB_TOOL_H1, STAB_TOOL_PATH } from '../landing/tools-stabilizer/stabToolMeta.js';
+import { STAB_TOOL_DESCRIPTION, STAB_TOOL_H1, STAB_TOOL_PATH, STAB_TOOL_TITLE } from '../landing/tools-stabilizer/stabToolMeta.js';
 import { ctaHref } from '../landing/onboarding.js';
 import { TRIAL_DAYS } from '../aiFacts.js';
 import { usePreviewTheme } from '../landing/preview/previewTheme.js';
@@ -54,7 +54,7 @@ export const structuredData = [
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
     '@id': `${PAGE_URL}#app`,
-    name: 'Pool stabilizer calculator',
+    name: STAB_TOOL_TITLE,
     url: PAGE_URL,
     description: STAB_TOOL_DESCRIPTION,
     applicationCategory: 'UtilitiesApplication',
@@ -115,10 +115,13 @@ export default function ToolStabilizerPage() {
         <div className="cy-more">
           <h2>How much stabilizer to raise 10 ppm</h2>
           <p>A quick lookup if you only need a small bump. Amounts are for granular stabilizer (cyanuric acid).</p>
-          <table className="cy-table">
-            <thead><tr><th scope="col">Pool size</th><th scope="col">+10 ppm</th><th scope="col">+20 ppm</th><th scope="col">+30 ppm</th></tr></thead>
-            <tbody>{RAISE_TABLE.map(([s, ...v]) => <tr key={s}><th scope="row">{s}</th>{v.map((x, i) => <td key={i}>{x}</td>)}</tr>)}</tbody>
-          </table>
+          {/* Its own box scrolls sideways if the table is ever wider than the screen; the page never does. */}
+          <div className="cy-table-scroll">
+            <table className="cy-table">
+              <thead><tr><th scope="col">Pool size</th><th scope="col">+10 ppm</th><th scope="col">+20 ppm</th><th scope="col">+30 ppm</th></tr></thead>
+              <tbody>{RAISE_TABLE.map(([s, ...v]) => <tr key={s}><th scope="row">{s}</th>{v.map((x, i) => <td key={i}>{x}</td>)}</tr>)}</tbody>
+            </table>
+          </div>
 
           <h2>How to add stabilizer</h2>
           <ol className="cy-steps">

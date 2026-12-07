@@ -11,7 +11,9 @@
 .lvl-page :is(a, button, input, summary):focus-visible { outline: 2px solid var(--lvl-ink); outline-offset: 2px; }
 
 /* Top: back link, h1 */
-.lvl-page .lvl-top { box-sizing: border-box; max-width: 1080px; margin: 0 auto; padding: 96px 24px 0; }
+/* The top, the section below the card and the pro band share the site's container: 1120px of content between the
+   nav's and footer's edges, --gutter at the sides (owner's brief, 2026-12-07). */
+.lvl-page .lvl-top { box-sizing: border-box; max-width: calc(var(--container-max) + 2 * var(--gutter)); margin: 0 auto; padding: 96px var(--gutter) 0; }
 .lvl-page .lvl-back { display: inline-flex; align-items: center; gap: 2px; margin-left: -4px; font-size: 14px; line-height: 1.4; font-weight: 500; color: var(--lvl-muted); text-decoration: none; }
 .lvl-page .lvl-back:hover { color: var(--lvl-ink); }
 .lvl-page .lvl-top h1 { margin: 14px 0 32px; font-size: 30px; line-height: 1.2; font-weight: 700; letter-spacing: -.02em; color: var(--lvl-ink); text-wrap: balance; }
@@ -89,10 +91,12 @@
 .lvl-page .lvl-bar { display: none; }
 
 /* ---------- Below the card ---------- */
-.lvl-page .lvl-more { box-sizing: border-box; max-width: calc(760px + 48px); margin: 0 auto; padding: 56px 24px 0; }
-.lvl-page .lvl-more h2 { margin: 48px 0 10px; font-size: 24px; line-height: 1.25; font-weight: 700; letter-spacing: -.01em; color: var(--lvl-ink); text-wrap: balance; }
+/* Every section heading, and the pro band, sits --tool-section-gap below what comes before it (index.html: 72px,
+   56px under 768px). Paragraphs stop at 720px. */
+.lvl-page .lvl-more { box-sizing: border-box; max-width: calc(var(--container-max) + 2 * var(--gutter)); margin: 0 auto; padding: var(--tool-section-gap) var(--gutter) 0; }
+.lvl-page .lvl-more h2 { margin: var(--tool-section-gap) 0 10px; font-size: 24px; line-height: 1.25; font-weight: 700; letter-spacing: -.01em; color: var(--lvl-ink); text-wrap: balance; }
 .lvl-page .lvl-more h2:first-child { margin-top: 0; }
-.lvl-page .lvl-more > p { margin: 0 0 16px; font-size: 16.5px; line-height: 1.65; color: var(--lvl-body); }
+.lvl-page .lvl-more > p { max-width: 720px; margin: 0 0 16px; font-size: 16.5px; line-height: 1.65; color: var(--lvl-body); }
 .lvl-page .lvl-more > p a { color: var(--lvl-ink); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(14, 19, 34, .35); }
 .lvl-page .lvl-faq p a { color: var(--lvl-ink); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(14, 19, 34, .35); }
 
@@ -114,7 +118,7 @@
 .lvl-page .lvl-faq summary::before, .lvl-page .lvl-faq summary::after { content: ""; position: absolute; right: 6px; top: 50%; width: 14px; height: 2px; margin-top: -1px; border-radius: 1px; background: var(--lvl-ink); transition: transform .2s; }
 .lvl-page .lvl-faq summary::after { transform: rotate(90deg); }
 .lvl-page .lvl-faq details[open] summary::after { transform: rotate(0deg); }
-.lvl-page .lvl-faq p { margin: 0; padding: 0 0 20px; font-size: 16.5px; line-height: 1.65; color: var(--lvl-body); }
+.lvl-page .lvl-faq p { max-width: 720px; margin: 0; padding: 0 0 20px; font-size: 16.5px; line-height: 1.65; color: var(--lvl-body); }
 
 .lvl-page .lvl-next { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 16px 0 0; padding: 0; list-style: none; }
 .lvl-page .lvl-next li { display: flex; min-width: 0; }
@@ -127,7 +131,7 @@
 .lvl-page .lvl-next a:hover svg { transform: translateX(3px); color: var(--lvl-ink); }
 
 /* ---------- The pool pro band, above the footer ---------- */
-.lvl-page .lvl-pro-wrap { box-sizing: border-box; max-width: 1080px; margin: 72px auto 0; padding: 0 24px 80px; }
+.lvl-page .lvl-pro-wrap { box-sizing: border-box; max-width: calc(var(--container-max) + 2 * var(--gutter)); margin: var(--tool-section-gap) auto 0; padding: 0 var(--gutter) 80px; }
 .lvl-page .lvl-pro { display: flex; align-items: center; justify-content: space-between; gap: 28px; padding: 30px 34px; border-radius: 16px; background: var(--lvl-navy); }
 .lvl-page .lvl-pro-k { margin: 0 0 8px; font-size: 11.5px; line-height: 1.4; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--lvl-green); }
 .lvl-page .lvl-pro-line { max-width: 34em; margin: 0; font-size: 22px; line-height: 1.35; font-weight: 600; letter-spacing: -.01em; color: #fff; text-wrap: balance; }
@@ -148,7 +152,7 @@
 
 /* ---------- Phones: 700px and under ---------- */
 @media (max-width: 700px) {
-  .lvl-page .lvl-top { padding: 84px 16px 0; }
+  .lvl-page .lvl-top { padding-top: 84px; }
   .lvl-page .lvl-top h1 { margin-bottom: 22px; font-size: 26px; }
   .lvl-page .lvl-card { grid-template-columns: minmax(0, 1fr); }
   .lvl-page :is(.lvl-form, .lvl-answer) { padding: 20px; }
@@ -158,7 +162,6 @@
   .lvl-page .lvl-switch button { height: 42px; font-size: 14.5px; }
   .lvl-page .lvl-num b { font-size: 54px; }
   .lvl-page .lvl-num small { font-size: 27px; }
-  .lvl-page .lvl-more { padding: 48px 16px 0; }
   .lvl-page .lvl-chart { font-size: 14px; }
   .lvl-page .lvl-chart thead th { font-size: 12px; }
   .lvl-page .lvl-chart :is(thead th, tbody th, td) { padding: 10px 10px; }
@@ -166,7 +169,7 @@
   .lvl-page .lvl-chart :is(th, td):last-child { padding-right: 12px; }
   .lvl-page .lvl-chart em { margin-left: 5px; font-size: 10.5px; }
   .lvl-page .lvl-next { grid-template-columns: minmax(0, 1fr); }
-  .lvl-page .lvl-pro-wrap { margin-top: 56px; padding: 0 16px 64px; }
+  .lvl-page .lvl-pro-wrap { padding-bottom: 64px; }
   .lvl-page .lvl-pro { padding: 24px 22px; }
   .lvl-page .lvl-pro-line { font-size: 19px; }
   .lvl-page .lvl-bar { position: fixed; z-index: 40; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px;
@@ -183,7 +186,8 @@
   /* Room under the footer for the bar, so it never covers anything */
   .lvl-page .site-footer { padding-bottom: calc(28px + 72px + env(safe-area-inset-bottom, 0px)); }
 }
-@media (max-width: 374.98px) {
+/* Under 400px (was 375px until 2026-12-07: from 375 to 399 the chart was 7px wider than the screen). */
+@media (max-width: 399.98px) {
   .lvl-page .lvl-chart { font-size: 13px; }
   .lvl-page .lvl-chart thead th { font-size: 11px; }
   .lvl-page .lvl-chart :is(thead th, tbody th, td) { padding: 9px 6px; }
