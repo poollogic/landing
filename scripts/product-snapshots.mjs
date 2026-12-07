@@ -1,7 +1,7 @@
 // npm run snapshots -- the homepage's product pictures, made from the real product (owner's brief,
 // 2026-12-05: "rendered from the real product components ... so they stay in sync with the product").
 //
-// The invoice a customer opens (desktop and phone) and the invoice email live in the web app, a separate
+// The invoice a customer opens (as a computer shows it) and the invoice email live in the web app, a separate
 // repo the marketing site can't import. This script runs that code with the demo data below (Beachside
 // Pool Care, Kim Wexler, INV-1042) and saves what it draws into landing/snapshots/: each picture's markup
 // and only the CSS rules it uses, scoped under its own class so nothing leaks into the page. The deploy
@@ -10,8 +10,8 @@
 //   WEB_APP=../poollogic-web-app npm run snapshots      (a checkout of the web app, its node_modules installed)
 //
 // How: the invoice page (PublicBillingView, the real component, in its demo mode: no network, no Stripe)
-// is drawn by the web app's own dev server in headless Chrome, at a desktop width and at a phone width
-// (its phone layout follows the viewport). The email is built by the web app's own builder
+// is drawn by the web app's own dev server in headless Chrome, at a desktop width. (The homepage's phone
+// shows a screenshot instead: public/images/invoice-beachside.webp.) The email is built by the web app's own builder
 // (buildBillingDocumentEmailHtml) and drawn the same way. Each capture keeps the CSS rules that match
 // something in it, with the media queries resolved at the width it was drawn at; container queries stay.
 
@@ -33,7 +33,7 @@ if (!existsSync(join(WEB, 'src/components/PublicBillingView.tsx'))) {
 }
 
 // ---------- The demo data (owner's brief, Part 2 rule 5). Never a real customer's. ----------
-// The billing page's emblem over its wordmark (public/images/), stacked: the phone invoice crops a logo
+// The billing page's emblem over its wordmark (public/images/), stacked: the invoice page crops a logo
 // to 112 × 76 (object-cover), so a wide one loses its ends.
 const LOGO_PATH = '/images/beachside-logo-stacked.svg';
 const LOGO_DATA = `data:image/svg+xml;base64,${readFileSync(join(ROOT, 'public', LOGO_PATH)).toString('base64')}`;
@@ -51,7 +51,11 @@ const CUSTOMER = {
   email: 'kim.wexler@example.com',
   phone: '(727) 555-0187',
 };
-const LINE = { title: 'Weekly Pool Service - Monthly Billing', price: 160 };
+const LINE = {
+  title: 'Weekly Pool Service - Monthly Billing',
+  description: 'Water testing and balancing, surface cleaning, debris removal and an equipment check.',
+  price: 160,
+};
 
 // What /api/public/billing/:id returns (the shape the web app's own demo, DemoMobileInvoice.tsx, uses).
 const PORTAL_DATA = {
@@ -61,7 +65,7 @@ const PORTAL_DATA = {
     discount_reason: null, doc_number: 1042, expiration_date: '2026-12-20', date_issued: '2026-12-05',
     status: 'issued', approved: true, customers: CUSTOMER,
   },
-  items: [{ id: 'item-1', title: LINE.title, description: '', quantity: 1, unit_price: LINE.price, total_price: LINE.price, is_taxable: false }],
+  items: [{ id: 'item-1', title: LINE.title, description: LINE.description, quantity: 1, unit_price: LINE.price, total_price: LINE.price, is_taxable: false }],
   organization: {
     company_name: COMPANY.name, address: COMPANY.address, email: COMPANY.email, phone_number: COMPANY.phone,
     stripe_account_id: 'acct_demo_landing', stripe_account_country: 'US',
@@ -231,7 +235,15 @@ const CAPTURE = String.raw`(scope, rootSel, marks) => {
     st.setProperty('opacity', cs.opacity);
     st.setProperty('transform', cs.transform);
   });
-  // A picture, not a page: no links to follow, no ids to clash with the page's (or the other pictures').
+  // A picture, not a page: no headings in the page's outline (each becomes a <div> with the same classes
+  // and styles: the picture's own CSS styles them by class), no links to follow, no ids to clash with
+  // the page's (or the other pictures').
+  for (const h of [...clone.querySelectorAll('h1, h2, h3, h4, h5, h6')]) {
+    const d = document.createElement('div');
+    for (const a of h.attributes) d.setAttribute(a.name, a.value);
+    d.append(...h.childNodes);
+    h.replaceWith(d);
+  }
   // An id something inside refers to (an SVG gradient's url(#…)) is kept, renamed for this picture.
   const all = [clone, ...clone.querySelectorAll('*')];
   const markup = clone.outerHTML;
@@ -251,12 +263,11 @@ const CAPTURE = String.raw`(scope, rootSel, marks) => {
   return { rects, html, css, vars, width: Math.round(r.width), height: Math.round(r.height), vw: innerWidth, vh: innerHeight, count: clone.getElementsByTagName('*').length + 1 };
 }`;
 
-async function capture({ url, width, height, rootSel, scope, before, marks = [] }) {
+async function capture({ url, width, height, rootSel, scope, marks = [] }) {
   await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: width < 600 });
   await send('Page.navigate', { url });
   await sleep(2500);
   await ev('document.fonts.ready.then(() => 1)');
-  if (before) { await ev(before); await sleep(600); }
   if (process.env.SNAP_DEBUG) { // a screenshot of the live page, to compare the capture with
     const { result } = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true });
     writeFileSync(join(process.env.SNAP_DEBUG, `${scope}.png`), Buffer.from(result.data, 'base64'));
@@ -283,12 +294,6 @@ const SITE_INTER = 'data:font/woff2;base64,' + readFileSync(join(ROOT, 'public/f
 
 const portal = `http://localhost:${PORT}/${HARNESS_HTML}`;
 const desktop = await capture({ url: portal, width: 1440, height: 1100, rootSel: '#root', scope: 'pn-inv-d' });
-// The phone: its details open (the "Hide details" state, the line item showing). 430px wide (the large
-// iPhones), so the whole invoice down to Pay now fits on the homepage's phone screen.
-const mobile = await capture({
-  url: portal, width: 430, height: 932, rootSel: '#root', scope: 'pn-inv-m',
-  before: `(() => { const b = [...document.querySelectorAll('button')].find((x) => /View details/.test(x.textContent)); b && b.click(); return !!b; })()`,
-});
 writeFileSync(join(work, 'email.html'), emailHtml);
 const email = await capture({
   url: 'file://' + join(work, 'email.html'), width: 390, height: 900, rootSel: 'body', scope: 'pn-mail',
@@ -317,8 +322,8 @@ function prune(css, html) {
 mkdirSync(OUT, { recursive: true });
 const header = (what) => `/* Generated by scripts/product-snapshots.mjs from the web app's ${what}. Don't edit: re-run it. */\n`;
 const fix = (s) => s.split(LOGO_DATA).join(LOGO_PATH);
-for (const [name, snap, what] of [['invoice-desktop', desktop, 'PublicBillingView at 1440px'], ['invoice-mobile', mobile, 'PublicBillingView at 430px, details open'], ['invoice-email', email, 'invoice email (buildBillingDocumentEmailHtml)']]) {
-  const scope = { 'invoice-desktop': 'pn-inv-d', 'invoice-mobile': 'pn-inv-m', 'invoice-email': 'pn-mail' }[name];
+for (const [name, snap, what] of [['invoice-desktop', desktop, 'PublicBillingView at 1440px'], ['invoice-email', email, 'invoice email (buildBillingDocumentEmailHtml)']]) {
+  const scope = { 'invoice-desktop': 'pn-inv-d', 'invoice-email': 'pn-mail' }[name];
   // Last, as on the page: what script set on <html> (the company's colour) beats the stylesheet's defaults.
   // Viewport units become the pixels they were at the capture's size: shown in a phone on a wide page,
   // 4vw would otherwise be 4% of that page.

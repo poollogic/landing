@@ -9,7 +9,6 @@ import Deferred from './Deferred.jsx';
 
 const PICTURES = {
   'invoice-desktop': { scope: 'pn-inv-d', load: () => Promise.all([import('./snapshots/invoice-desktop.js'), import('./snapshots/invoice-desktop.css')]) },
-  'invoice-mobile': { scope: 'pn-inv-m', load: () => Promise.all([import('./snapshots/invoice-mobile.js'), import('./snapshots/invoice-mobile.css')]) },
   'invoice-email': { scope: 'pn-mail', load: () => Promise.all([import('./snapshots/invoice-email.js'), import('./snapshots/invoice-email.css')]) },
 };
 
@@ -30,7 +29,7 @@ function Picture({ name, width }) {
   );
 }
 
-/** name: 'invoice-desktop' | 'invoice-mobile' | 'invoice-email'. width: the width it's laid out at. */
+/** name: 'invoice-desktop' | 'invoice-email'. width: the width it's laid out at. */
 export default function Snapshot({ name, width, className }) {
   return (
     <Deferred className={className} style={{ width }}>

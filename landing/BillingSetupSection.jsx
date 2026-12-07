@@ -10,10 +10,11 @@ import './billing-setup.css';
 
 // "What does automated billing mean?" (#billing-setup), after #billing. The owner's brief (2026-12-05/06):
 // the invoice a customer opens, on a laptop and on a phone, centred on white; three ticks and a link
-// under them. Both screens show the real invoice page (PublicBillingView in the web app), drawn from the
-// product's own code with demo data (Snapshot.jsx, scripts/product-snapshots.mjs): Beachside Pool Care
-// billing Kim Wexler, INV-1042. Styles: billing-setup.css. The devices are a picture: hidden from screen
-// readers, which get the heading, the ticks and the link.
+// under them. Both screens show the real invoice page (PublicBillingView in the web app), Beachside Pool
+// Care billing Kim Wexler, INV-1042: the laptop's is drawn from the product's own code with demo data
+// (Snapshot.jsx, scripts/product-snapshots.mjs); the phone's is a screenshot of the same invoice
+// (public/images/invoice-beachside.webp, owner's, 2026-12-06). Styles: billing-setup.css. The laptop is
+// hidden from screen readers, like the site's other mockups; the phone's screenshot has its own alt text.
 
 const POINTS = ['Your logo, color, and details', 'Pay by card, bank (ACH) or check', 'Autopay setup from the Pay now button'];
 
@@ -27,28 +28,38 @@ export default function BillingSetupSection() {
           subtitle="It means your customers get their monthly, quarterly or yearly invoice on time, every time, without you doing a thing. Set a customer up once and it’s paid too if they’re on autopay. And yes, it’s included in every plan."
         />
 
-        <div className="bsd-fit" aria-hidden="true">
+        <div className="bsd-fit">
           <div className="bsd-stage">
             {/* The laptop: a generic one, drawn here. Its screen shows the browser and the invoice page,
-                laid out 1344px wide and scaled to the screen. */}
-            <div className="bsd-laptop">
+                laid out 1400px wide and scaled to the screen. */}
+            <div className="bsd-laptop" aria-hidden="true">
               <div className="bsd-lid">
                 <span className="bsd-cam" />
                 <div className="bsd-screen">
                   <div className="bsd-web light">
                     <BrowserBar url="portal.poolnautics.app" className="bsd-browserbar" />
-                    <Snapshot name="invoice-desktop" width={1344} className="bsd-page" />
+                    <Snapshot name="invoice-desktop" width={1400} className="bsd-page" />
                   </div>
                 </div>
               </div>
               <div className="bsd-base"><span className="bsd-notch" /></div>
             </div>
 
-            {/* The phone: the invoice page as a phone shows it, details open, laid out 430px wide. */}
+            {/* The phone: a screenshot of the invoice page as a phone shows it, details open, under the
+                frame's own status bar (the screenshot has none). */}
             <div className="bsd-phone">
               <PhoneFrame className="bz-phone--embedded" statusBar="dark">
                 <div className="bsd-mweb">
-                  <Snapshot name="invoice-mobile" width={430} className="bsd-mpage" />
+                  <div className="bsd-mpage">
+                    <img
+                      src="/images/invoice-beachside.webp"
+                      width="900"
+                      height="1980"
+                      loading="lazy"
+                      decoding="async"
+                      alt="Poolnautics customer invoice on a phone: a $160.00 Weekly Pool Service invoice from Beachside Pool Care with a Pay now button and secure checkout by Stripe"
+                    />
+                  </div>
                 </div>
               </PhoneFrame>
             </div>

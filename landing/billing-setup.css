@@ -43,13 +43,14 @@
   background: #262a32;
 }
 .bsd-screen { position: relative; width: 612px; height: 408px; overflow: hidden; border-radius: 4px; background: #fff; }
-/* The browser and page at 1344 × 896, scaled to the 612px screen. */
+/* The browser and page at 1400 × 933 (3:2), scaled to the 612px screen: wide enough that the invoice,
+   down to its Pay now, fits under the toolbar. */
 .bsd-web {
   display: flex;
   flex-direction: column;
-  width: 1344px;
-  height: 896px;
-  transform: scale(calc(612 / 1344));
+  width: 1400px;
+  height: calc(1400px * 2 / 3);
+  transform: scale(calc(612 / 1400));
   transform-origin: 0 0;
   background: #fff;
 }
@@ -78,8 +79,9 @@
 /* ---------- The phone (the .bz-phone frame, phone.css), 262 × 586 zoomed to 225 × 504 ---------- */
 .bsd-phone { position: absolute; top: 0; right: 0; zoom: calc(225 / 262); }
 .bsd-phone .bz-phone { box-shadow: var(--bz-rim), 0 28px 44px -16px rgba(15, 23, 42, .45); }
-/* Its screen: a white status bar, then the page laid out 430px wide and scaled to the 244px screen
-   (the status bar's 33.8px is 59.5px of that). */
+/* Its screen: the frame's status bar (white, 33.8px), then the invoice screenshot filling the rest, its
+   top (the Stripe bar) directly under the status bar. Laid out 430px wide and scaled to the 244px screen
+   (the status bar's 33.8px is 59.5px of that); the screen's rounded corners clip it. */
 .bsd-mweb {
   position: absolute;
   top: 0;
@@ -92,6 +94,7 @@
   background: #fff;
 }
 .bsd-mpage { height: 100%; overflow: hidden; }
+.bsd-mpage img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
 
 /* ---------- Under the devices ---------- */
 .bs-points { margin-top: 0; }
