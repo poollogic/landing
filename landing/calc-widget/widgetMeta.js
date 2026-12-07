@@ -12,7 +12,7 @@ export const WIDGET_LEDE = 'A pool calculator widget for pool companies. Pick on
 export const WIDGET_PAGES = {
   volume: {
     path: '/tools/pool-volume-calculator-widget',
-    title: 'Pool Volume Calculator Widget for Your Website (Free)',
+    title: 'Free Pool Volume Calculator Widget for Your Website',
     description: 'Add a free pool volume calculator to your website. It handles five pool shapes and attached spas, in gallons or liters. Copy the code and paste it in.',
     h1: 'Free pool volume calculator widget',
     lede: 'Put a pool volume calculator on your website. Set your color and paste the code.',
