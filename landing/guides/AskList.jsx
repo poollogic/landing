@@ -23,7 +23,7 @@ function Question({ text }) {
 }
 
 /** Copies text to the clipboard; falls back to a hidden textarea where the Clipboard API isn't allowed. */
-async function copyText(text) {
+export async function copyText(text) {
   try {
     await navigator.clipboard.writeText(text);
     return;
@@ -41,7 +41,7 @@ async function copyText(text) {
 }
 
 /** Which button shows "Copied" ('all', a question's index, or null), for 1.6 seconds after its click. */
-function useCopied() {
+export function useCopied() {
   const [done, setDone] = useState(null);
   const timer = useRef(0);
   useEffect(() => () => clearTimeout(timer.current), []);
@@ -54,7 +54,7 @@ function useCopied() {
   return [done, copy];
 }
 
-const CopyIcons = () => (
+export const CopyIcons = () => (
   <>
     <Copy className="ic-copy" strokeWidth={2} aria-hidden="true" />
     <Check className="ic-ok" strokeWidth={2.4} aria-hidden="true" />

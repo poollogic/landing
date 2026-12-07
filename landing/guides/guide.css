@@ -469,6 +469,50 @@
 /* The byline under the lede (this guide only): small and grey, like the eyebrow without its capitals. */
 .guide-page .gd-byline { margin: 14px 0 0; font-size: 14px; line-height: 1.5; font-weight: 500; color: var(--gd-muted); }
 
+/* ---------- The fourth guide, the owner's brief of 2026-12-07 ---------- */
+/* Hero: the lede, then "Start with your version" (the eyebrow's style) over two buttons, then the byline. */
+.gd-hero--chem .gd-lede { max-width: 500px; text-wrap: balance; }
+.guide-page .gd-eyebrow.gd-start { margin: 32px 0 14px; }
+.guide-page .gd-pick { display: flex; flex-wrap: wrap; gap: 12px; }
+/* The primary is the site's .hero-cta, at the closing card's size (.gd-proof-row, above): no top margin of its own,
+   and on phones as wide as the second button. */
+.guide-page .gd-pick .hero-cta { max-width: none; margin-top: 0; height: 48px; padding: 0 22px; border-radius: 10px; font-size: 15px; line-height: normal; }
+.guide-page .gd-pick .hero-cta:focus-visible { outline: 2px solid var(--gd-ink); outline-offset: 3px; }
+.guide-page .gd-cta-2 { display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; height: 48px; padding: 0 22px;
+  border: 1px solid #d5dce6; border-radius: 10px; background: #fff; box-shadow: 0 1px 2px rgba(11, 18, 32, .06);
+  color: #0b1220; font-size: 15px; font-weight: 600; text-decoration: none; transition: border-color .15s; }
+.guide-page .gd-cta-2:hover { border-color: #b4bfcf; }
+.guide-page .gd-cta-2:focus-visible { outline: 2px solid var(--gd-ink); outline-offset: 3px; }
+.gd-hero--chem .gd-byline { margin-top: 24px; }
+/* Phones: the primary goes full width there (.gd-cta, above), so the second one does too. */
+@media (max-width: 720px) {
+  .guide-page .gd-cta-2 { width: 100%; }
+}
+
+/* #homeowners: the sample report in a light panel (the PNG/WebP carries its own shadow; nothing is drawn on it). */
+.guide-page .gd-report { margin: 32px 0; padding: 32px 20px 22px; border: 1px solid #e2e8f0; border-radius: 16px; background: #f4f7fb; }
+.guide-page .gd-report img { display: block; width: 100%; max-width: 500px; height: auto; margin: 0 auto; }
+.guide-page .gd-report figcaption { max-width: 420px; margin: 16px auto 0; font-size: 14px; line-height: 1.5; text-align: center; color: #56657f; }
+
+/* The callout at the end of #homeowners, and its message card with a Copy button (AskList.jsx's copy). */
+.guide-page .gd-callout { margin-top: 36px; padding: 28px; border: 1px solid #e2e8f0; border-radius: 16px; background: #f4f7fb; }
+.guide-page .gd-art .gd-callout h3 { margin: 0 0 10px; text-wrap: balance; }
+.guide-page .gd-msg { margin-top: 20px; overflow: hidden; border: 1px solid #e2e8f0; border-radius: 12px; background: #fff; }
+.guide-page .gd-msg-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 10px 10px 18px; border-bottom: 1px solid #e2e8f0; }
+.guide-page .gd-art p.gd-msg-k { margin: 0; font-size: 12px; line-height: 1.4; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--gd-muted); }
+.guide-page .gd-msg-copy { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border: 1px solid #d5dce6; border-radius: 8px;
+  background: #fff; color: var(--gd-ink); font-family: inherit; font-size: 14px; font-weight: 600; line-height: 1; cursor: pointer; transition: border-color .15s, color .15s; }
+.guide-page .gd-msg-copy:hover { border-color: #b4bfcf; }
+.guide-page .gd-msg-copy:focus-visible { outline: 2px solid var(--gd-ink); outline-offset: 2px; }
+.guide-page .gd-msg-copy svg { width: 14px; height: 14px; }
+.guide-page .gd-msg-copy .ic-ok { display: none; }
+.guide-page .gd-msg-copy.is-done { border-color: rgba(16, 185, 129, .55); color: #047857; }
+.guide-page .gd-msg-copy.is-done .ic-ok { display: block; }
+.guide-page .gd-art p.gd-msg-text { margin: 0; padding: 16px 18px 18px; font-size: 16px; line-height: 1.6; color: #334155; }
+@media (prefers-reduced-motion: reduce) {
+  .guide-page :is(.gd-cta-2, .gd-msg-copy) { transition: none; }
+}
+
 /* ---------- The fifth guide (/guides/pool-stabilizer-cyanuric-acid, pages/guide-stabilizer.jsx), from the
    owner's brief of 2026-11-28: its hero chart panel (.hx, landing/guides/StabilizerChart.jsx), tables, the
    two "signs" cards, the sub-heading and the FAQ, as written there. The h1's soft line (.gd-h1-soft) and the

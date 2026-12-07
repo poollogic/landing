@@ -1,20 +1,22 @@
 import React, { useEffect, useRef } from 'react';
-import { ArrowRight, Droplet, ListChecks, ReceiptText, TriangleAlert } from 'lucide-react';
+import { ArrowRight, TriangleAlert } from 'lucide-react';
 import '../landing/landing.css';
 import '../landing/hero.css';
 import '../landing/guides/guide.css';
 import Nav from '../landing/Nav.jsx';
 import GuideToc from '../landing/guides/GuideToc.jsx';
-import AskList, { AskVar } from '../landing/guides/AskList.jsx';
+import AskList, { AskVar, CopyIcons, useCopied } from '../landing/guides/AskList.jsx';
 import { usePreviewTheme } from '../landing/preview/previewTheme.js';
 import { ctaHref } from '../landing/onboarding.js';
 import { TRIAL_DAYS } from '../aiFacts.js';
 import { Footer } from '../components/site-chrome.jsx';
 import {
-  CHEM_GUIDE_PATH, CHEM_GUIDE_DESCRIPTION, CHEM_GUIDE_H1, CHEM_GUIDE_H1_LEAD, CHEM_GUIDE_H1_SOFT, CHEM_GUIDE_LEDE, CHEM_GUIDE_PUBLISHED, CHEM_GUIDE_BYLINE,
+  CHEM_GUIDE_PATH, CHEM_GUIDE_DESCRIPTION, CHEM_GUIDE_H1, CHEM_GUIDE_H1_LEAD, CHEM_GUIDE_H1_SOFT, CHEM_GUIDE_HERO_LEDE, CHEM_GUIDE_PUBLISHED,
+  CHEM_GUIDE_MODIFIED, CHEM_GUIDE_BYLINE,
 } from '../landing/guides/chemicalsMeta.js';
 import { STAB_GUIDE_PATH } from '../landing/guides/stabilizerMeta.js';
 import { PHOS_GUIDE_PATH } from '../landing/guides/phosphatesMeta.js';
+import { CHLORINE_TOOL_PATH } from '../landing/tools-chlorine/chlorineToolMeta.js';
 
 // /guides/how-to-find-out-if-a-pool-tech-is-stealing-chemicals: the fourth guide, from the owner's brief of
 // 2026-11-28 (guide-page-ide-prompt.md): its copy, order, ids and new pieces, on the first guide's template
@@ -22,8 +24,12 @@ import { PHOS_GUIDE_PATH } from '../landing/guides/phosphatesMeta.js';
 // the FAQ's questions as h3s. The byline under the lede is the owner's (2026-11-28); in the Article it is
 // Poolnautics, as the partner companies aren't named. The new pieces (the hero's split bar and moving card, the warning box, the
 // panel's question list, the byline) are guide.css's "fourth guide" rules, scoped to this page (.guide-chem,
-// .gd-hero--chem). Everything is in the pre-rendered markup; the page's own script is only the two Copy
+// .gd-hero--chem). Everything is in the pre-rendered markup; the page's own script is only the Copy
 // buttons and the hero card's scroll parallax (desktop, motion allowed).
+//
+// The owner's brief of 2026-12-07: the hero's eyebrow and three jump chips gave way to "Start with your version"
+// and two buttons (pool company → #quiet, pool owner → #homeowners); a section for pool owners (#homeowners,
+// with a sample service report and a message to copy) between #talk and the FAQ; two more questions.
 
 const ORIGIN = 'https://getpoolnautics.com';
 const PAGE_URL = `${ORIGIN}${CHEM_GUIDE_PATH}`;
@@ -36,6 +42,8 @@ const FAQ = [
   ["How much chlorine should a pool tech use per pool?", "It depends on pool size, season and region. The most useful comparison is your own technicians on similar pools in the same weeks."],
   ["Can low stabilizer make it look like a tech is overdosing?", "Yes. A pool with low stabilizer loses chlorine quickly, so an honest tech has to keep adding more. Test the pool before you question the tech."],
   ["Do I need Poolnautics to do this?", "No. The method works with any service records. Poolnautics and Claude just get you the numbers in a minute or two."],
+  ["How can a homeowner tell if the pool tech is adding chemicals?", "Compare his service report with your own test the same evening. If he logged a gallon of chlorine and the reading has not moved, ask the company about it."],
+  ["What should a pool service report include?", "The date and time of the visit, the water readings, and each chemical added with the amount. Photos help. Without amounts, you cannot check anything."],
 ];
 
 export const structuredData = [
@@ -48,7 +56,7 @@ export const structuredData = [
     url: PAGE_URL,
     mainEntityOfPage: PAGE_URL,
     datePublished: CHEM_GUIDE_PUBLISHED,
-    dateModified: CHEM_GUIDE_PUBLISHED,
+    dateModified: CHEM_GUIDE_MODIFIED,
     author: { '@id': `${ORIGIN}/#organization` },
     inLanguage: 'en-US',
     publisher: { '@id': `${ORIGIN}/#organization` },
@@ -76,12 +84,6 @@ const Arrow = () => (
 );
 
 /* ---------- Hero ---------- */
-
-const SHORTCUTS = [
-  ['receipts', 'Logged vs. bought', ReceiptText],
-  ['readings', 'Dose vs. reading', Droplet],
-  ['results', 'What each result means', ListChecks],
-];
 
 const PARALLAX = '(min-width: 1024px) and (prefers-reduced-motion: no-preference)';
 
@@ -153,6 +155,32 @@ const QUESTIONS = [
   ['Stabilizer', 'Which pools have low stabilizer?'],
 ];
 
+/* ---------- For pool owners (#homeowners) ---------- */
+
+// The sample report: public/images/guides/pool-service-report-example.webp (1000 × 2342, transparent, its own
+// shadow), with a PNG for browsers without WebP. Shown at 500px wide at most.
+const REPORT_IMG = '/images/guides/pool-service-report-example';
+
+// The message a pool owner can send their company, copied by the card's button.
+const OWNER_MESSAGE = 'Hi, I need a service report after each visit, showing the water readings and what was added. Most pool service software sends these automatically. Poolnautics is one option: getpoolnautics.com';
+
+/** The white card in the callout: the message and its Copy button (AskList.jsx's copy, "Copied" for 1.6 seconds). */
+function MessageCard() {
+  const [done, copy] = useCopied();
+  return (
+    <div className="gd-msg">
+      <div className="gd-msg-head">
+        <p className="gd-msg-k">A message you can send them</p>
+        <button type="button" className={`gd-msg-copy${done === 'msg' ? ' is-done' : ''}`} onClick={() => copy('msg', OWNER_MESSAGE)}>
+          <CopyIcons />
+          <span aria-live="polite">{done === 'msg' ? 'Copied' : 'Copy'}</span>
+        </button>
+      </div>
+      <p className="gd-msg-text">{OWNER_MESSAGE}</p>
+    </div>
+  );
+}
+
 /* ---------- The page ---------- */
 
 const TOC = [
@@ -163,6 +191,7 @@ const TOC = [
   ['pools', 'Check a few pools yourself'],
   ['results', 'What each result means'],
   ['talk', 'Before you talk to him'],
+  ['homeowners', 'For pool owners'],
   ['questions', 'Common questions'],
 ];
 
@@ -179,20 +208,14 @@ export default function GuideChemicalsPage() {
           <div className="container">
             <div className="gd-hero-grid">
               <div>
-                <p className="gd-eyebrow">Guide for pool companies · 5 steps</p>
                 <h1>{CHEM_GUIDE_H1_LEAD} <span className="gd-h1-soft">{CHEM_GUIDE_H1_SOFT}</span></h1>
-                <p className="gd-lede">{CHEM_GUIDE_LEDE}</p>
+                <p className="gd-lede">{CHEM_GUIDE_HERO_LEDE}</p>
+                <p className="gd-eyebrow gd-start">Start with your version</p>
+                <div className="gd-pick">
+                  <a className="hero-cta gd-cta" href="#quiet">I run a pool company ↓</a>
+                  <a className="gd-cta-2" href="#homeowners">I own a pool ↓</a>
+                </div>
                 <p className="gd-byline">{CHEM_GUIDE_BYLINE}</p>
-                <ul className="gd-in">
-                  {SHORTCUTS.map(([id, label, Icon]) => (
-                    <li key={id}>
-                      <a href={`#${id}`}>
-                        <Icon strokeWidth={1.9} aria-hidden="true" />
-                        {label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
               </div>
               <HeroGap />
             </div>
@@ -332,6 +355,33 @@ export default function GuideChemicalsPage() {
                 </ul>
                 <p>When you do raise it, bring the numbers and the specific pools. Ask him to walk you through them. A tech with nothing to hide can usually explain a gap in a few minutes, and you may learn about a pool problem you did not know you had.</p>
                 <div className="gd-note"><p><b>This guide is about checking the facts.</b> If it leads to discipline or letting someone go, get advice on how to handle that properly where you operate.</p></div>
+              </section>
+
+              <section id="homeowners" aria-labelledby="homeowners-title">
+                <Label>For pool owners</Label>
+                <h2 id="homeowners-title">Checking on your pool company</h2>
+                <p>Your technician should give you a detailed service report after every visit. It should show the readings he took and exactly what he added. That report is how you work out whether the chemicals are going in.</p>
+                <figure className="gd-report">
+                  <picture>
+                    <source type="image/webp" srcSet={`${REPORT_IMG}.webp`} />
+                    <img src={`${REPORT_IMG}.png`} width="500" height="1171" loading="lazy" decoding="async" alt="Example pool service report showing water chemistry readings, chemicals added, tasks completed and a service photo" />
+                  </picture>
+                  <figcaption>A sample service report. The two highlighted lines are the ones you need for Step 1.</figcaption>
+                </figure>
+                <ol className="gd-steps">
+                  <li><b>Read the report.</b> Note the chlorine reading and the amount he says he added.</li>
+                  <li><b>Do the math.</b> One gallon of 12.5% liquid chlorine raises a 10,000 gallon pool by about 12.5 ppm. The <a className="gd-a" href={CHLORINE_TOOL_PATH}>chlorine calculator</a> does this for your pool size.</li>
+                  <li><b>Test it yourself.</b> Test the same evening, before the sun has a day to burn it off. The reading should be clearly higher than the one on his report.</li>
+                  <li><b>Watch a few weeks.</b> One odd reading means little. The same shortfall every week is worth a question.</li>
+                  <li><b>Check the stabilizer.</b> If he seems to be using more chlorine than he should, this may be why. <a className="gd-a" href={STAB_GUIDE_PATH}>Stabilizer</a> protects chlorine from the sun. When it is low, the pool burns through chlorine no matter how much goes in. The reading should be on his report. If it is not, ask for it.</li>
+                </ol>
+                <p>Tablets are the exception. They dissolve slowly, so they will not show up as a jump.</p>
+                <p>If the numbers still do not add up, ask the company to walk you through the reports. Algae and other water problems use up chlorine too, and a good company can show you what the pool is doing.</p>
+                <div className="gd-callout">
+                  <h3>Company not sending you service reports after each visit?</h3>
+                  <p>A report after every visit is the industry standard, so you are not asking for anything unusual. Tell them it is what you need. Plenty of pool service software sends these automatically, so they have options. Of course, we think <a className="gd-a" href="https://getpoolnautics.com">ours</a> is the best.</p>
+                  <MessageCard />
+                </div>
               </section>
 
               <section id="questions" aria-labelledby="questions-title">

@@ -73,7 +73,8 @@ const ROUTES = [
   { path: '/guides/how-to-start-a-pool-cleaning-business', html: 'guides/how-to-start-a-pool-cleaning-business.html', strictStatic: true, jsonLd: ['Article', 'BreadcrumbList'], hero: 'header.gd-hero', stable: ['.gd-eyebrow', 'h1', '.gd-lede', '.gd-in', '.gd-vis'] },
   { path: '/guides/how-to-choose-pool-service-software', html: 'guides/how-to-choose-pool-service-software.html', strictStatic: true, jsonLd: ['Article', 'BreadcrumbList'], hero: 'header.gd-hero', stable: ['.gd-eyebrow', 'h1', '.gd-lede', '.gd-in', '.gd-vis'] },
   // The fourth guide (pages/guide-chemicals.jsx): the same template, with its own hero card.
-  { path: '/guides/how-to-find-out-if-a-pool-tech-is-stealing-chemicals', html: 'guides/how-to-find-out-if-a-pool-tech-is-stealing-chemicals.html', strictStatic: true, jsonLd: ['Article', 'BreadcrumbList'], hero: 'header.gd-hero', stable: ['.gd-eyebrow', 'h1', '.gd-lede', '.gd-in', '.gd-vis'] },
+  // Since 2026-12-07 its hero has no eyebrow or chips: a label and two buttons ("Start with your version") under the lede.
+  { path: '/guides/how-to-find-out-if-a-pool-tech-is-stealing-chemicals', html: 'guides/how-to-find-out-if-a-pool-tech-is-stealing-chemicals.html', strictStatic: true, jsonLd: ['Article', 'BreadcrumbList'], hero: 'header.gd-hero', stable: ['h1', '.gd-lede', '.gd-start', '.gd-pick', '.gd-byline', '.gd-vis'] },
   // The fifth guide (pages/guide-stabilizer.jsx): the same template, a chart panel (.hx) in place of the hero cards.
   { path: '/guides/pool-stabilizer-cyanuric-acid', html: 'guides/pool-stabilizer-cyanuric-acid.html', strictStatic: true, jsonLd: ['Article', 'BreadcrumbList'], hero: 'header.gd-hero', stable: ['.gd-eyebrow', 'h1', '.gd-lede', '.gd-in', '.hx'] },
   // The sixth guide (pages/guide-phosphates.jsx): the same template, a dial panel (.px) in place of the hero cards.
