@@ -1,7 +1,7 @@
 import React from 'react';
 import { Check, LoaderCircle } from 'lucide-react';
 import useChatDemo from './useChatDemo.js';
-import AiChat, { AiChatReply, AiChatTool, AiChatTurn, AiChatUser } from './ChatWindow.jsx';
+import AiChat, { AiChatReply, AiChatTool, AiChatTurn, AiChatUser } from '../../chat/ChatWindow.jsx';
 
 // /claude's hero chat: a copy of /ai-and-automations' AssistantChat.jsx (2026-11-23, classes ai- → ch-), so a change to
 // that page's hero never reaches this one. As it was there: an AI assistant connected to Poolnautics, drawn with the conventions
@@ -30,7 +30,7 @@ import AiChat, { AiChatReply, AiChatTool, AiChatTurn, AiChatUser } from './ChatW
 // has a fixed height and its body scrolls; steps not shown yet take no space. While it plays,
 // screen readers get the whole transcript (a hidden copy) instead of the half-played one, and
 // nothing is announced as it appears. Reduced motion keeps the finished conversation, scrolled to
-// its end. The window and its parts are ChatWindow.jsx's (theme dark). Styles: claudeHero.css (.ch-chat*, .ch-approval*).
+// its end. The window and its parts are ChatWindow.jsx's (landing/chat/, theme dark). Styles: landing/chat/chat.css (.ch-chat*, .ch-approval*).
 // Here the window is titled "Claude", with its own label (title, label).
 
 const OVERDUE = [

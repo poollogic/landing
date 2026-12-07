@@ -1,0 +1,68 @@
+/* "Your AI assistant" (#ai, AiAssistantSection.jsx): the technician section's wrapper and list
+   (technicians.css: .ta-section, .ta-inner, .ta-list), light grey, padding from home-roles.css. The chat
+   window and its light theme: landing/chat/chat.css. */
+#ai .section-head :is(.section-title, .section-sub) { text-wrap: balance; }
+#ai .section-head .section-sub { max-width: 600px; margin-inline: auto; } /* 672px from 1024px: home-roles.css */
+
+/* The chat beside the four points, as /claude's hero pairs them: the text column 500px, the chat the rest
+   (540px at most), 64px between, centred on each other. */
+.aa-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 540px) minmax(0, 500px);
+  column-gap: 64px;
+  justify-content: center;
+  align-items: center;
+}
+.aa-chat-col { min-width: 0; }
+#ai .aa-list { width: auto; max-width: none; margin: 0; } /* technicians.css sizes its own list */
+/* 900px and below: stacked, the chat first, the list under it at the chat's width. */
+@media (max-width: 900px) {
+  .aa-grid { grid-template-columns: minmax(0, 540px); row-gap: 56px; }
+  #ai .aa-list { width: 100%; }
+}
+/* The link to /ai-and-automations, centred under both columns (the tech app link's style). */
+.aa-more { display: flex; justify-content: center; margin: 56px 0 0; }
+
+/* ---------- The chat: /claude's window at its desktop size ----------
+   The window's height is its content's: both conversations sit in one grid cell (.aa-stack), every step
+   laid out from the start (the ones not reached yet at opacity 0), so it is as tall as the longer
+   conversation at every width, with 588px at least, and never changes size while it plays. */
+#ai .ch-chat {
+  --ch-chat-composer-h: 48px;
+  --ch-chat-send: 32px;
+  max-width: 540px;
+  height: auto;
+  min-height: 588px;
+  margin: 0 auto;
+}
+#ai .ch-chat-bar { height: 52px; }
+#ai .ch-chat-body { flex: 1 0 auto; overflow: hidden; }
+#ai .ch-chat-reply > p + p { margin-top: 10px; }
+/* An activity line too long for a narrow window wraps onto a second line rather than being cut off (its two
+   wordings share a cell, so it's as tall as the longer one and doesn't change when it switches). */
+#ai .ch-activity { height: auto; min-height: 30px; padding-block: 5px; }
+#ai .ch-activity-text > span { white-space: normal; overflow: visible; line-height: 1.4; }
+.aa-stack { display: grid; transition: opacity .4s ease; }
+.aa-stack.is-out { opacity: 0; }
+.aa-convo {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  gap: 18px; /* the window's body gap */
+  min-width: 0;
+  align-self: start;
+}
+@media (max-width: 559.98px) {
+  .aa-convo { gap: 14px; }
+}
+.aa-convo.is-off { visibility: hidden; }
+
+/* Playback (useChatLoop.js): a step not reached yet keeps its room at opacity 0, and fades up into place
+   when it comes; a finished activity line's tick pops in. Opacity and transform only. */
+.aa-hide { opacity: 0; }
+.aa-in { animation: chIn .45s cubic-bezier(.2, .8, .2, 1) both; }
+#ai .aa-chat.is-live .ch-activity:not(.is-working) .ch-tool-done { animation: chPop .3s ease both; }
+@media (prefers-reduced-motion: reduce) {
+  .aa-in, #ai .aa-chat.is-live .ch-activity:not(.is-working) .ch-tool-done { animation: none; }
+  .aa-stack { transition: none; }
+}

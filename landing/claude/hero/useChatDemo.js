@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
+import { keyDelay, rnd } from '../../chat/typing.js'; // the typing rhythm, shared with the homepage's chat
 
 // A copy of /ai-and-automations' useAiChatDemo.js (2026-11-23), for /claude's hero. Plays the hero's chat (ClaudeChat.jsx) like a live AI chat, once: each question is
 // typed into the composer and sent, then the assistant's tool row and its answer appear, and it
@@ -29,19 +30,6 @@ const FRESH = {
 const SETTLED = { settled: true };
 const STACKED = '(max-width: 959.98px)'; // claudeHero.css: the hero's window under its copy
 const NEAR_END = 60; // px: a reader this close to the end is followed; further up, left alone
-
-const rnd = (min, max) => min + Math.random() * (max - min);
-
-/** The wait (ms) after typing `ch`, before `next`: uneven, the way people type. */
-function keyDelay(ch, next) {
-  let ms = rnd(48, 92);
-  if (ch === ' ') ms += rnd(30, 80);
-  if (/[,.?]/.test(ch)) ms += rnd(150, 280);
-  if (/[\d$']/.test(ch) || /[\d$']/.test(next)) ms += rnd(30, 70); // numbers and symbols take a look at the keys
-  if (Math.random() < 0.04) ms += rnd(200, 420); // a thinking pause
-  if (Math.random() < 0.2) ms *= 0.55; // a quick burst
-  return ms;
-}
 
 /**
  * @param {{ turns: Array<{ ask: string, user: string, turn: string, tools: string[], reply: string }> }} script

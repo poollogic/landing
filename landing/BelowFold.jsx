@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import OnePlatformSection from './OnePlatformSection.jsx';
 import DaySection from './DaySection.jsx';
+import AiAssistantSection from './AiAssistantSection.jsx';
 import RepairsSection from './RepairsSection.jsx';
 import TechniciansSection from './TechniciansSection.jsx';
 import QuestionsSection from './QuestionsSection.jsx';
@@ -111,6 +112,7 @@ export default function BelowFold() {
           loads it's an empty, zero-height marker (ReviewsSection.jsx). */}
       {REVIEWS_ON && <ReviewsSection />}
       <DaySection />{/* dark */}
+      <AiAssistantSection />{/* #f8fafc (the owner's brief, 2026-12-07) */}
       {/* White. Its FAQPage data is in the pre-rendered <head> (entry-server.jsx), not added by script. */}
       <FaqSection title="Pool service software questions." structuredData={false} headColors={false} background="#fff" />
       <GetStartedSection />{/* dark */}

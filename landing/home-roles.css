@@ -113,7 +113,7 @@
 /* Desktop: a centred section's intro line 672px wide at most (the brief's own widths win where it gives one). */
 @media (min-width: 1024px) {
   .lp-home #day .dt-sub { margin-top: 16px; }
-  .lp-home :is(#day .dt-sub, :is(#collections, #technicians, #fleet, #reviews, #switching) .section-head--center .section-sub) { max-width: 672px; }
+  .lp-home :is(#day .dt-sub, :is(#collections, #technicians, #fleet, #reviews, #switching, #ai) .section-head--center .section-sub) { max-width: 672px; }
 }
 
 /* Two-line headings: a real space before the <br> (so the words never join), and from 640px down no
