@@ -6,7 +6,7 @@ import PN_ICONS from './technicians/pn-icons.html?raw';
 import './technicians/pn-phone.css';
 import './technicians.css';
 
-// "Technicians on autopilot": between the day timeline (#day) and the Financial Watchdog (#collections). A
+// The technician app (#technicians): between the day timeline (#day) and the Financial Watchdog (#collections). A
 // phone beside three points. The phone is the approved frame (technicians/pn-phone.css: its frame, Dynamic
 // Island and status bar, whose icons come from the pn-icons sprite) with a real screenshot of the tech app
 // on its screen: today's route (owner, 2026-12-06; public/images/tech-app-route.webp, the iOS status bar
@@ -52,9 +52,8 @@ export default function TechniciansSection() {
       <div className="ta-inner">
         <SectionHeader
           id="technicians-heading"
-          eyebrow="Technicians on autopilot"
-          title="A pool service app with reports you never have to babysit."
-          subtitle="Your techs get one simple app. You get proof every pool was serviced, the readings you require, and every mile logged."
+          title="The pool service technician app for routes and reports you never have to babysit."
+          subtitle="Your techs get one simple pool route app. Your customers get a clean, easy-to-read service report. You get proof every pool was serviced."
           titleClassName="text-slate-900"
         />
 
