@@ -1,16 +1,18 @@
 import React from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, RotateCcw } from 'lucide-react';
 import SectionHeader from './SectionHeader.jsx';
 import AiChat, { AiChatActivity, AiChatReply, AiChatTurn, AiChatUser } from './chat/ChatWindow.jsx';
-import useChatLoop from './chat/useChatLoop.js';
+import useChatPlayer from './chat/useChatPlayer.js';
 import './technicians.css';
 import './ai-assistant.css';
 
 // "Your AI assistant" (#ai): after the day (#day) and before the FAQ, light grey (the owner's brief,
 // 2026-12-07). The technician section's wrapper and list (.ta-section, .ta-inner, .ta-list: technicians.css)
 // with /claude's chat window (landing/chat/ChatWindow.jsx, one copy for both pages) in its light theme,
-// playing two conversations in a loop (useChatLoop.js). Chat on the left, the four points on the right;
-// stacked, chat first, at 900px and below. Layout and the playback states: ai-assistant.css.
+// playing its two conversations once, the first time it's half on screen, then staying on the second one
+// finished, with a Replay button (useChatPlayer.js; the owner's brief, 2026-12-07). Chat on the left, the
+// four points on the right; stacked, chat first, at 900px and below. Layout and the playback states:
+// ai-assistant.css.
 //
 // The facts behind the conversations (Poolnautics' AI connection, checked 2026-12-07): the route board is
 // read and stops are moved for a few days only, going back by themselves overnight after (move_route_stops
@@ -80,24 +82,34 @@ function Conversation({ steps, frame, active }) {
 }
 
 function AssistantChat() {
-  const [ref, frame] = useChatLoop(CONVOS);
+  const [ref, frame, replay] = useChatPlayer(CONVOS);
   return (
-    <AiChat
-      theme="light"
-      rootRef={ref}
-      className={frame.live ? 'aa-chat is-live' : 'aa-chat'}
-      title="Your AI assistant"
-      placeholder="Ask anything about your business"
-      role="img"
-      aria-label={LABEL}
-      typed={frame.typed}
-      press={frame.press}
-    >
-      {/* Both conversations in one grid cell, so the window is as tall as the longer one at every width. */}
-      <div className={`aa-stack${frame.out ? ' is-out' : ''}`} aria-hidden="true">
-        {CONVOS.map((c, n) => <Conversation key={n} steps={c.steps} frame={frame} active={frame.conv === n} />)}
-      </div>
-    </AiChat>
+    <>
+      <AiChat
+        theme="light"
+        rootRef={ref}
+        className={frame.live ? 'aa-chat is-live' : 'aa-chat'}
+        title="Your AI assistant"
+        placeholder="Ask anything about your business"
+        role="img"
+        aria-label={LABEL}
+        typed={frame.typed}
+        press={frame.press}
+      >
+        {/* Both conversations in one grid cell, so the window is as tall as the longer one at every width. */}
+        <div className={`aa-stack${frame.out ? ' is-out' : ''}`} aria-hidden="true">
+          {CONVOS.map((c, n) => <Conversation key={n} steps={c.steps} frame={frame} active={frame.conv === n} />)}
+        </div>
+      </AiChat>
+      {/* Finished (and motion allowed): play it again. Beside the window, not in it: the window is one
+          picture to screen readers (role="img"), and a button inside it would be hidden from them. */}
+      {frame.canReplay && (
+        <button type="button" className="aa-replay" onClick={replay} aria-label="Replay the example conversation">
+          <RotateCcw size={12} strokeWidth={2.2} aria-hidden="true" />
+          Replay
+        </button>
+      )}
+    </>
   );
 }
 

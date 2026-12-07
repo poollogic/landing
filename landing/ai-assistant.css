@@ -13,7 +13,7 @@
   justify-content: center;
   align-items: center;
 }
-.aa-chat-col { min-width: 0; }
+.aa-chat-col { position: relative; min-width: 0; }
 #ai .aa-list { width: auto; max-width: none; margin: 0; } /* technicians.css sizes its own list */
 /* 900px and below: stacked, the chat first, the list under it at the chat's width. */
 @media (max-width: 900px) {
@@ -42,7 +42,7 @@
    wordings share a cell, so it's as tall as the longer one and doesn't change when it switches). */
 #ai .ch-activity { height: auto; min-height: 30px; padding-block: 5px; }
 #ai .ch-activity-text > span { white-space: normal; overflow: visible; line-height: 1.4; }
-.aa-stack { display: grid; transition: opacity .4s ease; }
+.aa-stack { display: grid; padding-bottom: 34px; transition: opacity .4s ease; } /* the bottom 34px: Replay's room */
 .aa-stack.is-out { opacity: 0; }
 .aa-convo {
   grid-area: 1 / 1;
@@ -57,12 +57,49 @@
 }
 .aa-convo.is-off { visibility: hidden; }
 
-/* Playback (useChatLoop.js): a step not reached yet keeps its room at opacity 0, and fades up into place
+/* Playback (useChatPlayer.js): a step not reached yet keeps its room at opacity 0, and fades up into place
    when it comes; a finished activity line's tick pops in. Opacity and transform only. */
 .aa-hide { opacity: 0; }
 .aa-in { animation: chIn .45s cubic-bezier(.2, .8, .2, 1) both; }
 #ai .aa-chat.is-live .ch-activity:not(.is-working) .ch-tool-done { animation: chPop .3s ease both; }
+
+/* Replay (useChatPlayer.js): once the conversations have played, a small pill in the window's bottom-right
+   corner, just above the composer, in the room the conversation keeps free for it (so the window is the
+   same height before and after). Styled like the window's "Poolnautics connected" pill. It sits beside the
+   window, not in it: the window is one picture to screen readers. */
+.aa-replay {
+  position: absolute;
+  right: 20px; /* the conversation's right edge */
+  bottom: 80px; /* the composer (48px, 10px above and 14px below it) and the conversation's 8px */
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 10px 0 9px;
+  border-radius: 999px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  color: #64748b;
+  cursor: pointer;
+  animation: chIn .45s cubic-bezier(.2, .8, .2, 1) both;
+  transition: color .2s ease, background-color .2s ease;
+}
+.aa-replay:hover { color: #0f172a; background: #f1f5f9; }
+.aa-replay:focus-visible { outline: 2px solid #2e85ff; outline-offset: 2px; }
+.aa-replay > svg { flex: none; }
+/* Touch: a 44px tap area around it, nothing moved. */
+@media (pointer: coarse) {
+  .aa-replay::before { content: ''; position: absolute; inset: -9px -6px; }
+}
+@media (max-width: 559.98px) {
+  .aa-replay { right: 14px; bottom: 78px; } /* the window's narrower padding (chat.css) */
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .aa-in, #ai .aa-chat.is-live .ch-activity:not(.is-working) .ch-tool-done { animation: none; }
+  .aa-in, .aa-replay, #ai .aa-chat.is-live .ch-activity:not(.is-working) .ch-tool-done { animation: none; }
   .aa-stack { transition: none; }
 }

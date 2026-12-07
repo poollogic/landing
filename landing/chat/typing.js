@@ -1,5 +1,5 @@
 // How the chat demos type a question into the composer: uneven, the way people type. Shared by /claude's
-// hero chat (landing/claude/hero/useChatDemo.js) and the homepage's AI assistant chat (useChatLoop.js).
+// hero chat (landing/claude/hero/useChatDemo.js) and the homepage's AI assistant chat (useChatPlayer.js).
 
 export const rnd = (min, max) => min + Math.random() * (max - min);
 
