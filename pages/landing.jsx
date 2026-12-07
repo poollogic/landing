@@ -12,11 +12,28 @@ import { Footer } from '../components/site-chrome.jsx';
 // sections in it, so their text is there from the start: until the chunk arrives, React leaves that
 // markup as it is, then takes it over. Rendered in the browser only (no pre-rendered markup), the
 // placeholder holds their place; the hero is taller than the window, so nothing in view moves.
+// It also waits for the first contentful paint (the hero's headline): on a fast machine the page's load
+// event can come before it, and Lighthouse's simulated phone then counted the whole chunk (~70 KB)
+// against the headline's paint (2026-12-07: mobile LCP +145ms after #ai was added). Animation frames
+// weren't enough: Chrome runs some before anything is painted. 3s at most, if paint timing isn't reported.
+const afterPaint = (fn) => {
+  let done = false;
+  const go = () => { if (!done) { done = true; setTimeout(fn, 0); } };
+  setTimeout(go, 3000);
+  try {
+    if (performance.getEntriesByName('first-contentful-paint').length) { go(); return; }
+    const po = new PerformanceObserver((list) => {
+      if (list.getEntries().some((e) => e.name === 'first-contentful-paint')) { po.disconnect(); go(); }
+    });
+    po.observe({ type: 'paint', buffered: true });
+  } catch { /* no paint timing: the 3s fallback */ }
+};
 const belowFoldWanted = () => new Promise((resolve) => {
   if (typeof window === 'undefined' || window.location.hash) { resolve(); return; }
-  // After load, also let the hero's fonts finish (they start late on purpose: vite.config.js), capped.
+  // After load, also let the hero's fonts finish (they start late on purpose: vite.config.js), capped,
+  // and the first screen be painted.
   const onLoad = () => {
-    Promise.race([document.fonts?.ready, new Promise((r) => setTimeout(r, 2500))]).then(() => setTimeout(resolve, 0));
+    Promise.race([document.fonts?.ready, new Promise((r) => setTimeout(r, 2500))]).then(() => afterPaint(resolve));
   };
   if (document.readyState === 'complete') onLoad();
   else window.addEventListener('load', onLoad, { once: true });
