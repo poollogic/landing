@@ -1,16 +1,61 @@
-/* Section 4 (ImportSection.jsx, ImportDemo.jsx): instant migration.
-   Tokens: brand #2e85ff (tint #eaf1fb, ring #dfe9f7,
+/* The homepage's switching section (#switching, ImportSection.jsx), and the import demo (ImportDemo.jsx)
+   that /switch-pool-service-software and /pool-route-software show.
+   Demo tokens: brand #2e85ff (tint #eaf1fb, ring #dfe9f7,
    soft #f3f7fd); ink #0f172a / #1d1d1f; body #475569; muted #64748b;
    faint #94a3b8; hairlines #e5e7eb / #eef0f3 / #f1f3f6; green #16a34a;
    dark button #232325. */
 
-.im-section { overflow-x: clip; background: #f8fafc; } /* light since the owner's brief (2026-12-05) */
-.im-section .section-title { color: #0f172a; }
-/* The demo card on the light section: the homepage's card shadow (its 1px #e2e8f0 border is the demo's own). */
-.im-section .demo { box-shadow: 0 30px 60px -30px rgba(15, 23, 42, .22); }
+/* ---------- The homepage's section: white (the owner's brief, 2026-12-06) ---------- */
+.im-section { background: #fff; }
+.im-section .section-title { color: #0f172a; text-wrap: balance; }
+.im-section .section-sub { text-wrap: balance; }
+
+/* The two ways in: a centred sub-heading over two equal cards, 24px apart (stacked on phones), as wide
+   as the page's content. Each card: a label, a title and three numbered steps, their numbers in the
+   primary button's blue (.hero-cta, hero.css). */
+.im-ways { max-width: var(--content-wide); margin: 0 auto; }
+.im-ways-title { margin: 0 0 24px; font-size: 20px; line-height: 1.3; font-weight: var(--card-title-weight); letter-spacing: -0.01em; color: #0f172a; }
+.im-ways-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; text-align: left; }
+@media (max-width: 767.98px) {
+  .im-ways-grid { grid-template-columns: minmax(0, 1fr); }
+}
+.im-way { padding: 28px 32px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px; }
+@media (max-width: 640px) {
+  .im-way { padding: 24px; }
+}
+/* The darker end of the button's blue: the plain brand blue is too faint for 12px text (4.5:1). */
+.im-way-label { margin: 0; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--brand-blue-deep); }
+.im-way-title { margin: 8px 0 0; font-size: 21px; line-height: 1.3; font-weight: var(--card-title-weight); letter-spacing: -0.015em; color: #0f172a; }
+.im-steps { margin: 20px 0 0; padding: 0; list-style: none; counter-reset: im-step; display: flex; flex-direction: column; gap: 14px; }
+.im-steps li {
+  counter-increment: im-step;
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  column-gap: 14px;
+  align-items: start;
+  font-size: 15.5px;
+  line-height: 1.5;
+  color: var(--subhead-on-light);
+}
+/* The number: 26px, centred on the step's first line (23.25px tall). */
+.im-steps li::before {
+  content: counter(im-step);
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin-top: -1.5px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, var(--brand-blue) 0%, var(--brand-blue-deep) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25);
+  font-size: 13px;
+  line-height: 1;
+  font-weight: 600;
+  color: #fff;
+}
+
+/* ---------- The import demo (other pages) ---------- */
 .im-demo-slot { max-width: 1040px; width: 100%; margin: 0 auto; text-align: left; }
-/* The homepage's demo before it mounts (Deferred.jsx): the 1040 × 560 design's shape at the column's width. */
-.im-demo-ph:empty { aspect-ratio: 1040 / 560; }
 
 /* ---------- The import demo (a 1040px design, scaled to fit) ---------- */
 

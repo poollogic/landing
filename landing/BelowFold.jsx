@@ -15,6 +15,7 @@ import RevenueSection from './RevenueSection.jsx';
 import FounderSection from './FounderSection.jsx';
 import ImportSection from './ImportSection.jsx';
 import FaqSection from './FaqSection.jsx';
+import GetStartedSection from './GetStartedSection.jsx';
 import { MOUNT_EVENT } from './Deferred.jsx';
 
 // The homepage below the hero, in its own chunk so the hero paints without
@@ -87,8 +88,9 @@ export default function BelowFold() {
     };
   }, []);
 
-  // The order and backgrounds are the owner's brief (2026-12-05), its section 1. No two neighbours share
-  // a background, except Fleet and the founder's quote, which read as one band. The pricing section
+  // The order and backgrounds are the owner's briefs (2026-12-05, its section 1; reordered 2026-12-06). No
+  // two neighbours share a background, except the seven questions and the founder's quote, which read as
+  // one band. The pricing section
   // (#reserve, ReserveSection.jsx: /reserve still has its card) and route acquisition (#routes,
   // RouteSection.jsx: /pool-route-software uses its handover card) are off the homepage.
   return (
@@ -98,18 +100,20 @@ export default function BelowFold() {
       <BillingSetupSection />{/* white */}
       <AutopaySection />{/* #f8fafc */}
       <ExploreSection />{/* dark */}
+      <ImportSection />{/* white */}
       <TechniciansSection />{/* #f8fafc */}
       <RepairsSection />{/* white */}
       <RevenueSection />{/* dark */}
       <FleetSection />{/* #f8fafc */}
-      <FounderSection />{/* #f8fafc, joined to Fleet */}
-      {/* Off unless VITE_REVIEWS=1 (reviews/config.js); with it off, none of its code ships. */}
+      <QuestionsSection />{/* white */}
+      <FounderSection />{/* white, joined to the questions */}
+      {/* Off unless VITE_REVIEWS=1 (reviews/config.js); with it off, none of its code ships. Until it
+          loads it's an empty, zero-height marker (ReviewsSection.jsx). */}
       {REVIEWS_ON && <ReviewsSection />}
       <DaySection />{/* dark */}
-      <QuestionsSection />{/* white */}
-      <ImportSection />{/* #f8fafc */}
       {/* White. Its FAQPage data is in the pre-rendered <head> (entry-server.jsx), not added by script. */}
       <FaqSection title="Pool service software questions." structuredData={false} headColors={false} background="#fff" />
+      <GetStartedSection />{/* dark */}
     </>
   );
 }

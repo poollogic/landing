@@ -2,17 +2,17 @@ import React from 'react';
 import './explore.css';
 
 // "Hands-on or hands-off" (#explore), dark, after #autopay. The owner's brief (2026-12-05): a heading and
-// six links down the page, in page order, in one panel (3 × 2, then 2 and 1 columns). Each whole cell is
+// six links down the page, in page order (Switching first since 2026-12-06), in one panel (3 × 2, then 2 and 1 columns). Each whole cell is
 // the link: its title, an arrow straight after it (an arrow, not a chevron), and one line. The sections
 // they jump to stop under the sticky header (scroll-margin-top, home-roles.css).
 
 const LINKS = [
+  ['Switching', 'Bring your customers over in minutes.', '#switching'],
   ['Technician app', 'Service reports nobody has to chase.', '#technicians'],
   ['Repairs and quotes', 'From the filter swap to the pump job.', '#repairs'],
   ['Dashboard', 'The few things that need you, in one place.', '#collections'],
   ['Fleet', 'Mileage logged and maintenance caught.', '#fleet'],
   ['A day with Poolnautics', 'What the office looks like when it runs itself.', '#day'],
-  ['Switching', 'Bring your customers over in minutes.', '#switching'],
 ];
 
 // Non-breaking hyphens (U+2011), so neither word splits across lines.

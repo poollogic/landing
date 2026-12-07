@@ -54,16 +54,17 @@
 .rv-step:focus-visible { outline: 2px solid #93c5fd; outline-offset: 6px; border-radius: 4px; }
 
 /* ---------- The stage: the dashboard scaled as one piece to its width ----------
-   0.639 as tall as it is wide (588px at 920px). The dashboard is laid out 1280px wide and zoomed to
-   the stage (a size container; preview.css .pl-preview--stage), so nothing inside reflows. The stage
-   keeps that size; .rv-crop shows all but its bottom 112/920 of the width (476px of 588 at 920px),
-   so the dashboard is cropped, never rescaled, and fades into the section over the last 56px. The
-   section has no padding under it, so it ends at the cropped edge and the next section follows. */
+   As wide as the page's content (the section's .container), 0.639 as tall as it is wide. The dashboard
+   is laid out 1280px wide and zoomed to the stage (a size container; preview.css .pl-preview--stage),
+   so nothing inside reflows. The stage keeps that size; .rv-crop shows its top 0.425 of the width
+   (476px at 1120px, the owner's brief of 2026-12-06): the warning banner, the four tiles and the charts'
+   headings, the chart lines cut off under the fade over the last 56px. The dashboard is cropped, never
+   rescaled. The section has no padding under it, so it ends at the cropped edge and the next section
+   follows. */
 .rv-crop {
   position: relative;
-  max-width: 920px;
   margin: 0 auto;
-  aspect-ratio: 1000 / 517.26; /* 0.639 − 112/920 = 0.51726 of the width */
+  aspect-ratio: 1000 / 425;
   overflow: hidden;
 }
 .rv-crop::after {

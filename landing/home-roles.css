@@ -79,8 +79,8 @@
 }
 
 /* ---------- Spacing (the owner's brief, 2026-12-05) ----------
-   Every section under the hero: 112px top and bottom, 72px at 640px and below. #founder follows Fleet
-   on the same background with no top padding (Fleet's bottom padding is the one gap), and #collections
+   Every section under the hero: 112px top and bottom, 72px at 640px and below. #founder follows the
+   seven questions on the same white with no top padding (their bottom padding is the one gap), and #collections
    has none under its dashboard on desktop (its cropped stage meets Fleet). Eyebrow to heading 14px,
    heading to sub-line 16px, heading block to content 48px. */
 .lp-home main > section:not(.hero) {
@@ -103,7 +103,7 @@
   .lp-home main > section#collections { padding-bottom: 0; }
 }
 /* The new sections' sides: the site's gutter (the older ones set theirs in their own stylesheets). */
-.lp-home :is(#billing, #billing-setup, #autopay, #explore, #repairs) { padding-inline: var(--gutter); }
+.lp-home :is(#billing, #billing-setup, #autopay, #explore, #repairs, #get-started) { padding-inline: var(--gutter); }
 
 .lp-home .section-head .section-eyebrow { margin-bottom: 14px; }
 .lp-home .section-head .section-sub { margin-top: 16px; }
@@ -124,14 +124,13 @@
 }
 
 /* ---------- Backgrounds (the brief's section 1) ---------- */
-.lp-home :is(#billing, #autopay, #founder) { background: #f8fafc; }
-.lp-home :is(#billing-setup, #repairs) { background: #fff; }
+.lp-home :is(#billing, #autopay) { background: #f8fafc; }
+.lp-home :is(#billing-setup, #repairs, #founder) { background: #fff; }
 /* The headings on the light sections. */
 .lp-home :is(#platform, #billing, #billing-setup, #autopay, #repairs) .section-title { color: #0f172a; text-wrap: balance; }
 .lp-home :is(#platform, #billing, #billing-setup, #repairs) .section-title { max-width: 820px; margin-inline: auto; }
 .lp-home :is(#billing, #billing-setup, #repairs) { text-align: center; }
-/* #switching, light: the eyebrow, the paragraph and the first closing line grey. */
-.lp-home #switching .section-eyebrow { color: #56657f; }
+/* #switching, white: the paragraph grey. */
 .lp-home #switching .section-sub { color: #56657f; }
 
 /* ---------- Buttons: two styles (the brief's section 2) ----------

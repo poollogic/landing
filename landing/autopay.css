@@ -1,7 +1,7 @@
 /* "Customers put themselves on autopay." (#autopay, AutopaySection.jsx): the phone on the left, the copy,
    list and trial button on the right, two equal columns 72px apart. The copy fills its column, so its
-   right edge is the page content's (the same edge as #billing's card); the phone is a picture and sits
-   60px into its column. The phone (the .bz-phone frame, 262 × 586, zoomed to 278px wide) runs off the
+   right edge is the page content's (the same edge as #billing's card); the phone is a picture, centred
+   in its column. The phone (the .bz-phone frame, 262 × 586, zoomed to 278px wide) runs off the
    bottom of the section: the section has no bottom padding and the phone is cut off cleanly where the
    next section starts (.ap-crop). 900px and below: the phone centred above the copy, still cut off at its
    foot. Background, padding and heading type: home-roles.css. */
@@ -27,7 +27,7 @@
   position: relative;
   width: 262px;
   height: var(--ap-cut);
-  margin: 0 0 0 calc(60px / 1.06); /* 60px on the page: the zoom scales the margin too */
+  margin: 0 auto; /* centred in its column */
   zoom: min(1.06, tan(atan2(100cqw, 290px))); /* 278px wide, or 90% of a narrower column */
   clip-path: inset(-60px -60px 0 -60px);
 }
@@ -85,7 +85,6 @@
 /* ---------- 900px and below: the phone centred above the copy, still cut off at its foot ---------- */
 @media (max-width: 900px) {
   .ap-inner { grid-template-columns: minmax(0, 1fr); row-gap: 48px; }
-  .ap-crop { margin: 0 auto; }
 }
 /* 640px and below: each row's term over its description. */
 @media (max-width: 640px) {
