@@ -1655,9 +1655,9 @@
   font-size: 15.5px; line-height: 1.5; color: #0f172a;
 }
 .ai-page .ai-rw-bubble-link { font-weight: 600; color: var(--brand-blue-deep); white-space: nowrap; }
-.ai-page .ai-rw-sent { margin: 10px 0 0; font-size: 13px; line-height: 18px; color: #7a889d; }
+.ai-page .ai-rw-sent { margin: 10px 0 0; font-size: 13px; line-height: 18px; color: var(--ink-5); }
 .ai-page .ai-rw-texts-foot { max-width: 672px; margin: 56px auto 0; font-size: 17px; line-height: 1.5; font-weight: 500; color: #0f172a; text-align: center; text-wrap: balance; }
-.ai-page .ai-rw-texts-fine { margin: 8px auto 0; font-size: 14px; line-height: 1.5; color: #7a889d; text-align: center; text-wrap: balance; }
+.ai-page .ai-rw-texts-fine { margin: 8px auto 0; font-size: 14px; line-height: 1.5; color: var(--ink-5); text-align: center; text-wrap: balance; }
 @media (max-width: 899.98px) {
   .ai-page .ai-rw-texts-grid { grid-template-columns: minmax(0, 1fr); gap: 48px; }
   .ai-page .ai-rw-text { width: 100%; max-width: 420px; margin-inline: auto; }
@@ -1671,7 +1671,7 @@
 .ai-page .ai-rw-works-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 40px 32px; }
 .ai-page .ai-rw-names { margin: 14px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
 .ai-page .ai-rw-names li { font-size: 18px; line-height: 1.35; font-weight: 600; letter-spacing: -.01em; color: #0f172a; }
-.ai-page .ai-rw-aka { font-size: 14px; font-weight: 500; color: #94a3b8; }
+.ai-page .ai-rw-aka { font-size: 14px; font-weight: 500; color: var(--ink-5); }
 @media (max-width: 999.98px) {
   .ai-page .ai-rw-works-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }

@@ -722,7 +722,7 @@
 .guide-page .gd-race-b s { display: block; height: 100%; border-radius: 999px; text-decoration: none; }
 .guide-page .gd-race-b.is-kill s { background: linear-gradient(90deg, #2563eb, #5aa2ff); }
 .guide-page .gd-race-b.is-grow s { background: linear-gradient(90deg, #10b981, #34d399); }
-.guide-page .gd-art p.gd-race-cap { margin: 14px 0 0; font-size: 12.5px; line-height: 1.5; color: #94a3b8; }
+.guide-page .gd-art p.gd-race-cap { margin: 14px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--ink-5); }
 
 /* Two camps */
 .guide-page .gd-debate { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 24px 0; }

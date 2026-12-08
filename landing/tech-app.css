@@ -13,7 +13,7 @@
 .ai-page .tk-problems-list { display: grid; gap: 14px 28px; }
 @media (min-width: 768px) { .ai-page .tk-problems-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .ai-page .tk-problems-list li { display: flex; gap: 10px; font-size: 15px; line-height: 1.5; color: var(--subhead-on-light); text-wrap: balance; }
-.ai-page .tk-problems-n { flex: none; font-weight: 600; font-variant-numeric: tabular-nums; color: theme('colors.slate.400'); }
+.ai-page .tk-problems-n { flex: none; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ink-5); }
 .ai-page .tk-problems-fixed { font-size: 14px; font-weight: 600; color: var(--brand-blue); white-space: nowrap; }
 
 /* A feature's ticks, under its header. */

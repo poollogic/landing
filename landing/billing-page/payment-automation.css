@@ -70,7 +70,7 @@
   display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; background: #2e85ff; color: #fff;
 }
 .ai-page.billing-page .pa-step-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding-top: 1px; }
-.ai-page.billing-page .pa-step-kind { font-size: 10.5px; font-weight: 700; line-height: 1.3; letter-spacing: .08em; text-transform: uppercase; color: #94a3b8; }
+.ai-page.billing-page .pa-step-kind { font-size: 10.5px; font-weight: 700; line-height: 1.3; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-5); }
 .ai-page.billing-page .pa-step-title { font-size: 15.5px; font-weight: 600; line-height: 1.35; color: #0f172a; }
 .ai-page.billing-page .pa-step-note { font-size: 13.5px; line-height: 1.45; color: #64748b; }
 
@@ -211,7 +211,7 @@
   font: inherit; font-size: 15px; font-weight: 600; color: rgb(15, 23, 42); text-align: right; font-variant-numeric: tabular-nums;
 }
 .ai-page.billing-page .pa-fees .pa-fee-suffix { font-size: 15px; font-weight: 600; color: rgb(100, 116, 139); }
-.ai-page.billing-page .pa-fees .pa-fee-hint { margin: 6px 0 0; text-align: right; font-size: 12.5px; line-height: 1.4; color: rgb(148, 163, 184); }
+.ai-page.billing-page .pa-fees .pa-fee-hint { margin: 6px 0 0; text-align: right; font-size: 12.5px; line-height: 1.4; color: var(--ink-5); }
 .ai-page.billing-page .pa-fees .pa-fee-hint.is-capped { color: rgb(217, 119, 6); }
 
 /* The breakdown: hairline rows, "You keep" last in green. */

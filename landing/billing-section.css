@@ -3,7 +3,7 @@
    Background, padding and heading spacing: the homepage's shared rules (home-roles.css). */
 .hb-section .section-sub { max-width: 760px; text-wrap: balance; }
 .hb-inner { max-width: var(--content-wide); margin: 0 auto; }
-.hb-fine { margin: 24px auto 0; max-width: 720px; font-size: 14px; line-height: 1.5; color: #7a889d; text-align: center; text-wrap: balance; }
+.hb-fine { margin: 24px auto 0; max-width: 720px; font-size: 14px; line-height: 1.5; color: var(--ink-5); text-align: center; text-wrap: balance; }
 
 /* A row of ticks (#billing-setup), one per line on phones. */
 .hb-points {

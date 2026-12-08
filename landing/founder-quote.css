@@ -13,7 +13,7 @@
 :is(.ai-page, .lp-home) .claude-founder-results { margin-top: 22px; padding-top: 22px; border-top: 1px solid #e2e8f0; display: flex; flex-direction: column; gap: 16px; }
 :is(.ai-page, .lp-home) .claude-founder-result { display: flex; flex-direction: column; gap: 2px; }
 :is(.ai-page, .lp-home) .claude-founder-fig { font-size: 22px; line-height: 1.25; font-weight: 700; letter-spacing: -.015em; color: #0f172a; font-variant-numeric: tabular-nums; white-space: nowrap; }
-:is(.ai-page, .lp-home) .claude-founder-fig .is-before { color: #94a3b8; }
+:is(.ai-page, .lp-home) .claude-founder-fig .is-before { color: var(--ink-5); }
 :is(.ai-page, .lp-home) .claude-founder-what { font-size: 13.5px; line-height: 1.45; color: #56657f; }
 :is(.ai-page, .lp-home) .claude-founder-quote { margin: 0; display: grid; gap: 18px; }
 :is(.ai-page, .lp-home) .claude-founder-quote p { font-size: 17px; line-height: 1.62; color: #334155; text-wrap: pretty; }

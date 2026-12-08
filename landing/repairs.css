@@ -6,4 +6,4 @@
 .rp-close { margin-top: 44px; text-align: center; }
 .rp-close .section-sub { max-width: 760px; margin: 0 auto; text-wrap: balance; }
 .rp-link { margin-top: 24px; font-size: 16px; }
-.rp-fine { margin: 20px auto 0; font-size: 13px; line-height: 1.5; color: #7a889d; text-align: center; }
+.rp-fine { margin: 20px auto 0; font-size: 13px; line-height: 1.5; color: var(--ink-5); text-align: center; }

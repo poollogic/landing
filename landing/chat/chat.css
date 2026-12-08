@@ -420,11 +420,11 @@
   --ch-chat-composer-line: #e2e8f0;
   --ch-chat-composer-shadow: none;
   --ch-chat-composer-typing-shadow: none;
-  --ch-chat-placeholder: #94a3b8;
+  --ch-chat-placeholder: var(--ink-5);
   --ch-chat-typed: #0f172a;
   --ch-chat-plus-color: #64748b;
   --ch-chat-plus-line: #e2e8f0;
-  --ch-chat-tools-text: #1d65f4;
+  --ch-chat-tools-text: var(--accent-ink);
   --ch-chat-tools-bg: rgba(46, 133, 255, .07);
   --ch-chat-tools-line: rgba(46, 133, 255, .2);
   --ch-chat-send-bg: linear-gradient(180deg, #2E85FF 0%, #1D65F4 100%);
