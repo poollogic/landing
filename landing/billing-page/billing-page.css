@@ -547,10 +547,10 @@
 .ai-page.billing-page .inv-meta { text-align: right; }
 .ai-page.billing-page .inv-kind { margin-bottom: 8px; font-size: 32px; font-weight: 300; line-height: 1.1; color: var(--inv-blue); }
 .ai-page.billing-page .inv-meta-line { font-size: 13.5px; line-height: 21px; color: rgb(82, 82, 82); }
-.ai-page.billing-page .inv-meta-line > b { font-weight: 700; letter-spacing: .05em; color: rgb(163, 163, 163); }
+.ai-page.billing-page .inv-meta-line > b { font-weight: 700; letter-spacing: .05em; color: var(--ink-5); }
 
 .ai-page.billing-page .inv-parties { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding: 40px 40px 36px; }
-.ai-page.billing-page .inv-label { margin-bottom: 6px; font-size: 12px; font-weight: 700; line-height: 16px; letter-spacing: .08em; color: rgb(163, 163, 163); }
+.ai-page.billing-page .inv-label { margin-bottom: 6px; font-size: 12px; font-weight: 700; line-height: 16px; letter-spacing: .08em; color: var(--ink-5); }
 .ai-page.billing-page .inv-name { margin-bottom: 4px; font-size: 16px; font-weight: 700; line-height: 22px; color: rgb(23, 23, 23); }
 .ai-page.billing-page .inv-line { font-size: 12px; line-height: 17px; color: rgb(64, 64, 64); }
 

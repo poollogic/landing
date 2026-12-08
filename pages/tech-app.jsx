@@ -310,9 +310,9 @@ const ScreenHeader = ({ kicker, title, time }) => (
     <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between' }}>
       <div style={{
         fontSize: 10.5, fontFamily: 'inherit',
-        textTransform: 'uppercase', letterSpacing: '0.08em', color: '#a1a1aa', fontWeight: 500,
+        textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--ink-5)', fontWeight: 500,
       }}>{kicker}</div>
-      {time && <div style={{ fontSize: 10, color: '#a1a1aa', fontFamily: 'inherit' }}>{time}</div>}
+      {time && <div style={{ fontSize: 10, color: 'var(--ink-5)', fontFamily: 'inherit' }}>{time}</div>}
     </div>
     <div style={{ fontSize: 16, fontWeight: 600, marginTop: 4, color: '#09090b', letterSpacing: '-0.015em' }}>{title}</div>
   </div>
@@ -339,12 +339,12 @@ const RequiredFieldsScreen = () => (
           borderRadius: 10,
         }}>
           <div>
-            <div style={{ fontSize: 11.5, color: '#a1a1aa', fontFamily: 'inherit', textTransform: 'uppercase', letterSpacing: '0.06em' }}>{label}</div>
+            <div style={{ fontSize: 11.5, color: 'var(--eyebrow-on-light)', fontFamily: 'inherit', textTransform: 'uppercase', letterSpacing: '0.06em' }}>{label}</div>
             <div style={{ fontSize: 14, fontWeight: 600, marginTop: 2, color: ok ? '#09090b' : 'color-mix(in oklab, var(--brand-blue) 80%, black)' }}>{value}</div>
           </div>
           {ok
             ? <span style={{ fontSize: 10, color: '#16a34a', fontWeight: 600, fontFamily: 'inherit' }}>✓</span>
-            : <span style={{ fontSize: 9.5, color: 'var(--brand-blue)', fontWeight: 600, fontFamily: 'inherit', letterSpacing: '0.1em' }}>REQUIRED</span>}
+            : <span style={{ fontSize: 9.5, color: 'var(--brand-blue-deep)', fontWeight: 600, fontFamily: 'inherit', letterSpacing: '0.1em' }}>REQUIRED</span>}
         </div>
       ))}
     </div>
@@ -378,8 +378,8 @@ const InboxMock = () => (
           background: m.highlight ? 'color-mix(in oklab, var(--brand-blue) 6%, white)' : '#fbfbfc',
           border: `1px solid ${m.highlight ? 'color-mix(in oklab, var(--brand-blue) 26%, transparent)' : '#f1f1f3'}`,
         }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11, color: '#a1a1aa', fontFamily: 'inherit' }}>
-            <span style={{ color: m.highlight ? 'var(--brand-blue)' : '#71717a', fontWeight: 600 }}>{m.from}</span>
+          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11, color: 'var(--ink-5)', fontFamily: 'inherit' }}>
+            <span style={{ color: m.highlight ? 'var(--brand-blue-deep)' : '#71717a', fontWeight: 600 }}>{m.from}</span>
             <span>{m.time}</span>
           </div>
           <div style={{
@@ -391,7 +391,7 @@ const InboxMock = () => (
         </div>
       ))}
     </div>
-    <div style={{ marginTop: 14, fontSize: 10.5, color: '#a1a1aa', fontFamily: 'inherit', textAlign: 'center' }}>
+    <div style={{ marginTop: 14, fontSize: 10.5, color: 'var(--ink-5)', fontFamily: 'inherit', textAlign: 'center' }}>
       Subject auto-flagged from reading
     </div>
   </Phone>
@@ -415,7 +415,7 @@ const ProfileMock = () => (
         ['Heater', 'Gas · 400k BTU'],
       ].map(([k, v]) => (
         <div key={k}>
-          <div style={{ fontFamily: 'inherit', fontSize: 9.5, color: '#a1a1aa', textTransform: 'uppercase', letterSpacing: '0.08em' }}>{k}</div>
+          <div style={{ fontFamily: 'inherit', fontSize: 9.5, color: 'var(--ink-5)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>{k}</div>
           <div style={{ fontSize: 12.5, fontWeight: 600, color: '#18181b', marginTop: 2 }}>{v}</div>
         </div>
       ))}
@@ -428,8 +428,8 @@ const ProfileMock = () => (
       borderRadius: 10,
     }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-        <div style={{ fontFamily: 'inherit', fontSize: 10, color: 'var(--brand-blue)', fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase' }}>Live LSI</div>
-        <div style={{ fontSize: 10, color: '#a1a1aa', fontFamily: 'inherit' }}>Recalculating</div>
+        <div style={{ fontFamily: 'inherit', fontSize: 10, color: 'var(--brand-blue-deep)', fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase' }}>Live LSI</div>
+        <div style={{ fontSize: 10, color: 'var(--ink-5)', fontFamily: 'inherit' }}>Recalculating</div>
       </div>
       <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, marginTop: 6 }}>
         <span style={{ fontSize: 22, fontWeight: 600, letterSpacing: '-0.02em', color: '#09090b', fontVariantNumeric: 'tabular-nums' }}>−0.12</span>
@@ -439,7 +439,7 @@ const ProfileMock = () => (
     <div style={{
       marginTop: 10, padding: 12, background: '#fbfbfc', border: '1px solid #f1f1f3', borderRadius: 10,
     }}>
-      <div style={{ fontFamily: 'inherit', fontSize: 9.5, color: '#a1a1aa', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Suggested dose</div>
+      <div style={{ fontFamily: 'inherit', fontSize: 9.5, color: 'var(--ink-5)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Suggested dose</div>
       <div style={{ fontSize: 12.5, fontWeight: 600, color: '#18181b', marginTop: 4 }}>4 oz muriatic acid · raises alk balance</div>
     </div>
   </Phone>
@@ -477,9 +477,9 @@ const PressureAlertMock = () => (
       ].map(([label, primary], i) => (
         <button key={i} style={{
           padding: '11px 14px',
-          background: primary ? 'var(--brand-blue)' : '#fff',
+          background: primary ? 'var(--brand-blue-deep)' : '#fff',
           color: primary ? '#fff' : '#18181b',
-          border: `1px solid ${primary ? 'var(--brand-blue)' : '#e4e4e7'}`,
+          border: `1px solid ${primary ? 'var(--brand-blue-deep)' : '#e4e4e7'}`,
           borderRadius: 10,
           fontSize: 13, fontWeight: 500, textAlign: 'left',
           fontFamily: 'inherit',
@@ -509,7 +509,7 @@ const FilterCleaningMock = () => (
     }}>
       <span style={{
         width: 24, height: 24, borderRadius: '50%',
-        background: 'var(--brand-blue)',
+        background: 'var(--brand-blue-deep)',
         color: '#fff', fontSize: 12, fontWeight: 700,
         display: 'flex', alignItems: 'center', justifyContent: 'center',
       }}>✓</span>
@@ -522,7 +522,7 @@ const FilterCleaningMock = () => (
       marginTop: 14, padding: 14, borderRadius: 10,
       background: '#fbfbfc', border: '1px solid #f1f1f3',
     }}>
-      <div style={{ fontFamily: 'inherit', fontSize: 9.5, color: '#a1a1aa', textTransform: 'uppercase', letterSpacing: '0.08em' }}>What the customer sees</div>
+      <div style={{ fontFamily: 'inherit', fontSize: 9.5, color: 'var(--ink-5)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>What the customer sees</div>
       <div style={{ marginTop: 10, display: 'flex', flexDirection: 'column', gap: 6, fontSize: 12 }}>
         {[
           ['Skim & brush', '✓'],
@@ -536,7 +536,7 @@ const FilterCleaningMock = () => (
             padding: '5px 0',
           }}>
             <span style={{ color: '#3f3f46' }}>{k}</span>
-            <span style={{ color: 'var(--brand-blue)', fontFamily: 'inherit', fontSize: 11, fontWeight: 600 }}>{v}</span>
+            <span style={{ color: 'var(--brand-blue-deep)', fontFamily: 'inherit', fontSize: 11, fontWeight: 600 }}>{v}</span>
           </div>
         ))}
       </div>

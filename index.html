@@ -343,9 +343,10 @@
   }
   .btn-primary:hover { background: #000; transform: translateY(-1px); box-shadow: 0 6px 16px -6px rgba(0,0,0,.4); }
   .btn-accent {
-    background: var(--accent);
+    /* --brand-blue-deep, not --accent: white on --accent is 3.68:1, under WCAG AA (2026-12-08). */
+    background: var(--brand-blue-deep);
     color: white;
-    border-color: var(--accent);
+    border-color: var(--brand-blue-deep);
   }
   .btn-accent:hover { background: var(--accent-ink); transform: translateY(-1px); box-shadow: 0 6px 16px -6px color-mix(in oklab, var(--accent) 60%, black); }
   .btn-ghost { background: transparent; color: var(--ink-2); border-color: transparent; }

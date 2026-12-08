@@ -52,11 +52,11 @@
   padding: 18px 22px; border-bottom: 1px solid rgb(226, 232, 240);
 }
 .ai-page.billing-page .pa-product-label {
-  margin: 0 0 3px; font-size: 11px; font-weight: 700; line-height: 1.4; letter-spacing: .08em; text-transform: uppercase; color: #2e85ff;
+  margin: 0 0 3px; font-size: 11px; font-weight: 700; line-height: 1.4; letter-spacing: .08em; text-transform: uppercase; color: var(--brand-blue-deep);
 }
 .ai-page.billing-page .pa-product-title { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.35; color: #0f172a; }
 .ai-page.billing-page .pa-pill {
-  flex: none; padding: 5px 10px; border-radius: 999px; background: rgba(22, 163, 74, .12);
+  flex: none; padding: 5px 10px; border-radius: 999px; background: var(--green-soft);
   font-size: 12px; font-weight: 600; line-height: 1.3; color: #15803d; white-space: nowrap;
 }
 .ai-page.billing-page .pa-steps { margin: 0; padding: 22px 22px 6px; list-style: none; }
@@ -126,7 +126,7 @@
 .ai-page.billing-page .pa-card-label {
   margin: 0; font-size: 12px; font-weight: 700; line-height: 1.4; letter-spacing: .1em; text-transform: uppercase; color: #64748b;
 }
-.ai-page.billing-page .pa-card-label--blue { font-size: 11px; color: #2e85ff; }
+.ai-page.billing-page .pa-card-label--blue { font-size: 11px; color: var(--brand-blue-deep); }
 
 /* ---------- C. The calculator ---------- */
 .ai-page.billing-page .pa-slider { margin-top: 20px; }

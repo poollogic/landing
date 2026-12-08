@@ -33,7 +33,7 @@ const PartnersPage = () => (
 
 const SectionHead = ({ eyebrow, title, children, center = true }) => (
   <div style={{ textAlign: center ? 'center' : 'left', maxWidth: 680, margin: center ? '0 auto 40px' : '0 0 40px' }}>
-    <div style={{ ...label, color: 'var(--accent)' }}>{eyebrow}</div>
+    <div style={{ ...label, color: 'var(--brand-blue-deep)' }}>{eyebrow}</div>
     <h2 style={{ marginTop: 12, fontSize: 'clamp(24px, 3vw, 34px)', letterSpacing: '-0.025em', lineHeight: 1.1, color: 'var(--ink)', textWrap: 'balance' }}>
       {title}
     </h2>
@@ -90,7 +90,7 @@ const ApplyButton = ({ children = 'Apply to partner' }) => (
 );
 
 const Mail = () => (
-  <a href={`mailto:${PARTNER.email}`} style={{ color: 'var(--accent)' }}>{PARTNER.email}</a>
+  <a href={`mailto:${PARTNER.email}`} style={{ color: 'var(--brand-blue-deep)', textDecoration: 'underline', textUnderlineOffset: 2 }}>{PARTNER.email}</a>
 );
 
 const Strong = ({ children }) => <strong style={{ color: 'var(--ink-2)' }}>{children}</strong>;
@@ -105,7 +105,7 @@ const Hero = () => (
     }} />
     <div className="container">
       <header style={{ textAlign: 'center', maxWidth: 760, margin: '0 auto' }}>
-        <div style={{ ...label, color: 'var(--accent)' }}>Poolnautics Partner Program</div>
+        <div style={{ ...label, color: 'var(--brand-blue-deep)' }}>Poolnautics Partner Program</div>
         <h1 style={{ marginTop: 16, fontSize: 'clamp(36px, 4.4vw, 56px)', letterSpacing: '-0.035em', lineHeight: 1.05, color: 'var(--ink)', textWrap: 'balance' }}>
           Get paid when pool pros switch to Poolnautics.
         </h1>
@@ -252,7 +252,7 @@ const HowItWorks = () => {
     },
     {
       t: 'Share it your way',
-      d: <>Videos, podcasts, groups, conversations at the supply house. Say you're paid at the start of every mention; the <a href="/partners/kit" style={{ color: 'var(--accent)' }}>partner kit</a> has the exact words.</>,
+      d: <>Videos, podcasts, groups, conversations at the supply house. Say you're paid at the start of every mention; the <a href="/partners/kit" style={{ color: 'var(--brand-blue-deep)', textDecoration: 'underline', textUnderlineOffset: 2 }}>partner kit</a> has the exact words.</>,
       icon: <I.sparkle />,
     },
     {
@@ -267,7 +267,7 @@ const HowItWorks = () => {
       <div className="container">
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: '24px 60px' }}>
           <div>
-            <div style={{ ...label, color: 'var(--accent)' }}>How it works</div>
+            <div style={{ ...label, color: 'var(--brand-blue-deep)' }}>How it works</div>
             <h2 style={{ marginTop: 12, fontSize: 'clamp(24px, 3vw, 34px)', letterSpacing: '-0.025em', lineHeight: 1.1, color: 'var(--ink)', textWrap: 'balance' }}>
               Apply once. Share the way you already do.
             </h2>
@@ -434,7 +434,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'Do I have to say I\'m paid?',
-    a: <>Yes, every time, at the start of the mention. It's the law (the FTC's Endorsement Guides) and it's in the terms. We give you the exact words for each platform in the <a href="/partners/kit" style={{ color: 'var(--accent)' }}>partner kit</a>.</>,
+    a: <>Yes, every time, at the start of the mention. It's the law (the FTC's Endorsement Guides) and it's in the terms. We give you the exact words for each platform in the <a href="/partners/kit" style={{ color: 'var(--brand-blue-deep)', textDecoration: 'underline', textUnderlineOffset: 2 }}>partner kit</a>.</>,
   },
   {
     q: 'What about taxes?',
@@ -463,7 +463,7 @@ const PartnerFAQ = () => (
           Partner questions, answered.
         </h2>
         <p style={{ marginTop: 12, fontSize: 14.5, color: 'var(--ink-5)' }}>
-          The full rules are in the <a href="/partners/terms" style={{ color: 'var(--accent)' }}>program terms</a>. Anything else: <Mail />.
+          The full rules are in the <a href="/partners/terms" style={{ color: 'var(--brand-blue-deep)', textDecoration: 'underline', textUnderlineOffset: 2 }}>program terms</a>. Anything else: <Mail />.
         </p>
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
@@ -518,7 +518,7 @@ const Close = () => (
           Apply in five minutes. We reply within 3 business days.
         </p>
         <ApplyButton />
-        <p style={{ marginTop: 18, fontSize: 13.5, color: 'var(--ink-5)' }}>
+        <p style={{ marginTop: 18, fontSize: 13.5, color: 'var(--eyebrow-on-light)' }}>
           {PARTNER.dashboardLive ? 'Already a partner? Email us for your dashboard link: ' : 'Already a partner? '}
           <Mail />
         </p>
