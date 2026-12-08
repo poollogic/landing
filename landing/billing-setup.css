@@ -95,3 +95,212 @@
   .bsd-laptop { display: none; }
   .bsd-fit { margin-bottom: 36px; }
 }
+
+/* ---------- 768px and up: the keyboard deck, seen from above (the owner's brief, 2026-12-07) ----------
+   The laptop is one rigid object; nothing rotates on scroll. The deck (440px deep) lies flat behind the
+   hinge, 13px above the laptop's foot (rotateX(90deg) from its top edge), under a 4000px perspective, so
+   its front edge is drawn 0.1236 (m) nearer than the hinge. Where the eye sits (perspective-origin) sets how
+   much of it shows: v px of deck needs the eye v / m above the hinge. useLaptopDepth.js moves the eye with
+   the scroll (about 100px of deck low on screen, 50 at rest from mid-screen); this is the resting view,
+   right without scripts. Prototype numbers, keep them. Only perspective-origin, transforms, opacity and
+   --deck-t change on scroll, so nothing is laid out again. */
+@media (min-width: 768px) {
+  .bsd-laptop {
+    perspective: 4000px;
+    perspective-origin: 50% calc(100% - 13px - 404.5px); /* REST / m = 50 / .1236 */
+    --deck-t: 0; /* 0 at rest, 1 when looking furthest down (100px of deck) */
+  }
+  /* The flat lip keeps its 13px of height (the lid sits on it) but the deck's front face draws it. */
+  .bsd-laptop > .bsd-base { visibility: hidden; }
+
+  .bsd-deck {
+    position: absolute;
+    left: 14px;
+    width: calc(100% - 28px);
+    top: calc(100% - 13px);
+    height: 440px;
+    transform-origin: 50% 0;
+    transform: rotateX(90deg);
+    transform-style: preserve-3d;
+    background: linear-gradient(#c9ccd1, #dcdfe3 30%, #e7e9ec 70%, #eef0f2);
+    border-radius: 0 0 16px 16px;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .6), inset 0 -3px 4px rgba(255, 255, 255, .75);
+  }
+  /* The screen's shadow on the back of the deck. */
+  .bsd-deck::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 16%;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(rgba(15, 23, 42, .30), rgba(15, 23, 42, .09) 40%, transparent);
+  }
+  .bsd-hinge { position: absolute; left: 9%; right: 9%; top: 0; height: 11px; border-radius: 0 0 5px 5px; background: linear-gradient(#050608, #1d1f23); }
+
+  .bsd-keys {
+    position: absolute;
+    left: 36px;
+    right: 36px;
+    top: 24px;
+    height: 226px;
+    padding: 5px;
+    box-sizing: border-box;
+    border-radius: 9px;
+    background: #07080a;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, .8), inset 0 2px 3px #000;
+  }
+  .bsd-keys > div { display: flex; gap: 4px; flex: 1 1 0; min-height: 0; }
+  .bsd-key {
+    display: block;
+    flex: 1 1 0;
+    border-radius: 4px;
+    background: linear-gradient(#26292e, #1a1c20 55%, #141619);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .13), inset 0 -1px 0 rgba(0, 0, 0, .6);
+  }
+  .bsd-arrows { flex: 3 1 0; display: flex; gap: 4px; align-items: flex-end; }
+  .bsd-arrows > .bsd-key { height: calc(50% - 2px); }
+  .bsd-ud { flex: 1 1 0; display: flex; flex-direction: column; gap: 4px; height: 100%; }
+  .bsd-ud .bsd-key { flex: 1 1 0; }
+
+  /* The screen's faint light on the rows nearest it. */
+  .bsd-glow {
+    position: absolute;
+    left: 36px;
+    right: 36px;
+    top: 24px;
+    height: 226px;
+    border-radius: 9px;
+    pointer-events: none;
+    background: linear-gradient(rgba(205, 225, 255, .13), rgba(205, 225, 255, 0) 60%);
+  }
+
+  .bsd-pad {
+    position: absolute;
+    left: 50%;
+    top: 262px;
+    width: 264px;
+    height: 162px;
+    margin-left: -132px;
+    border-radius: 12px;
+    background: linear-gradient(#e2e4e8, #eceef0);
+    box-shadow: inset 0 0 0 1px rgba(60, 66, 78, .17), 0 1px 0 rgba(255, 255, 255, .85);
+  }
+
+  /* The front lip: .bsd-base's look, as a face hanging down from the deck's front edge. */
+  .bsd-base--front {
+    visibility: visible;
+    position: absolute;
+    left: 0;
+    top: 100%;
+    width: 100%;
+    margin: 0;
+    transform-origin: 50% 0;
+    transform: rotateX(-90deg);
+    box-shadow: rgba(15, 23, 42, .34) 0 14px 22px -12px, rgba(15, 23, 42, .10) 0 30px 50px -20px; /* the script deepens it */
+  }
+  /* Its shadow on the ground: a tight contact line, */
+  .bsd-base--front::before {
+    content: '';
+    position: absolute;
+    left: 2.5%;
+    right: 2.5%;
+    top: calc(100% - 4px);
+    height: 9px;
+    z-index: -1;
+    border-radius: 50%;
+    background: rgba(15, 23, 42, .55);
+    filter: blur(3.5px);
+    pointer-events: none;
+  }
+  /* and a wide soft one that spreads when looking further down. */
+  .bsd-base--front::after {
+    content: '';
+    position: absolute;
+    left: -5%;
+    right: -5%;
+    top: calc(100% - 8px);
+    z-index: -1;
+    pointer-events: none;
+    height: calc(54px + 34px * var(--deck-t));
+    background: radial-gradient(ellipse 50% 100% at 50% 0,
+      rgba(15, 23, 42, calc(.30 - .08 * var(--deck-t))) 0, rgba(15, 23, 42, .12) 38%, rgba(15, 23, 42, .035) 62%, transparent 78%);
+    filter: blur(calc(9px + 5px * var(--deck-t)));
+  }
+
+  /* The phone: its resting offset (the script moves it) and a firmer layered shadow. */
+  .bsd-phone {
+    transition: none;
+    transform: translateY(31px);
+    filter: drop-shadow(0 10px 8px rgba(15, 23, 42, .16)) drop-shadow(0 28px 28px rgba(15, 23, 42, .12));
+  }
+  .bs-points { transition: none; }
+
+  /* The phone's shadow on the screen and the keys (the script places the inner parts under the phone). */
+  .bsd-cast { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; z-index: 4; }
+  .bsd-cast--lid i { position: absolute; display: block; border-radius: 42px; background: rgba(15, 23, 42, .19); filter: blur(13px); }
+  .bsd-cast--lid b { position: absolute; display: block; border-radius: 42px; background: rgba(15, 23, 42, .15); filter: blur(4px); }
+  .bsd-cast--deck i {
+    position: absolute;
+    display: block;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    background: linear-gradient(90deg, transparent 0, rgba(15, 23, 42, .07) 10px, rgba(15, 23, 42, .20) 26px, rgba(15, 23, 42, .30) 44px);
+  }
+
+  /* Room for the deck, set aside from the start so nothing moves later: the resting deck and lip (52px,
+     on the stage, so it shrinks with the stage's zoom), then the old 44px gap plus 12px. flow-root keeps the
+     stage's margin from merging into this one. Under the link, room for the ticks and link to travel down
+     at the deepest view. */
+  .bsd-stage { margin-bottom: 52px; }
+  .bsd-fit { display: flow-root; margin-bottom: 56px; }
+  .bs-link { margin-bottom: 56px; }
+}
+
+/* The glass reflection, a diagonal band across the screen carried over the hinge onto the keys (softer:
+   matte), sliding with --deck-t. Desktop only. 74px = (lid height / 2) × tan(19deg): where the screen's
+   band meets the hinge. */
+@media (min-width: 1000px) {
+  .bsd-sheen { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; z-index: 3; }
+  .bsd-sheen--lid i {
+    position: absolute;
+    display: block;
+    top: -25%;
+    height: 150%;
+    left: 0;
+    width: 52%;
+    transform: translateX(calc(-6% + 104% * var(--deck-t))) skewX(-19deg);
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0, rgba(255, 255, 255, .085) 30%, rgba(255, 255, 255, .15) 46%, rgba(255, 255, 255, .04) 62%, rgba(255, 255, 255, 0) 100%);
+  }
+  .bsd-sheen--lid b {
+    position: absolute;
+    display: block;
+    top: -25%;
+    height: 150%;
+    left: 0;
+    width: 9%;
+    transform: translateX(calc(560% + 620% * var(--deck-t))) skewX(-19deg);
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .10) 50%, rgba(255, 255, 255, 0));
+  }
+  .bsd-sheen--deck i {
+    position: absolute;
+    display: block;
+    top: -4%;
+    height: 108%;
+    left: 0;
+    width: 52%;
+    transform-origin: 0 0;
+    filter: blur(7px);
+    transform: translateX(calc(-6% + 104% * var(--deck-t) - 74px)) skewX(-19deg);
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0, rgba(255, 255, 255, .07) 28%, rgba(255, 255, 255, .14) 46%, rgba(255, 255, 255, .04) 64%, rgba(255, 255, 255, 0) 100%);
+  }
+}
+@media (max-width: 999.98px) { .bsd-sheen { display: none; } }
+/* Under 768px the deck, its parts and the phone's shadow on the laptop aren't drawn at all. */
+@media (max-width: 767.98px) { .bsd-deck, .bsd-cast { display: none; } }

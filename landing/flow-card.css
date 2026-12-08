@@ -79,3 +79,28 @@
   .hf-dot { top: 20px; left: 20px; }
   .hf-col:not(:last-child)::after { top: 26px; left: 25px; }
 }
+
+/* ---------- Drawing itself, once (the owner's brief, 2026-12-07; FlowCard.jsx) ----------
+   Only once the script has marked the card (.tl-on): a step not yet due (no .tl-in) has its dot at scale 0,
+   its stretch of line at scale 0 from the dot and its text faded down 7px; due, each comes in after the
+   one before it (--i, its place: 420ms a step). Without scripts or with reduced motion the card is never
+   marked, so it shows as above. Only transform and opacity change. */
+.hf-card.tl-on .hf-col, .hf-card.tl-on .hf-dot { transition: none; }
+.hf-card.tl-on .hf-col::after { transform-origin: 0 0; }
+.hf-card.tl-on .hf-col:not(.tl-in)::after { transform: scaleX(0); }
+.hf-card.tl-on .hf-col:not(.tl-in) .hf-dot { transform: scale(0); }
+.hf-card.tl-on .hf-col:not(.tl-in) :is(.hf-k, .hf-v, .hf-d) { opacity: 0; transform: translateY(7px); }
+
+.hf-card.tl-on .hf-col.tl-in::after { transition: transform 420ms linear calc(var(--i) * 420ms + 120ms); }
+.hf-card.tl-on .hf-col.tl-in .hf-dot { transition: transform 360ms cubic-bezier(.3, 1.7, .5, 1) calc(var(--i) * 420ms); }
+.hf-card.tl-on .hf-col.tl-in :is(.hf-k, .hf-v, .hf-d) { transition: opacity 420ms ease, transform 420ms cubic-bezier(.2, .7, .2, 1); }
+.hf-card.tl-on .hf-col.tl-in .hf-k { transition-delay: calc(var(--i) * 420ms + 90ms); }
+.hf-card.tl-on .hf-col.tl-in .hf-v { transition-delay: calc(var(--i) * 420ms + 160ms); }
+.hf-card.tl-on .hf-col.tl-in .hf-d { transition-delay: calc(var(--i) * 420ms + 240ms); }
+
+/* Rows (1000px and below): the line runs down, the text slides in from the left, each row on its own. */
+@media (max-width: 1000px) {
+  .hf-card.tl-on .hf-col:not(.tl-in)::after { transform: scaleY(0); }
+  .hf-card.tl-on .hf-col:not(.tl-in) :is(.hf-k, .hf-v, .hf-d) { transform: translateX(-8px); }
+  .hf-card.tl-on .hf-col.tl-in::after { transition-duration: 520ms; transition-timing-function: ease-out; }
+}
