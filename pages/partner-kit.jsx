@@ -93,7 +93,7 @@ const PartnerKitPage = () => (
 
       {/* The one rule */}
       <div style={{ ...card, padding: '28px', border: '1px solid var(--accent)', boxShadow: '0 12px 32px -12px rgba(59,130,246,.35)' }}>
-        <div style={{ ...label, color: 'var(--accent)' }}>The one rule</div>
+        <div style={{ ...label, color: 'var(--brand-blue-deep)' }}>The one rule</div>
         <p style={{ marginTop: 10, fontSize: 15, color: 'var(--ink-3)', lineHeight: 1.6, maxWidth: 640 }}>
           Say it at the start of the mention, in words your audience will hear or see before anything else about Poolnautics:
         </p>
@@ -143,7 +143,7 @@ const PartnerKitPage = () => (
         <KitHead title="What you can say" />
         <div style={grid(320)}>
           <div style={card}>
-            <div style={{ ...label, color: 'var(--accent)', marginBottom: 14 }}>OK to say</div>
+            <div style={{ ...label, color: 'var(--brand-blue-deep)', marginBottom: 14 }}>OK to say</div>
             <List items={OK_TO_SAY} tone="yes" />
           </div>
           <div style={{ ...card, background: 'var(--bg-soft)' }}>
@@ -174,7 +174,7 @@ const PartnerKitPage = () => (
           ))}
         </div>
         <p style={{ marginTop: 16, fontSize: 14.5, color: 'var(--ink-4)', lineHeight: 1.6 }}>
-          Ask <a href={`mailto:${PARTNER.email}`} style={{ color: 'var(--accent)' }}>{PARTNER.email}</a> for the kit files. Send us your first piece of content before it goes live and we'll check the disclosure and the claims.
+          Ask <a href={`mailto:${PARTNER.email}`} style={{ color: 'var(--brand-blue-deep)', textDecoration: 'underline', textUnderlineOffset: 2 }}>{PARTNER.email}</a> for the kit files. Send us your first piece of content before it goes live and we'll check the disclosure and the claims.
         </p>
       </section>
 

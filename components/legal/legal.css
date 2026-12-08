@@ -68,7 +68,7 @@
   line-height: 1.45;
 }
 .legal-card strong { display: block; font-weight: 600; }
-.legal-card span { display: block; color: var(--accent); }
+.legal-card span { display: block; color: var(--brand-blue-deep); }
 .legal-card:hover { background: rgba(59, 130, 246, 0.09); }
 
 .legal-btn {
@@ -137,7 +137,7 @@
   transition: color 0.15s ease, border-color 0.15s ease;
 }
 .legal-toc a:hover { color: var(--ink); }
-.legal-toc a.is-active { color: var(--accent); font-weight: 600; border-left-color: var(--accent); }
+.legal-toc a.is-active { color: var(--brand-blue-deep); font-weight: 600; border-left-color: var(--brand-blue-deep); }
 /* Section numbers in a fixed-width column, so wrapped titles line up. */
 .legal-num {
   flex: none;
@@ -185,6 +185,9 @@
 }
 .legal-body p { margin: 0 0 12px; }
 .legal-body p:last-child { margin-bottom: 0; }
+/* Links in the text: underlined, so they don't rely on colour alone (WCAG; the owner, 2026-12-08). Their
+   colour is --brand-blue-deep, set on each link. */
+:is(.legal-body, .legal-intro) a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
 .legal-body ul { margin: 0 0 12px; padding-left: 22px; }
 .legal-body li { margin-bottom: 4px; }
 .legal-body li:last-child { margin-bottom: 0; }
@@ -336,7 +339,7 @@
     color: var(--ink-3);
     text-decoration: none;
   }
-  .legal-panel a[aria-current="true"] { color: var(--accent); font-weight: 600; background: rgba(59, 130, 246, 0.06); }
+  .legal-panel a[aria-current="true"] { color: var(--brand-blue-deep); font-weight: 600; background: rgba(59, 130, 246, 0.06); }
   .legal-panel a[aria-current="true"] .legal-num { color: inherit; }
 
   .legal-section h2 { font-size: 22px; }

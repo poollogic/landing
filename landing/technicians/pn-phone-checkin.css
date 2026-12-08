@@ -8,7 +8,7 @@
    under the sheet. The phone's frame: landing/feature-page/feature-phone.css. */
 
 /* The route screen behind, dimmed (the sheet's scrim); the status bar stays above it, as iOS draws it. */
-.pn-checkin .pn-status { position: relative; z-index: 4; }
+.pn-checkin .pn-status { position: relative; z-index: 4; color: var(--ink); } /* over the scrim: --ink passes (WCAG, 2026-12-08) */
 .pn-checkin .pn-ci-scrim { position: absolute; inset: 0; z-index: 3; background: rgba(15, 23, 42, 0.52); }
 
 /* The sheet: a white card 16pt from the sides, and the "Later" card under it, above the home indicator. */
@@ -42,7 +42,7 @@
 
 /* The note, opened: its label, "Optional", and the empty field's placeholder. */
 .pn-checkin .pn-ci-note { margin-top: 24px; }
-.pn-checkin .pn-ci-area { min-height: 72px; padding: 10px 12px; border: 1px solid #e5e5e5; border-radius: 8px; background: #fff; font-size: 16px; line-height: 20px; color: var(--pn-ink-4); }
+.pn-checkin .pn-ci-area { min-height: 72px; padding: 10px 12px; border: 1px solid #e5e5e5; border-radius: 8px; background: #fff; font-size: 16px; line-height: 20px; color: var(--ink-5); }
 
 /* "Send Mileage": the app's large primary button. */
 .pn-checkin .pn-ci-send {

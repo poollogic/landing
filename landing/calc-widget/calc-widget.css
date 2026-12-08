@@ -144,7 +144,7 @@
 .cw-cards h3 a { color: var(--cw-navy); text-decoration: none; }
 .cw-cards h3 a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .cw-cards p { flex: 1; margin-top: 8px !important; font-size: 15.5px; line-height: 1.6; color: var(--cw-gray); }
-.cw-getcode { align-self: flex-start; margin-top: 16px; font-size: 15px; font-weight: 600; color: var(--cw-blue); text-decoration: none; }
+.cw-getcode { align-self: flex-start; margin-top: 16px; font-size: 15px; font-weight: 600; color: var(--brand-blue-deep); text-decoration: none; }
 .cw-getcode:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 .cw-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }

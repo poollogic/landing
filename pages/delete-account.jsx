@@ -20,7 +20,7 @@ const SECTIONS = [
   { id: 'questions', title: 'Questions' },
 ];
 
-const link = { color: 'var(--accent)' };
+const link = { color: 'var(--brand-blue-deep)', textDecoration: 'underline', textUnderlineOffset: 2 }; // in-text links: underlined (WCAG, 2026-12-08)
 const strong = { color: 'var(--ink-2)' };
 const Mail = () => <a href={`mailto:${PRIVACY}`} style={link}>{PRIVACY}</a>;
 const Contact = ({ children = 'Contact page' }) => <a href="/contact?topic=question" style={link}>{children}</a>;
@@ -78,9 +78,9 @@ const DeleteAccountPage = () => {
             {SECTIONS.map((s) => (
               <a key={s.id} href={`#${s.id}`} style={{
                 padding: '6px 0',
-                color: activeId === s.id ? 'var(--accent)' : 'var(--ink-4)',
+                color: activeId === s.id ? 'var(--brand-blue-deep)' : 'var(--ink-4)',
                 fontWeight: activeId === s.id ? 600 : 400,
-                borderLeft: activeId === s.id ? '2px solid var(--accent)' : '2px solid transparent',
+                borderLeft: activeId === s.id ? '2px solid var(--brand-blue-deep)' : '2px solid transparent',
                 paddingLeft: 10,
                 marginLeft: -12,
                 transition: 'color .15s ease, border-color .15s ease',

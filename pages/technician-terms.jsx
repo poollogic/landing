@@ -31,7 +31,7 @@ const SECTIONS = [
   { id: 'fit', title: 'How these terms fit together' },
 ];
 
-const link = { color: 'var(--accent)' };
+const link = { color: 'var(--brand-blue-deep)' };
 const Privacy = () => <a href="/privacy" style={link}>Privacy Policy</a>;
 
 const TechnicianTermsPage = () => (

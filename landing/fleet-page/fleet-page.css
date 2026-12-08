@@ -93,7 +93,7 @@
 .fleet-page .flt-drive b { font-size: 16px; line-height: 22px; font-weight: 600; color: var(--fp-ink); }
 .fleet-page .flt-drive p { margin: 0; font-size: 15px; line-height: 22px; color: #475569; }
 .fleet-page .flt-tag { padding: 3px 10px; border-radius: 6px; font-size: 12.5px; line-height: 18px; font-weight: 600; white-space: nowrap; }
-.fleet-page .flt-tag--yes { background: rgba(22, 163, 74, .14); color: #15803d; }
+.fleet-page .flt-tag--yes { background: var(--green-soft); color: #15803d; }
 .fleet-page .flt-tag--no { background: #eef1f5; color: var(--fp-muted); }
 /* The two points under the list: two across, at the list's width. */
 .fleet-page .fp-points.flt-two { max-width: 920px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
