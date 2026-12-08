@@ -16,7 +16,7 @@
   width: 797px;
   height: 504px;
   margin: 0 auto;
-  zoom: min(1, tan(atan2(100cqw, 797px)));
+  zoom: min(1, tan(atan2(calc(100cqw * var(--cq-fix, 1)), 797px)));
   text-align: left;
 }
 
@@ -91,7 +91,7 @@
 
 /* ---------- Under 768px: the phone only, centred ---------- */
 @media (max-width: 767.98px) {
-  .bsd-stage { width: 225px; height: 504px; zoom: min(1, tan(atan2(100cqw, 225px))); }
+  .bsd-stage { width: 225px; height: 504px; zoom: min(1, tan(atan2(calc(100cqw * var(--cq-fix, 1)), 225px))); }
   .bsd-laptop { display: none; }
   .bsd-fit { margin-bottom: 36px; }
 }

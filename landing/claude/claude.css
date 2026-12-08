@@ -182,7 +182,7 @@
   /* preview.css's desktop rules (min-width: 1024px), repeated for this dashboard, as the homepage hero
      does for tablets (hero.css, "Homepage hero, tablets"), and its phone rules undone. */
   .ai-page .claude-shot-dash .pl-preview {
-    --dz: tan(atan2(100cqw, 1280px));
+    --dz: tan(atan2(calc(100cqw * var(--cq-fix, 1)), 1280px));
     display: flex; flex-direction: column; height: auto; aspect-ratio: 16 / 10; border-radius: 14px;
   }
   .ai-page .claude-shot-dash .pl-preview .pl-frame { flex: 1; min-height: 0; height: auto; zoom: var(--dz); background: var(--shell-bg); }

@@ -96,7 +96,14 @@ function routePreloads() {
         }
         const script = `(function(){var R=${JSON.stringify(routes)};var p=location.pathname.replace(/\\/+$/,'')||'/';var r=R[p]||R['*'],h=document.head;
 function l(rel,href,as,low){var e=document.createElement('link');e.rel=rel;e.href=href;if(as)e.as=as;if(as==='font')e.type='font/woff2';e.crossOrigin='';if(low)e.fetchPriority='low';h.appendChild(e);}
-if(!document.documentElement.hasAttribute('data-css-inline'))r.css.forEach(function(f){l('preload',f,'style');});r.js.forEach(function(f){l('modulepreload',f);});(r.early||[]).forEach(function(f){l('preload',f,'font');});var fonts=function(){r.font.forEach(function(f){l('preload',f,'font',1);});};document.readyState==='loading'?document.addEventListener('DOMContentLoaded',fonts):fonts();})();`;
+if(!document.documentElement.hasAttribute('data-css-inline'))r.css.forEach(function(f){l('preload',f,'style');});r.js.forEach(function(f){l('modulepreload',f);});(r.early||[]).forEach(function(f){l('preload',f,'font');});var fonts=function(){r.font.forEach(function(f){l('preload',f,'font',1);});};document.readyState==='loading'?document.addEventListener('DOMContentLoaded',fonts):fonts();
+function q(){var d=document.documentElement,b=document.createElement('div'),c=document.createElement('div');b.style.cssText='position:absolute;left:-9999px;top:0;width:1000px;visibility:hidden;container-type:inline-size';c.style.width='100cqw';b.appendChild(c);d.appendChild(b);var f=b.offsetWidth/(c.offsetWidth||b.offsetWidth);d.removeChild(b);if(Math.abs(f-1)>.001)d.style.setProperty('--cq-fix',f.toFixed(4));else d.style.removeProperty('--cq-fix');}q();addEventListener('resize',q);})();`;
+        // q(): Safari with page zoom (⌘+/⌘−, or a default zoom in Settings › Websites) measures container
+        // units (cqw) in zoomed pixels, so every "fit this drawing to its box" zoom, tan(atan2(100cqw, Npx)),
+        // came out off by the page zoom (found 2026-12-08: #collections' dashboard laid out far wider than
+        // 1280px, its text piled up). It measures 100cqw against a 1000px box; where they differ it sets
+        // --cq-fix, which those formulas multiply 100cqw by (1 everywhere else). Again on resize, which a
+        // page zoom change fires.
         // Right after the viewport meta, ahead of the inline styles and the main script.
         return html.replace(/(<meta name="viewport"[^>]*>)/, `$1\n<script>${script}</script>`);
       },

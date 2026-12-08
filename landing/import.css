@@ -65,7 +65,7 @@
    and the design, out of the flow so the box keeps that shape, scales to it (tan(atan2(a, b)) is
    a / b as a number). */
 .demo-fit.is-unfitted { container-type: inline-size; aspect-ratio: 1040 / 560; max-width: 1040px; overflow: clip; }
-.demo-fit.is-unfitted > .demo { position: absolute; top: 0; left: 0; transform: scale(min(1, tan(atan2(100cqw, 1040px)))); }
+.demo-fit.is-unfitted > .demo { position: absolute; top: 0; left: 0; transform: scale(min(1, tan(atan2(calc(100cqw * var(--cq-fix, 1)), 1040px)))); }
 .demo {
   position: relative;
   width: 1040px;

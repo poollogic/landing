@@ -599,7 +599,7 @@
   width: 393px;
   height: 852px;
   transform: scale(.7888); /* 310 / 393: browsers without container units or trig */
-  transform: scale(tan(atan2(100cqw, 393px)));
+  transform: scale(tan(atan2(calc(100cqw * var(--cq-fix, 1)), 393px)));
   transform-origin: 0 0;
 }
 .hero-dash svg { flex: none; display: block; }
@@ -802,7 +802,7 @@
   /* 1082 design px: the 1062px screen and the bezel's 10px either side. */
   .hero--home > .container { container-type: inline-size; }
   .hero--home .hero-mockup { max-width: none; margin-top: 76px; }
-  .hero--home .mockup-holder { width: 1062px; margin-inline: auto; zoom: tan(atan2(100cqw, 1082px)); }
+  .hero--home .mockup-holder { width: 1062px; margin-inline: auto; zoom: tan(atan2(calc(100cqw * var(--cq-fix, 1)), 1082px)); }
 
   /* preview.css's desktop rules (min-width: 1024px; at 768px for the panel's padding and the charts). */
   .hero--home .mockup-holder .pl-preview {

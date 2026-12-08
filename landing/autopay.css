@@ -28,7 +28,7 @@
   width: 262px;
   height: var(--ap-cut);
   margin: 0 auto; /* centred in its column */
-  zoom: min(1.06, tan(atan2(100cqw, 290px))); /* 278px wide, or 90% of a narrower column */
+  zoom: min(1.06, tan(atan2(calc(100cqw * var(--cq-fix, 1)), 290px))); /* 278px wide, or 90% of a narrower column */
   clip-path: inset(-60px -60px 0 -60px);
 }
 .ap-phone { position: absolute; top: 0; left: 0; }

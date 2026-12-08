@@ -185,7 +185,7 @@ html.pl-vt .mockup-holder { view-transition-name: pl-preview; }
      proportions; the toolbar stays full size. At that size the panel's foot crops through the
      second route's status line. A 1px inner outline tells the lit screen from the black bezel. */
   .pl-preview {
-    --dz: tan(atan2(100cqw, 1280px));
+    --dz: tan(atan2(calc(100cqw * var(--cq-fix, 1)), 1280px));
     display: flex;
     flex-direction: column;
     height: auto;
@@ -1070,7 +1070,7 @@ button.pl-seg-item:focus-visible { outline: none; box-shadow: 0 0 0 2px color-mi
   /* In the panel's corner at the dashboard's scale: the panel sits 8px into the zoomed dashboard,
      the toast 10px into the panel, and both shrink with it (--dz, as on .pl-preview). */
   .mockup-holder > .pl-toast {
-    --dz: tan(atan2(100cqw, 1280px));
+    --dz: tan(atan2(calc(100cqw * var(--cq-fix, 1)), 1280px));
     --toast-inset: calc(18px * var(--dz));
     --bar-h: 38px;
     right: var(--toast-inset);
