@@ -1,4 +1,4 @@
-/* "Fleet on autopilot" (FleetSection.jsx), between Repairs and Instant Migration. Header type and
+/* "Pool service fleet tracking" (FleetSection.jsx), after the dashboard (#collections). Header type and
    spacing: home-roles.css. One card drawn from the app's Fleet page, in the app's Inter (as the hero
    dashboard and the import demo are; its @font-face: preview/preview.css): the title, the count tiles
    over a full-width line, the tabs with the Trucks tab's dropdowns (or the Mileage tab's week), and
@@ -12,6 +12,12 @@
 }
 .fl-inner { max-width: var(--content-wide); margin: 0 auto; }
 #fleet .section-sub { max-width: 680px; }
+/* The heading's two set lines (the owner's brief, 2026-12-08), balanced; from 700px down one balanced
+   block (the space before the <br> keeps the sentences apart). */
+#fleet .section-title { text-wrap: balance; }
+@media (max-width: 700px) {
+  #fleet .section-title br { display: none; }
+}
 
 /* ---------- The card ---------- */
 .fl-card {

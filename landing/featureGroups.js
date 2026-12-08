@@ -60,6 +60,7 @@ export const FEATURE_GROUPS = [
     link: [
       { label: 'See the technician app', href: '/tech-app' },
       { label: 'See the route and scheduling software', href: '/pool-route-software' },
+      { label: 'See route optimization', href: '#routes' },
     ],
   },
   {

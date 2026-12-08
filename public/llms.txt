@@ -2,6 +2,8 @@
 
 > Pool service software for pool route companies. Recurring billing and autopay, late fees and overdue reminders that run themselves, routing, chemical tracking, service reports, quotes and work orders, a technician app, and free migration from Skimmer, QuickBooks or any spreadsheet (a free importer and white-glove migration on every plan).
 
+Routes: drag-and-drop route management on phone, tablet and desktop, plus route optimization with a chosen start and end point (the technician’s home address or any pool).
+
 Poolnautics is priced by active customers, with unlimited technicians and office staff on every plan. Paused customers don't count toward the price. New pool companies can start a 30-day free trial with no card needed (https://app.poolnautics.app/signup), and the Poolnautics team moves their customers over for them.
 
 ## Plans

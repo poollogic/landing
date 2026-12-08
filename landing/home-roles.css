@@ -124,8 +124,8 @@
 }
 
 /* ---------- Backgrounds (the brief's section 1) ---------- */
-.lp-home :is(#billing, #autopay) { background: #f8fafc; }
-.lp-home :is(#billing-setup, #repairs, #founder) { background: #fff; }
+.lp-home :is(#billing, #autopay, #repairs) { background: #f8fafc; } /* #repairs grey from 2026-12-08 */
+.lp-home :is(#billing-setup, #founder) { background: #fff; }
 /* The headings on the light sections. */
 .lp-home :is(#platform, #billing, #billing-setup, #autopay, #repairs) .section-title { color: #0f172a; text-wrap: balance; }
 .lp-home :is(#platform, #billing, #billing-setup, #repairs) .section-title { max-width: 820px; margin-inline: auto; }

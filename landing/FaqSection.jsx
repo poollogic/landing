@@ -12,14 +12,16 @@ import './faq.css';
 // words with a link in them, for the page.
 
 // The lowest price: Insight, up to 50 active customers, billed yearly, worked out as /pricing does (a year
-// costs 9 months' price, shown per month), from the same list (pricingPlans.js).
+// costs 9 months' price, shown per month), and the same plan month to month, from the same list
+// (pricingPlans.js). Both are said (the owner's brief, 2026-12-08), as the structured data and llms.txt do.
 const LOWEST = `$${(Math.round(BRACKETS[0][1] * 75) / 100).toFixed(2)}`;
+const MONTHLY = `$${BRACKETS[0][1]}`;
 
 export const FAQS = [
   {
     q: 'How much does Poolnautics cost?',
-    a: `Plans start at ${LOWEST} a month for up to 50 active customers, with unlimited technicians on every plan. Your price depends on how many active customers you have. See pricing for your exact rate.`,
-    node: <>Plans start at {LOWEST} a month for up to 50 active customers, with unlimited technicians on every plan. Your price depends on how many active customers you have. <a className="home-inline" href="/pricing">See pricing</a> for your exact rate.</>,
+    a: `Plans start at ${LOWEST} a month billed yearly, or ${MONTHLY} month to month, for up to 50 active customers, with unlimited technicians on every plan. Your price depends on how many active customers you have. See pricing for your exact rate.`,
+    node: <>Plans start at {LOWEST} a month billed yearly, or {MONTHLY} month to month, for up to 50 active customers, with unlimited technicians on every plan. Your price depends on how many active customers you have. <a className="home-inline" href="/pricing">See pricing</a> for your exact rate.</>,
   },
   {
     q: 'How long does it take to switch?',
@@ -56,6 +58,13 @@ export const FAQS = [
   {
     q: 'Does it chase late payments?',
     a: 'Yes. Overdue reminders are automatic on every plan, starting the day after an invoice is due. You can also have late fees added automatically after a grace period, never twice. On Vision, Poolnautics can pause service for overdue accounts, with a warning to the customer 3 days before. Service doesn’t restart by itself: you’re told when they pay, and you resume them when you’re ready.',
+  },
+  {
+    // Checked in the web app (origin/main 5a7a89cc, 2026-12-08): Optimize starts at the technician's start
+    // address or a stop and ends wherever is quickest, back at the start or at a chosen stop; the new order
+    // shows on the map until Apply or Discard; on every plan.
+    q: 'Does Poolnautics optimize routes?',
+    a: 'Yes. Choose where each tech’s day starts and ends, at their home address or at any pool, and Poolnautics puts every stop in between in the most efficient order. You review the new order before it is applied.',
   },
   {
     q: 'Does the technician app work without signal?',

@@ -12,6 +12,7 @@ import BillingSection from './BillingSection.jsx';
 import BillingSetupSection from './BillingSetupSection.jsx';
 import AutopaySection from './AutopaySection.jsx';
 import ExploreSection from './ExploreSection.jsx';
+import RoutesSection from './routes/RoutesSection.jsx';
 import RevenueSection from './RevenueSection.jsx';
 import FounderSection from './FounderSection.jsx';
 import ImportSection from './ImportSection.jsx';
@@ -89,11 +90,12 @@ export default function BelowFold() {
     };
   }, []);
 
-  // The order and backgrounds are the owner's briefs (2026-12-05, its section 1; reordered 2026-12-06). No
-  // two neighbours share a background, except the seven questions and the founder's quote, which read as
-  // one band. The pricing section
-  // (#reserve, ReserveSection.jsx: /reserve still has its card) and route acquisition (#routes,
-  // RouteSection.jsx: /pool-route-software uses its handover card) are off the homepage.
+  // The order and backgrounds are the owner's briefs (2026-12-05, its section 1; reordered 2026-12-06; the
+  // routes section added and the technician app moved up, #repairs grey, 2026-12-08). No two neighbours
+  // share a background, except the seven questions and the founder's quote, which read as one band. The
+  // pricing section (#reserve, ReserveSection.jsx: /reserve still has its card) and the old route
+  // acquisition section (RouteSection.jsx: /pool-route-software uses its handover card) are off the
+  // homepage; #routes is now the routes section (routes/RoutesSection.jsx).
   return (
     <>
       <OnePlatformSection />{/* white */}
@@ -101,9 +103,10 @@ export default function BelowFold() {
       <BillingSetupSection />{/* white */}
       <AutopaySection />{/* #f8fafc */}
       <ExploreSection />{/* dark */}
-      <ImportSection />{/* white */}
+      <RoutesSection />{/* white */}
       <TechniciansSection />{/* #f8fafc */}
-      <RepairsSection />{/* white */}
+      <ImportSection />{/* white */}
+      <RepairsSection />{/* #f8fafc (white until 2026-12-08) */}
       <RevenueSection />{/* dark */}
       <FleetSection />{/* #f8fafc */}
       <QuestionsSection />{/* white */}

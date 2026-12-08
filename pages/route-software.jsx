@@ -14,6 +14,7 @@ import FaqSection, { FAQS as HOME_FAQS } from '../landing/FaqSection.jsx';
 import ImportDemo from '../landing/ImportDemo.jsx';
 import ImportCard from '../landing/ImportCard.jsx';
 import { Handover } from '../landing/RouteSection.jsx';
+import { OptimizeCard } from '../landing/routes/RouteCards.jsx';
 import { Head, Tick } from '../landing/billing-page/PaymentAutomation.jsx';
 import initPnPhones from '../landing/technicians/pnPhone.js';
 import PN_ICONS from '../landing/technicians/pn-icons.html?raw';
@@ -30,8 +31,8 @@ import { Footer } from '../components/site-chrome.jsx';
 // closing section); this page's own pictures are landing/route-page/route-page.css (.rp-*, .rb-*).
 // Reused as they are: the homepage's service report phone (#technicians), its import demo
 // (#switching) and its route handover card (#routes). Every claim was checked against the web app and
-// the phone app (Nov 21, 2026). Sections: hero (dark), recurring stops (white), drag and drop (grey),
-// the technician app (white), import (grey), mileage (white), cost per visit (grey), handing over a
+// the phone app (Nov 21, 2026). Sections: hero (dark), recurring stops (white), drag and drop (grey), route optimization (white),
+// the technician app (grey), import (white), mileage (grey), cost per visit (white), handing over a
 // route (dark), FAQ (grey), closing call to action (dark): white and grey alternate, and the two-column
 // ones alternate the card's side. No eyebrows under the hero. Page-wide rules are under .route-page. Names, addresses and figures in the
 // pictures are demo data. Pre-rendered (entry-server.jsx), so no window or document while rendering.
@@ -273,8 +274,32 @@ export default function RouteSoftwarePage() {
           </div>
         </section>
 
-        {/* 4. The technician app (white, the card on the left): the homepage's service report phone. */}
-        <section className="pa-section pa-white rp-app" aria-labelledby="rp-app-title">
+        {/* 4. Route optimization (white, centred; the owner's brief, 2026-12-08): the homepage's
+            optimization card (landing/routes/RouteCards.jsx), its drawing only. Facts: see that file. */}
+        <section className="pa-section pa-white rp-opt" aria-labelledby="rp-opt-title">
+          <div className="container">
+            <div className="pa-inner">
+              <Head
+                center
+                id="rp-opt-title"
+                a="Route optimization"
+                b="that starts and ends where you choose."
+                sub="Pick where a tech’s day starts, at their home or at any pool, and where it finishes: back at the start, at any pool, or wherever is quickest. Poolnautics puts every stop in between in the most efficient driving order."
+              />
+              <div className="rp-opt-card">
+                <OptimizeCard copy={false} />
+              </div>
+              <ul className="pa-checks" role="list">
+                {['Start at the tech’s home or at any pool', 'Finish back at the start, at any pool, or wherever is quickest', 'The new order shows on the map: apply it or discard it'].map((t) => (
+                  <li key={t}><Tick />{t}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* 5. The technician app (grey, the card on the left): the homepage's service report phone. */}
+        <section className="pa-section pa-grey rp-app" aria-labelledby="rp-app-title">
           <div className="container">
             <div className="pa-inner">
               <div className="pa-split pa-split--mirror">
@@ -299,9 +324,9 @@ export default function RouteSoftwarePage() {
           </div>
         </section>
 
-        {/* 5. Import (grey): the homepage's import demo; on phones, where it's too small to read, the compact
+        {/* 6. Import (white since 2026-12-08): the homepage's import demo; on phones, where it's too small to read, the compact
             import card instead (route-page.css). */}
-        <section className="pa-section pa-grey rp-import-band" aria-labelledby="rp-import-title">
+        <section className="pa-section pa-white rp-import-band" aria-labelledby="rp-import-title">
           <div className="container">
             <div className="pa-inner">
               <Head
@@ -321,8 +346,8 @@ export default function RouteSoftwarePage() {
           </div>
         </section>
 
-        {/* 6. Mileage (white), the card on the right. */}
-        <section className="pa-section pa-white rp-miles" aria-labelledby="rp-miles-title">
+        {/* 7. Mileage (grey since 2026-12-08), the card on the right. */}
+        <section className="pa-section pa-grey rp-miles" aria-labelledby="rp-miles-title">
           <div className="container">
             <div className="pa-inner">
               <div className="pa-split">
@@ -357,8 +382,8 @@ export default function RouteSoftwarePage() {
           </div>
         </section>
 
-        {/* 7. Cost per visit (grey), the card on the left. */}
-        <section className="pa-section pa-grey rp-cost" aria-labelledby="rp-cost-title">
+        {/* 8. Cost per visit (white since 2026-12-08), the card on the left. */}
+        <section className="pa-section pa-white rp-cost" aria-labelledby="rp-cost-title">
           <div className="container">
             <div className="pa-inner">
               <div className="pa-split pa-split--mirror">
@@ -392,7 +417,7 @@ export default function RouteSoftwarePage() {
           </div>
         </section>
 
-        {/* 8. Handing over a route (dark): the homepage's handover card. */}
+        {/* 9. Handing over a route (dark): the homepage's handover card. */}
         <section id="handover" className="pa-section pa-dark ra-section" aria-labelledby="rp-handover-title">
           <div className="container">
             <div className="pa-inner">
@@ -413,7 +438,7 @@ export default function RouteSoftwarePage() {
           </div>
         </section>
 
-        {/* 9. FAQ (light grey), stacked; its FAQPage data is in the <head>. */}
+        {/* 10. FAQ (light grey), stacked; its FAQPage data is in the <head>. */}
         <FaqSection
           id="route-faq"
           items={FAQ}
@@ -425,7 +450,7 @@ export default function RouteSoftwarePage() {
           headColors={false}
         />
 
-        {/* 10. The closing call to action (dark). */}
+        {/* 11. The closing call to action (dark). */}
         <section className="pa-section pa-dark pa-close" aria-labelledby="rp-close-title">
           <div className="container">
             <div className="pa-close-inner">

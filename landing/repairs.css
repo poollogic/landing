@@ -1,4 +1,4 @@
-/* Repairs (#repairs, RepairsSection.jsx), white: the heading block, the dot timeline (flow-card.css) and,
+/* Repairs (#repairs, RepairsSection.jsx), light grey (white until 2026-12-08): the heading block, the dot timeline (flow-card.css) and,
    under it, two lines of body text, the link and the Vision note. Background, padding and heading
    spacing: home-roles.css. */
 .rp-inner { max-width: var(--content-wide); margin: 0 auto; text-align: center; }

@@ -261,3 +261,14 @@
   .ai-page.route-page .rp-points { max-width: 520px; margin-inline: auto; }
   .ai-page.route-page .rp-import { margin-top: 36px; }
 }
+
+/* ---------- Route optimization (.rp-opt, white, centred; the owner's brief, 2026-12-08) ----------
+   The homepage's optimization card (landing/routes/routes.css), its drawing only, at its own 470 × 318
+   shape, centred under the heading, and the three checks centred under it. */
+.ai-page.route-page .rp-opt .rp-opt-card { max-width: 620px; margin: 48px auto 0; }
+.ai-page.route-page .rp-opt .rt-art--map { height: auto; aspect-ratio: 470 / 318; border-bottom: 0; }
+.ai-page.route-page .rp-opt .pa-checks { width: fit-content; max-width: 100%; margin: 36px auto 0; }
+@media (max-width: 767.98px) {
+  .ai-page.route-page .rp-opt .rp-opt-card { margin-top: 32px; }
+  .ai-page.route-page .rp-opt .pa-checks { margin-top: 28px; }
+}

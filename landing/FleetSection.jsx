@@ -4,7 +4,8 @@ import SectionHeader from './SectionHeader.jsx';
 import Deferred from './Deferred.jsx';
 import './fleet.css';
 
-// "Fleet on autopilot": between Repairs (#repairs) and Instant Migration (#switching). One card drawn
+// "Pool service fleet tracking" (was "Fleet on autopilot" until 2026-12-08), after the dashboard
+// (#collections). Its heading: two set lines, one from 700px down (fleet.css). One card drawn
 // from the app's Fleet page (FleetTab.tsx): the four count tiles, the Trucks and Mileage tabs, and on
 // Trucks the check-in schedule and oil reminder dropdowns, then three points. The tabs and dropdowns
 // work (only the tab's table and the dropdowns' values change); the rest is a still picture. Names and
@@ -282,8 +283,8 @@ export default function FleetSection() {
       <div className="fl-inner">
         <SectionHeader
           id="fleet-heading"
-          eyebrow="Fleet on autopilot"
-          title="Every mile logged. Every oil change caught."
+          eyebrow="Pool service fleet tracking"
+          title={<>Your routes don’t run without your trucks. <br />Most pool software forgets them.</>}
           subtitle="The tech app measures the miles between every stop by GPS. Scheduled truck check-ins capture the odometer and a photo of the oil change sticker."
           titleClassName="text-slate-900"
         />
