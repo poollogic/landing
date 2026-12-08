@@ -3,7 +3,7 @@
    site's nav, footer and Satoshi only. Navy rgb(11,18,32) buttons, the brand green for the level bar's band, the
    app's reds for a reading outside it; no orange. Phones are 700px and under. */
 
-.cy-page { --cy-ink: #0e1322; --cy-navy: rgb(11, 18, 32); --cy-muted: #4a5470; --cy-faint: #7c8aa3; --cy-rule: rgba(14, 19, 34, .1); --cy-panel: #f6f8fb;
+.cy-page { --cy-ink: #0e1322; --cy-navy: rgb(11, 18, 32); --cy-muted: #4a5470; --cy-faint: var(--ink-5); --cy-rule: rgba(14, 19, 34, .1); --cy-panel: #f6f8fb;
   --cy-green: var(--brand-green, rgb(16, 185, 129)); --cy-green-ink: rgb(4, 120, 87); --cy-red: rgb(220, 38, 38); --cy-red-ink: rgb(185, 28, 28);
   background: #fff; color: var(--cy-ink); }
 @media (prefers-reduced-motion: reduce) { html:has(.cy-page) { scroll-behavior: auto; } }

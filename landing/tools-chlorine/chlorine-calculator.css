@@ -3,7 +3,7 @@
    nav, footer and Satoshi only. Navy rgb(11,18,32) buttons, the app's green for "Enough chlorine"; no orange.
    Tablets are 701px to 860px, phones 700px and under. */
 
-.clc-page { --clc-ink: #0e1322; --clc-navy: rgb(11, 18, 32); --clc-muted: #4a5470; --clc-faint: #7c8aa3; --clc-body: #3a4460; --clc-soft: #5b6680;
+.clc-page { --clc-ink: #0e1322; --clc-navy: rgb(11, 18, 32); --clc-muted: #4a5470; --clc-faint: var(--ink-5); --clc-body: #3a4460; --clc-soft: #5b6680;
   --clc-rule: rgba(14, 19, 34, .1); --clc-panel: #f6f8fb; --clc-track: #eef1f5; --clc-green: rgb(16, 185, 129); --clc-green-ink: rgb(4, 120, 87);
   background: #fff; color: var(--clc-ink); }
 @media (prefers-reduced-motion: reduce) { html:has(.clc-page) { scroll-behavior: auto; } }

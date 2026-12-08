@@ -5,7 +5,7 @@
 .cpo-card { position: relative; box-sizing: border-box; width: 100%; max-width: 440px; padding: 24px 24px 22px; border: 1px solid rgba(14, 19, 34, .1); border-radius: 24px; background: #fff;
   box-shadow: 0 34px 64px -36px rgba(14, 19, 34, .4); line-height: normal; font-variant-numeric: tabular-nums; }
 .cpo-card *, .cpo-card *::before, .cpo-card *::after { box-sizing: border-box; }
-.cpo-card .cpo-k { margin: 0 0 18px; font-size: 11px; line-height: 1.4; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #7c8aa3; }
+.cpo-card .cpo-k { margin: 0 0 18px; font-size: 11px; line-height: 1.4; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-5); }
 /* The list: one column; each row is placed on its own grid row, so the rail (the list's ::before and ::after)
    can be placed over the three step rows: from the first circle's centre (17px down) to the bottom of the third
    row's area, which takes in that row's 22px margin and so ends where the result band starts. The list is 10px
@@ -31,7 +31,7 @@
 .cpo-card .cpo-step.is-done { margin: 0; padding: 14px 10px; border-radius: 16px; background: rgba(16, 185, 129, .1); }
 .cpo-card .is-done .cpo-dot { border: 0; background: var(--brand-green, rgb(16, 185, 129)); color: #fff; }
 .cpo-card .is-done .cpo-txt b, .cpo-card .is-done .cpo-val { color: rgb(4, 120, 87); }
-.cpo-card .is-done .cpo-txt small { color: rgba(4, 120, 87, .8); }
+.cpo-card .is-done .cpo-txt small { color: rgb(4, 120, 87); }
 /* Once, on load: after 0.4s the fill grows down the rail over 1.6s, then the check pops. */
 @keyframes cpoFill { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 @keyframes cpoPop { 0% { opacity: 0; transform: scale(.7); } 60% { opacity: 1; transform: scale(1.12); } 100% { opacity: 1; transform: scale(1); } }

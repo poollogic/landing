@@ -123,7 +123,7 @@
   font: 500 11px/1.2 'Inter', sans-serif;
   color: #667085;
 }
-.rt-time del { margin-right: -3px; font-size: 12px; color: #98a2b3; }
+.rt-time del { margin-right: -3px; font-size: 12px; color: var(--ink-5); }
 .rt-time strong { font: 600 13px/1.2 'Inter', sans-serif; color: #0f172a; }
 /* Before the result: only the old time, not struck through. */
 .rt-art--map[data-time="before"] .rt-time del { text-decoration: none; color: #0f172a; font-weight: 600; font-size: 13px; }

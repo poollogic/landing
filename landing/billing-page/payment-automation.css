@@ -222,7 +222,7 @@
 }
 .ai-page.billing-page .pa-fees .pa-calc-rows > div.is-keep { margin-top: 0; border-bottom: 0; background: none; font-weight: 400; color: #334155; }
 .ai-page.billing-page .pa-fees .pa-calc-rows > div.is-keep dt { font-weight: 600; color: rgb(15, 23, 42); }
-.ai-page.billing-page .pa-fees .pa-calc-rows > div.is-keep dd { font-weight: 700; color: rgb(22, 163, 74); }
+.ai-page.billing-page .pa-fees .pa-calc-rows > div.is-keep dd { font-weight: 700; color: #15803d; }
 
 /* The result: dark, a blue wash from its top-right corner, the fine print pinned to its foot. */
 .ai-page.billing-page .pa-fees .pa-dark-card {

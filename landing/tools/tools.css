@@ -3,7 +3,7 @@
    (rgb(11,18,32), 10px corners, weight 600); no orange. Phones are under 700px, where the calculator is one column
    and a bar fixed to the bottom of the screen carries the answer. */
 
-.tools-page { --tl-ink: #0e1322; --tl-navy: rgb(11, 18, 32); --tl-muted: #4a5470; --tl-faint: #7c8aa3; --tl-line: rgba(14, 19, 34, .1);
+.tools-page { --tl-ink: #0e1322; --tl-navy: rgb(11, 18, 32); --tl-muted: #4a5470; --tl-faint: var(--ink-5); --tl-line: rgba(14, 19, 34, .1);
   background: #fff; color: var(--tl-ink); }
 @media (prefers-reduced-motion: reduce) { html:has(.tools-page) { scroll-behavior: auto; } }
 .tools-page .pv-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

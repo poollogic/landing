@@ -5,7 +5,7 @@
    6's phone layout (.smc-stack: each row a block under small caps column names), the green answer box and the red
    warning box. Shared with nothing else. The app's green rgb(16, 185, 129) and red rgb(220, 38, 38); no orange. */
 
-.guide-smell { --smc-ink: #0e1322; --smc-muted: #56657f; --smc-faint: #7c8aa3; --smc-green: rgb(16, 185, 129); --smc-green-ink: rgb(4, 120, 87);
+.guide-smell { --smc-ink: #0e1322; --smc-muted: #56657f; --smc-faint: var(--ink-5); --smc-green: rgb(16, 185, 129); --smc-green-ink: rgb(4, 120, 87);
   --smc-red: rgb(220, 38, 38); --smc-red-ink: rgb(185, 28, 28); --smc-soft: #f6f8fb; }
 
 /* ---------- Hero ---------- */

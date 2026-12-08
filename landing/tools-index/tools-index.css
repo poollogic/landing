@@ -3,7 +3,7 @@
    #f6f8fb panels, navy buttons; the brand blue only on a card that is hovered or focused; no orange. Tablets are
    701px to 860px, phones 700px and under. */
 
-.tix-page { --tix-ink: #0e1322; --tix-navy: rgb(11, 18, 32); --tix-muted: #4a5470; --tix-faint: #7c8aa3; --tix-body: #3a4460; --tix-soft: #5b6680;
+.tix-page { --tix-ink: #0e1322; --tix-navy: rgb(11, 18, 32); --tix-muted: #4a5470; --tix-faint: var(--ink-5); --tix-body: #3a4460; --tix-soft: #5b6680;
   --tix-rule: rgba(14, 19, 34, .1); --tix-border: rgba(14, 19, 34, .12); --tix-panel: #f6f8fb; --tix-blue: var(--brand-blue, #2e85ff); --tix-blue-ink: #1f6fe0;
   --tix-green: rgb(16, 185, 129); --tix-green-ink: rgb(4, 120, 87);
   background: #fff; color: var(--tix-ink); }

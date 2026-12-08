@@ -146,7 +146,7 @@
   .mileage-page .mtk-row > :nth-child(2) { grid-area: t; font-size: 13px; }
   .mileage-page .mtk-row > :nth-child(3) { grid-area: from; font-weight: 600; }
   .mileage-page .mtk-row > :nth-child(4) { grid-area: to; }
-  .mileage-page .mtk-row > :nth-child(4)::before { content: "to "; color: #8a97ab; }
+  .mileage-page .mtk-row > :nth-child(4)::before { content: "to "; color: var(--ink-5); }
   .mileage-page .mtk-row > :nth-child(5) { grid-area: miles; align-self: center; text-align: right; }
   .mileage-page .mtk-row--head { display: none; }
   .mileage-page .mtk-row--head + .mtk-row { border-top: 0; }

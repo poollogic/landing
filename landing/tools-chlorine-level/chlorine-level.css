@@ -3,7 +3,7 @@
    nav, footer and Satoshi only; navy buttons, the app's red and green; no orange. Tablets are 701px to 860px,
    phones 700px and under. */
 
-.lvl-page { --lvl-ink: #0e1322; --lvl-navy: rgb(11, 18, 32); --lvl-muted: #4a5470; --lvl-faint: #7c8aa3; --lvl-body: #3a4460; --lvl-soft: #5b6680;
+.lvl-page { --lvl-ink: #0e1322; --lvl-navy: rgb(11, 18, 32); --lvl-muted: #4a5470; --lvl-faint: var(--ink-5); --lvl-body: #3a4460; --lvl-soft: #5b6680;
   --lvl-rule: rgba(14, 19, 34, .1); --lvl-border: rgba(14, 19, 34, .12); --lvl-panel: #f6f8fb; --lvl-track: #eef1f5;
   --lvl-green: rgb(16, 185, 129); --lvl-green-ink: rgb(4, 120, 87); --lvl-red: rgb(220, 38, 38); --lvl-red-ink: rgb(185, 28, 28);
   background: #fff; color: var(--lvl-ink); }
@@ -107,7 +107,7 @@
 .lvl-page .lvl-chart tbody th { font-weight: 500; color: var(--lvl-body); white-space: nowrap; }
 .lvl-page .lvl-chart td { text-align: right; font-weight: 600; color: var(--lvl-ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .lvl-page .lvl-chart em { margin-left: 8px; font-size: 11.5px; font-style: normal; font-weight: 700; color: var(--lvl-red-ink); }
-.lvl-page .lvl-chart tr.is-over :is(th, td) { color: #98a2b3; }
+.lvl-page .lvl-chart tr.is-over :is(th, td) { color: var(--ink-5); }
 .lvl-page .lvl-chart tr.is-on :is(th, td) { background: rgba(16, 185, 129, .1); }
 .lvl-page .lvl-chart tr.is-on th { box-shadow: inset 3px 0 0 var(--lvl-green); color: var(--lvl-ink); font-weight: 600; }
 

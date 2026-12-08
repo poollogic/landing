@@ -128,7 +128,7 @@
   background: rgba(46, 133, 255, .06);
   font-size: 12px; color: #93c5fd;
 }
-.ai-page.route-page .rb-more { height: 20px; padding-left: 10px; font-size: 12px; line-height: 20px; color: rgb(110, 110, 115); }
+.ai-page.route-page .rb-more { height: 20px; padding-left: 10px; font-size: 12px; line-height: 20px; color: var(--ink-6); }
 /* Phones: two technicians, and the dragged stop stays in its column. */
 @media (max-width: 699.98px) {
   .ai-page.route-page .rb-head { padding: 0 16px; }
@@ -215,7 +215,7 @@
   font-size: 13.5px; font-weight: 500; color: #0f172a;
 }
 .ai-page.route-page .rp-seg { display: inline-flex; padding: 3px; border-radius: 9px; background: rgb(241, 245, 249); }
-.ai-page.route-page .rp-seg > span { padding: 5px 10px; border-radius: 7px; font-size: 12.5px; font-weight: 500; color: #64748b; white-space: nowrap; }
+.ai-page.route-page .rp-seg > span { padding: 5px 10px; border-radius: 7px; font-size: 12.5px; font-weight: 500; color: var(--eyebrow-on-light); white-space: nowrap; }
 .ai-page.route-page .rp-seg > .is-on { background: #fff; color: #0f172a; box-shadow: 0 1px 2px rgba(15, 23, 42, .12); }
 
 /* The technician app's four points, as the homepage's #technicians list. */

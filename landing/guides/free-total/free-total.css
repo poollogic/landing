@@ -6,7 +6,7 @@
    checker (.ft-check, ReadingsCheck.jsx), the red callout and the quote box. Shared with nothing else.
    The app's green rgb(16, 185, 129) and red rgb(220, 38, 38); no orange. */
 
-.guide-ft { --ft-ink: #0e1322; --ft-navy: rgb(11, 18, 32); --ft-muted: #56657f; --ft-faint: #7c8aa3; --ft-green: rgb(16, 185, 129); --ft-green-ink: rgb(4, 120, 87);
+.guide-ft { --ft-ink: #0e1322; --ft-navy: rgb(11, 18, 32); --ft-muted: #56657f; --ft-faint: var(--ink-5); --ft-green: rgb(16, 185, 129); --ft-green-ink: rgb(4, 120, 87);
   --ft-red: rgb(220, 38, 38); --ft-red-ink: rgb(185, 28, 28); --ft-soft: #f6f8fb; }
 
 /* ---------- Hero ---------- */
@@ -111,7 +111,7 @@
 /* ---------- The formula box ---------- */
 .guide-ft .gd-art .ft-formula { margin: 24px 0; padding: 20px 24px; border-radius: 14px; background: var(--ft-soft); text-align: center; font-size: 19px; line-height: 1.45; font-weight: 700; color: var(--ft-ink); text-wrap: balance; }
 .ft-formula > span { white-space: nowrap; }
-.ft-formula i { padding: 0 .3em; font-style: normal; font-weight: 600; color: #8a97ab; }
+.ft-formula i { padding: 0 .3em; font-style: normal; font-weight: 600; color: var(--ink-5); }
 .ft-formula > span:last-child i { padding-left: 0; }
 @media (max-width: 640px) {
   .guide-ft .gd-art .ft-formula { padding: 16px 18px; font-size: 16px; }

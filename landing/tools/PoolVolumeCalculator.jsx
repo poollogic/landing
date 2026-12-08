@@ -178,7 +178,7 @@ export default function PoolVolumeCalculator({ onGallons }) {
                   type="button"
                   role="radio"
                   aria-checked={(state.unit ?? 'ft') === k}
-                  aria-label={k === 'ft' ? 'Feet' : 'Meters'}
+                  aria-label={k === 'ft' ? 'ft (feet)' : 'm (meters)'}
                   tabIndex={(state.unit ?? 'ft') === k ? 0 : -1}
                   className={(state.unit ?? 'ft') === k ? 'is-on' : undefined}
                   onClick={() => pickUnit(k)}
