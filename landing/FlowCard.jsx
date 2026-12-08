@@ -67,9 +67,16 @@ function useTimelineDraw(ref) {
           io.unobserve(e.target); // once
         }
       }, { threshold: rows ? 0.5 : 0.6 });
-      // Already on screen, or passed: shown as it is, never hidden after the fact.
+      // Already on screen, or passed: shown as it is, never hidden after the fact. The section is measured
+      // first: one below the screen isn't drawn yet (content-visibility), and measuring inside it would make
+      // the browser lay it all out for nothing.
       const vh = window.innerHeight;
-      if (rows) {
+      const sec = card.closest('section')?.getBoundingClientRect();
+      if (sec && sec.top >= vh) {
+        // below the screen: everything still to come
+      } else if (sec && sec.bottom <= 0) {
+        cols.forEach(show); // passed
+      } else if (rows) {
         cols.forEach((col) => { if (col.getBoundingClientRect().top < vh) show(col); });
       } else if (card.getBoundingClientRect().top < vh) {
         cols.forEach(show);

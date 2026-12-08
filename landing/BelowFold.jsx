@@ -90,6 +90,55 @@ export default function BelowFold() {
     };
   }, []);
 
+  // A jump inside the page (#explore's links, the feature card's): the browser aims using the guessed
+  // heights of the sections it hasn't drawn yet (until measureSections has been through them all, a
+  // second or so after the first scroll), and the sections it passes are drawn as it goes, so it could
+  // stop a screen or more off. Once the scroll has come to rest, line the section up again, up to four
+  // times, unless the visitor scrolls by hand. Found 2026-12-08 (live too, on a click within a second).
+  useEffect(() => {
+    let stop = () => {};
+    const onHash = () => {
+      stop();
+      const id = decodeURIComponent(window.location.hash.slice(1));
+      const el = id && document.getElementById(id);
+      if (!el || !el.closest('main')) return;
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let moved = false;
+      let tries = 0;
+      let last = -1;
+      let still = 0;
+      let timer = 0;
+      const onInput = () => { moved = true; };
+      const opts = { passive: true };
+      const done = () => {
+        clearTimeout(timer);
+        window.removeEventListener('wheel', onInput, opts);
+        window.removeEventListener('touchstart', onInput, opts);
+        window.removeEventListener('keydown', onInput);
+      };
+      const tick = () => {
+        if (moved) { done(); return; }
+        const y = window.scrollY;
+        still = y === last ? still + 1 : 0;
+        last = y;
+        if (still < 2) { timer = setTimeout(tick, 100); return; } // still scrolling
+        const off = el.getBoundingClientRect().top - (parseFloat(getComputedStyle(el).scrollMarginTop) || 0);
+        if (Math.abs(off) <= 2 || tries >= 4) { done(); return; }
+        tries += 1;
+        still = 0;
+        el.scrollIntoView({ behavior: reduce ? 'instant' : 'smooth' });
+        timer = setTimeout(tick, 100);
+      };
+      window.addEventListener('wheel', onInput, opts);
+      window.addEventListener('touchstart', onInput, opts);
+      window.addEventListener('keydown', onInput);
+      timer = setTimeout(tick, 100);
+      stop = done;
+    };
+    window.addEventListener('hashchange', onHash);
+    return () => { stop(); window.removeEventListener('hashchange', onHash); };
+  }, []);
+
   // The order and backgrounds are the owner's briefs (2026-12-05, its section 1; reordered 2026-12-06; the
   // routes section added and the technician app moved up, #repairs grey, 2026-12-08). No two neighbours
   // share a background, except the seven questions and the founder's quote, which read as one band. The
