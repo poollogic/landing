@@ -101,8 +101,8 @@ export function ScorecardViewer({ open, onClose }) {
         <PdfBar />
         <span className="sc-viewer-actions">
           <a className="sc-viewer-btn" href={PDF_PATH} download={PDF_NAME}>Download</a>
-          <button type="button" className="sc-viewer-btn" onClick={printScorecard}>Print</button>
-          <button type="button" className="sc-viewer-btn is-close" ref={closeBtn} onClick={onClose}>Close</button>
+          <button type="button" className="sc-viewer-btn is-print" onClick={printScorecard}>Print</button>
+          <button type="button" className="sc-viewer-btn" ref={closeBtn} onClick={onClose}>Close</button>
         </span>
       </div>
       {/* The backdrop: a click outside the sheet closes the viewer. */}

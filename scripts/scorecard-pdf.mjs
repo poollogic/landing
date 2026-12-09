@@ -22,6 +22,10 @@ const CHECK = `(async () => {
   for (const w of ['400', '500', '700']) if (!document.fonts.check(w + ' 12px Satoshi')) problems.push('Satoshi ' + w + ' did not load');
   const s = document.querySelector('.scs');
   if (s.scrollHeight > s.clientHeight + 1) problems.push('the sheet is ' + (s.scrollHeight - s.clientHeight) + 'px too tall for one page');
+  // At least 0.4in (38.4px) clear under the last line (the owner's brief, 2026-12-09).
+  const end = s.querySelector('.scs-decide').getBoundingClientRect().bottom - s.getBoundingClientRect().top;
+  if (end > 1056 - 38.4) problems.push('only ' + Math.round(1056 - end) + 'px clear at the bottom, 38.4px (0.4in) needed');
+  console.log('bottom clearance ' + (1056 - end).toFixed(1) + 'px');
   for (const q of s.querySelectorAll('.scs-q')) if (q.scrollWidth > q.clientWidth + 1) problems.push('cut off: ' + q.textContent);
   return problems;
 })()`;

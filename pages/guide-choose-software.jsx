@@ -84,23 +84,31 @@ const Arrow = () => (
 
 /* ---------- Hero ---------- */
 
-// One icon each: a sheet for the scorecard (the first chip, the accent one, opens the scorecard's viewer),
-// the first guide's calculator, a question in a speech bubble, the first guide's checklist box.
+// The first chip, the accent one, opens the scorecard's viewer and has the one icon (a sheet); the
+// other three are plain text (the owner's styling brief, 2026-12-09).
 const SHORTCUTS = [
   ['scorecard', 'Free scorecard', <><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z" /><path d="M14 3v5h5M9 13h6M9 17h4" /></>],
-  ['calc', 'Cost calculator', <><rect x="5" y="3" width="14" height="18" rx="2.5" /><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01" /></>],
-  ['questions', '7 questions', <><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" /><path d="M12 17h.01" /></>],
-  ['checklist', 'Trial checklist', <><rect x="4" y="4" width="16" height="16" rx="3" /><path d="M8.5 12.2l2.4 2.4 4.6-5" /></>],
+  ['calc', 'Cost calculator'],
+  ['questions', '7 questions'],
+  ['checklist', 'Trial checklist'],
 ];
 
-// The rule of thumb that was in the hero, in Part 4 now (the brief; the $300 vs $245 example card stayed
-// out, as Part 4's own cards already show it, the owner's go-ahead of 2026-12-08).
-function RuleOfThumb() {
+// The two cards that were in the hero, in Part 4 now, side by side: the example and the rule of thumb
+// (the owner's briefs of 2026-12-08 and 2026-12-09).
+function CostCards() {
   return (
-    <div className="gd-rule" role="img" aria-label="Rule of thumb: a software budget of about 1 percent of your monthly recurring billing. Then compare what’s included.">
-      <span className="gd-vis-k">Rule of thumb</span>
-      <div className="gd-vis-r"><span>Software budget</span><b>1%</b></div>
-      <small>Of your monthly recurring billing. Then compare what’s included.</small>
+    <div className="gd-cost-cards">
+      <div className="gd-vis-card" role="img" aria-label="An example company with 150 pools and 3 technicians: $300 a month when priced per pool, $245 a month when priced per technician, a $660 difference over a year.">
+        <span className="gd-vis-k">Example: 150 pools, 3 techs, per month</span>
+        <div className="gd-vis-r"><span>Priced per pool</span><b>$300</b></div>
+        <div className="gd-vis-r is-credit"><span>Priced per technician</span><b>$245</b></div>
+        <div className="gd-vis-r is-total"><span>Difference over a year</span><b>$660</b></div>
+      </div>
+      <div className="gd-rule" role="img" aria-label="Rule of thumb: a software budget of about 1 percent of your monthly recurring billing. Then compare what’s included.">
+        <span className="gd-vis-k">Rule of thumb</span>
+        <div className="gd-vis-r"><span>Software budget</span><b>1%</b></div>
+        <small>Of your monthly recurring billing. Then compare what’s included.</small>
+      </div>
     </div>
   );
 }
@@ -238,7 +246,7 @@ export default function GuideChooseSoftwarePage() {
                   {SHORTCUTS.map(([id, label, icon]) => (
                     <li key={id}>
                       <a href={id === 'scorecard' ? PDF_PATH : `#${id}`} className={id === 'scorecard' ? 'is-key' : undefined} onClick={id === 'scorecard' ? openViewer : undefined}>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{icon}</svg>
+                        {icon && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{icon}</svg>}
                         {label}
                       </a>
                     </li>
@@ -320,7 +328,7 @@ export default function GuideChooseSoftwarePage() {
                 <Part n={4} />
                 <h2 id="cost-title">What it should cost</h2>
                 <p>Software typically costs around 1% of your monthly recurring billing. What makes prices hard to compare is that vendors charge in different ways, and the cheapest at your size today may not be the cheapest after you grow.</p>
-                <RuleOfThumb />
+                <CostCards />
                 <ul className="gd-list">
                   <li><b>Per pool or service location.</b> Commonly $1 to $2 for each location you service in a month, with a monthly minimum. Your bill rises with every customer you add.</li>
                   <li><b>Per technician.</b> A base fee, often around $50 a month, plus roughly $15 to $65 for each technician. Good value on dense routes, and it jumps each time you hire.</li>

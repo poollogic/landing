@@ -26,8 +26,8 @@ export function sheetMarkup() {
 <p class="scs-title">${esc(SHEET_TITLE)}</p>
 <p class="scs-line">${esc(SHEET_LINE)}</p>
 <p class="scs-key">${SCORE_KEY.map(([n, w]) => `<span><b>${esc(n)}</b> ${esc(w)}</span>`).join('')}</p>
-<div class="scs-names">${VENDORS.map((v) => `<span>${esc(v)}<i></i></span>`).join('')}</div>
 </div>
+<div class="scs-names">${VENDORS.map((v) => `<span><b>${esc(v)}</b><i></i></span>`).join('')}</div>
 <table class="scs-t">
 <colgroup><col class="scs-c0"><col><col><col></colgroup>
 <thead><tr><th scope="col"><span class="scs-sr">What to check</span></th>${VENDORS.map((v) => `<th scope="col">${esc(v.slice(-1))}</th>`).join('')}</tr></thead>

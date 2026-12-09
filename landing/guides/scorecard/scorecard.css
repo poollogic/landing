@@ -2,24 +2,28 @@
    hero, the scorecard PDF's preview and viewer, the print-out, the 1% card in Part 4, the situation
    picker, the on-page scorecard and our own answers. Every colour is a site token (index.html :root),
    or white and ink mixed from them with color-mix; the one exception is the preview's red "PDF" badge,
-   the guides' warning red (guide.css .gd-warn-k), as the site has no red token. Breakpoints are the
-   guide's (1020px, 720px), and the scorecard's one-column switch the site's 768px. */
+   the guides' warning red (guide.css .gd-warn-k), as the site has no red token. The hero's breakpoints
+   are the owner's (961px, 641px); the rest are the guide's (1020px, 720px), and the scorecard's
+   one-column switch the site's 768px. */
 
-/* ---------- Hero: the homepage's dark .hero (hero.css), on the guide's grid ---------- */
+/* ---------- Hero: the homepage's dark .hero (hero.css), on the guide's grid ----------
+   The owner's styling brief of 2026-12-09: desktop from 961px, tablet 641–960px (two columns still),
+   phones 640px and under (one column). Its own breakpoints, not the article's. */
 
 .guide-page .gd-hero.gd-hero--dark { overflow: clip; border-bottom: 0; }
-.guide-page .gd-hero.gd-hero--dark .gd-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 48px; align-items: center; }
+.guide-page .gd-hero.gd-hero--dark .gd-hero-grid { grid-template-columns: minmax(0, 1fr) 500px; gap: 64px; align-items: center; }
+/* Desktop: the preview is 500px wide from about 1180px; narrower screens give it what's left after 450px
+   of text (446px), so the headline keeps three lines and the chips one row down to 961px. */
+@media (min-width: 961px) {
+  .guide-page .gd-hero.gd-hero--dark .gd-hero-grid { grid-template-columns: minmax(0, 1fr) min(500px, calc(100% - 510px)); }
+}
 .guide-page .gd-hero.gd-hero--dark .gd-eyebrow { color: var(--eyebrow-on-dark); }
 .guide-page .gd-hero.gd-hero--dark h1 { color: var(--bg); }
 .guide-page .gd-hero.gd-hero--dark .gd-lede { color: var(--subhead-on-dark); }
 .guide-page .gd-hero.gd-hero--dark .gd-byline { margin-top: 16px; color: var(--eyebrow-on-dark); }
 .guide-page .gd-hero.gd-hero--dark .gd-in { gap: 6px; margin-top: 26px; }
-/* Desktop: the four chips on one row, even in a wider stand-in font before Satoshi loads (no jump). */
-@media (min-width: 1021px) {
-  .guide-page .gd-hero.gd-hero--dark .gd-in { flex-wrap: nowrap; }
-}
 .guide-page .gd-hero.gd-hero--dark .gd-in a {
-  padding: 8px 11px 8px 9px;
+  padding: 8px 12px;
   border-color: color-mix(in srgb, var(--bg) 16%, transparent);
   background: color-mix(in srgb, var(--bg) 6%, transparent);
   box-shadow: none;
@@ -28,26 +32,38 @@
   white-space: nowrap;
 }
 .guide-page .gd-hero.gd-hero--dark .gd-in a:hover { border-color: color-mix(in srgb, var(--bg) 32%, transparent); }
-.guide-page .gd-hero.gd-hero--dark .gd-in svg { color: var(--subhead-on-dark); }
-.guide-page .gd-hero.gd-hero--dark .gd-in a.is-key { border-color: var(--brand-blue-deep); background: var(--brand-blue-deep); }
+.guide-page .gd-hero.gd-hero--dark .gd-in a.is-key { padding-left: 10px; border-color: var(--brand-blue-deep); background: var(--brand-blue-deep); }
 .guide-page .gd-hero.gd-hero--dark .gd-in a.is-key svg { color: var(--bg); }
 .guide-page .gd-hero.gd-hero--dark .gd-in a:focus-visible,
 .guide-page .gd-hero.gd-hero--dark .sc-pdf:focus-visible { outline: 2px solid var(--bg); outline-offset: 3px; }
 
-/* The preview: a dark PDF viewer frame with the sheet's top, cut off by the hero's bottom edge (its
-   negative margin is the hero's bottom padding) and faded out. The sheet is scaled to the frame's width
-   with the container-unit formula the site's other fitted drawings use (--cq-fix: Safari's page zoom). */
+/* Desktop: the blue glow from the top right (over hero.css's dark ground), the 46px headline, the four
+   chips on one row (even in a wider stand-in font before Satoshi loads, so nothing jumps). */
+@media (min-width: 961px) {
+  .guide-page .gd-hero.gd-hero--dark { padding: 150px 0 84px; }
+  .guide-page .gd-hero.gd-hero--dark::before {
+    content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    background: radial-gradient(900px 420px at 72% -10%, color-mix(in srgb, var(--brand-blue) 20%, transparent), transparent 70%);
+  }
+  .guide-page .gd-hero.gd-hero--dark h1 { font-size: 46px; line-height: 1.08; letter-spacing: -1.5px; }
+  .guide-page .gd-hero.gd-hero--dark .gd-in { flex-wrap: nowrap; }
+}
+
+/* The preview: a dark PDF viewer frame with the sheet's top, its bottom edge on the hero's (the negative
+   margin is the hero's bottom padding), cropped there. The sheet fills the frame's width (about 0.55 of
+   its size at 500px), with the container-unit formula the site's other fitted drawings use (--cq-fix:
+   Safari's page zoom). */
 .guide-page .sc-pdf {
+  --pad: 24px;
   display: block;
   align-self: end;
   width: 100%;
-  max-width: 400px;
   margin: 0 0 -84px auto;
   border: 1px solid color-mix(in srgb, var(--bg) 12%, transparent);
   border-bottom: 0;
   border-radius: var(--radius-lg) var(--radius-lg) 0 0;
   background: var(--ink-2);
-  box-shadow: var(--shadow-screen);
+  box-shadow: 0 40px 100px -24px color-mix(in srgb, var(--brand-blue) 45%, transparent), 0 16px 40px -12px color-mix(in srgb, var(--brand-blue) 25%, transparent);
   color: var(--ink-6);
   text-decoration: none;
   container-type: inline-size;
@@ -57,41 +73,53 @@
 .sc-pdf-bar { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 14px; background: var(--ink); font-size: 12.5px; line-height: 1; color: var(--ink-6); }
 .sc-pdf-badge { flex: none; padding: 3px 5px; border-radius: 4px; background: #d4002d; font-size: 10px; font-weight: 700; letter-spacing: .04em; color: var(--bg); }
 .sc-pdf-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; color: var(--bg); }
-.sc-pdf-pages { margin-left: auto; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sc-pdf-pages { flex: none; margin-left: auto; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .sc-pdf-open { flex: none; padding: 6px 10px; border-radius: 7px; background: color-mix(in srgb, var(--bg) 10%, transparent); font-weight: 600; color: var(--bg); }
 .sc-pdf:hover .sc-pdf-open { background: color-mix(in srgb, var(--bg) 18%, transparent); }
 .sc-pdf-page {
-  --s: tan(atan2(calc(100cqw * var(--cq-fix, 1) - 36px), 816px));
+  --s: tan(atan2(calc(100cqw * var(--cq-fix, 1) - 2 * var(--pad)), 816px));
   display: block;
-  height: 468px;
-  padding: 18px 18px 0;
+  height: 500px;
+  padding: var(--pad) var(--pad) 0;
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(#000 78%, transparent);
-  mask-image: linear-gradient(#000 78%, transparent);
 }
 .sc-pdf-page .scs { transform: scale(var(--s)); transform-origin: 0 0; box-shadow: var(--shadow-pop); pointer-events: none; }
 /* On screen (the preview and the viewer) the deal-breakers' Y and N are the sheet's muted grey, so they pass
    contrast; on paper (the PDF and the print-out) they stay faint, to be circled. */
 :is(.sc-pdf-page, .sc-viewer-page) .scs-yn { color: var(--ink-5); }
+/* The preview only: the sheet's title block on a dark band out to the sheet's edges (the viewer, the PDF
+   and the print-out stay white). The Vendor A/B/C lines sit on white under it. */
+.sc-pdf-page .scs-head { margin: -40px -48px 0; padding: 40px 48px 20px; background: var(--ink); }
+.sc-pdf-page .scs-title { color: var(--bg); }
+.sc-pdf-page :is(.scs-line, .scs-key) { color: var(--ink-6); }
+.sc-pdf-page .scs-key b { color: var(--bg); }
 
 /* ---------- The viewer ---------- */
 
-.sc-viewer { position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column; background: color-mix(in srgb, var(--ink) 96%, transparent); }
+.sc-viewer {
+  position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column;
+  background: color-mix(in srgb, var(--ink) 72%, transparent);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
 .sc-viewer-bar {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px;
-  padding: calc(8px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 8px max(16px, env(safe-area-inset-left, 0px));
-  background: var(--ink);
+  min-height: 56px;
+  padding: calc(10px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px));
+  border-bottom: 1px solid color-mix(in srgb, var(--bg) 10%, transparent);
+  background: var(--ink-2);
 }
 .sc-viewer-bar .sc-pdf-bar { height: 36px; padding: 0; background: none; }
 .sc-viewer-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .sc-viewer-btn {
   appearance: none; display: inline-flex; align-items: center; height: 36px; padding: 0 14px;
-  border: 1px solid color-mix(in srgb, var(--bg) 18%, transparent); border-radius: 9px; background: none;
+  border: 0; border-radius: 9px; background: color-mix(in srgb, var(--bg) 10%, transparent);
   font: 600 14px Satoshi, ui-sans-serif, system-ui, sans-serif; color: var(--bg); text-decoration: none; cursor: pointer;
 }
-.sc-viewer-btn:hover { background: color-mix(in srgb, var(--bg) 10%, transparent); }
-.sc-viewer-btn.is-close { border-color: var(--bg); background: var(--bg); color: var(--ink); }
-.sc-viewer-btn:focus-visible { outline: 2px solid var(--brand-blue); outline-offset: 2px; }
+.sc-viewer-btn:hover { background: color-mix(in srgb, var(--bg) 16%, transparent); }
+.sc-viewer-btn.is-print { background: var(--brand-blue-deep); }
+.sc-viewer-btn.is-print:hover { background: var(--accent-ink); }
+.sc-viewer-btn:focus-visible { outline: 2px solid var(--bg); outline-offset: 2px; }
 .sc-viewer-stage { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0; padding: 16px; overflow: auto; }
 .sc-viewer-page { position: relative; flex: none; overflow: hidden; background: var(--bg); box-shadow: var(--shadow-screen); }
 .sc-viewer-page .scs { position: absolute; top: 0; left: 0; transform-origin: 0 0; }
@@ -105,8 +133,11 @@
   html.sc-print .sc-print-sheet { display: block; }
 }
 
-/* ---------- Part 4: the rule of thumb (was the hero's second card) ---------- */
+/* ---------- Part 4: the example and the rule of thumb (the hero's two cards before), side by side ---------- */
 
+.guide-page .gd-cost-cards { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 16px; align-items: end; margin: 26px 0 28px; font-variant-numeric: tabular-nums; }
+.guide-page .gd-cost-cards .gd-vis-card { padding: 22px 24px 20px; }
+.guide-page .gd-cost-cards .gd-rule { max-width: none; margin: 0; }
 .guide-page .gd-rule { max-width: 300px; margin: 26px 0 28px; padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--bg); box-shadow: var(--shadow-pop); font-variant-numeric: tabular-nums; }
 .guide-page .gd-rule .gd-vis-k { margin-bottom: 8px; color: var(--eyebrow-on-light); }
 .guide-page .gd-rule .gd-vis-r { align-items: baseline; padding: 0; font-size: 15px; font-weight: 600; color: var(--ink); }
@@ -128,13 +159,17 @@
   font: 600 14px/1.25 Satoshi, ui-sans-serif, system-ui, sans-serif; color: var(--ink-3); text-align: left; cursor: pointer;
 }
 .guide-page .sp-chips button:hover { border-color: var(--ink-6); }
-.guide-page .sp-chips button.is-on { border-color: var(--ink); background: var(--ink); color: var(--bg); }
+.guide-page .sp-chips button.is-on { border-color: var(--brand-blue); background: var(--accent-soft); color: var(--ink); }
 .guide-page .sp-chips button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .guide-page .sp-panel { margin-top: 14px; padding: 22px 24px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--bg-soft); }
 .guide-page .gd-art .sp-h { margin: 0 0 8px; font-size: 19px; line-height: 1.35; font-weight: 600; letter-spacing: -.01em; color: var(--ink); text-wrap: balance; }
 .guide-page .gd-art .sp-p { margin: 0 0 16px; font-size: 16px; line-height: 1.6; color: var(--ink-3); }
 .guide-page .gd-art .sp-read { margin: 0 0 8px; font-size: 12px; line-height: 1.4; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--eyebrow-on-light); }
-.guide-page .sp-links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 0; padding: 0; list-style: none; font-size: 15.5px; }
+.guide-page .sp-links { margin: 0; padding: 0; list-style: none; }
+.guide-page .sp-links a { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15.5px; line-height: 1.4; font-weight: 600; color: var(--ink); text-decoration: none; }
+.guide-page .sp-links a:hover { color: var(--brand-blue-deep); }
+.guide-page .sp-links a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 4px; }
+.guide-page .sp-links svg { flex: none; width: 17px; height: 17px; color: var(--ink-4); }
 
 /* ---------- The scorecard (#scorecard) ---------- */
 
@@ -158,8 +193,8 @@
 .guide-page .sc-q { display: block; }
 .guide-page .sc-tag { display: inline-block; margin-top: 5px; padding: 2px 6px; border-radius: 5px; font-size: 11px; line-height: 1.4; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
 .guide-page .sc-tag.is-look { background: var(--accent-soft); color: var(--accent-ink); }
-.guide-page .sc-tag.is-ask { background: var(--green-soft); color: var(--ink-3); }
-.guide-page .sc-tag.is-try { background: var(--bg-muted); color: var(--ink-4); }
+.guide-page .sc-tag.is-try { background: var(--green-soft); color: #15803d; } /* the site's passing green text (owner, 2026-12-08); no green text token passes */
+.guide-page .sc-tag.is-ask { background: var(--bg-muted); color: var(--ink-4); }
 .guide-page .sc-check { display: block; margin-top: 4px; font-size: 13px; line-height: 1.4; font-weight: 400; color: var(--ink-5); }
 .guide-page .sc-t input {
   box-sizing: border-box; width: 100%; min-width: 0; height: 36px; padding: 0 8px;
@@ -215,12 +250,24 @@
   .guide-page .sa-chev { transition: none; }
 }
 
-/* ---------- Tablet: two columns still, a smaller preview ---------- */
+/* ---------- Hero, tablet (641–960px): two columns still, a preview about 340px wide ---------- */
 
-@media (max-width: 1020px) {
-  .guide-page .gd-hero.gd-hero--dark .gd-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: 36px; }
-  .guide-page .sc-pdf { margin-bottom: -64px; }
-  .guide-page .sc-pdf-page { height: 360px; padding: 14px 14px 0; --s: tan(atan2(calc(100cqw * var(--cq-fix, 1) - 28px), 816px)); }
+@media (min-width: 641px) and (max-width: 960px) {
+  .guide-page .gd-hero.gd-hero--dark { padding: 130px 0 64px; }
+  .guide-page .gd-hero.gd-hero--dark .gd-hero-grid { grid-template-columns: minmax(0, 1fr) clamp(250px, 41vw, 340px); gap: 36px; }
+  .guide-page .gd-hero.gd-hero--dark h1 { font-size: clamp(34px, 4.6vw, 44px); letter-spacing: -1.2px; }
+  .guide-page .gd-hero.gd-hero--dark .gd-in { flex-direction: row; flex-wrap: wrap; align-items: center; }
+  .guide-page .sc-pdf { --pad: 16px; margin-bottom: -64px; }
+  .guide-page .sc-pdf-page { height: 380px; }
+}
+
+/* ---------- Hero, phones (640px and under): one column, the preview under the chips ---------- */
+
+@media (max-width: 640px) {
+  .guide-page .gd-hero.gd-hero--dark .gd-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .guide-page .gd-hero.gd-hero--dark .gd-in { flex-direction: row; flex-wrap: wrap; align-items: center; }
+  .guide-page .sc-pdf { --pad: 16px; max-width: none; margin: 0 0 -48px; }
+  .guide-page .sc-pdf-page { height: 300px; }
 }
 
 /* ---------- Phones (the scorecard's switch from 768px, the site's breakpoint) ---------- */
@@ -241,14 +288,11 @@
 }
 
 @media (max-width: 720px) {
-  .guide-page .gd-hero.gd-hero--dark .gd-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
-  .guide-page .gd-hero.gd-hero--dark .gd-in { flex-direction: row; flex-wrap: wrap; align-items: center; }
-  .guide-page .sc-pdf { max-width: none; margin: 0 0 -48px; }
-  .guide-page .sc-pdf-page { height: 300px; }
   .guide-page .sp-chips { flex-direction: column; }
   .guide-page .sp-chips button { width: 100%; }
   .guide-page .sp-panel { padding: 18px 18px; }
   .guide-page .sc-how { grid-template-columns: minmax(0, 1fr); }
+  .guide-page .gd-cost-cards { grid-template-columns: minmax(0, 1fr); }
   .guide-page .sa-row { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 14px 16px; }
   .guide-page .sa-group summary { padding: 14px 16px; }
 }

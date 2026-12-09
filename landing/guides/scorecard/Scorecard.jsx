@@ -155,7 +155,7 @@ export default function Scorecard() {
                   </th>
                   {VENDORS.map((v, i) => (
                     <td key={v} className={vc(i)}>
-                      <input className="sc-num" type="number" inputMode="numeric" min={1} max={MAX_SCORE} step={1} placeholder="–"
+                      <input className="sc-num" type="number" inputMode="numeric" min={1} max={MAX_SCORE} step={1} placeholder="1–10"
                         aria-label={`${r.text}, ${vendorName(i)}, score from 1 to 10`} value={s.scores[r.id][i]}
                         onChange={(e) => set('scores', r.id, i, clampScore(e.target.value))} />
                     </td>

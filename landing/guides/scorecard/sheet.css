@@ -8,7 +8,7 @@
   box-sizing: border-box;
   width: 816px;
   height: 1056px;
-  padding: 44px 48px 40px;
+  padding: 40px 48px 40px;
   background: var(--bg);
   color: var(--ink);
   font-family: Satoshi, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
@@ -23,29 +23,38 @@
 .scs-line { margin-top: 5px !important; font-size: 11.5px; color: var(--ink-4); }
 .scs-key { display: flex; gap: 18px; margin-top: 9px !important; font-size: 10.5px; color: var(--ink-4); }
 .scs-key b { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
-.scs-names { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 14px; }
-.scs-names span { display: flex; align-items: flex-end; gap: 8px; font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-4); white-space: nowrap; }
-.scs-names i { flex: 1; height: 1px; margin-bottom: 2px; background: var(--ink-5); }
+/* Vendor A / B / C: three equal write-in lines, a small label over a 1px rule. */
+.scs-names { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 16px; }
+.scs-names span { display: block; }
+.scs-names b { display: block; font-size: 9.5px; line-height: 1.2; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-4); }
+.scs-names i { display: block; height: 20px; border-bottom: 1px solid var(--ink-5); }
 
-.scs-t { width: 100%; margin-top: 12px; border-collapse: collapse; table-layout: fixed; }
+.scs-t { width: 100%; margin-top: 14px; border-collapse: collapse; table-layout: fixed; }
 .scs-c0 { width: 64%; }
 .scs-t th, .scs-t td { padding: 0 8px; border-bottom: 1px solid var(--line); text-align: left; font-weight: 400; vertical-align: middle; }
-.scs-t tbody tr { height: 18.5px; }
-.scs-t thead th { height: 20px; padding-bottom: 2px; border-bottom: 1px solid var(--ink-5); font-size: 11px; font-weight: 700; text-align: center; vertical-align: bottom; }
+.scs-t tbody tr { height: 18px; }
+/* The A / B / C header: 13px bold, centred, over a dark 1.5px rule. */
+.scs-t thead th { height: 22px; padding-bottom: 3px; border-bottom: 1.5px solid var(--ink); font-size: 13px; font-weight: 700; text-align: center; vertical-align: bottom; }
 .scs-t thead th:first-child { text-align: left; }
 /* The vendor columns: divided by vertical lines, no boxes. */
 .scs-t .scs-v, .scs-t thead th + th { border-left: 1px solid var(--line); }
 .scs-t .scs-v { text-align: center; }
-.scs-band th { height: 22px; padding-top: 7px; border-bottom: 1px solid var(--ink-5); font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; vertical-align: bottom; }
-.scs-band th span { margin-left: 6px; font-weight: 500; letter-spacing: .02em; text-transform: none; color: var(--ink-5); }
-.scs-sec th { height: 17px; padding-top: 4px; font-size: 9.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-4); vertical-align: bottom; }
+/* Step rows: a light blue band, blue capitals, a dark 1.5px rule above; the helper text grey, normal case.
+   Section rows: a light grey band, bold dark sentence case, a thin rule above. Both light enough to print. */
+.scs-band th { height: 22px; border-top: 1.5px solid var(--ink); border-bottom: 1px solid var(--line); background: var(--accent-soft); font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--brand-blue-deep); }
+.scs-band th span { margin-left: 6px; font-weight: 500; letter-spacing: .02em; text-transform: none; color: var(--ink-4); }
+/* In a collapsed table the row above wins a tie, so the dark rules over the step bands and the totals
+   are drawn as that row's bottom edge. */
+.scs-t tr:has(+ .scs-band) > *, .scs-t tr:has(+ .scs-total) > * { border-bottom: 1.5px solid var(--ink); }
+.scs-sec th { height: 18px; border-top: 1px solid var(--line); background: var(--bg-muted); font-size: 11.5px; font-weight: 700; color: var(--ink); }
 .scs-t tbody th[scope="row"] { font-size: 10.5px; }
 .scs-qrow { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .scs-q { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .scs-tag { flex: none; font-size: 8px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-5); }
 .scs-yn { display: inline-flex; gap: 0; font-size: 9.5px; font-weight: 600; letter-spacing: .02em; color: var(--ink-6); }
 .scs-yn i { width: 14px; }
-.scs-total th, .scs-total td { height: 26px; border-top: 1.5px solid var(--ink); border-bottom: 0; font-size: 11px; font-weight: 700; }
+/* Totals: bold, between dark 1.5px rules; the vendor columns keep their dividers. */
+.scs-total th, .scs-total td { height: 26px; border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); font-size: 11px; font-weight: 700; }
 .scs-decide { margin-top: 12px !important; font-size: 10.5px; line-height: 1.45; color: var(--ink-3); }
 .scs-decide b { color: var(--ink); }
 .scs-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
