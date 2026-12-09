@@ -1,15 +1,21 @@
-import React, { useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import '../landing/landing.css';
 import '../landing/hero.css';
 import '../landing/guides/guide.css';
+import '../landing/guides/scorecard/sheet.css';
+import '../landing/guides/scorecard/scorecard.css';
 import Nav from '../landing/Nav.jsx';
 import GuideToc from '../landing/guides/GuideToc.jsx';
 import { usePreviewTheme } from '../landing/preview/previewTheme.js';
 import { ctaHref } from '../landing/onboarding.js';
 import { TRIAL_DAYS } from '../aiFacts.js';
 import { Footer } from '../components/site-chrome.jsx';
-import { CHOOSE_GUIDE_PATH, CHOOSE_GUIDE_DESCRIPTION, CHOOSE_GUIDE_H1, CHOOSE_GUIDE_LEDE } from '../landing/guides/chooseSoftwareMeta.js';
+import { CHOOSE_GUIDE_PATH, CHOOSE_GUIDE_DESCRIPTION, CHOOSE_GUIDE_H1, CHOOSE_GUIDE_LEDE, CHOOSE_GUIDE_AUTHOR, CHOOSE_GUIDE_PUBLISHED, CHOOSE_GUIDE_UPDATED, CHOOSE_GUIDE_UPDATED_TEXT } from '../landing/guides/chooseSoftwareMeta.js';
+import { PDF_PATH } from '../landing/guides/scorecard/scorecardData.js';
+import { ScorecardPreview, ScorecardViewer, ScorecardPrintSheet } from '../landing/guides/scorecard/ScorecardViewer.jsx';
+import Scorecard from '../landing/guides/scorecard/Scorecard.jsx';
+import { SituationPicker, Answers } from '../landing/guides/scorecard/GuideExtras.jsx';
 
 // /guides/how-to-choose-pool-service-software: the third guide, built from the owner's content reference
 // (choose-pool-software-guide.html, 2026-11-27): its copy, order, links, example numbers and component
@@ -17,8 +23,12 @@ import { CHOOSE_GUIDE_PATH, CHOOSE_GUIDE_DESCRIPTION, CHOOSE_GUIDE_H1, CHOOSE_GU
 // an h2 per part, h3s for Part 3's three groups. The software cost calculator is the first guide's
 // break-even calculator with three outputs; the contents list's current part is GuideToc.jsx; the
 // checklist is the first guide's (ticks aren't saved). Everything is in the pre-rendered markup, the
-// calculator showing its default result. Structured data as the first guide: Article and BreadcrumbList,
-// no FAQPage (Part 11 is a plain list). No competitor product is named.
+// calculator showing its default result. Structured data: Article, FAQPage (from the FAQ list) and
+// BreadcrumbList. No competitor product is named.
+// The scorecard upgrade (the owner's brief, 2026-12-08): the homepage's dark hero and nav, four shortcut
+// chips and the scorecard PDF's preview; the 1% card moved into Part 4; the situation picker in Part 1;
+// the on-page scorecard (#scorecard) and our own answers (#answers) before the FAQ; the byline. The
+// scorecard's rows, answers, PDF and AI prompt all come from landing/guides/scorecard/scorecardData.js.
 
 const ORIGIN = 'https://getpoolnautics.com';
 const PAGE_URL = `${ORIGIN}${CHOOSE_GUIDE_PATH}`;
@@ -45,6 +55,9 @@ export const structuredData = [
     url: PAGE_URL,
     mainEntityOfPage: PAGE_URL,
     inLanguage: 'en-US',
+    datePublished: CHOOSE_GUIDE_PUBLISHED,
+    dateModified: CHOOSE_GUIDE_UPDATED,
+    ...(CHOOSE_GUIDE_AUTHOR ? { author: { '@type': 'Person', name: CHOOSE_GUIDE_AUTHOR } } : {}),
     publisher: { '@id': `${ORIGIN}/#organization` },
     isPartOf: { '@id': `${ORIGIN}/#website` },
   },
@@ -71,27 +84,23 @@ const Arrow = () => (
 
 /* ---------- Hero ---------- */
 
-// One icon each: the first guide's calculator, a question in a speech bubble, the first guide's checklist box.
+// One icon each: a sheet for the scorecard (the first chip, the accent one, opens the scorecard's viewer),
+// the first guide's calculator, a question in a speech bubble, the first guide's checklist box.
 const SHORTCUTS = [
-  ['calc', 'Software cost calculator', <><rect x="5" y="3" width="14" height="18" rx="2.5" /><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01" /></>],
-  ['questions', 'Seven questions to ask', <><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" /><path d="M12 17h.01" /></>],
+  ['scorecard', 'Free scorecard', <><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z" /><path d="M14 3v5h5M9 13h6M9 17h4" /></>],
+  ['calc', 'Cost calculator', <><rect x="5" y="3" width="14" height="18" rx="2.5" /><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01" /></>],
+  ['questions', '7 questions', <><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" /><path d="M12 17h.01" /></>],
   ['checklist', 'Trial checklist', <><rect x="4" y="4" width="16" height="16" rx="3" /><path d="M8.5 12.2l2.4 2.4 4.6-5" /></>],
 ];
 
-function HeroPricing() {
+// The rule of thumb that was in the hero, in Part 4 now (the brief; the $300 vs $245 example card stayed
+// out, as Part 4's own cards already show it, the owner's go-ahead of 2026-12-08).
+function RuleOfThumb() {
   return (
-    <div className="gd-vis" role="img" aria-label="An example company with 150 pools and 3 technicians: $300 a month when priced per pool, $245 a month when priced per technician, a $660 difference over a year. Rule of thumb: software typically costs around 1 percent of monthly recurring billing.">
-      <div className="gd-vis-card">
-        <span className="gd-vis-k">Example: 150 pools, 3 techs, per month</span>
-        <div className="gd-vis-r"><span>Priced per pool</span><b>$300</b></div>
-        <div className="gd-vis-r is-credit"><span>Priced per technician</span><b>$245</b></div>
-        <div className="gd-vis-r is-total"><span>Difference over a year</span><b>$660</b></div>
-      </div>
-      <div className="gd-vis-next">
-        <span className="gd-vis-k">Rule of thumb</span>
-        <div className="gd-vis-r"><span>Software budget</span><b>1%</b></div>
-        <small>Of your monthly recurring billing. Then compare what’s included.</small>
-      </div>
+    <div className="gd-rule" role="img" aria-label="Rule of thumb: a software budget of about 1 percent of your monthly recurring billing. Then compare what’s included.">
+      <span className="gd-vis-k">Rule of thumb</span>
+      <div className="gd-vis-r"><span>Software budget</span><b>1%</b></div>
+      <small>Of your monthly recurring billing. Then compare what’s included.</small>
     </div>
   );
 }
@@ -189,6 +198,8 @@ const TOC = [
   ['support', 'Support and the company'],
   ['ai', 'AI and integrations'],
   ['trial', 'How to run a trial'],
+  ['scorecard', 'The scorecard'],
+  ['answers', 'How Poolnautics answers'],
   ['faq', 'Common questions'],
 ];
 
@@ -198,21 +209,35 @@ const Part = ({ n }) => <span className="gd-num"><i>{n}</i>Part {n}</span>;
 
 export default function GuideChooseSoftwarePage() {
   const theme = usePreviewTheme();
+  const [viewer, setViewer] = useState(false);
+  // The scorecard's links go to the PDF itself; once the scripts run, they open the viewer instead.
+  const openViewer = useCallback((e) => { e.preventDefault(); setViewer(true); }, []);
+  const closeViewer = useCallback(() => setViewer(false), []);
   return (
     <div className="mktg guide-page relative min-h-screen font-sans antialiased">
-      <Nav tone="light" overlay />
+      <Nav />
       <main>
-        <header className="gd-hero">
+        {/* The homepage's dark hero (.hero, hero.css) with its light rays. */}
+        <header className="gd-hero gd-hero--dark hero">
+          <div className="hero-decor" aria-hidden="true">
+            <div className="light-source" />
+            <div className="light-shaft s1" />
+            <div className="light-shaft s2" />
+            <div className="light-shaft s3" />
+            <div className="light-shaft s4" />
+            {[1, 2, 3, 4, 5, 6].map((n) => <div key={n} className={`light-line l${n}`} />)}
+          </div>
           <div className="container">
             <div className="gd-hero-grid">
               <div>
                 <p className="gd-eyebrow">Buyer’s guide for pool companies</p>
                 <h1>{CHOOSE_GUIDE_H1}</h1>
                 <p className="gd-lede">{CHOOSE_GUIDE_LEDE}</p>
+                <p className="gd-byline">{CHOOSE_GUIDE_AUTHOR && <>By {CHOOSE_GUIDE_AUTHOR} · </>}Updated <time dateTime={CHOOSE_GUIDE_UPDATED}>{CHOOSE_GUIDE_UPDATED_TEXT}</time></p>
                 <ul className="gd-in">
                   {SHORTCUTS.map(([id, label, icon]) => (
                     <li key={id}>
-                      <a href={`#${id}`}>
+                      <a href={id === 'scorecard' ? PDF_PATH : `#${id}`} className={id === 'scorecard' ? 'is-key' : undefined} onClick={id === 'scorecard' ? openViewer : undefined}>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{icon}</svg>
                         {label}
                       </a>
@@ -220,7 +245,7 @@ export default function GuideChooseSoftwarePage() {
                   ))}
                 </ul>
               </div>
-              <HeroPricing />
+              <ScorecardPreview onOpen={openViewer} />
             </div>
           </div>
         </header>
@@ -236,7 +261,7 @@ export default function GuideChooseSoftwarePage() {
                   <li>Write down what you need at your size before you look at any feature list.</li>
                   <li>Work out the real monthly cost today, and again at twice your size.</li>
                   <li>Find out where your money lands and who owns your customer data.</li>
-                  <li>Ask every vendor the same seven questions.</li>
+                  <li>Ask every vendor the same seven questions, then grade each one on the scorecard.</li>
                   <li>Run a real trial with your own customers before you commit.</li>
                 </ol>
               </div>
@@ -245,6 +270,7 @@ export default function GuideChooseSoftwarePage() {
                 <Part n={1} />
                 <h2 id="need-title">Start with what you need</h2>
                 <p>Every pool software has a long feature list, and every demo looks good. The way to keep your head is to decide what you need before you watch one. What that is depends mostly on your size.</p>
+                <SituationPicker />
                 <ul className="gd-list">
                   <li><b>One truck, under about 75 pools.</b> You need invoices that go out and get paid without you, a simple route, a report your customers receive after each stop, and all of it working from your phone. You don’t need much else yet.</li>
                   <li><b>Two to five technicians.</b> Now you need to hand routes to other people and know the work was done: required readings and photos, a record of who did what, and an office view that doesn’t depend on you being in the truck. Quotes and repairs start to matter here.</li>
@@ -294,6 +320,7 @@ export default function GuideChooseSoftwarePage() {
                 <Part n={4} />
                 <h2 id="cost-title">What it should cost</h2>
                 <p>Software typically costs around 1% of your monthly recurring billing. What makes prices hard to compare is that vendors charge in different ways, and the cheapest at your size today may not be the cheapest after you grow.</p>
+                <RuleOfThumb />
                 <ul className="gd-list">
                   <li><b>Per pool or service location.</b> Commonly $1 to $2 for each location you service in a month, with a monthly minimum. Your bill rises with every customer you add.</li>
                   <li><b>Per technician.</b> A base fee, often around $50 a month, plus roughly $15 to $65 for each technician. Good value on dense routes, and it jumps each time you hire.</li>
@@ -348,6 +375,7 @@ export default function GuideChooseSoftwarePage() {
                   <li><b>What if I want to leave?</b> Listen for a full export, no contract, and what happens to your customers’ saved cards.</li>
                 </ol>
                 <div className="gd-note is-brand"><p><b>Our answers.</b> We answer all seven for Poolnautics on <a className="gd-a" href="/#questions">our homepage</a>.</p></div>
+                <div className="gd-note is-sc"><p>Write down what each vendor says. Their answers go in the <b>Ask</b> rows of <a className="gd-a" href="#scorecard">the scorecard</a>.</p></div>
               </section>
 
               <section id="switching" aria-labelledby="switching-title">
@@ -413,6 +441,26 @@ export default function GuideChooseSoftwarePage() {
                   <li><b>Nobody can explain how double billing is prevented.</b> If the salesperson doesn’t know, ask for someone who does.</li>
                   <li><b>There’s a fee to bring your customers in, or to leave.</b></li>
                 </ul>
+                <div className="gd-note is-sc"><p>Each check above fills a <b>Try</b> row on <a className="gd-a" href="#scorecard">the scorecard</a> below, so you can compare vendors side by side.</p></div>
+              </section>
+
+              <section id="scorecard" aria-labelledby="scorecard-title">
+                <span className="gd-num">The scorecard</span>
+                <h2 id="scorecard-title">A scorecard to compare pool software side by side.</h2>
+                <p>This is where the seven questions and the trial checklist end up. Write in the facts, rule out the deal-breakers, then grade up to three vendors from 1 to 10.</p>
+                <ul className="sc-how">
+                  <li><b>Ask</b> The seven questions above. Their answers fill the Ask rows.</li>
+                  <li><b>Test</b> The trial checklist above. Each check fills a Try row.</li>
+                  <li><b>Grade</b> Write the results here and add up the columns.</li>
+                </ul>
+                <Scorecard />
+              </section>
+
+              <section id="answers" aria-labelledby="answers-title">
+                <span className="gd-num">Our own answers</span>
+                <h2 id="answers-title">How Poolnautics answers every row.</h2>
+                <p>We don’t score ourselves. Here is the plain answer to each line of the scorecard and where to check it, including the ones we lose points on.</p>
+                <Answers />
               </section>
 
               <section id="faq" aria-labelledby="faq-title">
@@ -437,6 +485,8 @@ export default function GuideChooseSoftwarePage() {
         </div>
       </main>
       <Footer />
+      <ScorecardViewer open={viewer} onClose={closeViewer} />
+      <ScorecardPrintSheet />
     </div>
   );
 }

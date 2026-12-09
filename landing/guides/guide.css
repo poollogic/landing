@@ -32,7 +32,9 @@
 .guide-page :is(.gd-in a, .gd-toc a, .gd-a, .gd-tabs button, .gd-copy, .gd-ghost):focus-visible { outline: 2px solid var(--gd-ink); outline-offset: 3px; border-radius: 6px; }
 .guide-page .gd-inp input:focus-visible { outline: none; }
 
-.guide-page .gd-hero { padding: 150px 0 84px; background: #f8fafc; border-bottom: 1px solid #e6eaf0; }
+.guide-page .gd-hero { padding: 150px 0 84px; }
+/* The light hero; a guide on the homepage's dark one (.hero, the choose-software guide) keeps hero.css's ground. */
+.guide-page .gd-hero:not(.hero) { background: #f8fafc; border-bottom: 1px solid #e6eaf0; }
 .guide-page .gd-hero-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 64px; align-items: center; }
 .guide-page .gd-eyebrow { margin: 0 0 18px; font-size: 13px; line-height: 1.4; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--gd-muted); }
 .guide-page .gd-hero h1 { margin: 0; font-size: 54px; line-height: 1.05; font-weight: 700; letter-spacing: -1.9px; color: #0b1220; text-wrap: balance; }

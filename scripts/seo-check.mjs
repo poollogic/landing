@@ -71,7 +71,8 @@ const ROUTES = [
   { path: '/guides/how-to-raise-prices', html: 'guides/how-to-raise-prices.html', strictStatic: true, jsonLd: ['Article', 'BreadcrumbList'], hero: 'header.gd-hero', stable: ['.gd-eyebrow', 'h1', '.gd-lede', '.gd-in', '.gd-vis'] },
   // The second and third guides (pages/guide-start-business.jsx, pages/guide-choose-software.jsx): the first one's template.
   { path: '/guides/how-to-start-a-pool-cleaning-business', html: 'guides/how-to-start-a-pool-cleaning-business.html', strictStatic: true, jsonLd: ['Article', 'BreadcrumbList'], hero: 'header.gd-hero', stable: ['.gd-eyebrow', 'h1', '.gd-lede', '.gd-in', '.gd-vis'] },
-  { path: '/guides/how-to-choose-pool-service-software', html: 'guides/how-to-choose-pool-service-software.html', strictStatic: true, jsonLd: ['Article', 'BreadcrumbList'], hero: 'header.gd-hero', stable: ['.gd-eyebrow', 'h1', '.gd-lede', '.gd-in', '.gd-vis'] },
+  // Its hero is the homepage's dark kind since the scorecard brief (2026-12-08); its visual is the scorecard PDF's preview (.sc-pdf).
+  { path: '/guides/how-to-choose-pool-service-software', html: 'guides/how-to-choose-pool-service-software.html', strictStatic: true, jsonLd: ['Article', 'FAQPage', 'BreadcrumbList'], hero: 'header.gd-hero', stable: ['.gd-eyebrow', 'h1', '.gd-lede', '.gd-in', '.sc-pdf'] },
   // The fourth guide (pages/guide-chemicals.jsx): the same template, with its own hero card.
   // Since 2026-12-07 its hero has no eyebrow or chips: a label and two buttons ("Start with your version") under the lede.
   { path: '/guides/how-to-find-out-if-a-pool-tech-is-stealing-chemicals', html: 'guides/how-to-find-out-if-a-pool-tech-is-stealing-chemicals.html', strictStatic: true, jsonLd: ['Article', 'BreadcrumbList'], hero: 'header.gd-hero', stable: ['h1', '.gd-lede', '.gd-start', '.gd-pick', '.gd-byline', '.gd-vis'] },

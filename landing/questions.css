@@ -30,3 +30,8 @@
   .lp-home .qa-item { grid-template-columns: 1fr; row-gap: 6px; padding: 20px 0; }
   .lp-home .qa-q { font-size: 17px; line-height: 24px; }
 }
+
+/* The link to the buyer's guide and its scorecard, under the list (the owner's brief, 2026-12-08). */
+.lp-home .qa-more { margin: 28px 0 0; text-align: center; font-size: 15.5px; line-height: 1.5; }
+.lp-home .qa-more a { font-weight: 600; color: var(--brand-blue-deep); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.lp-home .qa-more a:hover { color: var(--ink); }

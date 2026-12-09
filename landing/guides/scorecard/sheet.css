@@ -1,0 +1,51 @@
+/* The printable scorecard sheet (sheetMarkup.js): one US Letter page, 8.5 × 11 in (816 × 1056 CSS px),
+   with half-inch margins inside it, so it prints on one page with a printer's usual margins too. White,
+   dark text, hairlines: no large dark or filled areas (the brief). Colours are the site's tokens; the PDF
+   script copies index.html's :root block in with this file. Shared by the PDF, the hero's preview, the
+   viewer and the page's print-out. */
+
+.scs {
+  box-sizing: border-box;
+  width: 816px;
+  height: 1056px;
+  padding: 44px 48px 40px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Satoshi, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  font-size: 11px;
+  line-height: 1.3;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.scs * { box-sizing: border-box; }
+.scs p { margin: 0; }
+.scs-title { font-size: 24px; line-height: 1.15; font-weight: 700; letter-spacing: -.02em; color: var(--ink); }
+.scs-line { margin-top: 5px !important; font-size: 11.5px; color: var(--ink-4); }
+.scs-key { display: flex; gap: 18px; margin-top: 9px !important; font-size: 10.5px; color: var(--ink-4); }
+.scs-key b { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+.scs-names { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 14px; }
+.scs-names span { display: flex; align-items: flex-end; gap: 8px; font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-4); white-space: nowrap; }
+.scs-names i { flex: 1; height: 1px; margin-bottom: 2px; background: var(--ink-5); }
+
+.scs-t { width: 100%; margin-top: 12px; border-collapse: collapse; table-layout: fixed; }
+.scs-c0 { width: 64%; }
+.scs-t th, .scs-t td { padding: 0 8px; border-bottom: 1px solid var(--line); text-align: left; font-weight: 400; vertical-align: middle; }
+.scs-t tbody tr { height: 18.5px; }
+.scs-t thead th { height: 20px; padding-bottom: 2px; border-bottom: 1px solid var(--ink-5); font-size: 11px; font-weight: 700; text-align: center; vertical-align: bottom; }
+.scs-t thead th:first-child { text-align: left; }
+/* The vendor columns: divided by vertical lines, no boxes. */
+.scs-t .scs-v, .scs-t thead th + th { border-left: 1px solid var(--line); }
+.scs-t .scs-v { text-align: center; }
+.scs-band th { height: 22px; padding-top: 7px; border-bottom: 1px solid var(--ink-5); font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; vertical-align: bottom; }
+.scs-band th span { margin-left: 6px; font-weight: 500; letter-spacing: .02em; text-transform: none; color: var(--ink-5); }
+.scs-sec th { height: 17px; padding-top: 4px; font-size: 9.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-4); vertical-align: bottom; }
+.scs-t tbody th[scope="row"] { font-size: 10.5px; }
+.scs-qrow { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.scs-q { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.scs-tag { flex: none; font-size: 8px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-5); }
+.scs-yn { display: inline-flex; gap: 0; font-size: 9.5px; font-weight: 600; letter-spacing: .02em; color: var(--ink-6); }
+.scs-yn i { width: 14px; }
+.scs-total th, .scs-total td { height: 26px; border-top: 1.5px solid var(--ink); border-bottom: 0; font-size: 11px; font-weight: 700; }
+.scs-decide { margin-top: 12px !important; font-size: 10.5px; line-height: 1.45; color: var(--ink-3); }
+.scs-decide b { color: var(--ink); }
+.scs-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

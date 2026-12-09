@@ -67,6 +67,10 @@ export default function QuestionsSection() {
             </li>
           ))}
         </ol>
+        {/* The owner's scorecard brief, 2026-12-08: the section links to the buyer's guide and its scorecard. */}
+        <p className="qa-more">
+          <a href="/guides/how-to-choose-pool-service-software">Compare vendors with the free scorecard in our buyer’s guide<span aria-hidden="true"> →</span></a>
+        </p>
       </div>
     </section>
   );

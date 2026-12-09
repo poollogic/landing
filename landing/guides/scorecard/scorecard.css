@@ -1,0 +1,254 @@
+/* /guides/how-to-choose-pool-service-software's scorecard upgrade (the owner's brief, 2026-12-08): the dark
+   hero, the scorecard PDF's preview and viewer, the print-out, the 1% card in Part 4, the situation
+   picker, the on-page scorecard and our own answers. Every colour is a site token (index.html :root),
+   or white and ink mixed from them with color-mix; the one exception is the preview's red "PDF" badge,
+   the guides' warning red (guide.css .gd-warn-k), as the site has no red token. Breakpoints are the
+   guide's (1020px, 720px), and the scorecard's one-column switch the site's 768px. */
+
+/* ---------- Hero: the homepage's dark .hero (hero.css), on the guide's grid ---------- */
+
+.guide-page .gd-hero.gd-hero--dark { overflow: clip; border-bottom: 0; }
+.guide-page .gd-hero.gd-hero--dark .gd-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 48px; align-items: center; }
+.guide-page .gd-hero.gd-hero--dark .gd-eyebrow { color: var(--eyebrow-on-dark); }
+.guide-page .gd-hero.gd-hero--dark h1 { color: var(--bg); }
+.guide-page .gd-hero.gd-hero--dark .gd-lede { color: var(--subhead-on-dark); }
+.guide-page .gd-hero.gd-hero--dark .gd-byline { margin-top: 16px; color: var(--eyebrow-on-dark); }
+.guide-page .gd-hero.gd-hero--dark .gd-in { gap: 6px; margin-top: 26px; }
+/* Desktop: the four chips on one row, even in a wider stand-in font before Satoshi loads (no jump). */
+@media (min-width: 1021px) {
+  .guide-page .gd-hero.gd-hero--dark .gd-in { flex-wrap: nowrap; }
+}
+.guide-page .gd-hero.gd-hero--dark .gd-in a {
+  padding: 8px 11px 8px 9px;
+  border-color: color-mix(in srgb, var(--bg) 16%, transparent);
+  background: color-mix(in srgb, var(--bg) 6%, transparent);
+  box-shadow: none;
+  font-size: 13.5px;
+  color: var(--bg);
+  white-space: nowrap;
+}
+.guide-page .gd-hero.gd-hero--dark .gd-in a:hover { border-color: color-mix(in srgb, var(--bg) 32%, transparent); }
+.guide-page .gd-hero.gd-hero--dark .gd-in svg { color: var(--subhead-on-dark); }
+.guide-page .gd-hero.gd-hero--dark .gd-in a.is-key { border-color: var(--brand-blue-deep); background: var(--brand-blue-deep); }
+.guide-page .gd-hero.gd-hero--dark .gd-in a.is-key svg { color: var(--bg); }
+.guide-page .gd-hero.gd-hero--dark .gd-in a:focus-visible,
+.guide-page .gd-hero.gd-hero--dark .sc-pdf:focus-visible { outline: 2px solid var(--bg); outline-offset: 3px; }
+
+/* The preview: a dark PDF viewer frame with the sheet's top, cut off by the hero's bottom edge (its
+   negative margin is the hero's bottom padding) and faded out. The sheet is scaled to the frame's width
+   with the container-unit formula the site's other fitted drawings use (--cq-fix: Safari's page zoom). */
+.guide-page .sc-pdf {
+  display: block;
+  align-self: end;
+  width: 100%;
+  max-width: 400px;
+  margin: 0 0 -84px auto;
+  border: 1px solid color-mix(in srgb, var(--bg) 12%, transparent);
+  border-bottom: 0;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  background: var(--ink-2);
+  box-shadow: var(--shadow-screen);
+  color: var(--ink-6);
+  text-decoration: none;
+  container-type: inline-size;
+  overflow: hidden;
+  cursor: pointer;
+}
+.sc-pdf-bar { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 14px; background: var(--ink); font-size: 12.5px; line-height: 1; color: var(--ink-6); }
+.sc-pdf-badge { flex: none; padding: 3px 5px; border-radius: 4px; background: #d4002d; font-size: 10px; font-weight: 700; letter-spacing: .04em; color: var(--bg); }
+.sc-pdf-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; color: var(--bg); }
+.sc-pdf-pages { margin-left: auto; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sc-pdf-open { flex: none; padding: 6px 10px; border-radius: 7px; background: color-mix(in srgb, var(--bg) 10%, transparent); font-weight: 600; color: var(--bg); }
+.sc-pdf:hover .sc-pdf-open { background: color-mix(in srgb, var(--bg) 18%, transparent); }
+.sc-pdf-page {
+  --s: tan(atan2(calc(100cqw * var(--cq-fix, 1) - 36px), 816px));
+  display: block;
+  height: 468px;
+  padding: 18px 18px 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(#000 78%, transparent);
+  mask-image: linear-gradient(#000 78%, transparent);
+}
+.sc-pdf-page .scs { transform: scale(var(--s)); transform-origin: 0 0; box-shadow: var(--shadow-pop); pointer-events: none; }
+/* On screen (the preview and the viewer) the deal-breakers' Y and N are the sheet's muted grey, so they pass
+   contrast; on paper (the PDF and the print-out) they stay faint, to be circled. */
+:is(.sc-pdf-page, .sc-viewer-page) .scs-yn { color: var(--ink-5); }
+
+/* ---------- The viewer ---------- */
+
+.sc-viewer { position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column; background: color-mix(in srgb, var(--ink) 96%, transparent); }
+.sc-viewer-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px;
+  padding: calc(8px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 8px max(16px, env(safe-area-inset-left, 0px));
+  background: var(--ink);
+}
+.sc-viewer-bar .sc-pdf-bar { height: 36px; padding: 0; background: none; }
+.sc-viewer-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.sc-viewer-btn {
+  appearance: none; display: inline-flex; align-items: center; height: 36px; padding: 0 14px;
+  border: 1px solid color-mix(in srgb, var(--bg) 18%, transparent); border-radius: 9px; background: none;
+  font: 600 14px Satoshi, ui-sans-serif, system-ui, sans-serif; color: var(--bg); text-decoration: none; cursor: pointer;
+}
+.sc-viewer-btn:hover { background: color-mix(in srgb, var(--bg) 10%, transparent); }
+.sc-viewer-btn.is-close { border-color: var(--bg); background: var(--bg); color: var(--ink); }
+.sc-viewer-btn:focus-visible { outline: 2px solid var(--brand-blue); outline-offset: 2px; }
+.sc-viewer-stage { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0; padding: 16px; overflow: auto; }
+.sc-viewer-page { position: relative; flex: none; overflow: hidden; background: var(--bg); box-shadow: var(--shadow-screen); }
+.sc-viewer-page .scs { position: absolute; top: 0; left: 0; transform-origin: 0 0; }
+
+/* ---------- The print-out: only the sheet, on a Letter page (ScorecardViewer.jsx printScorecard) ---------- */
+
+.sc-print-sheet { display: none; }
+@media print {
+  html.sc-print body > :not(.sc-print-sheet) { display: none !important; }
+  html.sc-print body { background: var(--bg); }
+  html.sc-print .sc-print-sheet { display: block; }
+}
+
+/* ---------- Part 4: the rule of thumb (was the hero's second card) ---------- */
+
+.guide-page .gd-rule { max-width: 300px; margin: 26px 0 28px; padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--bg); box-shadow: var(--shadow-pop); font-variant-numeric: tabular-nums; }
+.guide-page .gd-rule .gd-vis-k { margin-bottom: 8px; color: var(--eyebrow-on-light); }
+.guide-page .gd-rule .gd-vis-r { align-items: baseline; padding: 0; font-size: 15px; font-weight: 600; color: var(--ink); }
+.guide-page .gd-rule .gd-vis-r b { font-size: 24px; font-weight: 700; letter-spacing: -.01em; color: var(--ink); }
+.guide-page .gd-rule small { display: block; margin-top: 8px; font-size: 13px; line-height: 1.4; color: var(--eyebrow-on-light); }
+
+/* ---------- Notes that point at the scorecard ---------- */
+
+.guide-page .gd-note.is-sc { border-color: var(--line); background: var(--accent-soft); }
+.guide-page .gd-note.is-sc::before { content: "Scorecard"; background: var(--bg); color: var(--accent-ink); }
+
+/* ---------- Part 1: the situation picker ---------- */
+
+.guide-page .sp { margin: 28px 0 30px; }
+.guide-page .gd-art .sp-k { margin: 0 0 12px; font-size: 12px; line-height: 1.4; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--eyebrow-on-light); }
+.guide-page .sp-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.guide-page .sp-chips button {
+  appearance: none; padding: 9px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg);
+  font: 600 14px/1.25 Satoshi, ui-sans-serif, system-ui, sans-serif; color: var(--ink-3); text-align: left; cursor: pointer;
+}
+.guide-page .sp-chips button:hover { border-color: var(--ink-6); }
+.guide-page .sp-chips button.is-on { border-color: var(--ink); background: var(--ink); color: var(--bg); }
+.guide-page .sp-chips button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.guide-page .sp-panel { margin-top: 14px; padding: 22px 24px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--bg-soft); }
+.guide-page .gd-art .sp-h { margin: 0 0 8px; font-size: 19px; line-height: 1.35; font-weight: 600; letter-spacing: -.01em; color: var(--ink); text-wrap: balance; }
+.guide-page .gd-art .sp-p { margin: 0 0 16px; font-size: 16px; line-height: 1.6; color: var(--ink-3); }
+.guide-page .gd-art .sp-read { margin: 0 0 8px; font-size: 12px; line-height: 1.4; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--eyebrow-on-light); }
+.guide-page .sp-links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 0; padding: 0; list-style: none; font-size: 15.5px; }
+
+/* ---------- The scorecard (#scorecard) ---------- */
+
+.guide-page .sc-how { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 24px 0 26px; padding: 0; list-style: none; }
+.guide-page .sc-how li { padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-soft); font-size: 14.5px; line-height: 1.5; color: var(--ink-3); }
+.guide-page .gd-art .sc-how li b { display: block; margin-bottom: 4px; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink); }
+
+.guide-page .sc { margin-top: 8px; }
+.guide-page .gd-tabs.sc-switch { display: none; }
+.guide-page .sc-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.guide-page .sc-t { width: 100%; border-collapse: collapse; table-layout: fixed; border: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.guide-page .sc-c0 { width: 52%; }
+.guide-page .sc-t th, .guide-page .sc-t td { padding: 10px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+.guide-page .sc-t .sc-v { border-left: 1px solid var(--line); text-align: center; }
+.guide-page .sc-t thead th { padding: 10px 8px; background: var(--bg-soft); font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-4); }
+.guide-page .sc-t thead th:first-child { padding-left: 12px; }
+.guide-page .sc-t tbody th[scope="row"] { padding-left: 12px; font-size: 15px; line-height: 1.4; font-weight: 500; color: var(--ink-2); }
+.guide-page .sc-band th { padding: 9px 12px; background: var(--accent-soft); font-size: 12.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-ink); }
+.guide-page .sc-band th span { margin-left: 6px; font-weight: 600; letter-spacing: .02em; text-transform: none; }
+.guide-page .sc-sec th { padding: 8px 12px; background: var(--bg-soft); font-size: 13px; font-weight: 700; color: var(--ink-3); }
+.guide-page .sc-q { display: block; }
+.guide-page .sc-tag { display: inline-block; margin-top: 5px; padding: 2px 6px; border-radius: 5px; font-size: 11px; line-height: 1.4; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.guide-page .sc-tag.is-look { background: var(--accent-soft); color: var(--accent-ink); }
+.guide-page .sc-tag.is-ask { background: var(--green-soft); color: var(--ink-3); }
+.guide-page .sc-tag.is-try { background: var(--bg-muted); color: var(--ink-4); }
+.guide-page .sc-check { display: block; margin-top: 4px; font-size: 13px; line-height: 1.4; font-weight: 400; color: var(--ink-5); }
+.guide-page .sc-t input {
+  box-sizing: border-box; width: 100%; min-width: 0; height: 36px; padding: 0 8px;
+  border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--bg);
+  font: 500 14px Satoshi, ui-sans-serif, system-ui, sans-serif; color: var(--ink); text-align: center;
+}
+.guide-page .sc-t input::placeholder { color: var(--ink-5); opacity: 1; }
+.guide-page .sc-t input:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+.guide-page .sc-t .sc-name { font-weight: 700; text-transform: none; letter-spacing: 0; }
+.guide-page .sc-t .sc-text { font-size: 13.5px; }
+.guide-page .sc-t .sc-num { max-width: 60px; font-size: 16px; font-weight: 600; -moz-appearance: textfield; }
+.guide-page .sc-t .sc-num::-webkit-inner-spin-button, .guide-page .sc-t .sc-num::-webkit-outer-spin-button { margin: 0; -webkit-appearance: none; }
+.guide-page .sc-yn { display: inline-flex; gap: 4px; }
+.guide-page .sc-yn button {
+  appearance: none; min-width: 40px; height: 32px; padding: 0 8px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--bg);
+  font: 600 13px Satoshi, ui-sans-serif, system-ui, sans-serif; color: var(--ink-4); cursor: pointer;
+}
+.guide-page .sc-yn button.is-y { border-color: var(--brand-green); background: var(--green-soft); color: var(--ink); }
+.guide-page .sc-yn button.is-n { border-color: var(--ink-4); background: var(--bg-muted); color: var(--ink); }
+.guide-page .sc-yn button:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+.guide-page .sc-t tfoot th, .guide-page .sc-t tfoot td { padding: 14px 10px; border-top: 2px solid var(--ink); border-bottom: 0; }
+.guide-page .sc-t tfoot th { padding-left: 12px; font-size: 15px; font-weight: 700; color: var(--ink); }
+.guide-page .sc-total { display: block; font-size: 22px; line-height: 1.1; font-weight: 700; color: var(--ink); }
+.guide-page .sc-out { display: block; margin-top: 4px; font-size: 12px; line-height: 1.3; font-weight: 700; color: var(--ink-3); }
+.guide-page .gd-art .sc-legend { margin: 14px 0 0; font-size: 14px; line-height: 1.5; color: var(--ink-4); }
+.guide-page .sc-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.guide-page .sc-actions .gd-cta { margin: 0; border: 0; font-family: inherit; cursor: pointer; }
+.guide-page .sc-btn {
+  appearance: none; display: inline-flex; align-items: center; height: 48px; padding: 0 16px; border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--bg); font: 600 15px Satoshi, ui-sans-serif, system-ui, sans-serif; color: var(--ink-2); cursor: pointer;
+}
+.guide-page .sc-btn:hover { border-color: var(--ink-6); }
+.guide-page .sc-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.guide-page .gd-art .sc-status { min-height: 1.5em; margin: 12px 0 0; font-size: 14px; line-height: 1.5; color: var(--ink-4); }
+
+/* ---------- Our own answers (#answers) ---------- */
+
+.guide-page .sa { margin-top: 24px; }
+.guide-page .sa-group { margin-bottom: 10px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--bg); }
+.guide-page .sa-group summary { display: flex; align-items: center; gap: 12px; padding: 16px 20px; list-style: none; cursor: pointer; }
+.guide-page .sa-group summary::-webkit-details-marker { display: none; }
+.guide-page .sa-group summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: var(--radius-lg); }
+.guide-page .sa-name { font-size: 17px; font-weight: 600; color: var(--ink); }
+.guide-page .sa-n { margin-left: auto; font-size: 13.5px; color: var(--ink-5); }
+.guide-page .sa-chev { flex: none; width: 18px; height: 18px; color: var(--ink-4); transition: transform .2s ease; }
+.guide-page .sa-group[open] .sa-chev { transform: rotate(180deg); }
+.guide-page .sa-rows { margin: 0; }
+.guide-page .sa-row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 24px; padding: 14px 20px; border-top: 1px solid var(--line); }
+.guide-page .sa-row dt { font-size: 15px; line-height: 1.5; font-weight: 600; color: var(--ink-2); }
+.guide-page .sa-row dd { margin: 0; font-size: 15px; line-height: 1.6; color: var(--ink-3); }
+.guide-page .sa-check { font-weight: 600; color: var(--brand-blue-deep); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) {
+  .guide-page .sa-chev { transition: none; }
+}
+
+/* ---------- Tablet: two columns still, a smaller preview ---------- */
+
+@media (max-width: 1020px) {
+  .guide-page .gd-hero.gd-hero--dark .gd-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: 36px; }
+  .guide-page .sc-pdf { margin-bottom: -64px; }
+  .guide-page .sc-pdf-page { height: 360px; padding: 14px 14px 0; --s: tan(atan2(calc(100cqw * var(--cq-fix, 1) - 28px), 816px)); }
+}
+
+/* ---------- Phones (the scorecard's switch from 768px, the site's breakpoint) ---------- */
+
+@media (max-width: 767.98px) {
+  .guide-page .gd-tabs.sc-switch { display: flex; margin-bottom: 12px; }
+  .guide-page .sc-switch button { flex: 1; }
+  /* One vendor column: sized by content, so the hidden columns take no room. */
+  .guide-page .sc-t { table-layout: auto; }
+  .guide-page .sc-c0 { width: 64%; }
+  .guide-page .sc-t .sc-v { width: 36%; }
+  .guide-page .sc-t.is-col-0 .sc-v:not(.v0),
+  .guide-page .sc-t.is-col-1 .sc-v:not(.v1),
+  .guide-page .sc-t.is-col-2 .sc-v:not(.v2) { display: none; }
+  .guide-page .sc-t .sc-num { max-width: 72px; }
+  .guide-page .sc-actions { flex-direction: column; }
+  .guide-page .sc-actions > * { width: 100%; justify-content: center; }
+}
+
+@media (max-width: 720px) {
+  .guide-page .gd-hero.gd-hero--dark .gd-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .guide-page .gd-hero.gd-hero--dark .gd-in { flex-direction: row; flex-wrap: wrap; align-items: center; }
+  .guide-page .sc-pdf { max-width: none; margin: 0 0 -48px; }
+  .guide-page .sc-pdf-page { height: 300px; }
+  .guide-page .sp-chips { flex-direction: column; }
+  .guide-page .sp-chips button { width: 100%; }
+  .guide-page .sp-panel { padding: 18px 18px; }
+  .guide-page .sc-how { grid-template-columns: minmax(0, 1fr); }
+  .guide-page .sa-row { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 14px 16px; }
+  .guide-page .sa-group summary { padding: 14px 16px; }
+}
