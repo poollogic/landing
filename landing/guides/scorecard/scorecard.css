@@ -49,6 +49,11 @@
   .guide-page .gd-hero.gd-hero--dark .gd-in { flex-wrap: nowrap; }
 }
 
+/* The preview's colours come from the hero's own navy, not the zinc tokens, which clash with it (the
+   owner's colour brief, 2026-12-09, for this component only): the frame and its bar one step lighter
+   than the hero, the sheet's title band the hero's navy with a blue glow. */
+.guide-page .sc-pdf { --pdf-frame: #1a1f2b; }
+
 /* The preview: a dark PDF viewer frame with the sheet's top, its bottom edge on the hero's (the negative
    margin is the hero's bottom padding), cropped there. The sheet fills the frame's width (about 0.55 of
    its size at 500px), with the container-unit formula the site's other fitted drawings use (--cq-fix:
@@ -59,11 +64,11 @@
   align-self: end;
   width: 100%;
   margin: 0 0 -84px auto;
-  border: 1px solid color-mix(in srgb, var(--bg) 12%, transparent);
+  border: 1px solid rgba(255, 255, 255, .10);
   border-bottom: 0;
   border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-  background: var(--ink-2);
-  box-shadow: 0 40px 100px -24px color-mix(in srgb, var(--brand-blue) 45%, transparent), 0 16px 40px -12px color-mix(in srgb, var(--brand-blue) 25%, transparent);
+  background: var(--pdf-frame);
+  box-shadow: 0 40px 100px -30px rgba(46, 133, 255, .35), 0 12px 30px -10px rgba(0, 0, 0, .6);
   color: var(--ink-6);
   text-decoration: none;
   container-type: inline-size;
@@ -71,25 +76,29 @@
   cursor: pointer;
 }
 .sc-pdf-bar { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 14px; background: var(--ink); font-size: 12.5px; line-height: 1; color: var(--ink-6); }
+.sc-pdf .sc-pdf-bar { background: var(--pdf-frame); border-bottom: 1px solid rgba(255, 255, 255, .08); }
 .sc-pdf-badge { flex: none; padding: 3px 5px; border-radius: 4px; background: #d4002d; font-size: 10px; font-weight: 700; letter-spacing: .04em; color: var(--bg); }
 .sc-pdf-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; color: var(--bg); }
 .sc-pdf-pages { flex: none; margin-left: auto; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.sc-pdf-open { flex: none; padding: 6px 10px; border-radius: 7px; background: color-mix(in srgb, var(--bg) 10%, transparent); font-weight: 600; color: var(--bg); }
-.sc-pdf:hover .sc-pdf-open { background: color-mix(in srgb, var(--bg) 18%, transparent); }
+.sc-pdf-open { flex: none; padding: 6px 10px; border-radius: 7px; background: rgba(255, 255, 255, .08); font-weight: 600; color: var(--bg); }
+.sc-pdf:hover .sc-pdf-open { background: rgba(255, 255, 255, .14); }
 .sc-pdf-page {
   --s: tan(atan2(calc(100cqw * var(--cq-fix, 1) - 2 * var(--pad)), 816px));
+  position: relative;
   display: block;
   height: 500px;
   padding: var(--pad) var(--pad) 0;
   overflow: hidden;
 }
+/* Where the hero's bottom edge crops the sheet: a 70px fade into the frame. */
+.sc-pdf-page::after { content: ""; position: absolute; right: 0; bottom: 0; left: 0; height: 70px; background: linear-gradient(transparent, var(--pdf-frame)); pointer-events: none; }
 .sc-pdf-page .scs { transform: scale(var(--s)); transform-origin: 0 0; box-shadow: var(--shadow-pop); pointer-events: none; }
 /* On screen (the preview and the viewer) the deal-breakers' Y and N are the sheet's muted grey, so they pass
    contrast; on paper (the PDF and the print-out) they stay faint, to be circled. */
 :is(.sc-pdf-page, .sc-viewer-page) .scs-yn { color: var(--ink-5); }
 /* The preview only: the sheet's title block on a dark band out to the sheet's edges (the viewer, the PDF
    and the print-out stay white). The Vendor A/B/C lines sit on white under it. */
-.sc-pdf-page .scs-head { margin: -40px -48px 0; padding: 40px 48px 20px; background: var(--ink); }
+.sc-pdf-page .scs-head { margin: -40px -48px 0; padding: 40px 48px 20px; background: radial-gradient(520px 220px at 88% -20%, rgba(46, 133, 255, .38), transparent 70%), #111318; }
 .sc-pdf-page .scs-title { color: var(--bg); }
 .sc-pdf-page :is(.scs-line, .scs-key) { color: var(--ink-6); }
 .sc-pdf-page .scs-key b { color: var(--bg); }
