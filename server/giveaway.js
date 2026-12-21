@@ -34,13 +34,14 @@
 //   FORM_LIMITS           KV binding, the forms' own (required for entering): tries per IP
 //   RESEND_API_KEY        the receipt and the owner's batch email (without it, entries still save)
 //   NOTIFY_TO             gets the "batch is full" email
-//   MAIL_FROM, REPLY_TO, TURNSTILE_SECRET_KEY, ALLOWED_ORIGINS, MAIL_DRY_RUN: as the forms use them
+//   MAIL_FROM, TURNSTILE_SECRET_KEY, ALLOWED_ORIGINS, MAIL_DRY_RUN: as the forms use them (emails go from
+//                         support@poolnautics.com, MAIL_FROM only while Resend refuses it: sendEmail)
 //   GIVEAWAY_SEGMENT_ID   optional: a Resend segment each entrant is added to (the popup's fine print
 //                         says they'll hear about the giveaway and Poolnautics)
 
 import { BATCH_SIZE, GIVEAWAY_RULES_PATH, GIVEAWAY_URL, MAX_ENTRIES, MAX_WINNERS, ORIGIN, POOL_OPTIONS, PRIZE_MONTHS, SOFTWARE_OPTIONS } from '../landing/giveaway/giveawayMeta.js';
 import { normalizeCompany, normalizeEmail } from '../landing/giveaway/logic.js';
-import { DEFAULT_FROM, DEFAULT_ORIGINS, EMAIL_RE, bump, escapeHtml, resend, sha256, verifyTurnstile } from './requestForm.js';
+import { DEFAULT_ORIGINS, EMAIL_RE, SUPPORT_EMAIL, bump, escapeHtml, resend, sendEmail, sha256, verifyTurnstile } from './requestForm.js';
 
 export const GIVEAWAY_LIMITS = {
   maxBodyBytes: 4_000,
@@ -268,12 +269,11 @@ export function batchFullEmail({ batch, seq }) {
   return { subject: `Giveaway: drawing ${batch} of ${MAX_WINNERS} is due`, text, html: `<pre style="font:13px/1.6 ui-monospace,Menlo,monospace;white-space:pre-wrap">${escapeHtml(text)}</pre>` };
 }
 
+// From the support address, like every email the site sends (sendEmail, server/requestForm.js).
 async function sendEmails(env, entry) {
   if (!env.RESEND_API_KEY && env.MAIL_DRY_RUN !== '1') return;
-  const from = env.MAIL_FROM || DEFAULT_FROM;
-  const replyTo = env.REPLY_TO || env.NOTIFY_TO;
-  await resend(env, '/emails', { from, to: [entry.email], ...(replyTo ? { reply_to: replyTo } : {}), ...receiptEmail(entry) });
-  if (entry.number === BATCH_SIZE && env.NOTIFY_TO) await resend(env, '/emails', { from, to: [env.NOTIFY_TO], ...batchFullEmail(entry) });
+  await sendEmail(env, { to: [entry.email], reply_to: SUPPORT_EMAIL, ...receiptEmail(entry) });
+  if (entry.number === BATCH_SIZE && env.NOTIFY_TO) await sendEmail(env, { to: [env.NOTIFY_TO], ...batchFullEmail(entry) });
   if (env.GIVEAWAY_SEGMENT_ID) {
     const segment = env.GIVEAWAY_SEGMENT_ID;
     const created = await resend(env, '/contacts', { email: entry.email, unsubscribed: false, segments: [{ id: segment }] }, { quiet: true });

@@ -22,9 +22,9 @@
 //   FORM_LIMITS           KV namespace binding (required): attempt counts and lockouts
 //   RESEND_API_KEY        secret (required)
 //   NOTIFY_TO             inbox that receives every request (required)
-//   MAIL_FROM             e.g. "Jonathan Timms <jonathan@poollogic.app>": a domain verified in Resend
-//                         (poollogic.app until getpoolnautics.com is verified there)
-//   REPLY_TO              where replies to the confirmation go (defaults to NOTIFY_TO)
+//   MAIL_FROM             the fallback sender, on a domain verified in Resend (poollogic.app): used only
+//                         while Resend refuses the support address, SUPPORT_FROM below (see sendEmail)
+//   REPLY_TO              no longer used: replies to confirmations go to the support address
 //   RESEND_AUDIENCE_ID    optional: the Resend *segment* ID ("Waitlist") sign-ups are added to
 //                         (Resend replaced audiences with segments; the variable keeps its name)
 //   TURNSTILE_SECRET_KEY  secret: turns on the Turnstile check (strongly recommended)
@@ -46,6 +46,10 @@ export const LIMITS = {
 
 export const DEFAULT_ORIGINS = ['https://getpoolnautics.com', 'https://www.getpoolnautics.com', 'https://poollogic.app', 'https://www.poollogic.app'];
 export const DEFAULT_FROM = 'Jonathan Timms <jonathan@poollogic.app>';
+// Every email the site sends (the forms here, the giveaway in server/giveaway.js) comes from the support
+// address, and replies to confirmations go to it (the owner, 2026-12-21).
+export const SUPPORT_EMAIL = 'support@poolnautics.com';
+export const SUPPORT_FROM = `Poolnautics <${SUPPORT_EMAIL}>`;
 export const EMAIL_RE = /^[^\s@<>()[\],;:"]+@[^\s@<>()[\],;:"]+\.[a-z]{2,}$/i;
 
 // ── Fields per form ────────────────────────────────────────────────────────
@@ -162,6 +166,21 @@ export async function resend(env, path, payload, { quiet = false } = {}) {
   });
   if (!res.ok && !quiet) console.error('Resend', path, res.status, (await res.text()).slice(0, 300));
   return { ok: res.ok };
+}
+
+/**
+ * Sends one email from the support address. Resend sends from a domain only once it's verified there
+ * (poolnautics.com wasn't on 2026-12-21): while it refuses, the same email goes from MAIL_FROM instead,
+ * so no request or confirmation is lost, and the switch happens by itself the moment the domain is
+ * verified. Each fallback is logged.
+ */
+export async function sendEmail(env, message) {
+  const from = SUPPORT_FROM;
+  const first = await resend(env, '/emails', { from, ...message }, { quiet: true });
+  const fallback = env.MAIL_FROM || DEFAULT_FROM;
+  if (first.ok || fallback === from) return first;
+  console.warn(`Resend refused to send from ${from} (is its domain verified in Resend?); sent from ${fallback} instead.`);
+  return resend(env, '/emails', { from: fallback, ...message });
 }
 
 // Waitlist sign-ups: create the contact in the segment, or, if they're already a
@@ -294,13 +313,12 @@ export async function handleFormRequest(request, env, now = Date.now()) {
 
   // Send: the owner's copy must go through; the confirmation and the list are best effort.
   const meta = { country: request.headers.get('cf-ipcountry'), page: typeof body.page === 'string' ? oneLine(body.page, 200) : '' };
-  const from = env.MAIL_FROM || DEFAULT_FROM;
   const owner = ownerEmail(kind, values, meta);
-  const notified = await resend(env, '/emails', { from, to: [env.NOTIFY_TO], reply_to: values.email, ...owner });
+  const notified = await sendEmail(env, { to: [env.NOTIFY_TO], reply_to: values.email, ...owner });
   if (!notified.ok) return json(502, { error: 'Something went wrong sending your request.' });
 
   const confirmation = confirmationEmail(kind, values);
-  await resend(env, '/emails', { from, to: [values.email], reply_to: env.REPLY_TO || env.NOTIFY_TO, ...confirmation });
+  await sendEmail(env, { to: [values.email], reply_to: SUPPORT_EMAIL, ...confirmation });
   if (kind === 'waitlist' && env.RESEND_AUDIENCE_ID) await addToSegment(env, env.RESEND_AUDIENCE_ID, values);
 
   // 6b. Lock this email and this IP, and count the send.
