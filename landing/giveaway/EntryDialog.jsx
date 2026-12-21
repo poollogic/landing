@@ -3,7 +3,7 @@ import { ArrowRight, Check, X } from 'lucide-react';
 import Turnstile from '../Turnstile.jsx';
 import { ctaHref } from '../onboarding.js';
 import { giveawayApi, USES_TURNSTILE } from './api.js';
-import { BATCH_SIZE, GIVEAWAY_RULES_PATH, MAX_ENTRIES, POOL_OPTIONS, SOFTWARE_OPTIONS } from './giveawayMeta.js';
+import { BATCH_SIZE, GIVEAWAY_RULES_PATH, MAX_ENTRIES } from './giveawayMeta.js';
 import { entries, nextNumber, remainingAfter } from './logic.js';
 import { useGiveaway } from './state.jsx';
 import { CopyLink, ShareButtons } from './Share.jsx';
@@ -13,6 +13,8 @@ import { CopyLink, ShareButtons } from './Share.jsx';
 // goes back to the button that opened it, and the page can't scroll. Closes on the ×, Escape, or a click
 // outside. Step 1 is the form (focus starts in the email field); step 2 replaces it once the entry is
 // saved, which is when it counts (the owner, 2026-12-21). Reopened after entering, it shows step 2 again.
+// Step 2 is the share box and Start free trial only: the owner took out the brief's two optional
+// questions (pools serviced, current software) on 2026-12-21.
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
@@ -38,8 +40,6 @@ const EntryDialog = forwardRef(function EntryDialog(_, ref) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(null);
   const [entry, setEntry] = useState(null);
-  const [answers, setAnswers] = useState({});
-  const [savedNote, setSavedNote] = useState('');
   const [checkRun, setCheckRun] = useState(0); // remounts the bot check after each refused try
 
   useImperativeHandle(ref, () => ({
@@ -102,16 +102,6 @@ const EntryDialog = forwardRef(function EntryDialog(_, ref) {
     if (!res.ok) { setError(res.error); setCheckRun((n) => n + 1); return; }
     setEntry(res.entry);
     entered(res.entry);
-  };
-
-  // The optional answers are saved as they change.
-  const answer = async (field, value) => {
-    setAnswers((a) => ({ ...a, [field]: value }));
-    setSavedNote('');
-    try {
-      await giveawayApi.saveAnswers(entry.entryId, entry.token, { [field]: value });
-      setSavedNote('Answer saved');
-    } catch { /* optional: a lost answer isn't worth an error */ }
   };
 
   const left = entry ? remainingAfter(entry.number) : 0;
@@ -200,13 +190,6 @@ const EntryDialog = forwardRef(function EntryDialog(_, ref) {
               <ShareButtons url={entry.referralUrl} tone="dark" />
             </section>
 
-            <div className="gw-questions">
-              <p className="gw-questions-label">Two quick questions, if you have a second (optional)</p>
-              <Choice legend="Pools you service" name="pools" options={POOL_OPTIONS} value={answers.pools} onPick={(v) => answer('pools', v)} />
-              <Choice legend="Current software" name="software" options={SOFTWARE_OPTIONS} value={answers.software} onPick={(v) => answer('software', v)} />
-              <span className="sr-only" role="status">{savedNote}</span>
-            </div>
-
             <a href={ctaHref('dark')} className="hero-cta gw-cta gw-cta-full">
               <span className="hero-cta-label">Start free trial</span>
               <ArrowRight size={18} strokeWidth={1.8} aria-hidden="true" />
@@ -218,22 +201,5 @@ const EntryDialog = forwardRef(function EntryDialog(_, ref) {
     </dialog>
   );
 });
-
-/** One optional question: its answers as a row of chips (radio buttons). */
-function Choice({ legend, name, options, value, onPick }) {
-  return (
-    <fieldset className="gw-choice">
-      <legend>{legend}</legend>
-      <div className="gw-chips">
-        {options.map((o) => (
-          <label key={o} className={`gw-chip${value === o ? ' is-on' : ''}`}>
-            <input type="radio" name={`gw-${name}`} value={o} checked={value === o} onChange={() => onPick(o)} />
-            <span>{o}</span>
-          </label>
-        ))}
-      </div>
-    </fieldset>
-  );
-}
 
 export default EntryDialog;

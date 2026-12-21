@@ -1,5 +1,5 @@
 // The giveaway's data, behind one small interface: the count toward the next winner, the last winner,
-// entering, and the two optional answers. Two implementations:
+// and entering. Two implementations:
 //   - the real one calls the site's own giveaway API, /api/giveaway (server/giveaway.js, a Cloudflare
 //     Pages Function with a D1 database; its endpoints and setup are described there). VITE_GIVEAWAY_API
 //     points it elsewhere;
@@ -31,13 +31,12 @@ import { clampCount, nextNumber, normalizeCompany, normalizeEmail } from './logi
 /**
  * @typedef {object} EntryResult
  * @property {string} entryId
- * @property {string} token                    lets this browser save the optional answers
+ * @property {string} token                    for the server's answers endpoint, which the popup no longer uses
  * @property {number} number                   the entry's place in its batch, 1–100
  * @property {string} referralUrl              the entrant's own link: the page with ?ref=<their code>
  */
 /** @typedef {'duplicate' | 'invalid' | 'check_failed' | 'rate_limited' | 'closed' | 'unavailable'} EntryError */
 /** @typedef {{ ok: true, entry: EntryResult } | { ok: false, error: EntryError }} EntryResponse */
-/** @typedef {{ pools?: string, software?: string }} Answers */
 
 const OTHER_API = import.meta.env.VITE_GIVEAWAY_API?.replace(/\/+$/, '') || '';
 const API = OTHER_API || '/api/giveaway';
@@ -78,15 +77,6 @@ const real = {
       return { ok: false, error: 'unavailable' };
     }
   },
-  /** @param {string} entryId @param {string} token @param {Answers} answers */
-  async saveAnswers(entryId, token, answers) {
-    const res = await fetch(`${API}/entries/${encodeURIComponent(entryId)}/answers`, {
-      method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ token, ...answers }),
-    });
-    if (!res.ok) throw new Error(`answers ${res.status}`);
-  },
 };
 
 // ── The mock (local work only) ──────────────────────────────────────────────
@@ -124,7 +114,7 @@ const mock = {
     if (s.entries.some((e) => e.email === email)) return { ok: false, error: 'duplicate' };
     const number = nextNumber(s.total % BATCH_SIZE);
     const entry = { entryId: `mock-${s.total + 1}`, token: code(), number, referralUrl: `${GIVEAWAY_URL}?ref=${code()}` };
-    s.entries.push({ ...entry, email, company: input.company.trim(), companyKey: normalizeCompany(input.company), ref: input.ref, answers: {} });
+    s.entries.push({ ...entry, email, company: input.company.trim(), companyKey: normalizeCompany(input.company), ref: input.ref });
     s.total += 1;
     if (number === BATCH_SIZE) {
       // The draw: one of this batch's entries. The mock only knows this browser's, so mostly made-up ones.
@@ -134,14 +124,6 @@ const mock = {
     }
     save(s);
     return { ok: true, entry };
-  },
-  async saveAnswers(entryId, token, answers) {
-    await wait(250);
-    const s = load();
-    const e = s.entries.find((x) => x.entryId === entryId && x.token === token);
-    if (!e) throw new Error('answers 404');
-    e.answers = { ...e.answers, ...answers };
-    save(s);
   },
 };
 

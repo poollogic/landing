@@ -17,6 +17,8 @@
 //           403 check_failed   the Turnstile bot check failed
 //           429 rate_limited   too many tries from this IP this hour
 //   PATCH /api/giveaway/entries/{entryId}/answers  { token, pools?, software? } → 204 (404: wrong id or token)
+//         Unused since the owner took the two optional questions out of the popup (2026-12-21); kept, with
+//         its database columns, so they can come back.
 //   Any of them: 503 unavailable when the database isn't bound or fails; 403 forbidden from another site.
 //
 // An entry counts the moment it's saved (the owner, 2026-12-21). It takes the next number in a single

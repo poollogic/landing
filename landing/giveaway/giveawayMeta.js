@@ -34,7 +34,9 @@ export const PRIZE_CAP_CUSTOMERS = 500;
 export const PRIZE_CAP_MONTHLY = CAP_BRACKET[2];
 export const PRIZE_MAX_VALUE = PRIZE_CAP_MONTHLY * PRIZE_MONTHS;
 
-// Popup step 2's optional questions, worded as the brief lists them.
+// The answers the server's answers endpoint accepts (server/giveaway.js), worded as the brief listed
+// them. The popup no longer asks these questions (the owner, 2026-12-21); kept so they can come back
+// without a database change.
 export const POOL_OPTIONS = ['Up to 50', '51 to 150', '151 to 250', '251 to 500', 'More than 500'];
 export const SOFTWARE_OPTIONS = ['None or spreadsheets', 'Skimmer', 'Pool Brain', 'QuickBooks', 'Something else'];
 

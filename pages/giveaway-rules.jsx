@@ -73,7 +73,7 @@ export default function GiveawayRulesPage() {
           <ul>
             <li><strong>One entry per Company, and one per email address.</strong> If a Company enters more than once (for example, with different email addresses), only its first entry counts and Sponsor may disqualify the others.</li>
             <li>The page shows your entry’s number toward the next drawing. That number has no effect on your chances.</li>
-            <li>After entering, you get a link to share. Sharing it, and answering the optional questions after you enter, don’t give you extra entries or improve your chances.</li>
+            <li>After entering, you get a link to share. Sharing it doesn’t give you extra entries or improve your chances.</li>
             <li>Entries made by script, bot or any other automated means, and entries with false information, are void.</li>
             <li>Sponsor’s servers are the official record of when each entry arrived and how many have been received.</li>
           </ul>
@@ -106,7 +106,7 @@ export default function GiveawayRulesPage() {
         </Section>
 
         <Section id="information" title="8. Your information">
-          <p>Sponsor collects what you enter (your email address, your Company’s name and your answers to the optional questions), the referral link you arrived with, your country, and a scrambled (hashed) version of your IP address, which helps spot repeated entries. It uses them to run the Giveaway: to count and confirm entries, run the drawings, check eligibility against Poolnautics accounts, contact winners and apply prizes. As the entry form says, Sponsor may also email you about the Giveaway and Poolnautics, and you can unsubscribe at any time.</p>
+          <p>Sponsor collects what you enter (your email address and your Company’s name), the referral link you arrived with, your country, and a scrambled (hashed) version of your IP address, which helps spot repeated entries. It uses them to run the Giveaway: to count and confirm entries, run the drawings, check eligibility against Poolnautics accounts, contact winners and apply prizes. As the entry form says, Sponsor may also email you about the Giveaway and Poolnautics, and you can unsubscribe at any time.</p>
           <p>Entries are stored with Cloudflare, Sponsor’s hosting provider, and emails are sent through Resend. The <a href="/privacy" style={LINK}>Privacy Policy</a> explains more, including your rights.</p>
         </Section>
 
