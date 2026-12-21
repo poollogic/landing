@@ -33,11 +33,11 @@ export const FAQS = [
   },
   {
     q: 'Can you set it up for me?',
-    a: 'Yes, on every plan. Send us a spreadsheet, a PDF or a photo of your route sheet (up to 10 files) and our team loads it in for you.',
+    a: 'Yes, on every plan. Send us a spreadsheet, a PDF or photos of your route sheets (up to 20 files) and our team loads it in for you.',
   },
   {
     q: 'Is there a free trial? Do I need a credit card?',
-    a: 'Yes: 30 days with everything in Vision and unlimited technicians. No credit card required.',
+    a: 'Yes: 30 days with everything in Vision and unlimited technicians, and they don’t start until you add your first customer. No credit card required.',
   },
   {
     q: 'Is there a contract or a setup fee?',
