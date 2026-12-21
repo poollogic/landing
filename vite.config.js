@@ -2,6 +2,7 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { FEATURE_LIST } from './landing/featureGroups.js';
 
 // Every route shares one index.html, and each page is a lazy chunk, so the
@@ -15,7 +16,7 @@ import { FEATURE_LIST } from './landing/featureGroups.js';
 // text renders in a metric-matched fallback until they arrive (landing.css).
 // A page's EARLY_FONTS start at once instead: the homepage hero's headline font, so it's in
 // place for the first paint more often (a late swap moved the headline on slower machines).
-const ROUTE_PAGES = { '/': 'pages/landing.jsx', '/pricing': 'pages/pricing.jsx', '/reserve': 'pages/reserve.jsx', '/ai-and-automations': 'pages/ai-integrations.jsx', '/claude': 'pages/claude.jsx', '/workflow': 'pages/workflow.jsx', '/contact': 'pages/contact.jsx', '/tech-app': 'pages/tech-app.jsx', '/partners': 'pages/partners.jsx', '/partners/kit': 'pages/partner-kit.jsx', '/partners/terms': 'pages/partner-terms.jsx', '/terms': 'pages/terms.jsx', '/privacy': 'pages/privacy.jsx', '/technician-terms': 'pages/technician-terms.jsx', '/delete-account': 'pages/delete-account.jsx', '/pool-service-billing': 'pages/billing.jsx', '/pool-route-software': 'pages/route-software.jsx', '/pool-service-mileage-tracking': 'pages/mileage-tracking.jsx', '/pool-service-fleet-management': 'pages/fleet-management.jsx', '/pool-service-price-increases': 'pages/price-increases.jsx', '/guides': 'pages/guides.jsx', '/guides/how-to-raise-prices': 'pages/guide-raise-prices.jsx', '/guides/how-to-start-a-pool-cleaning-business': 'pages/guide-start-business.jsx', '/guides/how-to-choose-pool-service-software': 'pages/guide-choose-software.jsx', '/guides/how-to-find-out-if-a-pool-tech-is-stealing-chemicals': 'pages/guide-chemicals.jsx', '/guides/pool-stabilizer-cyanuric-acid': 'pages/guide-stabilizer.jsx', '/guides/phosphates-in-pool': 'pages/guide-phosphates.jsx', '/guides/buying-a-pool-route': 'pages/guide-route.jsx', '/guides/pool-ph': 'pages/guide-ph.jsx', '/guides/pool-alkalinity': 'pages/guide-alkalinity.jsx', '/guides/green-pool': 'pages/guide-green-pool.jsx', '/guides/how-to-shock-a-pool': 'pages/guide-shock.jsx', '/guides/cloudy-pool-water': 'pages/guide-cloudy-pool.jsx', '/guides/mustard-algae': 'pages/guide-mustard.jsx', '/guides/cpo-certification': 'pages/guide-cpo.jsx', '/guides/how-to-adjust-a-salt-chlorine-generator': 'pages/guide-salt.jsx', '/guides/free-chlorine-vs-total-chlorine': 'pages/guide-free-total.jsx', '/guides/why-does-my-pool-smell-like-chlorine': 'pages/guide-smell.jsx', '/tools': 'pages/tools.jsx', '/tools/pool-calculator-widget': 'pages/tool-widget.jsx', '/tools/pool-volume-calculator-widget': 'pages/tool-widget-volume.jsx', '/tools/pool-stabilizer-calculator-widget': 'pages/tool-widget-stabilizer.jsx', '/tools/pool-shock-calculator-widget': 'pages/tool-widget-shock.jsx', '/tools/pool-volume-calculator': 'pages/tool-pool-volume.jsx', '/tools/pool-stabilizer-calculator': 'pages/tool-stabilizer.jsx', '/tools/pool-chlorine-calculator': 'pages/tool-chlorine.jsx', '/tools/pool-chlorine-level': 'pages/tool-chlorine-level.jsx', '/switch-pool-service-software': 'pages/switch-software.jsx' };
+const ROUTE_PAGES = { '/': 'pages/landing.jsx', '/pricing': 'pages/pricing.jsx', '/reserve': 'pages/reserve.jsx', '/ai-and-automations': 'pages/ai-integrations.jsx', '/claude': 'pages/claude.jsx', '/workflow': 'pages/workflow.jsx', '/contact': 'pages/contact.jsx', '/tech-app': 'pages/tech-app.jsx', '/partners': 'pages/partners.jsx', '/partners/kit': 'pages/partner-kit.jsx', '/partners/terms': 'pages/partner-terms.jsx', '/terms': 'pages/terms.jsx', '/privacy': 'pages/privacy.jsx', '/technician-terms': 'pages/technician-terms.jsx', '/delete-account': 'pages/delete-account.jsx', '/pool-service-billing': 'pages/billing.jsx', '/pool-route-software': 'pages/route-software.jsx', '/pool-service-mileage-tracking': 'pages/mileage-tracking.jsx', '/pool-service-fleet-management': 'pages/fleet-management.jsx', '/pool-service-price-increases': 'pages/price-increases.jsx', '/guides': 'pages/guides.jsx', '/guides/how-to-raise-prices': 'pages/guide-raise-prices.jsx', '/guides/how-to-start-a-pool-cleaning-business': 'pages/guide-start-business.jsx', '/guides/how-to-choose-pool-service-software': 'pages/guide-choose-software.jsx', '/guides/how-to-find-out-if-a-pool-tech-is-stealing-chemicals': 'pages/guide-chemicals.jsx', '/guides/pool-stabilizer-cyanuric-acid': 'pages/guide-stabilizer.jsx', '/guides/phosphates-in-pool': 'pages/guide-phosphates.jsx', '/guides/buying-a-pool-route': 'pages/guide-route.jsx', '/guides/pool-ph': 'pages/guide-ph.jsx', '/guides/pool-alkalinity': 'pages/guide-alkalinity.jsx', '/guides/green-pool': 'pages/guide-green-pool.jsx', '/guides/how-to-shock-a-pool': 'pages/guide-shock.jsx', '/guides/cloudy-pool-water': 'pages/guide-cloudy-pool.jsx', '/guides/mustard-algae': 'pages/guide-mustard.jsx', '/guides/cpo-certification': 'pages/guide-cpo.jsx', '/guides/how-to-adjust-a-salt-chlorine-generator': 'pages/guide-salt.jsx', '/guides/free-chlorine-vs-total-chlorine': 'pages/guide-free-total.jsx', '/guides/why-does-my-pool-smell-like-chlorine': 'pages/guide-smell.jsx', '/tools': 'pages/tools.jsx', '/tools/pool-calculator-widget': 'pages/tool-widget.jsx', '/tools/pool-volume-calculator-widget': 'pages/tool-widget-volume.jsx', '/tools/pool-stabilizer-calculator-widget': 'pages/tool-widget-stabilizer.jsx', '/tools/pool-shock-calculator-widget': 'pages/tool-widget-shock.jsx', '/tools/pool-volume-calculator': 'pages/tool-pool-volume.jsx', '/tools/pool-stabilizer-calculator': 'pages/tool-stabilizer.jsx', '/tools/pool-chlorine-calculator': 'pages/tool-chlorine.jsx', '/tools/pool-chlorine-level': 'pages/tool-chlorine-level.jsx', '/switch-pool-service-software': 'pages/switch-software.jsx', '/giveaway': 'pages/giveaway.jsx', '/giveaway/rules': 'pages/giveaway-rules.jsx' };
 const MARKETING_FONTS = ['/fonts/Satoshi-Regular.woff2', '/fonts/Satoshi-Medium.woff2', '/fonts/Satoshi-Bold.woff2'];
 // Extra fonts a page's first screen uses: the homepage hero's dashboard preview is drawn in Inter
 // (preview/preview.css), which the browser would otherwise only find once that CSS applies.
@@ -141,6 +142,14 @@ function previewLikePages() {
       const csp = headerText.match(/^\s*Content-Security-Policy(?:-Report-Only)?:\s*(.+)$/m)?.[1].replace(/;\s*upgrade-insecure-requests/, '') ?? null;
       // The calculator widgets (/embed/*): their own policy (framed by anyone) and noindex, as Cloudflare sends them.
       const embedCsp = headerText.match(/^\/embed\/\*\n(?:[ \t]+.*\n)*?[ \t]+Content-Security-Policy(?:-Report-Only)?:\s*(.+)$/m)?.[1].replace(/;\s*upgrade-insecure-requests/, '') ?? null;
+      // The giveaway's API (/api/giveaway/*: a Pages Function live, server/giveaway.js), run here too, on a
+      // database that starts empty with each preview and lives in memory (server/d1-sqlite.mjs; emails
+      // only logged), so /giveaway counts and enters as it does live, and the SEO check sees no 404.
+      let giveaway;
+      server.middlewares.use((req, res, next) => {
+        if (!/^\/api\/giveaway(\/|$|\?)/.test(req.url || '')) return next();
+        (giveaway ??= previewGiveaway(server.config.root)).then((handle) => handle(req, res)).catch(next);
+      });
       server.middlewares.use((req, res, next) => {
         const [path, query] = (req.url || '/').split('?');
         const to = rewrites.get(path);
@@ -152,6 +161,31 @@ function previewLikePages() {
         next();
       });
     },
+  };
+}
+
+// The giveaway handler for vite preview (above): loaded from its own files (not bundled into this config),
+// with the bindings Cloudflare gives it live swapped for in-memory ones.
+async function previewGiveaway(root) {
+  const load = (file) => import(pathToFileURL(join(root, file)).href);
+  const [{ handleGiveaway }, { sqliteD1 }] = await Promise.all([load('server/giveaway.js'), load('server/d1-sqlite.mjs')]);
+  const kv = new Map();
+  const env = {
+    GIVEAWAY_DB: sqliteD1(),
+    FORM_LIMITS: { get: async (k) => kv.get(k) ?? null, put: async (k, v) => { kv.set(k, v); } },
+    MAIL_DRY_RUN: '1',
+  };
+  return async (req, res) => {
+    const chunks = [];
+    for await (const chunk of req) chunks.push(chunk);
+    const origin = `http://${req.headers.host}`;
+    const headers = new Headers();
+    for (const [name, value] of Object.entries(req.headers)) if (value !== undefined) headers.set(name, Array.isArray(value) ? value.join(', ') : value);
+    const request = new Request(new URL(req.url, origin), { method: req.method, headers, body: ['GET', 'HEAD'].includes(req.method) ? undefined : Buffer.concat(chunks) });
+    const answer = await handleGiveaway(request, { ...env, ALLOWED_ORIGINS: origin });
+    res.statusCode = answer.status;
+    answer.headers.forEach((value, name) => res.setHeader(name, value));
+    res.end(Buffer.from(await answer.arrayBuffer()));
   };
 }
 

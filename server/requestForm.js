@@ -44,9 +44,9 @@ export const LIMITS = {
   maxFormAgeMs: 24 * 60 * 60_000, // a page left open longer than this must be reloaded
 };
 
-const DEFAULT_ORIGINS = ['https://getpoolnautics.com', 'https://www.getpoolnautics.com', 'https://poollogic.app', 'https://www.poollogic.app'];
-const DEFAULT_FROM = 'Jonathan Timms <jonathan@poollogic.app>';
-const EMAIL_RE = /^[^\s@<>()[\],;:"]+@[^\s@<>()[\],;:"]+\.[a-z]{2,}$/i;
+export const DEFAULT_ORIGINS = ['https://getpoolnautics.com', 'https://www.getpoolnautics.com', 'https://poollogic.app', 'https://www.poollogic.app'];
+export const DEFAULT_FROM = 'Jonathan Timms <jonathan@poollogic.app>';
+export const EMAIL_RE = /^[^\s@<>()[\],;:"]+@[^\s@<>()[\],;:"]+\.[a-z]{2,}$/i;
 
 // ── Fields per form ────────────────────────────────────────────────────────
 const text = (max, required = true) => ({ type: 'text', max, required });
@@ -118,24 +118,24 @@ export function validate(kind, body) {
 
 // ── Helpers ────────────────────────────────────────────────────────────────
 const json = (status, data) => new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
-const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+export const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const oneLine = (s, max = 120) => String(s).replace(/[\r\n]+/g, ' ').slice(0, max);
 const firstName = (name) => oneLine(name).split(' ')[0];
 // "Bayside Pool Co." + "." → "Bayside Pool Co." (no double full stop).
 const endSentence = (s) => (/[.!?]$/.test(s) ? s : `${s}.`);
 
-async function sha256(s) {
+export async function sha256(s) {
   const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
   return [...new Uint8Array(bytes)].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
-async function bump(kv, key, ttlSeconds) {
+export async function bump(kv, key, ttlSeconds) {
   const n = Number(await kv.get(key)) + 1;
   await kv.put(key, String(n), { expirationTtl: Math.max(60, ttlSeconds) });
   return n;
 }
 
-async function verifyTurnstile(secret, token, ip) {
+export async function verifyTurnstile(secret, token, ip) {
   if (!token || typeof token !== 'string' || token.length > 2048) return false;
   const body = new FormData();
   body.append('secret', secret);
@@ -150,7 +150,7 @@ async function verifyTurnstile(secret, token, ip) {
   }
 }
 
-async function resend(env, path, payload, { quiet = false } = {}) {
+export async function resend(env, path, payload, { quiet = false } = {}) {
   if (env.MAIL_DRY_RUN === '1') {
     console.log('[dry run] Resend', path, payload ? JSON.stringify(payload).slice(0, 500) : '');
     return { ok: true };

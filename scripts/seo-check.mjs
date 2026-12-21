@@ -123,9 +123,14 @@ const ROUTES = [
   // Switching from other pool software (pages/switch-software.jsx): pre-rendered, the billing page's hero in a
   // light theme, with the homepage's import demo (phones: the compact import card, #hd).
   { path: '/switch-pool-service-software', html: 'switch-pool-service-software.html', strictStatic: true, jsonLd: ['WebPage', 'BreadcrumbList', 'FAQPage'], stable: ['.hero-eyebrow', '.hero-title', '.hero-sub', '.ai-cta-row', '.hero-fine', '.sw-hero-visual'] },
+  // The giveaway (pages/giveaway.jsx): a dark hero with the "next winner" panel (.gw-panel), whose count rises once
+  // the numbers arrive (its bar slides; the panel keeps its size). Its rules page is a stub, noindex for now.
+  { path: '/giveaway', html: 'giveaway.html', strictStatic: true, jsonLd: ['WebPage', 'BreadcrumbList', 'FAQPage'], hero: 'section.gw-hero', stable: ['.gw-eyebrow', 'h1', '.gw-hero-sub', '.gw-checks', '.gw-panel'] },
+  // copyMin: the stub has only its heading and the rules placeholder. Remove it when the owner's rules text is in.
+  { path: '/giveaway/rules', html: 'giveaway/rules.html', copyMin: 20, strictStatic: true, hero: 'main header', stable: ['h1'] },
   { path: '/workflow', html: 'workflow.html', strictStatic: true, jsonLd: ['BreadcrumbList', 'FAQPage'], hero: 'section.rf-hero', stable: ['.rf-hero-eyebrow', '.rf-hero-title', '.rf-hero-sub', '.rf-hero-checks', '.rf-hero-actions', '.rf-hero-visual'] },
 ];
-const SOURCE = ['landing/Hero.jsx', 'landing/hero.css', 'landing/HeroPhoneDash.jsx', 'landing/useHeroToastAnchor.js', 'landing/preview', 'pages/ai-integrations.jsx', 'landing/ai', 'pages/claude.jsx', 'landing/claude', 'pages/pricing.jsx', 'pages/workflow.jsx', 'landing/workflow', 'pages/billing.jsx', 'landing/billing-page', 'pages/route-software.jsx', 'landing/route-page', 'pages/mileage-tracking.jsx', 'landing/mileage-page', 'pages/fleet-management.jsx', 'landing/fleet-page', 'pages/price-increases.jsx', 'landing/price-page', 'pages/guides.jsx', 'pages/guide-raise-prices.jsx', 'pages/guide-start-business.jsx', 'pages/guide-choose-software.jsx', 'landing/guides', 'pages/switch-software.jsx', 'landing/switch-page', 'landing/feature-page', 'landing/AppStoreBadge.jsx']; // the heroes' own code (and the App Store badge, in /tech-app's)
+const SOURCE = ['landing/Hero.jsx', 'landing/hero.css', 'landing/HeroPhoneDash.jsx', 'landing/useHeroToastAnchor.js', 'landing/preview', 'pages/ai-integrations.jsx', 'landing/ai', 'pages/claude.jsx', 'landing/claude', 'pages/pricing.jsx', 'pages/workflow.jsx', 'landing/workflow', 'pages/billing.jsx', 'landing/billing-page', 'pages/route-software.jsx', 'landing/route-page', 'pages/mileage-tracking.jsx', 'landing/mileage-page', 'pages/fleet-management.jsx', 'landing/fleet-page', 'pages/price-increases.jsx', 'landing/price-page', 'pages/guides.jsx', 'pages/guide-raise-prices.jsx', 'pages/guide-start-business.jsx', 'pages/guide-choose-software.jsx', 'landing/guides', 'pages/switch-software.jsx', 'landing/switch-page', 'pages/giveaway.jsx', 'landing/giveaway', 'landing/feature-page', 'landing/AppStoreBadge.jsx']; // the heroes' own code (and the App Store badge, in /tech-app's)
 const IMAGE_BUDGET_KB = 150; // any image file imported by the hero code
 const STABLE_TOLERANCE_PX = 2;
 const CLS_BUDGET = 0.01; // we hold the new pages at zero; Google's "good" line is 0.1
@@ -199,7 +204,8 @@ function checkServedHtml(route) {
   const open = html.match(/<div id="root"(?: data-prerendered="([^"]*)")?>/);
   const root = open ? html.slice(open.index + open[0].length, html.lastIndexOf('</div>', html.lastIndexOf('</body>'))) : '';
   if (route.strictStatic && open && open[1] !== route.path) fail('crawlable text', `${rel}: #root is marked for ${open[1] ?? 'no route'}, not ${route.path}, so the browser won't hydrate it`);
-  const hasCopy = /<h1[\s>]/.test(root) && textOf(root).length > 200;
+  // copyMin: a route's own floor for the page's text (a stub waiting for its copy); 200 characters otherwise.
+  const hasCopy = /<h1[\s>]/.test(root) && textOf(root).length > (route.copyMin ?? 200);
   if (!hasCopy) {
     const msg = `${route.path}: the HTML the server sends has no <h1> or page copy – text only appears after JavaScript runs (not pre-rendered)`;
     route.strictStatic ? fail('crawlable text', msg) : warn('crawlable text', msg);

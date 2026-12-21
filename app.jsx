@@ -34,6 +34,7 @@ import { WIDGET_PATH, WIDGET_TITLE, WIDGET_DESCRIPTION, WIDGET_PAGES } from './l
 import { GUIDES_PATH, GUIDES_TITLE, GUIDES_DESCRIPTION, GUIDES_OG_TITLE } from './landing/guides/guidesMeta.js';
 import { SWITCH_PATH, SWITCH_TITLE, SWITCH_DESCRIPTION, SWITCH_OG_TITLE, SWITCH_OG_DESCRIPTION } from './landing/switch-page/switchMeta.js';
 import { PRICE_TITLE, PRICE_DESCRIPTION, PRICE_OG_TITLE, PRICE_OG_IMAGE_ALT } from './landing/price-page/priceMeta.js';
+import { GIVEAWAY_PATH, GIVEAWAY_RULES_PATH, GIVEAWAY_TITLE, GIVEAWAY_DESCRIPTION, RULES_TITLE, RULES_DESCRIPTION } from './landing/giveaway/giveawayMeta.js';
 import { shareImage } from './shareImages.js';
 
 // Sub-pages are each split into their own chunks — only fetched when visited.
@@ -84,6 +85,8 @@ const ToolChlorinePage = lazy(() => import('./pages/tool-chlorine.jsx'));
 const ToolChlorineLevelPage = lazy(() => import('./pages/tool-chlorine-level.jsx'));
 const GuidesPage = lazy(() => import('./pages/guides.jsx'));
 const SwitchSoftwarePage = lazy(() => import('./pages/switch-software.jsx'));
+const GiveawayPage = lazy(() => import('./pages/giveaway.jsx'));
+const GiveawayRulesPage = lazy(() => import('./pages/giveaway-rules.jsx'));
 const LandingPage = lazy(() => import('./pages/landing.jsx'));
 // Customer reviews: only with VITE_REVIEWS=1 (landing/reviews/config.js). Off, both addresses show the
 // homepage, marked noindex, like any unknown address, and none of it is built. On, writing a review is a
@@ -152,6 +155,9 @@ const isToolChlorinePath = (p) => p === CHLORINE_TOOL_PATH;
 const isToolChlorineLevelPath = (p) => p === LEVEL_TOOL_PATH;
 const isGuidesPath = (p) => p === GUIDES_PATH;
 const isSwitchPath = (p) => p === SWITCH_PATH;
+// The giveaway and its rules: exactly these addresses (Cloudflare 308s the trailing-slash and .html forms).
+const isGiveawayPath = (p) => p === GIVEAWAY_PATH;
+const isGiveawayRulesPath = (p) => p === GIVEAWAY_RULES_PATH;
 const isReviewsPath = (p) => REVIEWS_ON && (p === '/reviews' || p === '/reviews/');
 const isReviewWritePath = (p) => REVIEWS_ON && (p === '/reviews/write' || p === '/reviews/write/');
 
@@ -568,6 +574,19 @@ export const ROUTE_META = {
     ogDescription: SWITCH_OG_DESCRIPTION,
     path: SWITCH_PATH,
   },
+  // Pre-rendered at build time (entry-server.jsx). The giveaway (Dec 2026): not in the menu or sitemap.
+  giveaway: {
+    title: GIVEAWAY_TITLE, // landing/giveaway/giveawayMeta.js, shared with the page's WebPage JSON-LD
+    description: GIVEAWAY_DESCRIPTION,
+    path: GIVEAWAY_PATH,
+  },
+  // Its rules: a stub, kept out of search results until the owner's text is in.
+  giveawayRules: {
+    title: RULES_TITLE,
+    description: RULES_DESCRIPTION,
+    path: GIVEAWAY_RULES_PATH,
+    robots: 'noindex,follow',
+  },
 };
 
 const setMeta = (selector, attr, value) => {
@@ -668,6 +687,8 @@ const App = ({ path: pathProp }) => {
     else if (isToolChlorineLevelPath(path)) meta = ROUTE_META.toolChlorineLevel;
     else if (isGuidesPath(path)) meta = ROUTE_META.guides;
     else if (isSwitchPath(path)) meta = ROUTE_META.switchSoftware;
+    else if (isGiveawayPath(path)) meta = ROUTE_META.giveaway;
+    else if (isGiveawayRulesPath(path)) meta = ROUTE_META.giveawayRules;
     else if (isReviewsPath(path)) meta = ROUTE_META.reviews;
     else if (isReviewWritePath(path)) meta = ROUTE_META.reviewWrite;
     // Any other address shows the homepage; keep those copies out of search results.
@@ -1067,6 +1088,26 @@ const App = ({ path: pathProp }) => {
       <ErrorBoundary>
         <Suspense fallback={<div style={{ minHeight: '100vh', background: '#FFFFFF' }} />}>
           <SwitchSoftwarePage />
+        </Suspense>
+      </ErrorBoundary>
+    );
+  }
+
+  // The giveaway: no site navigation or footer, its own header and footer rows. Pre-rendered.
+  if (isGiveawayPath(path)) {
+    return (
+      <ErrorBoundary>
+        <Suspense fallback={<div style={{ minHeight: '100vh', background: '#0e1015' }} />}>
+          <GiveawayPage />
+        </Suspense>
+      </ErrorBoundary>
+    );
+  }
+  if (isGiveawayRulesPath(path)) {
+    return (
+      <ErrorBoundary>
+        <Suspense fallback={<div style={{ minHeight: '100vh', background: '#FFFFFF' }} />}>
+          <GiveawayRulesPage />
         </Suspense>
       </ErrorBoundary>
     );

@@ -1,5 +1,6 @@
 import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import { X } from 'lucide-react';
+import { copyText, selectText } from '../copyText.js';
 
 // /claude's "Add to Claude" popup: the connector link to copy, then where to paste it in Claude.
 // Both "Add to Claude" buttons open it (ref.open(opener)). A native <dialog> opened with showModal(),
@@ -15,30 +16,6 @@ const URL_HOST = new URL(MCP_URL).origin;
 const URL_PATH = MCP_URL.slice(URL_HOST.length);
 
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
-
-/** Copy text: the Clipboard API, or (an older browser, or not allowed) a hidden field and execCommand. */
-async function copyText(text) {
-  try {
-    await navigator.clipboard.writeText(text);
-    return true;
-  } catch {
-    const field = Object.assign(document.createElement('textarea'), { value: text, readOnly: true });
-    field.style.cssText = 'position:fixed;top:0;left:0;opacity:0;pointer-events:none';
-    document.activeElement?.closest('dialog')?.append(field) ?? document.body.append(field);
-    const back = document.activeElement;
-    field.select();
-    try { return document.execCommand('copy'); } catch { return false; } finally { field.remove(); back?.focus?.(); }
-  }
-}
-
-/** Select the link's text, for copying by hand. */
-function selectText(el) {
-  const range = document.createRange();
-  range.selectNodeContents(el);
-  const sel = getSelection();
-  sel.removeAllRanges();
-  sel.addRange(range);
-}
 
 const AddToClaudeDialog = forwardRef(function AddToClaudeDialog(_, ref) {
   const dialogRef = useRef(null);
