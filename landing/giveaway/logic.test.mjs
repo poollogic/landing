@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { toGo, nextNumber, remainingAfter, entries, clampCount, normalizeEmail, normalizeCompany, shareLinks } from './logic.js';
-import { PRIZE_VALUE, shareMessage } from './giveawayMeta.js';
+import { MAX_ENTRIES, PRIZE_CAP_MONTHLY, PRIZE_MAX_VALUE, PRIZE_VALUE, shareMessage } from './giveawayMeta.js';
 
 test('the count toward the next winner', () => {
   assert.equal(toGo(0), 100);
@@ -43,6 +43,11 @@ test('share links carry the pre-written message', () => {
   assert.equal(links.facebook, `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`);
 });
 
-test('the prize value is a year of Vision at the smallest size', () => {
+// The official rules (pages/giveaway-rules.jsx) state these values: a Vision price change fails here,
+// so the rules get a look before the new numbers reach them.
+test('the prize values the rules state: $948 to $6,708 a winner, $559 a month at most, 1,000 entries', () => {
   assert.equal(PRIZE_VALUE, 948);
+  assert.equal(PRIZE_CAP_MONTHLY, 559);
+  assert.equal(PRIZE_MAX_VALUE, 6708);
+  assert.equal(MAX_ENTRIES, 1000);
 });

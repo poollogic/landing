@@ -42,7 +42,7 @@ const status = async (e) => (await call(e, 'GET', '/status')).data;
 const rows = (e, sql) => e.GIVEAWAY_DB.raw.prepare(sql).all().map((r) => ({ ...r }));
 
 test('an empty giveaway: count 0, no winner yet', async () => {
-  assert.deepEqual(await status(env()), { count: 0, lastWinner: null });
+  assert.deepEqual(await status(env()), { count: 0, lastWinner: null, ended: false });
 });
 
 test('an entry counts the moment it saves: entry 1, its own link, a receipt', async () => {
@@ -53,7 +53,7 @@ test('an entry counts the moment it saves: entry 1, its own link, a receipt', as
   assert.match(data.entryId, /^[0-9a-f-]{36}$/);
   assert.match(data.referralUrl, /^https:\/\/getpoolnautics\.com\/giveaway\?ref=[A-Z2-9]{8}$/);
   assert.ok(data.token.length >= 30);
-  assert.deepEqual(await status(e), { count: 1, lastWinner: null });
+  assert.deepEqual(await status(e), { count: 1, lastWinner: null, ended: false });
   const [row] = rows(e, 'SELECT * FROM entries');
   assert.equal(row.email, 'mike@bayside.com');
   assert.equal(row.country, 'US');
@@ -138,10 +138,42 @@ test('entry 100 fills the batch: count back to 0, the owner is told, 101 is entr
   assert.equal((await status(e)).count, 0);
   const owner = sent.filter((s) => s.body?.to?.[0] === 'owner@example.com');
   assert.equal(owner.length, 1);
-  assert.match(owner[0].body.subject, /batch 1 is full/);
+  assert.match(owner[0].body.subject, /drawing 1 of 10 is due/);
   const next = await enter(e, { email: 'next@pool.com', company: 'Next Pool Co' });
   assert.equal(next.data.number, 1);
   assert.deepEqual(rows(e, 'SELECT batch, number FROM batch_entries WHERE seq = 101')[0], { batch: 2, number: 1 });
+});
+
+test('the owner’s email lists every entry that hasn’t won, as its query finds them', async () => {
+  const e = env();
+  for (let i = 1; i <= 100; i++) await enter(e, { email: `a${i}@pool.com`, company: `A Co ${i}` });
+  const first = rows(e, 'SELECT id FROM entries WHERE seq = 7')[0];
+  e.GIVEAWAY_DB.raw.prepare('INSERT INTO winners (batch, entry_id) VALUES (1, ?)').run(first.id);
+  for (let i = 1; i <= 100; i++) await enter(e, { email: `b${i}@pool.com`, company: `B Co ${i}` });
+  const mail = sent.filter((s) => s.body?.to?.[0] === 'owner@example.com').at(-1).body;
+  assert.match(mail.subject, /drawing 2 of 10/);
+  const query = mail.text.match(/--command "(SELECT[^"]+)"/)[1];
+  const pool = rows(e, query);
+  assert.equal(pool.length, 199); // both rounds, less the first winner
+  assert.ok(!pool.some((r) => r.seq === 7));
+});
+
+test('ten winners: entries close at 1,000', async () => {
+  const e = env();
+  // 998 entries straight into the table, then the last two through the API.
+  const insert = e.GIVEAWAY_DB.raw.prepare(`INSERT INTO entries (id, seq, email, company, company_key, token_hash, ref_code, created_at)
+    VALUES (?, ?, ?, 'Co', 'co', 'h', ?, '2026-12-21T00:00:00Z')`);
+  for (let s = 1; s <= 998; s++) insert.run(`00000000-0000-0000-0000-${String(s).padStart(12, '0')}`, s, `seed${s}@x.com`, `R${s}`);
+  assert.equal((await enter(e, { email: 'n999@x.com' })).data.number, 99);
+  const last = await enter(e, { email: 'n1000@x.com' });
+  assert.equal(last.status, 201);
+  assert.equal(last.data.number, 100);
+  assert.match(sent.filter((s) => s.body?.to?.[0] === 'owner@example.com').at(-1).body.text, /last one: the giveaway now takes no more entries/);
+  const late = await enter(e, { email: 'late@x.com' });
+  assert.equal(late.status, 410);
+  assert.equal(late.data.error, 'closed');
+  assert.deepEqual(await status(e), { count: 0, lastWinner: null, ended: true });
+  assert.equal(rows(e, 'SELECT COUNT(*) AS n FROM entries')[0].n, 1000);
 });
 
 test('entries at the same moment each get their own number', async () => {

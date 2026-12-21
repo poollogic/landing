@@ -533,6 +533,26 @@ export const SHARE_IMAGES = {
     headline: 'Delete your Poolnautics account',
     alt: 'Poolnautics account: delete your Poolnautics account.',
   },
+  // /giveaway: the page's headline and facts (Claude's layout, 2026-12-21; not from the share-image reference).
+  giveaway: {
+    file: 'giveaway',
+    headline: 'Win a free year of pool service software.',
+    sub: 'Every 100 entries, one pool service company wins 12 months of Poolnautics.',
+    card: [
+      { k: 'Every 100 entries' },
+      { n: '1 winner' },
+      { sub: '12 months of Vision, credited' },
+      { foot: ['Free to enter', 'One per company'] },
+      { btn: 'Enter to win' },
+    ],
+    alt: 'Win a free year of pool service software. Every 100 entries, one pool service company wins 12 months of Poolnautics: 1 winner in every 100 entries, 12 months of Vision credited. Free to enter, one per company.',
+  },
+  giveawayRules: {
+    file: 'giveaway-rules',
+    label: 'Giveaway',
+    headline: 'Official rules',
+    alt: 'Poolnautics giveaway: official rules.',
+  },
 };
 
 /** ROUTE_META's share-image fields for a page with an entry here. */

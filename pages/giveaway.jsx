@@ -10,15 +10,18 @@ import StickyBar from '../landing/giveaway/StickyBar.jsx';
 import EntryDialog from '../landing/giveaway/EntryDialog.jsx';
 import { CopyLink, ShareButtons } from '../landing/giveaway/Share.jsx';
 import { EnterButton, GiveawayProvider, useGiveaway } from '../landing/giveaway/state.jsx';
-import { GIVEAWAY_DESCRIPTION, GIVEAWAY_RULES_PATH, GIVEAWAY_TITLE, GIVEAWAY_URL, ORIGIN } from '../landing/giveaway/giveawayMeta.js';
+import { GIVEAWAY_DESCRIPTION, GIVEAWAY_RULES_PATH, GIVEAWAY_TITLE, GIVEAWAY_URL, MAX_ENTRIES, MAX_WINNERS, ORIGIN, PRIZE_CAP_CUSTOMERS, PRIZE_CAP_MONTHLY } from '../landing/giveaway/giveawayMeta.js';
 
 // /giveaway: a winner every 100 entries, 12 months of Vision credited to their account. Built from the
-// owner's brief (giveaway-page-ide-prompt.md, 2026-12-21): its copy word for word, bracketed placeholders
-// left in for the owner to fill. No site navigation: its own header row (GiveawayTop) and footer row.
-// Dark hero, light sections (white and #f8fafc), the near-black year timeline, the dark close. Every
-// "Enter to win" opens the entry popup (EntryDialog). The numbers come from landing/giveaway/api.js, a
-// mock until the backend exists. Styles: landing/giveaway/giveaway.css (.gw-*). Pre-rendered
-// (entry-server.jsx), so nothing here reads window or document while rendering.
+// owner's brief (giveaway-page-ide-prompt.md, 2026-12-21): its copy word for word. Its placeholders were
+// filled from the owner's answers (2026-12-21: US residents 18+, the credit capped at the 500-customer
+// price, ten winners), and the optional founder line was left out. No site navigation: its own header
+// row (GiveawayTop) and footer row. Dark hero, light sections (white and #f8fafc), the near-black year
+// timeline, the dark close. Every "Enter to win" opens the entry popup (EntryDialog). The numbers come
+// from landing/giveaway/api.js (/api/giveaway, server/giveaway.js). Styles: landing/giveaway/giveaway.css
+// (.gw-*). Pre-rendered (entry-server.jsx), so nothing here reads window or document while rendering.
+
+const COUNT = new Intl.NumberFormat('en-US');
 
 const STEPS = [
   ['Enter in under a minute', 'Your email and company name. One entry per company.'],
@@ -66,13 +69,14 @@ const WIN_ROUTES = [
 ];
 
 // The questions: [question, bold lead-in, the rest]. Shown in the FAQ and sent as FAQPage structured
-// data from this one list, so the two always match. The bracketed placeholders are the owner's to fill.
+// data from this one list, so the two always match. The last sentences of the first, third and fifth
+// answers fill the brief's placeholders, from the owner's answers (2026-12-21).
 export const FAQ = [
-  ['Who can enter?', 'Pool service companies new to Poolnautics.', 'That means you’re not a customer yet, or you joined within the 60 days before you enter. One entry per company, and you don’t need to buy anything. [ELIGIBILITY: COUNTRIES OR STATES]'],
+  ['Who can enter?', 'Pool service companies new to Poolnautics.', 'That means you’re not a customer yet, or you joined within the 60 days before you enter. One entry per company, and you don’t need to buy anything. You need to be 18 or older and live in the US, and the company has to work in the US.'],
   ['I’m already a customer. Can I enter?', 'If you joined in the last 60 days, yes.', 'Your account has to be 60 days old or less on the day you enter. If you win, the 12 months are credited to it. And if you enter first and sign up later, you stay eligible.'],
-  ['What exactly is the prize?', 'Twelve months of Vision, our top plan.', 'Nothing is held back, your whole team can use it, and it’s sized to however many customers you have. Each winner gets their own 12 months. [CONFIRM ANY SIZE CAP]'],
+  ['What exactly is the prize?', 'Twelve months of Vision, our top plan.', `Nothing is held back, your whole team can use it, and it’s sized to however many customers you have. Each winner gets their own 12 months. The credit goes up to the price for ${PRIZE_CAP_CUSTOMERS} customers, $${PRIZE_CAP_MONTHLY} a month; a bigger company pays only the difference.`],
   ['What happens after the 12 months?', 'Your call.', 'Stay on at the regular price or stop. You’re never tied in, and all your data can be downloaded as spreadsheet files.'],
-  ['When are winners drawn?', 'Every 100 entries.', 'The moment entry 100 comes in, we pick one company at random and email them the same day. Then the count starts again. [WINNER CAP OR END DATE]'],
+  ['When are winners drawn?', 'Every 100 entries.', `The moment entry 100 comes in, we pick one company at random and email them the same day. Then the count starts again. The giveaway ends with the ${MAX_WINNERS}th winner, drawn at entry ${COUNT.format(MAX_ENTRIES)}.`],
   ['What if I don’t win my draw?', 'You stay in.', 'Your entry carries over to every later draw until you win, so entering early gets you more chances.'],
   ['Should I wait for the draw before trying it?', 'No.', 'You can try it for 30 days without entering a card, and a win is credited to your account whenever you started.'],
 ];
@@ -168,14 +172,15 @@ function Prize() {
         <Head id="gw-prize" eyebrow="The prize" title="A year of the admin work handled for you." subtitle="Twelve months of Vision, our top plan, with unlimited technicians and office staff." />
         <figure className="gw-shot">
           <div className="gw-shot-bar" aria-hidden="true"><span /><span /><span /></div>
-          {/* The owner supplies both files (public/images/); these are placeholders of the same names.
-              Under 641px the phone mockup takes over. */}
+          {/* Both captured from the homepage hero's own dashboard mockup (the owner's choice, 2026-12-21):
+              the desktop one in its light theme, the phone one the iPhone's screen, its corners transparent.
+              Under 641px the phone one takes over. A new image needs its own width and height here. */}
           <picture>
-            <source media="(max-width: 640px)" srcSet="/images/giveaway-dashboard-phone.webp" width="900" height="1950" />
+            <source media="(max-width: 640px)" srcSet="/images/giveaway-dashboard-phone.webp" width="900" height="1951" />
             <img
               src="/images/giveaway-dashboard.webp"
               width="2400"
-              height="1500"
+              height="1415"
               loading="lazy"
               decoding="async"
               alt="Poolnautics dashboard showing invoiced revenue, recurring revenue and technician route progress"
@@ -246,7 +251,6 @@ function Why() {
             <p className="gw-eyebrow gw-eyebrow--light">Why we’re doing this</p>
             <h2 id="gw-why" className="gw-h2">A demo can’t show you a year. So we’re handing one out.</h2>
             <p>Poolnautics came out of a working pool service company, where the same office chores kept swallowing the week. Watching a walkthrough doesn’t tell you what it’s like to have those chores gone. Running your company on it for twelve months does, so every 100 entries we give one company exactly that.</p>
-            <p className="gw-why-quote">[OPTIONAL: A LINE FROM JONATHAN, IN HIS OWN WORDS]</p>
           </div>
           <div className="gw-why-stats">
             <h3>What it did at founder Jonathan Timms’s own pool company</h3>
@@ -334,7 +338,7 @@ function Foot() {
     <footer id="gw-foot" className="gw-foot">
       <div className="container">
         <div className="gw-foot-in">
-          <p>No purchase necessary. Void where prohibited. Open to [ELIGIBILITY]. <a href={GIVEAWAY_RULES_PATH}>Official rules</a> · <a href="/privacy">Privacy</a></p>
+          <p>No purchase necessary. Void where prohibited. Open to legal residents of the 50 US states and DC, 18 or older. <a href={GIVEAWAY_RULES_PATH}>Official rules</a> · <a href="/privacy">Privacy</a></p>
           <p>© 2026 Poolnautics LLC · St. Petersburg, Florida</p>
         </div>
       </div>

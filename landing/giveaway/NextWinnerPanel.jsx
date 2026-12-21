@@ -1,15 +1,16 @@
 import React from 'react';
 import { Trophy } from 'lucide-react';
 import { EnterButton, useCountUp, useGiveaway } from './state.jsx';
-import { BATCH_SIZE, GIVEAWAY_RULES_PATH, PRIZE_MONTHS, PRIZE_VALUE } from './giveawayMeta.js';
+import { BATCH_SIZE, GIVEAWAY_RULES_PATH, MAX_ENTRIES, PRIZE_MONTHS, PRIZE_VALUE } from './giveawayMeta.js';
 import { toGo } from './logic.js';
 
 // The hero's "next winner" panel. The count rises from 0 to the real one, with the bar, over about 1.3s
 // once it arrives (at once with reduced motion). Only transforms move: the bar fills by sliding, so
-// nothing around it changes size.
+// nothing around it changes size. Once all the entries are in (ended), it stays full and says so.
 
 export default function NextWinnerPanel() {
-  const { count, lastWinner, loaded, failed } = useGiveaway();
+  const { count: live, lastWinner, ended, loaded, failed } = useGiveaway();
+  const count = ended ? BATCH_SIZE : live;
   const shown = Math.round(useCountUp(loaded ? count : 0));
   return (
     <aside className="gw-panel" aria-labelledby="gw-panel-label">
@@ -36,7 +37,11 @@ export default function NextWinnerPanel() {
         <div className="gw-bar-glow" aria-hidden="true"><span style={{ transform: `translateX(${(shown / BATCH_SIZE) * 100 - 100}%)` }} /></div>
         <div className="gw-bar-track"><span className="gw-bar-fill" style={{ transform: `translateX(${(shown / BATCH_SIZE) * 100 - 100}%)` }} /></div>
       </div>
-      <p className="gw-panel-caption">The winner is drawn the moment entry 100 comes in, then the count starts again.</p>
+      <p className="gw-panel-caption">
+        {ended
+          ? `Entries are closed: all ${MAX_ENTRIES.toLocaleString('en-US')} are in, and the last winner is drawn from them.`
+          : 'The winner is drawn the moment entry 100 comes in, then the count starts again.'}
+      </p>
       <ul className="gw-stats">
         <li><strong>1 in {BATCH_SIZE}</strong><span>entries wins</span></li>
         <li><strong>{PRIZE_MONTHS} months</strong><span>of Vision</span></li>

@@ -18,9 +18,21 @@ export const BATCH_SIZE = 100; // a winner is drawn at every 100th entry
 export const PRIZE_MONTHS = 12; // of Vision, credited to the winner's account
 export const NEW_ACCOUNT_DAYS = 60; // a customer whose account is this new or newer may enter
 
-// "$948+ per winner": a year of Vision at the smallest size's monthly price (pricingPlans.js), so it
-// follows any price change. "+" because Vision is priced by active customers.
+// The owner's answers (2026-12-21): open to legal US residents 18 or older; it ends with the 10th winner
+// (so entries close at the 1,000th); and the monthly credit is capped at Vision's 251–500 price.
+export const MAX_WINNERS = 10;
+export const MAX_ENTRIES = BATCH_SIZE * MAX_WINNERS;
+// The day entries open, as the official rules state it. Set to the day the page goes live.
+export const GIVEAWAY_STARTS = 'December 21, 2026';
+
+// "$948+ per winner": a year of Vision at the smallest size's monthly price (pricingPlans.js). "+"
+// because Vision is priced by active customers, up to the cap below. The official rules state these
+// values, so a price change in pricingPlans.js fails logic.test.mjs until the rules are looked at.
+const CAP_BRACKET = BRACKETS[3]; // ['251–500', 349, 559]
 export const PRIZE_VALUE = BRACKETS[0][2] * PRIZE_MONTHS;
+export const PRIZE_CAP_CUSTOMERS = 500;
+export const PRIZE_CAP_MONTHLY = CAP_BRACKET[2];
+export const PRIZE_MAX_VALUE = PRIZE_CAP_MONTHLY * PRIZE_MONTHS;
 
 // Popup step 2's optional questions, worded as the brief lists them.
 export const POOL_OPTIONS = ['Up to 50', '51 to 150', '151 to 250', '251 to 500', 'More than 500'];

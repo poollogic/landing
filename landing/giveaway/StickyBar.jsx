@@ -8,7 +8,7 @@ import { BATCH_SIZE } from './giveawayMeta.js';
 // page; the observers decide once the page is running.
 
 export default function StickyBar() {
-  const { count, openEntry } = useGiveaway();
+  const { count, ended, openEntry } = useGiveaway();
   const [heroOut, setHeroOut] = useState(false);
   const [endIn, setEndIn] = useState(false);
 
@@ -27,7 +27,7 @@ export default function StickyBar() {
     return () => { heroObs.disconnect(); endObs.disconnect(); };
   }, []);
 
-  const shown = heroOut && !endIn;
+  const shown = heroOut && !endIn && !ended; // nothing to count toward once all the entries are in
   return (
     <div className={`gw-sticky${shown ? ' is-shown' : ''}`}>
       <div className="container gw-sticky-in">

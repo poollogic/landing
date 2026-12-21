@@ -3,7 +3,7 @@ import { ArrowRight, Check, X } from 'lucide-react';
 import Turnstile from '../Turnstile.jsx';
 import { ctaHref } from '../onboarding.js';
 import { giveawayApi, USES_TURNSTILE } from './api.js';
-import { BATCH_SIZE, GIVEAWAY_RULES_PATH, POOL_OPTIONS, SOFTWARE_OPTIONS } from './giveawayMeta.js';
+import { BATCH_SIZE, GIVEAWAY_RULES_PATH, MAX_ENTRIES, POOL_OPTIONS, SOFTWARE_OPTIONS } from './giveawayMeta.js';
 import { entries, nextNumber, remainingAfter } from './logic.js';
 import { useGiveaway } from './state.jsx';
 import { CopyLink, ShareButtons } from './Share.jsx';
@@ -21,12 +21,13 @@ const ERROR_TEXT = {
   duplicate: 'That email is already entered, and it stays in every draw until it wins.',
   invalid: 'Please check your email and company name, then try again.',
   check_failed: 'The bot check didn’t go through. Please reload the page and try again.',
+  closed: `The giveaway just closed: all ${MAX_ENTRIES.toLocaleString('en-US')} entries are in.`,
   rate_limited: 'Too many tries from here. Please try again in a few minutes.',
   unavailable: 'We couldn’t save your entry. Please try again in a moment.',
 };
 
 const EntryDialog = forwardRef(function EntryDialog(_, ref) {
-  const { count, referral, entered } = useGiveaway();
+  const { count, ended, referral, entered } = useGiveaway();
   const dialogRef = useRef(null);
   const opener = useRef(null);
   const pressedOnBackdrop = useRef(false);
@@ -133,7 +134,17 @@ const EntryDialog = forwardRef(function EntryDialog(_, ref) {
           <X size={18} strokeWidth={2} aria-hidden="true" />
         </button>
 
-        {!entry ? (
+        {!entry && ended ? (
+          // All the entries are in (the giveaway ends with the 10th winner). Wording: Claude's, for the owner.
+          <div className="gw-done">
+            <h2 id="gw-dialog-title" className="gw-dialog-title" tabIndex={-1}>Entries are closed</h2>
+            <p className="gw-dialog-sub">All {MAX_ENTRIES.toLocaleString('en-US')} entries are in, so the giveaway isn’t taking new ones. You can still try Poolnautics free for a month, with no card needed.</p>
+            <a href={ctaHref('dark')} className="hero-cta gw-cta gw-cta-full">
+              <span className="hero-cta-label">Start free trial</span>
+              <ArrowRight size={18} strokeWidth={1.8} aria-hidden="true" />
+            </a>
+          </div>
+        ) : !entry ? (
           <form className="gw-form" onSubmit={submit}>
             <h2 id="gw-dialog-title" className="gw-dialog-title" tabIndex={-1}>Enter the giveaway</h2>
             <p className="gw-dialog-sub">You’d be entry {nextNumber(count)} of {BATCH_SIZE} toward the next winner.</p>

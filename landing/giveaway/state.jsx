@@ -13,14 +13,15 @@ const REF_RE = /^[A-Za-z0-9_-]{1,40}$/;
 const REFRESH_MS = 60_000;
 
 export function GiveawayProvider({ children }) {
-  const [status, setStatus] = useState({ count: 0, lastWinner: null, loaded: false, failed: false });
+  // ended: all the entries are in (it ends with the 10th winner, at entry 1,000).
+  const [status, setStatus] = useState({ count: 0, lastWinner: null, ended: false, loaded: false, failed: false });
   const [referral, setReferral] = useState(null);
   const dialogRef = useRef(null);
 
   const refresh = useCallback(async () => {
     try {
       const s = await giveawayApi.getStatus();
-      setStatus({ count: s.count, lastWinner: s.lastWinner, loaded: true, failed: false });
+      setStatus({ count: s.count, lastWinner: s.lastWinner, ended: s.ended, loaded: true, failed: false });
     } catch {
       setStatus((p) => ({ ...p, failed: true }));
     }

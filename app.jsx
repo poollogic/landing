@@ -578,14 +578,15 @@ export const ROUTE_META = {
   giveaway: {
     title: GIVEAWAY_TITLE, // landing/giveaway/giveawayMeta.js, shared with the page's WebPage JSON-LD
     description: GIVEAWAY_DESCRIPTION,
+    ...shareImage('giveaway'),
     path: GIVEAWAY_PATH,
   },
-  // Its rules: a stub, kept out of search results until the owner's text is in.
+  // Its official rules.
   giveawayRules: {
     title: RULES_TITLE,
     description: RULES_DESCRIPTION,
+    ...shareImage('giveawayRules'),
     path: GIVEAWAY_RULES_PATH,
-    robots: 'noindex,follow',
   },
 };
 

@@ -514,10 +514,8 @@
 .gw-chip:has(input:focus-visible) { outline: 2px solid #93c5fd; outline-offset: 2px; }
 .gw-done > .hero-cta { margin-top: 22px; }
 
-/* ---------- The rules page (pages/giveaway-rules.jsx) ---------- */
-.gw-rules-main { padding-block: 64px 120px; }
-.gw-rules h1 { margin: 0; font-size: 40px; font-weight: 700; line-height: 1.12; letter-spacing: -0.03em; color: #0f172a; }
-.gw-rules-main p { max-width: 720px; margin: 20px 0 0; font-size: 17px; line-height: 1.65; color: #56657f; }
+/* The rules page (pages/giveaway-rules.jsx) is the legal pages' own layout (components/legal/legal.css)
+   under the giveaway's header row: nothing of its own here but the base at the top. */
 
 /* ---------- Small desktops, 1024–1279px: a narrower panel and a smaller headline, so it stays on two lines ---------- */
 @media (min-width: 1024px) and (max-width: 1279.98px) {
@@ -561,6 +559,9 @@
   .gw-stats span { font-size: 12.5px; }
   .gw-steps-list { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .gw-shot { max-width: 320px; overflow: visible; border: 0; border-radius: 0; background: none; box-shadow: none; }
+  /* The phone screenshot is near-white: a hairline and a soft shadow keep its edge on the white band.
+     Its corners match the image's own (38px on a 310px screen). */
+  .gw-shot img { border-radius: 12.25% / 5.65%; box-shadow: 0 0 0 1px #e2e8f0, 0 24px 48px -24px rgba(15, 23, 42, .28); }
   .gw-shot-bar { display: none; }
   .gw-cards { grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 40px; }
   .gw-timeline > li { grid-template-columns: minmax(0, 1fr); }
@@ -586,7 +587,6 @@
   .gw-foot-in { padding-bottom: calc(28px + 72px + env(safe-area-inset-bottom)); }
   .gw-dialog-card { padding: 26px 22px; }
   .gw-dialog-title { font-size: 22px; }
-  .gw-rules h1 { font-size: 32px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
