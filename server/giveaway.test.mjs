@@ -61,8 +61,8 @@ test('an entry counts the moment it saves: entry 1, its own link, a receipt', as
   const receipt = sent.find((s) => s.url.endsWith('/emails'));
   assert.deepEqual(receipt.body.to, ['mike@bayside.com']);
   assert.equal(receipt.body.subject, 'Your entry is confirmed (1 of 100)');
-  assert.equal(receipt.body.from, 'Poolnautics <support@poolnautics.com>');
-  assert.equal(receipt.body.reply_to, 'support@poolnautics.com');
+  assert.equal(receipt.body.from, 'Poolnautics <support@poolnautics.app>');
+  assert.equal(receipt.body.reply_to, 'support@poolnautics.app');
   assert.ok(receipt.body.text.includes(data.referralUrl));
   assert.equal(receipt.body.html, undefined); // plain text, like a confirmation
 });

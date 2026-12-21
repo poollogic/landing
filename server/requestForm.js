@@ -48,7 +48,7 @@ export const DEFAULT_ORIGINS = ['https://getpoolnautics.com', 'https://www.getpo
 export const DEFAULT_FROM = 'Jonathan Timms <jonathan@poollogic.app>';
 // Every email the site sends (the forms here, the giveaway in server/giveaway.js) comes from the support
 // address, and replies to confirmations go to it (the owner, 2026-12-21).
-export const SUPPORT_EMAIL = 'support@poolnautics.com';
+export const SUPPORT_EMAIL = 'support@poolnautics.app';
 export const SUPPORT_FROM = `Poolnautics <${SUPPORT_EMAIL}>`;
 export const EMAIL_RE = /^[^\s@<>()[\],;:"]+@[^\s@<>()[\],;:"]+\.[a-z]{2,}$/i;
 
@@ -169,10 +169,9 @@ export async function resend(env, path, payload, { quiet = false } = {}) {
 }
 
 /**
- * Sends one email from the support address. Resend sends from a domain only once it's verified there
- * (poolnautics.com wasn't on 2026-12-21): while it refuses, the same email goes from MAIL_FROM instead,
- * so no request or confirmation is lost, and the switch happens by itself the moment the domain is
- * verified. Each fallback is logged.
+ * Sends one email from the support address. Resend sends only from domains verified there
+ * (poolnautics.app has its records, 2026-12-21). If Resend ever refuses it, the same email goes from
+ * MAIL_FROM instead, so no request or confirmation is lost. Each fallback is logged.
  */
 export async function sendEmail(env, message) {
   const from = SUPPORT_FROM;

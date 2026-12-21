@@ -12,7 +12,7 @@ const kvStore = () => {
 let sent;
 let turnstileOk;
 let existingContact;
-let supportRefused; // Resend refusing support@poolnautics.com (its domain not verified there yet)
+let supportRefused; // Resend refusing support@poolnautics.app (its domain not verified there yet)
 beforeEach(() => {
   sent = [];
   turnstileOk = true;
@@ -21,8 +21,8 @@ beforeEach(() => {
   globalThis.fetch = async (url, init) => {
     if (String(url).includes('turnstile')) return new Response(JSON.stringify({ success: turnstileOk }));
     const body = init.body ? JSON.parse(init.body) : null;
-    if (supportRefused && body?.from?.includes('@poolnautics.com')) {
-      return new Response('{"name":"validation_error","message":"The poolnautics.com domain is not verified."}', { status: 403 });
+    if (supportRefused && body?.from?.includes('@poolnautics.app')) {
+      return new Response('{"name":"validation_error","message":"The poolnautics.app domain is not verified."}', { status: 403 });
     }
     sent.push({ url: String(url), body });
     if (existingContact && String(url).endsWith('/contacts')) return new Response('{"name":"conflict"}', { status: 409 });
@@ -56,12 +56,12 @@ test('a good waitlist request: owner email, confirmation, contact in the Waitlis
   assert.equal(sent[2].body.email, 'mike@example.com');
 });
 
-test('every email goes from support@poolnautics.com, and confirmations are answered there', async () => {
+test('every email goes from support@poolnautics.app, and confirmations are answered there', async () => {
   await call(good(), env({ MAIL_FROM: 'Jonathan Timms <jonathan@poollogic.app>' }));
   const emails = sent.filter((s) => s.url.endsWith('/emails'));
-  assert.deepEqual(emails.map((s) => s.body.from), ['Poolnautics <support@poolnautics.com>', 'Poolnautics <support@poolnautics.com>']);
+  assert.deepEqual(emails.map((s) => s.body.from), ['Poolnautics <support@poolnautics.app>', 'Poolnautics <support@poolnautics.app>']);
   assert.equal(emails[0].body.reply_to, 'mike@example.com'); // the owner's copy: a reply goes to the person
-  assert.equal(emails[1].body.reply_to, 'support@poolnautics.com'); // their confirmation: a reply goes to support
+  assert.equal(emails[1].body.reply_to, 'support@poolnautics.app'); // their confirmation: a reply goes to support
 });
 
 test('while Resend refuses the support address, each email goes from MAIL_FROM instead', async () => {

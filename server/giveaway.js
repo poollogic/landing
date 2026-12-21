@@ -35,7 +35,7 @@
 //   RESEND_API_KEY        the receipt and the owner's batch email (without it, entries still save)
 //   NOTIFY_TO             gets the "batch is full" email
 //   MAIL_FROM, TURNSTILE_SECRET_KEY, ALLOWED_ORIGINS, MAIL_DRY_RUN: as the forms use them (emails go from
-//                         support@poolnautics.com, MAIL_FROM only while Resend refuses it: sendEmail)
+//                         support@poolnautics.app, MAIL_FROM only while Resend refuses it: sendEmail)
 //   GIVEAWAY_SEGMENT_ID   optional: a Resend segment each entrant is added to (the popup's fine print
 //                         says they'll hear about the giveaway and Poolnautics)
 
