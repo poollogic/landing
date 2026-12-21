@@ -60,8 +60,9 @@ test('an entry counts the moment it saves: entry 1, its own link, a receipt', as
   assert.notEqual(row.token_hash, data.token); // only its hash is kept
   const receipt = sent.find((s) => s.url.endsWith('/emails'));
   assert.deepEqual(receipt.body.to, ['mike@bayside.com']);
-  assert.match(receipt.body.subject, /entry 1 of 100/);
+  assert.equal(receipt.body.subject, 'Your entry is confirmed (1 of 100)');
   assert.ok(receipt.body.text.includes(data.referralUrl));
+  assert.equal(receipt.body.html, undefined); // plain text, like a confirmation
 });
 
 test('the same email again is refused and takes no number', async () => {
@@ -229,8 +230,13 @@ test('without a database, or for the wrong address or method', async () => {
   assert.equal((await call(e, 'GET', '/entries')).status, 405);
 });
 
-test('the receipt names the round being full on entry 100', () => {
-  const r = receiptEmail({ company: 'Bayside Pool Co.', number: 100, referralUrl: 'https://getpoolnautics.com/giveaway?ref=ABCD2345' });
-  assert.match(r.text, /for Bayside Pool Co\. Yours is entry 100 of 100, the last one/);
-  assert.doesNotMatch(r.html, /<script/);
+test('the receipt reads as a confirmation: the entry, when, and entry 100 told a winner is drawn now', () => {
+  const at = Date.UTC(2026, 11, 21, 17, 21);
+  const r = receiptEmail({ company: 'Bayside Pool Co.', number: 100, referralUrl: 'https://getpoolnautics.com/giveaway?ref=ABCD2345', enteredAt: at });
+  assert.equal(r.subject, 'Your entry is confirmed (100 of 100)');
+  assert.match(r.text, /This confirms your entry in the Poolnautics giveaway for Bayside Pool Co\.\n/);
+  assert.match(r.text, /Entry: 100 of 100\nEntered: December 21, 2026 at 12:21 PM ET/);
+  assert.match(r.text, /Yours is entry 100, so a winner is drawn now/);
+  assert.doesNotMatch(`${r.subject} ${r.text}`, /Want the draw|sooner|free/i); // no sales lines
+  assert.equal(r.html, undefined);
 });

@@ -196,7 +196,7 @@ async function createEntry(request, env, now, waitUntil) {
   const referralUrl = `${GIVEAWAY_URL}?ref=${refCode}`;
 
   // The entry is saved and counts already: the emails are best effort, and don't hold up the answer.
-  const mail = sendEmails(env, { email, company, number, batch, seq, referralUrl }).catch((err) => console.error('Giveaway emails:', err));
+  const mail = sendEmails(env, { email, company, number, batch, seq, referralUrl, enteredAt: now }).catch((err) => console.error('Giveaway emails:', err));
   if (waitUntil) waitUntil(mail);
   else await mail;
 
@@ -227,28 +227,30 @@ async function saveAnswers(request, env, id) {
 }
 
 // ── The emails ───────────────────────────────────────────────────────────────
-// (Wording: Claude's placeholder, 2026-12-21, for the owner to review.)
+// (Wording: Claude's, 2026-12-21, for the owner to review.)
 const SIGNATURE = ['Jonathan Timms', 'Founder, Poolnautics', 'getpoolnautics.com'];
 const RULES_URL = `${ORIGIN}${GIVEAWAY_RULES_PATH}`;
+const ENTERED_AT = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', dateStyle: 'long', timeStyle: 'short' });
 
-export function receiptEmail({ company, number, referralUrl }) {
-  const place = number === BATCH_SIZE
-    ? `Yours is entry ${number} of ${BATCH_SIZE}, the last one in this round, so its winner is drawn next.`
-    : `Yours is entry ${number} of ${BATCH_SIZE}. When entry ${BATCH_SIZE} is in, a winner is drawn and gets ${PRIZE_MONTHS} months of Poolnautics, credited to their account.`;
-  const paragraphs = [
+// The receipt is a confirmation, written and sent like one so Gmail files it with confirmations, not in
+// Promotions (the first live receipt landed there, 2026-12-21; the owner wants confirmations kept out of
+// it): plain text only, no HTML; the entry's details as facts; no sales lines or "giveaway" in the
+// subject. Gmail still decides the tab; this is what moves it.
+export function receiptEmail({ company, number, referralUrl, enteredAt = Date.now() }) {
+  const next = number === BATCH_SIZE
+    ? `Yours is entry ${BATCH_SIZE}, so a winner is drawn now from the entries in. If it isn’t you, your entry stays in for the next drawing.`
+    : `When entry ${BATCH_SIZE} is in, one company is drawn at random and gets ${PRIZE_MONTHS} months of Poolnautics credited to its account. If it isn’t you, your entry stays in for the next drawing.`;
+  const lines = [
     'Hi,',
-    `You’re in the Poolnautics giveaway for ${endSentence(company)} ${place}`,
-    'Want the draw to come sooner? Share your own link with other pool companies:',
-    referralUrl,
-    `The official rules are at ${RULES_URL}. If you have a question, just reply to this email.`,
+    `This confirms your entry in the Poolnautics giveaway for ${endSentence(company)}`,
+    [`Entry: ${number} of ${BATCH_SIZE}`, `Entered: ${ENTERED_AT.format(new Date(enteredAt))} ET`].join('\n'),
+    next,
+    `Your share link: ${referralUrl}\nOfficial rules: ${RULES_URL}`,
+    'If you have a question, just reply to this email.',
   ];
-  const html = (p) => (p === referralUrl
-    ? `<p style="margin:0 0 14px"><a href="${escapeHtml(p)}" style="color:#1d65f4">${escapeHtml(p)}</a></p>`
-    : `<p style="margin:0 0 14px">${escapeHtml(p)}</p>`);
   return {
-    subject: `You’re entry ${number} of ${BATCH_SIZE} in the Poolnautics giveaway`,
-    text: `${paragraphs.join('\n\n')}\n\n${SIGNATURE.join('\n')}`,
-    html: `<div style="font:15px/1.6 -apple-system,Segoe UI,sans-serif;color:#1d1d1f;max-width:560px">${paragraphs.map(html).join('')}<p style="margin:22px 0 0">${SIGNATURE.map(escapeHtml).join('<br>')}</p></div>`,
+    subject: `Your entry is confirmed (${number} of ${BATCH_SIZE})`,
+    text: `${lines.join('\n\n')}\n\n${SIGNATURE.join('\n')}`,
   };
 }
 
