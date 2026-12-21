@@ -164,21 +164,24 @@ export async function resend(env, path, payload, { quiet = false } = {}) {
     headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, ...(payload ? { 'content-type': 'application/json' } : {}) },
     body: payload ? JSON.stringify(payload) : undefined,
   });
-  if (!res.ok && !quiet) console.error('Resend', path, res.status, (await res.text()).slice(0, 300));
-  return { ok: res.ok };
+  if (res.ok) return { ok: true };
+  const reason = `${res.status} ${(await res.text()).slice(0, 300)}`;
+  if (!quiet) console.error('Resend', path, reason);
+  return { ok: false, reason };
 }
 
 /**
- * Sends one email from the support address. Resend sends only from domains verified there
- * (poolnautics.app has its records, 2026-12-21). If Resend ever refuses it, the same email goes from
- * MAIL_FROM instead, so no request or confirmation is lost. Each fallback is logged.
+ * Sends one email from the support address. Resend sends from it only with an API key allowed to use
+ * poolnautics.app (RESEND_API_KEY; the first key, "poollogic.app forms", wasn't: 403, 2026-12-21). If
+ * Resend ever refuses it, the same email goes from MAIL_FROM instead, so no request or confirmation is
+ * lost, and Resend's reason is logged.
  */
 export async function sendEmail(env, message) {
   const from = SUPPORT_FROM;
   const first = await resend(env, '/emails', { from, ...message }, { quiet: true });
   const fallback = env.MAIL_FROM || DEFAULT_FROM;
   if (first.ok || fallback === from) return first;
-  console.warn(`Resend refused to send from ${from} (is its domain verified in Resend?); sent from ${fallback} instead.`);
+  console.warn(`Resend refused to send from ${from} (${first.reason}); sent from ${fallback} instead.`);
   return resend(env, '/emails', { from: fallback, ...message });
 }
 
