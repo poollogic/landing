@@ -41,3 +41,19 @@ CREATE VIEW IF NOT EXISTS batch_entries AS
          (SELECT COUNT(*) FROM entries r WHERE r.referred_by = e.ref_code) AS referrals,
          referred_by, pools, software, country, created_at, id
   FROM entries e;
+
+-- The site's email unsubscribe list (server/unsubscribe.js), kept in this database for every email the
+-- site sends, not just the giveaway's. One row per address sent a marketing email, with the code its
+-- unsubscribe link carries (getpoolnautics.com/unsubscribe?t=CODE). To unsubscribe someone by hand (they
+-- asked by email):
+--   INSERT INTO email_prefs (email, unsubscribed_at, unsubscribed_via) VALUES ('name@example.com', strftime('%Y-%m-%dT%H:%M:%fZ', 'now'), 'by hand')
+--     ON CONFLICT (email) DO UPDATE SET unsubscribed_at = excluded.unsubscribed_at, unsubscribed_via = excluded.unsubscribed_via;
+-- Everyone unsubscribed:
+--   SELECT email, unsubscribed_at, unsubscribed_via FROM email_prefs WHERE unsubscribed_at IS NOT NULL;
+CREATE TABLE IF NOT EXISTS email_prefs (
+  email            TEXT PRIMARY KEY,         -- trimmed and lower-cased
+  token            TEXT NOT NULL UNIQUE DEFAULT (lower(hex(randomblob(18)))), -- the code in its unsubscribe link
+  created_at       TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+  unsubscribed_at  TEXT,                     -- ISO 8601, UTC; NULL while subscribed (and again after "Subscribe again")
+  unsubscribed_via TEXT                      -- 'page' (the page's button), 'one-click' (Gmail's own Unsubscribe) or 'by hand'
+);

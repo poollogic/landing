@@ -142,12 +142,13 @@ function previewLikePages() {
       const csp = headerText.match(/^\s*Content-Security-Policy(?:-Report-Only)?:\s*(.+)$/m)?.[1].replace(/;\s*upgrade-insecure-requests/, '') ?? null;
       // The calculator widgets (/embed/*): their own policy (framed by anyone) and noindex, as Cloudflare sends them.
       const embedCsp = headerText.match(/^\/embed\/\*\n(?:[ \t]+.*\n)*?[ \t]+Content-Security-Policy(?:-Report-Only)?:\s*(.+)$/m)?.[1].replace(/;\s*upgrade-insecure-requests/, '') ?? null;
-      // The giveaway's API (/api/giveaway/*: a Pages Function live, server/giveaway.js), run here too, on a
-      // database that starts empty with each preview and lives in memory (server/d1-sqlite.mjs; emails
-      // only logged), so /giveaway counts and enters as it does live, and the SEO check sees no 404.
+      // The giveaway's API (/api/giveaway/*: a Pages Function live, server/giveaway.js) and the unsubscribe
+      // page (/unsubscribe, server/unsubscribe.js), run here too, on one database that starts empty with each
+      // preview and lives in memory (server/d1-sqlite.mjs; emails only logged), so /giveaway counts and
+      // enters as it does live, and the SEO check sees no 404.
       let giveaway;
       server.middlewares.use((req, res, next) => {
-        if (!/^\/api\/giveaway(\/|$|\?)/.test(req.url || '')) return next();
+        if (!/^\/(api\/giveaway|unsubscribe)(\/|$|\?)/.test(req.url || '')) return next();
         (giveaway ??= previewGiveaway(server.config.root)).then((handle) => handle(req, res)).catch(next);
       });
       server.middlewares.use((req, res, next) => {
@@ -164,11 +165,11 @@ function previewLikePages() {
   };
 }
 
-// The giveaway handler for vite preview (above): loaded from its own files (not bundled into this config),
-// with the bindings Cloudflare gives it live swapped for in-memory ones.
+// The giveaway and unsubscribe handlers for vite preview (above): loaded from their own files (not bundled
+// into this config), with the bindings Cloudflare gives them live swapped for in-memory ones.
 async function previewGiveaway(root) {
   const load = (file) => import(pathToFileURL(join(root, file)).href);
-  const [{ handleGiveaway }, { sqliteD1 }] = await Promise.all([load('server/giveaway.js'), load('server/d1-sqlite.mjs')]);
+  const [{ handleGiveaway }, { handleUnsubscribe }, { sqliteD1 }] = await Promise.all([load('server/giveaway.js'), load('server/unsubscribe.js'), load('server/d1-sqlite.mjs')]);
   const kv = new Map();
   const env = {
     GIVEAWAY_DB: sqliteD1(),
@@ -182,7 +183,8 @@ async function previewGiveaway(root) {
     const headers = new Headers();
     for (const [name, value] of Object.entries(req.headers)) if (value !== undefined) headers.set(name, Array.isArray(value) ? value.join(', ') : value);
     const request = new Request(new URL(req.url, origin), { method: req.method, headers, body: ['GET', 'HEAD'].includes(req.method) ? undefined : Buffer.concat(chunks) });
-    const answer = await handleGiveaway(request, { ...env, ALLOWED_ORIGINS: origin });
+    const handle = req.url.startsWith('/unsubscribe') ? handleUnsubscribe : handleGiveaway;
+    const answer = await handle(request, { ...env, ALLOWED_ORIGINS: origin });
     res.statusCode = answer.status;
     answer.headers.forEach((value, name) => res.setHeader(name, value));
     res.end(Buffer.from(await answer.arrayBuffer()));

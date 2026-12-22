@@ -24,24 +24,28 @@
 // An entry counts the moment it's saved (the owner, 2026-12-21). It takes the next number in a single
 // SQL statement, so two entries at the same moment can't share one, and a refused entry takes none. A
 // company already entered under another email is flagged (company_seen), never refused. The entrant
-// gets a receipt; the 100th entry of a batch also emails the owner that it's ready to draw. The draw is
+// gets a receipt (with Poolnautics' pitch and an unsubscribe link, unless they've unsubscribed); the 100th entry of a batch also emails the owner that it's ready to draw. The draw is
 // the owner's, by hand (out of scope here: ask first), from every entry so far that hasn't won (entries
 // carry over, as the page and the rules say): its result goes in the winners table. Entries close at the
 // 1,000th (the owner, 2026-12-21: ten winners).
 //
 // Environment (Cloudflare Pages → Settings → Bindings / Variables and Secrets):
-//   GIVEAWAY_DB           D1 database binding (required), set up with server/giveaway-schema.sql
+//   GIVEAWAY_DB           D1 database binding (required), set up with server/giveaway-schema.sql; it also
+//                         holds the site's unsubscribe list (email_prefs, server/unsubscribe.js)
 //   FORM_LIMITS           KV binding, the forms' own (required for entering): tries per IP
 //   RESEND_API_KEY        the receipt and the owner's batch email (without it, entries still save)
 //   NOTIFY_TO             gets the "batch is full" email
 //   MAIL_FROM, TURNSTILE_SECRET_KEY, ALLOWED_ORIGINS, MAIL_DRY_RUN: as the forms use them (emails go from
 //                         support@poolnautics.app, MAIL_FROM only while Resend refuses it: sendEmail)
 //   GIVEAWAY_SEGMENT_ID   optional: a Resend segment each entrant is added to (the popup's fine print
-//                         says they'll hear about the giveaway and Poolnautics)
+//                         says they'll hear about the giveaway and Poolnautics). Resend doesn't see the
+//                         site's unsubscribe list: exclude its addresses before sending to the segment.
 
 import { BATCH_SIZE, GIVEAWAY_RULES_PATH, GIVEAWAY_URL, MAX_ENTRIES, MAX_WINNERS, ORIGIN, POOL_OPTIONS, PRIZE_MONTHS, SOFTWARE_OPTIONS } from '../landing/giveaway/giveawayMeta.js';
+import { TRIAL_DAYS } from '../aiFacts.js';
 import { normalizeCompany, normalizeEmail } from '../landing/giveaway/logic.js';
 import { DEFAULT_ORIGINS, EMAIL_RE, SUPPORT_EMAIL, bump, escapeHtml, resend, sendEmail, sha256, verifyTurnstile } from './requestForm.js';
+import { listUnsubscribeHeaders, marketingLink } from './unsubscribe.js';
 
 export const GIVEAWAY_LIMITS = {
   maxBodyBytes: 4_000,
@@ -230,32 +234,131 @@ async function saveAnswers(request, env, id) {
 }
 
 // ── The emails ───────────────────────────────────────────────────────────────
-// (Wording: Claude's, 2026-12-21, for the owner to review.)
-const SIGNATURE = ['Jonathan Timms', 'Founder, Poolnautics', 'getpoolnautics.com'];
 const RULES_URL = `${ORIGIN}${GIVEAWAY_RULES_PATH}`;
-const ENTERED_AT = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', dateStyle: 'long', timeStyle: 'short' });
+const SIGNUP_URL = 'https://app.poolnautics.app/signup'; // the app's sign-up form (checked 2026-12-21)
+const MAILING_ADDRESS = 'Poolnautics LLC, 212 48th St N, St. Petersburg, FL 33713'; // as in the rules and the Terms
+const ENTRY_DATE = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', dateStyle: 'long' }); // December 21, 2026, in ET
+const FEATURES = [
+  'Billing: recurring invoices sent automatically on schedule, with autopay',
+  'Late payers: automatic reminders and late fees',
+  'Quotes: give customers multiple options and let them approve with one tap',
+  'Repairs: requests from the field and work orders',
+  'Routes: drag-and-drop scheduling and route optimization',
+  'Technicians: an iPhone app for photos, readings and service reports',
+  'Customers: texting and email from your business',
+];
 
-// The receipt is a confirmation, written and sent like one so Gmail files it with confirmations, not in
-// Promotions (the first live receipt landed there, 2026-12-21; the owner wants confirmations kept out of
-// it): plain text only, no HTML; the entry's details as facts; no sales lines or "giveaway" in the
-// subject. Gmail still decides the tab; this is what moves it.
-export function receiptEmail({ company, number, referralUrl, enteredAt = Date.now() }) {
-  const next = number === BATCH_SIZE
-    ? `Yours is entry ${BATCH_SIZE}, so a winner is drawn now from the entries in. If it isn’t you, your entry stays in for the next drawing.`
-    : `When entry ${BATCH_SIZE} is in, one company is drawn at random and gets ${PRIZE_MONTHS} months of Poolnautics credited to its account. If it isn’t you, your entry stays in for the next drawing.`;
-  const lines = [
-    'Hi,',
-    `This confirms your entry in the Poolnautics giveaway for ${endSentence(company)}`,
-    [`Entry: ${number} of ${BATCH_SIZE}`, `Entered: ${ENTERED_AT.format(new Date(enteredAt))} ET`].join('\n'),
-    next,
-    `Your share link: ${referralUrl}\nOfficial rules: ${RULES_URL}`,
-    'If you have a question, just reply to this email.',
+// The entrant's receipt, in the owner's words (2026-12-21), word for word. "When entry N is in" is the
+// entry that draws this entry's batch: 100, 200 … 1,000. The entry's number and time are still saved
+// (entries.seq, created_at) but no longer shown.
+//
+// The Poolnautics part (from "Didn't get a chance…" to the two links) goes only with an unsubscribe link,
+// which the sender gets only for an address that hasn't unsubscribed (marketingLink, server/unsubscribe.js).
+// Without one, the receipt is the confirmation alone.
+//
+// Plain text and HTML, made from the same blocks so they always say the same. The HTML is the app's
+// welcome email's layout (web app, accountEmails.ts): white, 560px, the Poolnautics logo top left, the
+// words as plain paragraphs. The owner tested that layout in Gmail (2026-12-20): the logo, a button and
+// preview text kept it in Updates, and only round number badges moved it to Promotions.
+const LOGO = { url: `${ORIGIN}/email/poolnautics-logo.png`, width: 160, height: 44 }; // the app's email logo, copied into public/email/
+const LINE = '\n';
+const link = (href, label) => ({ href, label }); // text: the address ("label: address" with a label); HTML: the label, else the address
+
+function receiptBlocks({ company, batch, referralUrl, enteredAt = Date.now(), unsubscribeUrl = null }) {
+  const drawnAt = (batch * BATCH_SIZE).toLocaleString('en-US');
+  const body = [
+    ['Hi,'],
+    [`This confirms your entry in the Poolnautics giveaway for ${endSentence(company)}`],
+    [`Entry date: ${ENTRY_DATE.format(new Date(enteredAt))}`],
+    [`When entry ${drawnAt} is in, one company is drawn at random and gets ${PRIZE_MONTHS} months of Poolnautics credited to its account.`],
   ];
+  if (unsubscribeUrl) {
+    body.push(
+      [{ strong: "Didn't get a chance to see what Poolnautics is?" }],
+      ["Here's the quick version. It's all-in-one software for pool service companies, and it takes care of:"],
+      { list: FEATURES },
+      [`You don't have to wait for the drawing to try it. It's free for ${TRIAL_DAYS} days, with no credit card, and we'll import your customer list for free. Starting a trial doesn't change your odds.`],
+      ['Start your free trial: ', link(SIGNUP_URL), LINE, 'See how it works: ', link(ORIGIN)],
+    );
+  }
+  body.push(
+    ['If you have a question, just reply to this email.'],
+    ['Jonathan Timms', LINE, 'Founder, Poolnautics'],
+    ['Your share link: ', link(referralUrl), LINE, 'Official rules: ', link(RULES_URL)],
+  );
+  const footer = unsubscribeUrl ? [MAILING_ADDRESS, LINE, link(unsubscribeUrl, 'Unsubscribe')] : [MAILING_ADDRESS];
+  return { body, footer };
+}
+
+const pieceText = (piece) => (typeof piece === 'string' ? piece : piece.strong ?? (piece.label ? `${piece.label}: ${piece.href}` : piece.href));
+const blockText = (block) => (block.list ? block.list.map((item) => `- ${item}`).join('\n') : block.map(pieceText).join(''));
+
+const FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
+const INK = '#1c1917';
+const BODY = '#44403c';
+const MUTED = '#78716c';
+const RULE = '#e7e5e4';
+const LINK_BLUE = '#1d65f4'; // the site's link blue (--brand-blue-deep): 5:1 on white
+const type = (size, color, extra = '') => `font-size:${size}px;color:${color};font-family:${FONT};${extra}`;
+const pieceHtml = (piece, linkColor) => {
+  if (piece === LINE) return '<br>';
+  if (typeof piece === 'string') return escapeHtml(piece);
+  if (piece.strong) return `<strong style="font-weight:600;color:${INK};">${escapeHtml(piece.strong)}</strong>`;
+  return `<a href="${escapeHtml(piece.href)}" target="_blank" rel="noopener noreferrer" style="color:${linkColor};text-decoration:underline;word-break:break-word;">${escapeHtml(piece.label ?? piece.href)}</a>`;
+};
+const blockHtml = (block, i) => (block.list
+  ? `<ul style="margin:12px 0 0 0;padding:0 0 0 22px;">${block.list.map((item) => `<li style="margin:6px 0 0 0;${type(16, BODY, 'line-height:1.5;')}">${escapeHtml(item)}</li>`).join('')}</ul>`
+  : `<p style="margin:${i === 0 ? 0 : 16}px 0 0 0;${type(16, BODY, 'line-height:1.6;')}">${block.map((piece) => pieceHtml(piece, LINK_BLUE)).join('')}</p>`);
+
+function receiptHtml(subject, { body, footer }) {
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>${escapeHtml(subject)}</title>
+</head>
+<body style="margin:0;padding:0;background-color:#ffffff;font-family:${FONT};">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#ffffff;">
+    <tr>
+      <td align="center" style="padding:40px 24px 48px 24px;">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:560px;">
+          <tr>
+            <td style="padding:0;">
+              <img src="${LOGO.url}" width="${LOGO.width}" height="${LOGO.height}" alt="Poolnautics" style="display:block;border:0;outline:none;text-decoration:none;${type(20, INK, 'font-weight:700;')}">
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:32px 0 0 0;">
+              ${body.map(blockHtml).join('\n              ')}
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:40px 0 0 0;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"><tr><td style="border-top:1px solid ${RULE};font-size:0;line-height:0;">&nbsp;</td></tr></table>
+              <p style="margin:24px 0 0 0;${type(13, MUTED, 'line-height:1.5;')}">${footer.map((piece) => pieceHtml(piece, MUTED)).join('')}</p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>`;
+}
+
+export function receiptEmail(entry) {
+  const blocks = receiptBlocks(entry);
+  const subject = 'Your entry is confirmed';
   return {
-    subject: `Your entry is confirmed (${number} of ${BATCH_SIZE})`,
-    text: `${lines.join('\n\n')}\n\n${SIGNATURE.join('\n')}`,
+    subject,
+    text: [...blocks.body.map(blockText), blocks.footer.map(pieceText).join('')].join('\n\n'),
+    html: receiptHtml(subject, blocks),
   };
 }
+
+// (Wording: Claude's, 2026-12-21, for the owner to review.)
 
 export function batchFullEmail({ batch, seq }) {
   const last = batch >= MAX_WINNERS;
@@ -269,12 +372,20 @@ export function batchFullEmail({ batch, seq }) {
   return { subject: `Giveaway: drawing ${batch} of ${MAX_WINNERS} is due`, text, html: `<pre style="font:13px/1.6 ui-monospace,Menlo,monospace;white-space:pre-wrap">${escapeHtml(text)}</pre>` };
 }
 
-// From the support address, like every email the site sends (sendEmail, server/requestForm.js).
+// From the support address, like every email the site sends (sendEmail, server/requestForm.js). The
+// receipt's Poolnautics part, its unsubscribe link and Gmail's one-click Unsubscribe only for an address
+// that hasn't unsubscribed (server/unsubscribe.js); an unsubscribed address isn't added to the segment either.
 async function sendEmails(env, entry) {
   if (!env.RESEND_API_KEY && env.MAIL_DRY_RUN !== '1') return;
-  await sendEmail(env, { to: [entry.email], reply_to: SUPPORT_EMAIL, ...receiptEmail(entry) });
+  const unsubscribeUrl = await marketingLink(env.GIVEAWAY_DB, entry.email);
+  await sendEmail(env, {
+    to: [entry.email],
+    reply_to: SUPPORT_EMAIL,
+    ...receiptEmail({ ...entry, unsubscribeUrl }),
+    ...(unsubscribeUrl ? { headers: listUnsubscribeHeaders(unsubscribeUrl) } : {}),
+  });
   if (entry.number === BATCH_SIZE && env.NOTIFY_TO) await sendEmail(env, { to: [env.NOTIFY_TO], ...batchFullEmail(entry) });
-  if (env.GIVEAWAY_SEGMENT_ID) {
+  if (env.GIVEAWAY_SEGMENT_ID && unsubscribeUrl) {
     const segment = env.GIVEAWAY_SEGMENT_ID;
     const created = await resend(env, '/contacts', { email: entry.email, unsubscribed: false, segments: [{ id: segment }] }, { quiet: true });
     if (!created.ok) await resend(env, `/contacts/${encodeURIComponent(entry.email)}/segments/${segment}`);
