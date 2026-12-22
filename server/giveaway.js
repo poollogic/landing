@@ -235,77 +235,32 @@ async function saveAnswers(request, env, id) {
 const RULES_URL = `${ORIGIN}${GIVEAWAY_RULES_PATH}`;
 const ENTRY_DATE = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', dateStyle: 'long' }); // December 21, 2026, in ET
 
-// The entrant's receipt: a short note from Jonathan, in the owner's words word for word (2026-12-21; it
-// replaces the earlier versions). Under the Poolnautics logo, top left (the owner kept it, 2026-12-21),
-// it looks typed in Gmail: no card, background, bold, list or button, just Arial at 14px, left-aligned,
-// and no colours of its own except the footer's grey, so a mail app's dark mode treats it like any typed
-// email. "When entry #N is in" is the entry that draws this
-// entry's batch: 100, 200 … 1,000. The entry's number and time are still saved (entries.seq,
-// created_at) but not shown.
+// The entrant's receipt: a short note from Jonathan, in the owner's words word for word (2026-12-21),
+// sent as "Jonathan at Poolnautics" from support@poolnautics.app. "When entry #N is in" is the entry that
+// draws this entry's batch: 100, 200 … 1,000. The entry's number and time are still saved (entries.seq,
+// created_at) but not shown. The footer's unsubscribe line goes only to an address that hasn't
+// unsubscribed (marketingLink, server/unsubscribe.js); one that has gets the same note without it.
 //
-// No mailing address in the footer (the owner took it out, 2026-12-22, chasing Gmail's Promotions tab).
-// The footer's unsubscribe link goes only to an address that hasn't unsubscribed (marketingLink,
-// server/unsubscribe.js). One that has gets the same note without it.
-//
-// Plain text and HTML come from the same paragraphs, so they always say the same. A paragraph is a list
-// of pieces: text, LINE (a line break) or a link, which the HTML shows as its label and the text as `text`.
-const LINE = '\n';
+// Plain text only, no HTML (the owner, 2026-12-22): every version with an HTML part (a logo, a small grey
+// footer, links) went to Gmail's Promotions the first time it reached an inbox, the last one in an inbox
+// that had never had one (jonathantimms17, 03:27Z); every plain-text one went to Updates or Primary. So
+// no logo inside the email: Gmail shows support@'s profile picture (the Poolnautics logo) beside the
+// sender instead. Mail apps make the addresses clickable, and Gmail the bare getpoolnautics.com too.
+// No mailing address (the owner took it out, 2026-12-22) and no List-Unsubscribe headers (sendEmails).
 const RECEIPT_SENDER = 'Jonathan at Poolnautics'; // the name beside support@poolnautics.app (sendEmails)
-const link = (href, label = href, text = label) => ({ href, label, text });
-const FOOTER_GREY = '#737373'; // 4.7:1 on white, and still readable on a dark-mode background
-const LOGO = { url: `${ORIGIN}/email/poolnautics-logo.png`, width: 160, height: 44 }; // the app's email logo (public/email/, 3× size)
 
-function receiptParts({ company, batch, referralUrl, enteredAt = Date.now(), unsubscribeUrl = null }) {
+export function receiptEmail({ company, batch, referralUrl, enteredAt = Date.now(), unsubscribeUrl = null }) {
   const drawnAt = (batch * BATCH_SIZE).toLocaleString('en-US');
-  const body = [
-    ['Hi,'],
-    [`We've received your entry for ${company} in the Poolnautics giveaway. Your entry date is ${ENTRY_DATE.format(new Date(enteredAt))}.`],
-    [`When entry #${drawnAt} is in, a random company will be drawn for ${PRIZE_MONTHS} free months of Poolnautics.`],
-    ['If you have any questions about the Poolnautics app, you can reply to this email anytime or visit our page at ', link(ORIGIN, 'getpoolnautics.com'), '.'],
-    ["Thank you for entering, and we appreciate your interest in our software. We wish you the best of luck in the drawing, and if there's anything I can answer or do to earn your business in the meantime, just let me know."],
-    ['Jonathan Timms', LINE, 'Founder, Poolnautics'],
+  const paragraphs = [
+    'Hi,',
+    `We've received your entry for ${company} in the Poolnautics giveaway. Your entry date is ${ENTRY_DATE.format(new Date(enteredAt))}.`,
+    `When entry #${drawnAt} is in, a random company will be drawn for ${PRIZE_MONTHS} free months of Poolnautics.`,
+    'If you have any questions about the Poolnautics app, you can reply to this email anytime or visit our page at getpoolnautics.com.',
+    "Thank you for entering, and we appreciate your interest in our software. We wish you the best of luck in the drawing, and if there's anything I can answer or do to earn your business in the meantime, just let me know.",
+    'Jonathan Timms\nFounder, Poolnautics',
+    [`Your share link: ${referralUrl}`, `Official rules: ${RULES_URL}`, ...(unsubscribeUrl ? [`Unsubscribe: ${unsubscribeUrl}`] : [])].join('\n'),
   ];
-  const footer = [
-    'Your share link: ', link(referralUrl), LINE,
-    'Official rules: ', link(RULES_URL),
-    ...(unsubscribeUrl ? [LINE, link(unsubscribeUrl, 'Unsubscribe', `Unsubscribe: ${unsubscribeUrl}`)] : []),
-  ];
-  return { body, footer };
-}
-
-const pieceText = (piece) => (typeof piece === 'string' ? piece : piece.text);
-const pieceHtml = (piece, linkStyle) => {
-  if (piece === LINE) return '<br>';
-  if (typeof piece === 'string') return escapeHtml(piece);
-  return `<a href="${escapeHtml(piece.href)}"${linkStyle ? ` style="${linkStyle}"` : ''}>${escapeHtml(piece.label)}</a>`;
-};
-
-function receiptHtml({ body, footer }) {
-  const paragraphs = body.map((paragraph) => `<p style="margin:0 0 14px 0;">${paragraph.map((piece) => pieceHtml(piece)).join('')}</p>`);
-  const small = footer.map((piece) => pieceHtml(piece, `color:${FOOTER_GREY};text-decoration:underline;`)).join('');
-  return `<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-</head>
-<body>
-<div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.4;text-align:left;">
-<img src="${LOGO.url}" width="${LOGO.width}" height="${LOGO.height}" alt="Poolnautics" style="display:block;border:0;outline:none;margin:0 0 24px 0;">
-${paragraphs.join('\n')}
-<p style="margin:28px 0 0 0;font-size:12px;line-height:1.5;color:${FOOTER_GREY};word-break:break-word;">${small}</p>
-</div>
-</body>
-</html>`;
-}
-
-export function receiptEmail(entry) {
-  const parts = receiptParts(entry);
-  return {
-    subject: 'Your entry is confirmed',
-    text: [...parts.body, parts.footer].map((paragraph) => paragraph.map(pieceText).join('')).join('\n\n'),
-    html: receiptHtml(parts),
-  };
+  return { subject: 'Your entry is confirmed', text: paragraphs.join('\n\n') };
 }
 
 // (Wording: Claude's, 2026-12-21, for the owner to review.)

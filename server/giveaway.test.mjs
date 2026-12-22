@@ -65,11 +65,10 @@ test('an entry counts the moment it saves: entry 1, its own link, a receipt', as
   assert.equal(receipt.body.from, 'Jonathan at Poolnautics <support@poolnautics.app>'); // his note, the support address
   assert.equal(receipt.body.reply_to, 'support@poolnautics.app');
   assert.ok(receipt.body.text.includes(data.referralUrl));
-  assert.match(receipt.body.html, /<img src="https:\/\/getpoolnautics\.com\/email\/poolnautics-logo\.png"/); // the logo on top
-  assert.doesNotMatch(receipt.body.html, /<table|<strong|<ul/); // otherwise a typed note: no card, bold or list
+  assert.equal(receipt.body.html, undefined); // plain text only: every HTML version went to Gmail's Promotions
   const unsubscribe = receipt.body.text.match(/\nUnsubscribe: (https:\/\/getpoolnautics\.com\/unsubscribe\?t=[0-9a-f]{36})$/)[1];
-  assert.equal(receipt.body.headers, undefined); // no List-Unsubscribe: Gmail filed the receipt with them under Promotions
-  assert.ok(receipt.body.html.includes(`href="${unsubscribe}"`));
+  assert.equal(receipt.body.headers, undefined); // no List-Unsubscribe headers: Gmail reads them as bulk mail
+  assert.ok(unsubscribe);
   assert.deepEqual(rows(e, 'SELECT email, unsubscribed_at FROM email_prefs'), [{ email: 'mike@bayside.com', unsubscribed_at: null }]);
 });
 
@@ -79,7 +78,7 @@ test('an address on the unsubscribe list gets the confirmation alone: no pitch, 
   assert.equal((await enter(e)).status, 201);
   const receipt = sent.find((s) => s.url.endsWith('/emails')).body;
   assert.match(receipt.text, /^Hi,\n\nWe've received your entry for Bayside Pool Co in the Poolnautics giveaway\./);
-  assert.doesNotMatch(`${receipt.text} ${receipt.html}`, /Unsubscribe|unsubscribe/);
+  assert.doesNotMatch(receipt.text, /Unsubscribe|unsubscribe/);
   assert.equal(receipt.headers, undefined);
   assert.ok(!sent.some((s) => s.url.includes('/contacts')));
   // A subscribed address is added, as before.
@@ -302,38 +301,15 @@ test('the receipt: the owner’s note word for word, no entry number or time, th
 test('without an unsubscribe link (unsubscribed, or the list unreadable): the same note, no unsubscribe line', () => {
   const r = receiptEmail({ ...SAMPLE, unsubscribeUrl: null, enteredAt: Date.UTC(2026, 11, 21, 17) });
   assert.equal(r.text, NOTE);
-  assert.doesNotMatch(r.html, /nsubscribe/);
 });
 
-// The HTML's words, as a reader sees them: tags out, entities back, spaces collapsed.
-const htmlWords = (html) => html.replace(/<[^>]+>/g, ' ')
-  .replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')
-  .replace(/\s+/g, ' ').replace(/ \./g, '.').trim();
-
-test('the HTML says what the text says, every link clickable', () => {
-  const r = receiptEmail({ ...SAMPLE, enteredAt: Date.UTC(2026, 11, 21, 17) });
-  const words = htmlWords(r.html);
-  // Every line of the text is in the HTML, but the unsubscribe line, whose link reads just "Unsubscribe".
-  for (const line of r.text.split('\n').filter((l) => l && !l.startsWith('Unsubscribe: '))) assert.ok(words.includes(line), line);
-  assert.ok(words.endsWith('Official rules: https://getpoolnautics.com/giveaway/rules Unsubscribe'));
-  assert.doesNotMatch(r.html, /212 48th|33713/); // no mailing address (the owner, 2026-12-22)
-  assert.ok(r.html.includes('visit our page at <a href="https://getpoolnautics.com">getpoolnautics.com</a>.'));
-  for (const url of [SAMPLE.referralUrl, 'https://getpoolnautics.com/giveaway/rules', SAMPLE.unsubscribeUrl]) {
-    assert.ok(r.html.includes(`<a href="${url}" style=`), url);
-  }
+test('plain text only: no HTML, no logo, no mailing address', () => {
+  const r = receiptEmail(SAMPLE);
+  assert.deepEqual(Object.keys(r).sort(), ['subject', 'text']);
+  assert.doesNotMatch(r.text, /<|212 48th|33713/);
 });
 
-test('the HTML: the logo top left, then a typed-looking note: Arial at 14px, left-aligned, no card, background, bold, list or button', () => {
-  const { html } = receiptEmail(SAMPLE);
-  assert.match(html, /<div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;[^"]*text-align:left;">\n<img src="https:\/\/getpoolnautics\.com\/email\/poolnautics-logo\.png" width="160" height="44" alt="Poolnautics" [^>]*>\n<p[^>]*>Hi,<\/p>/);
-  assert.equal((html.match(/<img /g) || []).length, 1);
-  assert.doesNotMatch(html, /<table|<strong|<b>|<ul|<ol|<li|<h1|<button|background|max-width|align="center"|text-align:center/i);
-  // The footer: small and grey.
-  assert.match(html, /<p style="margin:28px 0 0 0;font-size:12px;line-height:1\.5;color:#737373;[^"]*">Your share link: /);
-});
-
-test('the company name, which the entrant types, is escaped in the HTML', () => {
-  const r = receiptEmail({ ...SAMPLE, company: '<a href="https://evil.example">Win</a> & Co' });
-  assert.ok(!r.html.includes('<a href="https://evil.example">'));
-  assert.ok(r.html.includes('your entry for &lt;a href=&quot;https://evil.example&quot;&gt;Win&lt;/a&gt; &amp; Co in the Poolnautics giveaway'));
+test('the company name goes in as typed (validateEntry has already put it on one line)', () => {
+  const r = receiptEmail({ ...SAMPLE, company: 'Mike & Sons <Pools>' });
+  assert.match(r.text, /^Hi,\n\nWe've received your entry for Mike & Sons <Pools> in the Poolnautics giveaway\./);
 });
