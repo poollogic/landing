@@ -236,7 +236,7 @@ const RULES_URL = `${ORIGIN}${GIVEAWAY_RULES_PATH}`;
 const ENTRY_DATE = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', dateStyle: 'long' }); // December 21, 2026, in ET
 
 // The entrant's receipt: a short note from Jonathan, in the owner's words word for word (2026-12-21),
-// sent as "Jonathan at Poolnautics" from support@poolnautics.app. "When entry #N is in" is the entry that
+// sent as "Poolnautics" from support@poolnautics.app. "When entry #N is in" is the entry that
 // draws this entry's batch: 100, 200 … 1,000. The entry's number and time are still saved (entries.seq,
 // created_at) but not shown. The footer's unsubscribe line goes only to an address that hasn't
 // unsubscribed (marketingLink, server/unsubscribe.js); one that has gets the same note without it.
@@ -247,7 +247,8 @@ const ENTRY_DATE = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_Yor
 // no logo inside the email: Gmail shows support@'s profile picture (the Poolnautics logo) beside the
 // sender instead. Mail apps make the addresses clickable, and Gmail the bare getpoolnautics.com too.
 // No mailing address (the owner took it out, 2026-12-22) and no List-Unsubscribe headers (sendEmails).
-const RECEIPT_SENDER = 'Jonathan at Poolnautics'; // the name beside support@poolnautics.app (sendEmails)
+// "Jonathan at Poolnautics" as the sender's name (2026-12-22) was dropped the same day: the receipts
+// under it showed Gmail's grey silhouette, not support@'s logo, and the owner wants the logo.
 
 export function receiptEmail({ company, batch, referralUrl, enteredAt = Date.now(), unsubscribeUrl = null }) {
   const drawnAt = (batch * BATCH_SIZE).toLocaleString('en-US');
@@ -277,9 +278,8 @@ export function batchFullEmail({ batch, seq }) {
   return { subject: `Giveaway: drawing ${batch} of ${MAX_WINNERS} is due`, text, html: `<pre style="font:13px/1.6 ui-monospace,Menlo,monospace;white-space:pre-wrap">${escapeHtml(text)}</pre>` };
 }
 
-// From the support address, like every email the site sends (sendEmail, server/requestForm.js), the
-// receipt under Jonathan's name, as the note is his (the owner, 2026-12-22). The receipt's unsubscribe
-// link only for an address that hasn't unsubscribed (server/unsubscribe.js); an
+// From the support address, like every email the site sends (sendEmail, server/requestForm.js). The
+// receipt's unsubscribe link only for an address that hasn't unsubscribed (server/unsubscribe.js); an
 // unsubscribed address isn't added to the segment either.
 //
 // No List-Unsubscribe headers (Gmail's own Unsubscribe button): Gmail reads them as bulk mail, and this
@@ -293,7 +293,7 @@ async function sendEmails(env, entry) {
     to: [entry.email],
     reply_to: SUPPORT_EMAIL,
     ...receiptEmail({ ...entry, unsubscribeUrl }),
-  }, { name: RECEIPT_SENDER });
+  });
   if (entry.number === BATCH_SIZE && env.NOTIFY_TO) await sendEmail(env, { to: [env.NOTIFY_TO], ...batchFullEmail(entry) });
   if (env.GIVEAWAY_SEGMENT_ID && unsubscribeUrl) {
     const segment = env.GIVEAWAY_SEGMENT_ID;

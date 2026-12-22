@@ -174,11 +174,10 @@ export async function resend(env, path, payload, { quiet = false } = {}) {
  * Sends one email from the support address. Resend sends from it only with an API key allowed to use
  * poolnautics.app (RESEND_API_KEY; the first key, "poollogic.app forms", wasn't: 403, 2026-12-21). If
  * Resend ever refuses it, the same email goes from MAIL_FROM instead, so no request or confirmation is
- * lost, and Resend's reason is logged. `name` is the sender's name beside the address (the giveaway
- * receipt's is "Jonathan at Poolnautics"); the address, and so Gmail's picture for it, is always support@.
+ * lost, and Resend's reason is logged.
  */
-export async function sendEmail(env, message, { name } = {}) {
-  const from = name ? `${name} <${SUPPORT_EMAIL}>` : SUPPORT_FROM;
+export async function sendEmail(env, message) {
+  const from = SUPPORT_FROM;
   const first = await resend(env, '/emails', { from, ...message }, { quiet: true });
   const fallback = env.MAIL_FROM || DEFAULT_FROM;
   if (first.ok || fallback === from) return first;
