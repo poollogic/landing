@@ -45,7 +45,11 @@ export async function marketingLink(db, email) {
   }
 }
 
-/** The headers that give Gmail (and Apple Mail, Yahoo, Outlook) their own Unsubscribe next to the sender. */
+/**
+ * The headers that give Gmail (and Apple Mail, Yahoo, Outlook) their own Unsubscribe next to the sender. For
+ * newsletters, not confirmations: Gmail reads them as bulk mail, and the giveaway receipt landed in Promotions
+ * with them (2026-12-22), so it leaves them out.
+ */
 export const listUnsubscribeHeaders = (url) => ({
   'List-Unsubscribe': `<${url}>`,
   'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',

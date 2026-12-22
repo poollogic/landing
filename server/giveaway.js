@@ -44,7 +44,7 @@
 import { BATCH_SIZE, GIVEAWAY_RULES_PATH, GIVEAWAY_URL, MAX_ENTRIES, MAX_WINNERS, ORIGIN, POOL_OPTIONS, PRIZE_MONTHS, SOFTWARE_OPTIONS } from '../landing/giveaway/giveawayMeta.js';
 import { normalizeCompany, normalizeEmail } from '../landing/giveaway/logic.js';
 import { DEFAULT_ORIGINS, EMAIL_RE, SUPPORT_EMAIL, bump, escapeHtml, resend, sendEmail, sha256, verifyTurnstile } from './requestForm.js';
-import { listUnsubscribeHeaders, marketingLink } from './unsubscribe.js';
+import { marketingLink } from './unsubscribe.js';
 
 export const GIVEAWAY_LIMITS = {
   maxBodyBytes: 4_000,
@@ -323,8 +323,13 @@ export function batchFullEmail({ batch, seq }) {
 }
 
 // From the support address, like every email the site sends (sendEmail, server/requestForm.js). The
-// receipt's unsubscribe link and Gmail's one-click Unsubscribe only for an address that hasn't
-// unsubscribed (server/unsubscribe.js); an unsubscribed address isn't added to the segment either.
+// receipt's unsubscribe link only for an address that hasn't unsubscribed (server/unsubscribe.js); an
+// unsubscribed address isn't added to the segment either.
+//
+// No List-Unsubscribe headers (Gmail's own Unsubscribe button): with them, the receipt landed in Gmail's
+// Promotions (2026-12-22 02:44Z); the same sender's receipt without them landed in Updates (01:18Z).
+// Gmail reads the headers as bulk mail, and this is a confirmation. Newsletters should carry them
+// (listUnsubscribeHeaders).
 async function sendEmails(env, entry) {
   if (!env.RESEND_API_KEY && env.MAIL_DRY_RUN !== '1') return;
   const unsubscribeUrl = await marketingLink(env.GIVEAWAY_DB, entry.email);
@@ -332,7 +337,6 @@ async function sendEmails(env, entry) {
     to: [entry.email],
     reply_to: SUPPORT_EMAIL,
     ...receiptEmail({ ...entry, unsubscribeUrl }),
-    ...(unsubscribeUrl ? { headers: listUnsubscribeHeaders(unsubscribeUrl) } : {}),
   });
   if (entry.number === BATCH_SIZE && env.NOTIFY_TO) await sendEmail(env, { to: [env.NOTIFY_TO], ...batchFullEmail(entry) });
   if (env.GIVEAWAY_SEGMENT_ID && unsubscribeUrl) {

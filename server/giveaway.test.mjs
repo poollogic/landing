@@ -68,7 +68,7 @@ test('an entry counts the moment it saves: entry 1, its own link, a receipt', as
   assert.match(receipt.body.html, /<img src="https:\/\/getpoolnautics\.com\/email\/poolnautics-logo\.png"/); // the logo on top
   assert.doesNotMatch(receipt.body.html, /<table|<strong|<ul/); // otherwise a typed note: no card, bold or list
   const unsubscribe = receipt.body.text.match(/\nUnsubscribe: (https:\/\/getpoolnautics\.com\/unsubscribe\?t=[0-9a-f]{36})$/)[1];
-  assert.deepEqual(receipt.body.headers, { 'List-Unsubscribe': `<${unsubscribe}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' });
+  assert.equal(receipt.body.headers, undefined); // no List-Unsubscribe: Gmail filed the receipt with them under Promotions
   assert.ok(receipt.body.html.includes(`href="${unsubscribe}"`));
   assert.deepEqual(rows(e, 'SELECT email, unsubscribed_at FROM email_prefs'), [{ email: 'mike@bayside.com', unsubscribed_at: null }]);
 });
