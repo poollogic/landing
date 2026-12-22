@@ -71,6 +71,30 @@ const EntryDialog = forwardRef(function EntryDialog(_, ref) {
     };
   }, [open]);
 
+  // With a phone's keyboard up, the popup fits the part of the screen still showing (the visual viewport),
+  // so the card can scroll to its button: iPhones don't shrink 100dvh for the keyboard. Without one, the
+  // card is the screen's height less 24px at most, centred (giveaway.css, "The entry popup").
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    const vv = window.visualViewport;
+    if (!open || !dialog || !vv) return undefined;
+    const fit = () => {
+      dialog.style.setProperty('--gw-vv-h', `${vv.height}px`);
+      dialog.style.setProperty('--gw-vv-top', `${vv.offsetTop}px`);
+      dialog.toggleAttribute('data-squeezed', vv.height < window.innerHeight - 1);
+    };
+    fit();
+    vv.addEventListener('resize', fit);
+    vv.addEventListener('scroll', fit);
+    return () => {
+      vv.removeEventListener('resize', fit);
+      vv.removeEventListener('scroll', fit);
+      dialog.style.removeProperty('--gw-vv-h');
+      dialog.style.removeProperty('--gw-vv-top');
+      dialog.removeAttribute('data-squeezed');
+    };
+  }, [open]);
+
   // Step 2 replaces the form: focus its title, so a screen reader hears "You're in."
   useEffect(() => {
     if (entry && open) dialogRef.current?.querySelector('#gw-dialog-title')?.focus();

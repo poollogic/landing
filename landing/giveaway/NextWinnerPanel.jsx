@@ -9,14 +9,13 @@ import { toGo } from './logic.js';
 // nothing around it changes size. Once all the entries are in (ended), it stays full and says so.
 
 export default function NextWinnerPanel() {
-  const { count: live, lastWinner, ended, loaded, failed } = useGiveaway();
+  const { count: live, lastWinner, ended, loaded } = useGiveaway();
   const count = ended ? BATCH_SIZE : live;
   const shown = Math.round(useCountUp(loaded ? count : 0));
   return (
     <aside className="gw-panel" aria-labelledby="gw-panel-label">
       <div className="gw-panel-top">
         <p id="gw-panel-label" className="gw-panel-label">Entries toward the next winner</p>
-        <p className={`gw-live${failed ? ' is-off' : ''}`}><span className="gw-live-dot" aria-hidden="true" />Live</p>
       </div>
       <div className="gw-count-row">
         <p className="gw-count">
@@ -34,7 +33,6 @@ export default function NextWinnerPanel() {
         aria-valuemax={BATCH_SIZE}
         aria-valuenow={count}
       >
-        <div className="gw-bar-glow" aria-hidden="true"><span style={{ transform: `translateX(${(shown / BATCH_SIZE) * 100 - 100}%)` }} /></div>
         <div className="gw-bar-track"><span className="gw-bar-fill" style={{ transform: `translateX(${(shown / BATCH_SIZE) * 100 - 100}%)` }} /></div>
       </div>
       <p className="gw-panel-caption">
@@ -50,7 +48,7 @@ export default function NextWinnerPanel() {
       <EnterButton full />
       <p className="gw-panel-fine">Free to enter. See the <a href={GIVEAWAY_RULES_PATH}>official rules</a>.</p>
       <p className="gw-panel-foot">
-        <Trophy size={16} strokeWidth={1.9} aria-hidden="true" />
+        <Trophy size={16} strokeWidth={1.75} aria-hidden="true" />
         <span>{lastWinner ? `Last winner: ${lastWinner.company}` : 'No winner drawn yet. Be in the first 100.'}</span>
       </p>
     </aside>

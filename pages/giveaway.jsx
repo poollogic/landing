@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import '../landing/landing.css';
 import '../landing/hero.css';
 import '../landing/giveaway/giveaway.css';
@@ -9,6 +9,7 @@ import NextWinnerPanel from '../landing/giveaway/NextWinnerPanel.jsx';
 import StickyBar from '../landing/giveaway/StickyBar.jsx';
 import EntryDialog from '../landing/giveaway/EntryDialog.jsx';
 import { CopyLink, ShareButtons } from '../landing/giveaway/Share.jsx';
+import { mountGlow } from '../landing/giveaway/heroGlow.js';
 import { EnterButton, GiveawayProvider, useGiveaway } from '../landing/giveaway/state.jsx';
 import { GIVEAWAY_DESCRIPTION, GIVEAWAY_RULES_PATH, GIVEAWAY_TITLE, GIVEAWAY_URL, MAX_ENTRIES, MAX_WINNERS, ORIGIN, PRIZE_CAP_CUSTOMERS, PRIZE_CAP_MONTHLY } from '../landing/giveaway/giveawayMeta.js';
 
@@ -125,8 +126,12 @@ const Head = ({ id, eyebrow, title, subtitle, tone = 'light' }) => (
 );
 
 function Hero() {
+  // The moving glow (heroGlow.js): added once the page is running, so the pre-rendered hero (with its
+  // gradient background) and the first render in the browser are the same.
+  const hero = useRef(null);
+  useEffect(() => mountGlow(hero.current), []);
   return (
-    <section id="gw-hero" className="gw-hero" aria-labelledby="gw-h1">
+    <section id="gw-hero" ref={hero} className="gw-hero" aria-labelledby="gw-h1">
       <div className="container">
         <GiveawayTop />
         <div className="gw-hero-grid">
