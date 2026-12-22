@@ -288,8 +288,7 @@ Jonathan Timms
 Founder, Poolnautics
 
 Your share link: https://getpoolnautics.com/giveaway?ref=ABCD2345
-Official rules: https://getpoolnautics.com/giveaway/rules
-Poolnautics LLC, 212 48th St N, St. Petersburg, FL 33713`;
+Official rules: https://getpoolnautics.com/giveaway/rules`;
 
 test('the receipt: the owner’s note word for word, no entry number or time, the date in ET', () => {
   const at = Date.UTC(2026, 11, 22, 3, 30); // 10:30 PM on December 21 in Florida, already the 22nd in UTC
@@ -315,7 +314,8 @@ test('the HTML says what the text says, every link clickable', () => {
   const words = htmlWords(r.html);
   // Every line of the text is in the HTML, but the unsubscribe line, whose link reads just "Unsubscribe".
   for (const line of r.text.split('\n').filter((l) => l && !l.startsWith('Unsubscribe: '))) assert.ok(words.includes(line), line);
-  assert.ok(words.endsWith('Poolnautics LLC, 212 48th St N, St. Petersburg, FL 33713 Unsubscribe'));
+  assert.ok(words.endsWith('Official rules: https://getpoolnautics.com/giveaway/rules Unsubscribe'));
+  assert.doesNotMatch(r.html, /212 48th|33713/); // no mailing address (the owner, 2026-12-22)
   assert.ok(r.html.includes('visit our page at <a href="https://getpoolnautics.com">getpoolnautics.com</a>.'));
   for (const url of [SAMPLE.referralUrl, 'https://getpoolnautics.com/giveaway/rules', SAMPLE.unsubscribeUrl]) {
     assert.ok(r.html.includes(`<a href="${url}" style=`), url);

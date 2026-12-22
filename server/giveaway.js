@@ -233,7 +233,6 @@ async function saveAnswers(request, env, id) {
 
 // ── The emails ───────────────────────────────────────────────────────────────
 const RULES_URL = `${ORIGIN}${GIVEAWAY_RULES_PATH}`;
-const MAILING_ADDRESS = 'Poolnautics LLC, 212 48th St N, St. Petersburg, FL 33713'; // as in the rules and the Terms
 const ENTRY_DATE = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', dateStyle: 'long' }); // December 21, 2026, in ET
 
 // The entrant's receipt: a short note from Jonathan, in the owner's words word for word (2026-12-21; it
@@ -244,6 +243,7 @@ const ENTRY_DATE = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_Yor
 // entry's batch: 100, 200 … 1,000. The entry's number and time are still saved (entries.seq,
 // created_at) but not shown.
 //
+// No mailing address in the footer (the owner took it out, 2026-12-22, chasing Gmail's Promotions tab).
 // The footer's unsubscribe link goes only to an address that hasn't unsubscribed (marketingLink,
 // server/unsubscribe.js). One that has gets the same note without it.
 //
@@ -266,8 +266,7 @@ function receiptParts({ company, batch, referralUrl, enteredAt = Date.now(), uns
   ];
   const footer = [
     'Your share link: ', link(referralUrl), LINE,
-    'Official rules: ', link(RULES_URL), LINE,
-    MAILING_ADDRESS,
+    'Official rules: ', link(RULES_URL),
     ...(unsubscribeUrl ? [LINE, link(unsubscribeUrl, 'Unsubscribe', `Unsubscribe: ${unsubscribeUrl}`)] : []),
   ];
   return { body, footer };
