@@ -16,7 +16,7 @@ import { FEATURE_LIST } from './landing/featureGroups.js';
 // text renders in a metric-matched fallback until they arrive (landing.css).
 // A page's EARLY_FONTS start at once instead: the homepage hero's headline font, so it's in
 // place for the first paint more often (a late swap moved the headline on slower machines).
-const ROUTE_PAGES = { '/': 'pages/landing.jsx', '/pricing': 'pages/pricing.jsx', '/reserve': 'pages/reserve.jsx', '/ai-and-automations': 'pages/ai-integrations.jsx', '/claude': 'pages/claude.jsx', '/workflow': 'pages/workflow.jsx', '/contact': 'pages/contact.jsx', '/tech-app': 'pages/tech-app.jsx', '/partners': 'pages/partners.jsx', '/partners/kit': 'pages/partner-kit.jsx', '/partners/terms': 'pages/partner-terms.jsx', '/terms': 'pages/terms.jsx', '/privacy': 'pages/privacy.jsx', '/technician-terms': 'pages/technician-terms.jsx', '/delete-account': 'pages/delete-account.jsx', '/pool-service-billing': 'pages/billing.jsx', '/pool-route-software': 'pages/route-software.jsx', '/pool-service-mileage-tracking': 'pages/mileage-tracking.jsx', '/pool-service-fleet-management': 'pages/fleet-management.jsx', '/pool-service-price-increases': 'pages/price-increases.jsx', '/guides': 'pages/guides.jsx', '/guides/how-to-raise-prices': 'pages/guide-raise-prices.jsx', '/guides/how-to-start-a-pool-cleaning-business': 'pages/guide-start-business.jsx', '/guides/how-to-choose-pool-service-software': 'pages/guide-choose-software.jsx', '/guides/how-to-find-out-if-a-pool-tech-is-stealing-chemicals': 'pages/guide-chemicals.jsx', '/guides/pool-stabilizer-cyanuric-acid': 'pages/guide-stabilizer.jsx', '/guides/phosphates-in-pool': 'pages/guide-phosphates.jsx', '/guides/buying-a-pool-route': 'pages/guide-route.jsx', '/guides/pool-ph': 'pages/guide-ph.jsx', '/guides/pool-alkalinity': 'pages/guide-alkalinity.jsx', '/guides/green-pool': 'pages/guide-green-pool.jsx', '/guides/how-to-shock-a-pool': 'pages/guide-shock.jsx', '/guides/cloudy-pool-water': 'pages/guide-cloudy-pool.jsx', '/guides/mustard-algae': 'pages/guide-mustard.jsx', '/guides/cpo-certification': 'pages/guide-cpo.jsx', '/guides/how-to-adjust-a-salt-chlorine-generator': 'pages/guide-salt.jsx', '/guides/free-chlorine-vs-total-chlorine': 'pages/guide-free-total.jsx', '/guides/why-does-my-pool-smell-like-chlorine': 'pages/guide-smell.jsx', '/tools': 'pages/tools.jsx', '/tools/pool-calculator-widget': 'pages/tool-widget.jsx', '/tools/pool-volume-calculator-widget': 'pages/tool-widget-volume.jsx', '/tools/pool-stabilizer-calculator-widget': 'pages/tool-widget-stabilizer.jsx', '/tools/pool-shock-calculator-widget': 'pages/tool-widget-shock.jsx', '/tools/pool-volume-calculator': 'pages/tool-pool-volume.jsx', '/tools/pool-stabilizer-calculator': 'pages/tool-stabilizer.jsx', '/tools/pool-chlorine-calculator': 'pages/tool-chlorine.jsx', '/tools/pool-chlorine-level': 'pages/tool-chlorine-level.jsx', '/switch-pool-service-software': 'pages/switch-software.jsx', '/giveaway': 'pages/giveaway.jsx', '/giveaway/rules': 'pages/giveaway-rules.jsx' };
+const ROUTE_PAGES = { '/': 'pages/landing.jsx', '/pricing': 'pages/pricing.jsx', '/reserve': 'pages/reserve.jsx', '/ai-and-automations': 'pages/ai-integrations.jsx', '/claude': 'pages/claude.jsx', '/workflow': 'pages/workflow.jsx', '/contact': 'pages/contact.jsx', '/tech-app': 'pages/tech-app.jsx', '/partners': 'pages/partners.jsx', '/partners/kit': 'pages/partner-kit.jsx', '/partners/terms': 'pages/partner-terms.jsx', '/terms': 'pages/terms.jsx', '/privacy': 'pages/privacy.jsx', '/technician-terms': 'pages/technician-terms.jsx', '/delete-account': 'pages/delete-account.jsx', '/pool-service-billing': 'pages/billing.jsx', '/pool-route-software': 'pages/route-software.jsx', '/pool-service-mileage-tracking': 'pages/mileage-tracking.jsx', '/pool-service-fleet-management': 'pages/fleet-management.jsx', '/pool-service-price-increases': 'pages/price-increases.jsx', '/guides': 'pages/guides.jsx', '/guides/how-to-raise-prices': 'pages/guide-raise-prices.jsx', '/guides/how-to-start-a-pool-cleaning-business': 'pages/guide-start-business.jsx', '/guides/how-to-choose-pool-service-software': 'pages/guide-choose-software.jsx', '/guides/how-to-find-out-if-a-pool-tech-is-stealing-chemicals': 'pages/guide-chemicals.jsx', '/guides/pool-stabilizer-cyanuric-acid': 'pages/guide-stabilizer.jsx', '/guides/phosphates-in-pool': 'pages/guide-phosphates.jsx', '/guides/buying-a-pool-route': 'pages/guide-route.jsx', '/guides/pool-ph': 'pages/guide-ph.jsx', '/guides/pool-alkalinity': 'pages/guide-alkalinity.jsx', '/guides/green-pool': 'pages/guide-green-pool.jsx', '/guides/how-to-shock-a-pool': 'pages/guide-shock.jsx', '/guides/cloudy-pool-water': 'pages/guide-cloudy-pool.jsx', '/guides/mustard-algae': 'pages/guide-mustard.jsx', '/guides/cpo-certification': 'pages/guide-cpo.jsx', '/guides/how-to-adjust-a-salt-chlorine-generator': 'pages/guide-salt.jsx', '/guides/free-chlorine-vs-total-chlorine': 'pages/guide-free-total.jsx', '/guides/why-does-my-pool-smell-like-chlorine': 'pages/guide-smell.jsx', '/tools': 'pages/tools.jsx', '/tools/pool-calculator-widget': 'pages/tool-widget.jsx', '/tools/pool-volume-calculator-widget': 'pages/tool-widget-volume.jsx', '/tools/pool-stabilizer-calculator-widget': 'pages/tool-widget-stabilizer.jsx', '/tools/pool-shock-calculator-widget': 'pages/tool-widget-shock.jsx', '/tools/pool-volume-calculator': 'pages/tool-pool-volume.jsx', '/tools/pool-stabilizer-calculator': 'pages/tool-stabilizer.jsx', '/tools/pool-chlorine-calculator': 'pages/tool-chlorine.jsx', '/tools/pool-chlorine-level': 'pages/tool-chlorine-level.jsx', '/switch-pool-service-software': 'pages/switch-software.jsx', '/free-pool-service-software': 'pages/giveaway.jsx', '/giveaway/rules': 'pages/giveaway-rules.jsx' };
 const MARKETING_FONTS = ['/fonts/Satoshi-Regular.woff2', '/fonts/Satoshi-Medium.woff2', '/fonts/Satoshi-Bold.woff2'];
 // Extra fonts a page's first screen uses: the homepage hero's dashboard preview is drawn in Inter
 // (preview/preview.css), which the browser would otherwise only find once that CSS applies.
@@ -112,9 +112,10 @@ function q(){var d=document.documentElement,b=document.createElement('div'),c=do
   };
 }
 
-// vite preview answers like Cloudflare Pages: the rewrites in public/_redirects (each page rendered in
-// the browser gets the empty page the build saves as app-shell.html, scripts/prerender.mjs), then a
-// page's own .html file (/ai-and-automations), then index.html (the pre-rendered homepage) for the rest.
+// vite preview answers like Cloudflare Pages: the redirects in public/_redirects (301 and the like, the
+// query string kept, as Cloudflare keeps it), its rewrites (each page rendered in the browser gets the
+// empty page the build saves as app-shell.html, scripts/prerender.mjs), then a page's own .html file
+// (/ai-and-automations), then index.html (the pre-rendered homepage) for the rest.
 function previewLikePages() {
   return {
     name: 'preview-like-pages',
@@ -130,9 +131,17 @@ function previewLikePages() {
     configurePreviewServer(server) {
       const dist = resolve(server.config.root, server.config.build.outDir);
       const file = join(dist, '_redirects');
-      const rewrites = new Map(existsSync(file)
-        ? readFileSync(file, 'utf8').split('\n').map((l) => l.trim().split(/\s+/)).filter(([from, , code]) => from?.startsWith('/') && code === '200').map(([from, to]) => [from, to])
-        : []);
+      const rules = existsSync(file) ? readFileSync(file, 'utf8').split('\n').map((l) => l.trim().split(/\s+/)).filter(([from]) => from?.startsWith('/')) : [];
+      const rewrites = new Map(rules.filter(([, , code]) => code === '200').map(([from, to]) => [from, to]));
+      const redirects = new Map(rules.filter(([, , code]) => /^30[1278]$/.test(code ?? '')).map(([from, to, code]) => [from, [to, Number(code)]]));
+      server.middlewares.use((req, res, next) => {
+        const [path, query] = (req.url || '/').split('?');
+        const hit = redirects.get(path);
+        if (!hit) return next();
+        res.statusCode = hit[1];
+        res.setHeader('Location', `${hit[0]}${query ? `?${query}` : ''}`);
+        res.end();
+      });
       // The Content-Security-Policy the build wrote (scripts/csp.mjs), enforced here even when it ships
       // report-only, so the SEO check (scripts/seo-check.mjs, which fails on any console error) fails on
       // anything it blocks. Without upgrade-insecure-requests, which would turn this http preview's

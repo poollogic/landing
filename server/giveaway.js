@@ -41,7 +41,7 @@
 //                         says they'll hear about the giveaway and Poolnautics). Resend doesn't see the
 //                         site's unsubscribe list: exclude its addresses before sending to the segment.
 
-import { BATCH_SIZE, GIVEAWAY_RULES_PATH, GIVEAWAY_URL, MAX_ENTRIES, MAX_WINNERS, ORIGIN, POOL_OPTIONS, PRIZE_MONTHS, SOFTWARE_OPTIONS } from '../landing/giveaway/giveawayMeta.js';
+import { BATCH_SIZE, GIVEAWAY_RULES_PATH, GIVEAWAY_URL, MAX_ENTRIES, MAX_WINNERS, ORIGIN, PAGE_URL, POOL_OPTIONS, PRIZE_MONTHS, SOFTWARE_OPTIONS } from '../landing/giveaway/giveawayMeta.js';
 import { normalizeCompany, normalizeEmail } from '../landing/giveaway/logic.js';
 import { DEFAULT_ORIGINS, EMAIL_RE, SUPPORT_EMAIL, bump, escapeHtml, resend, sendEmail, sha256, verifyTurnstile } from './requestForm.js';
 import { marketingLink } from './unsubscribe.js';
@@ -256,6 +256,8 @@ export function receiptEmail({ company, batch, referralUrl, enteredAt = Date.now
     'Hi,',
     `We've received your entry for ${company} in the Poolnautics giveaway. Your entry date is ${ENTRY_DATE.format(new Date(enteredAt))}.`,
     `When entry #${drawnAt} is in, a random company will be drawn for ${PRIZE_MONTHS} free months of Poolnautics.`,
+    // The owner's line (2026-12-22). Plain text, so the address is as written; mail apps link it.
+    `You don't have to wait for the drawing, either. You can start your free 60 days here: ${PAGE_URL.replace('https://', '')}`,
     'If you have any questions about the Poolnautics app, you can reply to this email anytime or visit our page at getpoolnautics.com.',
     "Thank you for entering, and we appreciate your interest in our software. We wish you the best of luck in the drawing, and if there's anything I can answer or do to earn your business in the meantime, just let me know.",
     'Jonathan Timms\nFounder, Poolnautics',

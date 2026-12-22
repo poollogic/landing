@@ -155,7 +155,7 @@ export const PRERENDERED = {
   '/tools/pool-chlorine-level': { meta: ROUTE_META.toolChlorineLevel, jsonLd: toolChlorineLevelData },
   '/guides': { meta: ROUTE_META.guides, jsonLd: guidesData },
   '/switch-pool-service-software': { meta: ROUTE_META.switchSoftware, jsonLd: switchSoftwareData },
-  '/giveaway': { meta: ROUTE_META.giveaway, jsonLd: giveawayData },
+  '/free-pool-service-software': { meta: ROUTE_META.giveaway, jsonLd: giveawayData }, // was /giveaway (it 301s here)
   '/giveaway/rules': { meta: ROUTE_META.giveawayRules }, // a stub, noindex until the rules text is in
   // The rest of the indexable pages: their own <head> and text in the served HTML, not the empty page
   // (whose head was the homepage's, canonical included, until JavaScript ran).

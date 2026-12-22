@@ -1,9 +1,8 @@
 import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import { ArrowRight, Check, X } from 'lucide-react';
 import Turnstile from '../Turnstile.jsx';
-import { ctaHref } from '../onboarding.js';
 import { giveawayApi, USES_TURNSTILE } from './api.js';
-import { BATCH_SIZE, GIVEAWAY_RULES_PATH, MAX_ENTRIES } from './giveawayMeta.js';
+import { BATCH_SIZE, GIVEAWAY_RULES_PATH, MAX_ENTRIES, TRIAL_URL } from './giveawayMeta.js';
 import { entries, nextNumber, remainingAfter } from './logic.js';
 import { useGiveaway } from './state.jsx';
 import { CopyLink, ShareButtons } from './Share.jsx';
@@ -13,7 +12,7 @@ import { CopyLink, ShareButtons } from './Share.jsx';
 // goes back to the button that opened it, and the page can't scroll. Closes on the ×, Escape, or a click
 // outside. Step 1 is the form (focus starts in the email field); step 2 replaces it once the entry is
 // saved, which is when it counts (the owner, 2026-12-21). Reopened after entering, it shows step 2 again.
-// Step 2 is the share box and Start free trial only: the owner took out the brief's two optional
+// Step 2 is the share box and "Start your free 60 days" only: the owner took out the brief's two optional
 // questions (pools serviced, current software) on 2026-12-21.
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -152,9 +151,9 @@ const EntryDialog = forwardRef(function EntryDialog(_, ref) {
           // All the entries are in (the giveaway ends with the 10th winner). Wording: Claude's, for the owner.
           <div className="gw-done">
             <h2 id="gw-dialog-title" className="gw-dialog-title" tabIndex={-1}>Entries are closed</h2>
-            <p className="gw-dialog-sub">All {MAX_ENTRIES.toLocaleString('en-US')} entries are in, so the giveaway isn’t taking new ones. You can still try Poolnautics free for a month, with no card needed.</p>
-            <a href={ctaHref('dark')} className="hero-cta gw-cta gw-cta-full">
-              <span className="hero-cta-label">Start free trial</span>
+            <p className="gw-dialog-sub">All {MAX_ENTRIES.toLocaleString('en-US')} entries are in, so the giveaway isn’t taking new ones. You can still try Poolnautics free for 60{'\u00a0'}days, with no card needed.</p>
+            <a href={TRIAL_URL} className="hero-cta gw-cta gw-cta-full">
+              <span className="hero-cta-label">Start your free 60{'\u00a0'}days</span>
               <ArrowRight size={18} strokeWidth={1.8} aria-hidden="true" />
             </a>
           </div>
@@ -214,11 +213,11 @@ const EntryDialog = forwardRef(function EntryDialog(_, ref) {
               <ShareButtons url={entry.referralUrl} tone="dark" />
             </section>
 
-            <a href={ctaHref('dark')} className="hero-cta gw-cta gw-cta-full">
-              <span className="hero-cta-label">Start free trial</span>
+            <a href={TRIAL_URL} className="hero-cta gw-cta gw-cta-full">
+              <span className="hero-cta-label">Start your free 60{'\u00a0'}days</span>
               <ArrowRight size={18} strokeWidth={1.8} aria-hidden="true" />
             </a>
-            <p className="gw-dialog-fine gw-dialog-fine--center">A free month with no card needed. A win is credited to your account.</p>
+            <p className="gw-dialog-fine gw-dialog-fine--center">Free for 60{'\u00a0'}days with no card needed. A win is credited to your account.</p>
           </div>
         )}
       </div>

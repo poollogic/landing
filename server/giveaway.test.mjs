@@ -280,6 +280,8 @@ We've received your entry for Bayside Pool Co. in the Poolnautics giveaway. Your
 
 When entry #300 is in, a random company will be drawn for 12 free months of Poolnautics.
 
+You don't have to wait for the drawing, either. You can start your free 60 days here: getpoolnautics.com/free-pool-service-software
+
 If you have any questions about the Poolnautics app, you can reply to this email anytime or visit our page at getpoolnautics.com.
 
 Thank you for entering, and we appreciate your interest in our software. We wish you the best of luck in the drawing, and if there's anything I can answer or do to earn your business in the meantime, just let me know.

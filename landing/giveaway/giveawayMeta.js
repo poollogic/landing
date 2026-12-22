@@ -1,14 +1,23 @@
-// /giveaway (pages/giveaway.jsx) and its rules page (pages/giveaway-rules.jsx): addresses, titles and the
-// giveaway's numbers, in one place for the router (app.jsx), the pre-render (entry-server.jsx) and the pages.
+// The giveaway page (pages/giveaway.jsx, at /free-pool-service-software) and its rules page
+// (pages/giveaway-rules.jsx): addresses, titles and the giveaway's numbers, in one place for the router
+// (app.jsx), the pre-render (entry-server.jsx), the server (server/giveaway.js) and the pages.
 import { BRACKETS } from '../../pricingPlans.js';
 
 export const ORIGIN = 'https://getpoolnautics.com';
+// The page's address since 2026-12-22 (the owner's brief): the free 60 days or a year to win.
+export const PAGE_PATH = '/free-pool-service-software';
+export const PAGE_URL = `${ORIGIN}${PAGE_PATH}`;
+// The page's first address. It 301s to PAGE_PATH, query string and all (public/_redirects), and stays
+// the base of every share link (GIVEAWAY_URL?ref=CODE, made by server/giveaway.js) and the address the
+// official rules name, which aren't changing.
 export const GIVEAWAY_PATH = '/giveaway';
-export const GIVEAWAY_RULES_PATH = '/giveaway/rules';
 export const GIVEAWAY_URL = `${ORIGIN}${GIVEAWAY_PATH}`;
+export const GIVEAWAY_RULES_PATH = '/giveaway/rules';
+// Every trial link on the page and in its popup: the app's sign-up with the 60-day offer.
+export const TRIAL_URL = 'https://app.poolnautics.app/signup?offer=giveaway60';
 
-export const GIVEAWAY_TITLE = 'Win a free year of pool service software | Poolnautics';
-export const GIVEAWAY_DESCRIPTION = 'Every 100 entries, one pool service company wins 12 months of Poolnautics. Free to enter, one entry per company.';
+export const GIVEAWAY_TITLE = 'Free Pool Service Software: Get 60 Days or Win a Year';
+export const GIVEAWAY_DESCRIPTION = 'Try Poolnautics free for 60 days, no card needed. Or enter to win a full year. 1 in every 100 entries wins, and no purchase is needed.';
 export const RULES_TITLE = 'Giveaway official rules | Poolnautics';
 export const RULES_DESCRIPTION = 'The official rules of the Poolnautics giveaway: who can enter, how each winner is drawn, and the prize.';
 

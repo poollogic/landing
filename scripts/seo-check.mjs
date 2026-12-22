@@ -125,7 +125,7 @@ const ROUTES = [
   { path: '/switch-pool-service-software', html: 'switch-pool-service-software.html', strictStatic: true, jsonLd: ['WebPage', 'BreadcrumbList', 'FAQPage'], stable: ['.hero-eyebrow', '.hero-title', '.hero-sub', '.ai-cta-row', '.hero-fine', '.sw-hero-visual'] },
   // The giveaway (pages/giveaway.jsx): a dark hero with the "next winner" panel (.gw-panel), whose count rises once
   // the numbers arrive (its bar slides; the panel keeps its size). Its official rules use the legal pages' layout.
-  { path: '/giveaway', html: 'giveaway.html', strictStatic: true, jsonLd: ['WebPage', 'BreadcrumbList', 'FAQPage'], hero: 'section.gw-hero', stable: ['.gw-eyebrow', 'h1', '.gw-hero-sub', '.gw-checks', '.gw-panel'] },
+  { path: '/free-pool-service-software', html: 'free-pool-service-software.html', strictStatic: true, jsonLd: ['WebPage', 'BreadcrumbList', 'FAQPage'], hero: 'section.gw-hero', stable: ['h1', '.gw-hero-sub', '.gw-trial-btn', '.gw-checks', '.gw-panel'] },
   { path: '/giveaway/rules', html: 'giveaway/rules.html', strictStatic: true, hero: 'main header', stable: ['h1'] },
   { path: '/workflow', html: 'workflow.html', strictStatic: true, jsonLd: ['BreadcrumbList', 'FAQPage'], hero: 'section.rf-hero', stable: ['.rf-hero-eyebrow', '.rf-hero-title', '.rf-hero-sub', '.rf-hero-checks', '.rf-hero-actions', '.rf-hero-visual'] },
 ];

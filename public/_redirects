@@ -27,4 +27,8 @@
 # The previous homepage (/landing) is gone: an old link goes home, for good.
 /with/*          /            200
 /landing          /            301
+# The giveaway page moved to /free-pool-service-software (Dec 2026). Share links stay /giveaway?ref=CODE:
+# Cloudflare keeps the query string through a redirect, in one hop. /giveaway/rules doesn't move.
+/giveaway     /free-pool-service-software    301
+/giveaway/    /free-pool-service-software    301
 /landing/         /            301

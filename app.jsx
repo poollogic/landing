@@ -34,7 +34,7 @@ import { WIDGET_PATH, WIDGET_TITLE, WIDGET_DESCRIPTION, WIDGET_PAGES } from './l
 import { GUIDES_PATH, GUIDES_TITLE, GUIDES_DESCRIPTION, GUIDES_OG_TITLE } from './landing/guides/guidesMeta.js';
 import { SWITCH_PATH, SWITCH_TITLE, SWITCH_DESCRIPTION, SWITCH_OG_TITLE, SWITCH_OG_DESCRIPTION } from './landing/switch-page/switchMeta.js';
 import { PRICE_TITLE, PRICE_DESCRIPTION, PRICE_OG_TITLE, PRICE_OG_IMAGE_ALT } from './landing/price-page/priceMeta.js';
-import { GIVEAWAY_PATH, GIVEAWAY_RULES_PATH, GIVEAWAY_TITLE, GIVEAWAY_DESCRIPTION, RULES_TITLE, RULES_DESCRIPTION } from './landing/giveaway/giveawayMeta.js';
+import { PAGE_PATH as GIVEAWAY_PAGE_PATH, GIVEAWAY_RULES_PATH, GIVEAWAY_TITLE, GIVEAWAY_DESCRIPTION, RULES_TITLE, RULES_DESCRIPTION } from './landing/giveaway/giveawayMeta.js';
 import { shareImage } from './shareImages.js';
 
 // Sub-pages are each split into their own chunks — only fetched when visited.
@@ -155,8 +155,9 @@ const isToolChlorinePath = (p) => p === CHLORINE_TOOL_PATH;
 const isToolChlorineLevelPath = (p) => p === LEVEL_TOOL_PATH;
 const isGuidesPath = (p) => p === GUIDES_PATH;
 const isSwitchPath = (p) => p === SWITCH_PATH;
-// The giveaway and its rules: exactly these addresses (Cloudflare 308s the trailing-slash and .html forms).
-const isGiveawayPath = (p) => p === GIVEAWAY_PATH;
+// The giveaway page (/free-pool-service-software since 2026-12-22; /giveaway 301s to it, public/_redirects)
+// and its rules: exactly these addresses (Cloudflare 308s the trailing-slash and .html forms).
+const isGiveawayPath = (p) => p === GIVEAWAY_PAGE_PATH;
 const isGiveawayRulesPath = (p) => p === GIVEAWAY_RULES_PATH;
 const isReviewsPath = (p) => REVIEWS_ON && (p === '/reviews' || p === '/reviews/');
 const isReviewWritePath = (p) => REVIEWS_ON && (p === '/reviews/write' || p === '/reviews/write/');
@@ -574,12 +575,12 @@ export const ROUTE_META = {
     ogDescription: SWITCH_OG_DESCRIPTION,
     path: SWITCH_PATH,
   },
-  // Pre-rendered at build time (entry-server.jsx). The giveaway (Dec 2026): not in the menu or sitemap.
+  // Pre-rendered at build time (entry-server.jsx). The giveaway page (Dec 2026): in the sitemap, not the menu.
   giveaway: {
     title: GIVEAWAY_TITLE, // landing/giveaway/giveawayMeta.js, shared with the page's WebPage JSON-LD
     description: GIVEAWAY_DESCRIPTION,
     ...shareImage('giveaway'),
-    path: GIVEAWAY_PATH,
+    path: GIVEAWAY_PAGE_PATH,
   },
   // Its official rules.
   giveawayRules: {
