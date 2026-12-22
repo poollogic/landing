@@ -29,7 +29,9 @@ const LINKS_MIN = 1024;
 // At the very top it looks as it always does. For a page whose hero has no buttons, so "Start free
 // trial" stays in reach: /pool-service-price-increases. Dark tone only for now (a light page would need
 // a light ground).
-const Nav = ({ hideCta = false, current, tone = 'dark', overlay = false, autoHide = false }) => {
+// trialHref, trialTerms: a page's own trial offer for "Start free trial" (the bar and the menu) and the
+// line under it in the menu. /free-pool-service-software's is the 60-day offer. Unset: the site's own.
+const Nav = ({ hideCta = false, current, tone = 'dark', overlay = false, autoHide = false, trialHref, trialTerms = 'Free for 30 days. No credit card.' }) => {
   const [open, setOpen] = useState(false);
   const [featuresOpen, setFeaturesOpen] = useState(false);
   // The phone and tablet menu's Features list: open each time the menu opens, its four groups closed except
@@ -128,7 +130,7 @@ const Nav = ({ hideCta = false, current, tone = 'dark', overlay = false, autoHid
         <div className="nav-right">
           <a href={APP_URL} className="nav-signin">Sign in</a>
           {!hideCta && (
-            <a href={ctaHref(theme)} className="nav-trial">
+            <a href={trialHref ?? ctaHref(theme)} className="nav-trial">
               {isReserving ? 'Reserve your spot' : 'Start free trial'}
               <ArrowRight size={15} strokeWidth={1.8} aria-hidden="true" />
             </a>
@@ -211,10 +213,10 @@ const Nav = ({ hideCta = false, current, tone = 'dark', overlay = false, autoHid
           </a>
           {!hideCta && (
             <div className="menu-foot">
-              <a href={ctaHref(theme)} className="menu-trial" onClick={close}>
+              <a href={trialHref ?? ctaHref(theme)} className="menu-trial" onClick={close}>
                 {isReserving ? 'Reserve your spot' : 'Start free trial'}
               </a>
-              {!isReserving && <p className="menu-terms">Free for 30 days. No credit card.</p>}
+              {!isReserving && <p className="menu-terms">{trialTerms}</p>}
             </div>
           )}
         </nav>

@@ -1095,7 +1095,7 @@ const App = ({ path: pathProp }) => {
     );
   }
 
-  // The giveaway: no site navigation or footer, its own header and footer rows. Pre-rendered.
+  // The giveaway page: the site's nav and footer, inside the page (pages/giveaway.jsx). Pre-rendered.
   if (isGiveawayPath(path)) {
     return (
       <ErrorBoundary>

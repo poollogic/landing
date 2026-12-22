@@ -78,7 +78,7 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding: 0 0 clamp(72px, 9vw, 120px); /* not index.html's page-wide section padding */
+  padding: 72px 0 clamp(72px, 9vw, 120px); /* not index.html's page-wide section padding; the top, the site's nav (absolute, over the hero) */
   background: #0e1015;
   color: #fff;
 }
@@ -673,6 +673,7 @@
 /* ---------- Phones: 640px and below ---------- */
 @media (max-width: 640px) {
   .gw-top { height: 64px; }
+  .gw-hero { padding-top: 64px; }
   /* The hero in one column: headline, copy, trial button, then the entry card, then the checklist, so
      both buttons are on the first screen (390 × 664 and up). The copy's wrapper steps aside
      (display: contents) so the checklist can move below the card. No eyebrow on phones. */
@@ -738,7 +739,7 @@
   .gw-sticky-bar { display: none; }
   .gw-sticky-in { height: auto; padding-block: 12px; }
   .gw-sticky-cta { width: 100%; height: 48px; margin: 0; font-size: 15px; border-radius: 10px; }
-  .gw-foot-in { padding-bottom: calc(28px + 72px + env(safe-area-inset-bottom)); }
+  .gw-page .site-footer { padding-bottom: calc(28px + 72px + env(safe-area-inset-bottom)); } /* clear of the sticky bar */
   .gw-dialog-card { padding: 26px 22px; }
   .gw-dialog-title { font-size: 22px; }
 }

@@ -77,6 +77,10 @@ test('no 30-day or one-month trial wording on the page or in its popup; every tr
   for (const file of ['pages/giveaway.jsx', 'landing/giveaway/EntryDialog.jsx', 'landing/giveaway/NextWinnerPanel.jsx', 'landing/giveaway/StickyBar.jsx']) {
     const src = read(file);
     assert.doesNotMatch(src, /30[\s\u00a0]*days|thirty days|free month|a month to try|for a month|one month|Start free trial/i, file);
-    assert.doesNotMatch(src, /ctaHref|trialHref|\/signup\?theme/, `${file}: trial links go to TRIAL_URL`);
+    assert.doesNotMatch(src, /ctaHref\(|trialHref\(|\/signup\?theme/, `${file}: trial links go to TRIAL_URL`);
   }
+  // The site's nav, with its trial button and its menu's line on the 60-day offer.
+  const page = read('pages/giveaway.jsx');
+  assert.match(page, /<Nav current=\{PAGE_PATH\} trialHref=\{TRIAL_URL\} trialTerms=\{`Free for 60\$\{NB\}days\. No credit card\.`\} \/>/);
+  assert.match(page, /<Footer \/>/);
 });

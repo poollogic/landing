@@ -7,8 +7,9 @@ import {
   PanelLeft, Plus, Receipt, RotateCw, Route, Share, WifiOff, Wrench,
 } from 'lucide-react';
 import SectionHeader from '../landing/SectionHeader.jsx';
+import Nav from '../landing/Nav.jsx';
+import { Footer } from '../components/site-chrome.jsx';
 import { StatusIcons } from '../landing/PhoneFrame.jsx';
-import GiveawayTop from '../landing/giveaway/GiveawayTop.jsx';
 import NextWinnerPanel from '../landing/giveaway/NextWinnerPanel.jsx';
 import StickyBar from '../landing/giveaway/StickyBar.jsx';
 import EntryDialog from '../landing/giveaway/EntryDialog.jsx';
@@ -17,15 +18,16 @@ import { mountGlow } from '../landing/giveaway/heroGlow.js';
 import { EnterButton, GiveawayProvider, useGiveaway } from '../landing/giveaway/state.jsx';
 import { BRACKETS } from '../pricingPlans.js';
 import {
-  GIVEAWAY_DESCRIPTION, GIVEAWAY_RULES_PATH, GIVEAWAY_TITLE, GIVEAWAY_URL, MAX_ENTRIES, MAX_WINNERS, ORIGIN, PAGE_URL,
+  GIVEAWAY_DESCRIPTION, GIVEAWAY_RULES_PATH, GIVEAWAY_TITLE, GIVEAWAY_URL, MAX_ENTRIES, MAX_WINNERS, ORIGIN, PAGE_PATH, PAGE_URL,
   PRIZE_CAP_CUSTOMERS, PRIZE_CAP_MONTHLY, TRIAL_URL,
 } from '../landing/giveaway/giveawayMeta.js';
 
 // /free-pool-service-software (was /giveaway, which 301s here): the free 60 days, or a year to win, one
 // winner every 100 entries. Built from the owner's briefs (giveaway-page-ide-prompt.md, 2026-12-21; the
 // final-state brief, 2026-12-22): their copy word for word, the site's curly apostrophes. "60 days" never
-// breaks across lines (a no-break space). No site navigation: its own header row (GiveawayTop) and footer
-// row. Dark hero, light sections (white and #f8fafc), the near-black year timeline, the dark close. Every
+// breaks across lines (a no-break space). The site's nav and footer (the owner, 2026-12-22), the nav's
+// trial button on the 60-day offer too; the giveaway's fine print (rules, privacy) in a row above the
+// footer. Dark hero, light sections (white and #f8fafc), the near-black year timeline, the dark close. Every
 // "Enter to win" opens the entry popup (EntryDialog); every trial link is TRIAL_URL, the 60-day offer. The
 // numbers come from landing/giveaway/api.js (/api/giveaway, server/giveaway.js). Styles:
 // landing/giveaway/giveaway.css (.gw-*, and .tk-* for the technician app). Pre-rendered (entry-server.jsx),
@@ -168,7 +170,6 @@ function Hero() {
   return (
     <section id="gw-hero" ref={hero} className="gw-hero" aria-labelledby="gw-h1">
       <div className="container">
-        <GiveawayTop />
         <div className="gw-hero-grid">
           <div className="gw-hero-copy">
             <p className="gw-eyebrow">The Poolnautics giveaway</p>
@@ -463,17 +464,16 @@ function Closing() {
   );
 }
 
-/** The footer row, on the closing section's dark band below a hairline. */
-function Foot() {
+/** The giveaway's fine print, on the closing section's dark band below a hairline, above the site's footer. */
+function FinePrint() {
   return (
-    <footer id="gw-foot" className="gw-foot">
+    <div id="gw-foot" className="gw-foot">
       <div className="container">
         <div className="gw-foot-in">
           <p>No purchase necessary. Void where prohibited. Open to legal residents of the 50 US states and DC, 18 or older. <a href={GIVEAWAY_RULES_PATH}>Official rules</a> · <a href="/privacy">Privacy</a></p>
-          <p>© 2026 Poolnautics LLC · St. Petersburg, Florida</p>
         </div>
       </div>
-    </footer>
+    </div>
   );
 }
 
@@ -486,6 +486,7 @@ export default function GiveawayPage() {
   return (
     <GiveawayProvider>
       <div className="gw-page">
+        <Nav current={PAGE_PATH} trialHref={TRIAL_URL} trialTerms={`Free for 60${NB}days. No credit card.`} />
         <main>
           <Hero />
           <StepsStrip />
@@ -497,8 +498,9 @@ export default function GiveawayPage() {
           <Faq />
           <PassItOn />
           <Closing />
+          <FinePrint />
         </main>
-        <Foot />
+        <Footer />
         <StickyBar />
         <Dialog />
       </div>
