@@ -62,7 +62,7 @@ test('an entry counts the moment it saves: entry 1, its own link, a receipt', as
   assert.deepEqual(receipt.body.to, ['mike@bayside.com']);
   assert.equal(receipt.body.subject, 'Your entry is confirmed');
   assert.match(receipt.body.text, /\nWhen entry #100 is in, /);
-  assert.equal(receipt.body.from, 'Poolnautics <support@poolnautics.app>');
+  assert.equal(receipt.body.from, 'Jonathan at Poolnautics <support@poolnautics.app>'); // his note, the support address
   assert.equal(receipt.body.reply_to, 'support@poolnautics.app');
   assert.ok(receipt.body.text.includes(data.referralUrl));
   assert.match(receipt.body.html, /<img src="https:\/\/getpoolnautics\.com\/email\/poolnautics-logo\.png"/); // the logo on top
@@ -180,6 +180,7 @@ test('entry 100 fills the batch: count back to 0, the owner is told, 101 is entr
   const owner = sent.filter((s) => s.body?.to?.[0] === 'owner@example.com');
   assert.equal(owner.length, 1);
   assert.match(owner[0].body.subject, /drawing 1 of 10 is due/);
+  assert.equal(owner[0].body.from, 'Poolnautics <support@poolnautics.app>'); // only the receipt is under Jonathan's name
   assert.match(sent.filter((s) => s.body?.to?.[0] === 'owner100@pool100.com')[0].body.text, /\nWhen entry #100 is in, /);
   const next = await enter(e, { email: 'next@pool.com', company: 'Next Pool Co' });
   assert.equal(next.data.number, 1);

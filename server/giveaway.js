@@ -250,6 +250,7 @@ const ENTRY_DATE = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_Yor
 // Plain text and HTML come from the same paragraphs, so they always say the same. A paragraph is a list
 // of pieces: text, LINE (a line break) or a link, which the HTML shows as its label and the text as `text`.
 const LINE = '\n';
+const RECEIPT_SENDER = 'Jonathan at Poolnautics'; // the name beside support@poolnautics.app (sendEmails)
 const link = (href, label = href, text = label) => ({ href, label, text });
 const FOOTER_GREY = '#737373'; // 4.7:1 on white, and still readable on a dark-mode background
 const LOGO = { url: `${ORIGIN}/email/poolnautics-logo.png`, width: 160, height: 44 }; // the app's email logo (public/email/, 3× size)
@@ -321,13 +322,14 @@ export function batchFullEmail({ batch, seq }) {
   return { subject: `Giveaway: drawing ${batch} of ${MAX_WINNERS} is due`, text, html: `<pre style="font:13px/1.6 ui-monospace,Menlo,monospace;white-space:pre-wrap">${escapeHtml(text)}</pre>` };
 }
 
-// From the support address, like every email the site sends (sendEmail, server/requestForm.js). The
-// receipt's unsubscribe link only for an address that hasn't unsubscribed (server/unsubscribe.js); an
+// From the support address, like every email the site sends (sendEmail, server/requestForm.js), the
+// receipt under Jonathan's name, as the note is his (the owner, 2026-12-22). The receipt's unsubscribe
+// link only for an address that hasn't unsubscribed (server/unsubscribe.js); an
 // unsubscribed address isn't added to the segment either.
 //
-// No List-Unsubscribe headers (Gmail's own Unsubscribe button): with them, the receipt landed in Gmail's
-// Promotions (2026-12-22 02:44Z); the same sender's receipt without them landed in Updates (01:18Z).
-// Gmail reads the headers as bulk mail, and this is a confirmation. Newsletters should carry them
+// No List-Unsubscribe headers (Gmail's own Unsubscribe button): Gmail reads them as bulk mail, and this
+// is a confirmation. Not proven to be what decides its tab: the same receipt, headers and all, went to the
+// owner's Promotions at 02:44Z on 2026-12-22 and to Primary at 02:56Z. Newsletters should carry them
 // (listUnsubscribeHeaders).
 async function sendEmails(env, entry) {
   if (!env.RESEND_API_KEY && env.MAIL_DRY_RUN !== '1') return;
@@ -336,7 +338,7 @@ async function sendEmails(env, entry) {
     to: [entry.email],
     reply_to: SUPPORT_EMAIL,
     ...receiptEmail({ ...entry, unsubscribeUrl }),
-  });
+  }, { name: RECEIPT_SENDER });
   if (entry.number === BATCH_SIZE && env.NOTIFY_TO) await sendEmail(env, { to: [env.NOTIFY_TO], ...batchFullEmail(entry) });
   if (env.GIVEAWAY_SEGMENT_ID && unsubscribeUrl) {
     const segment = env.GIVEAWAY_SEGMENT_ID;
