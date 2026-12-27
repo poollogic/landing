@@ -7,14 +7,16 @@
 // The offer (owner, 2026-10-22, for the active-customer pricing): a flat amount per
 // referred company, paid once, set by its plan and size (active customers) in its
 // first paid month. No percentages, no per-technician amounts, no free Core plan, no
-// platform fee. (poollogic-web-app docs/affiliate-program.md still describes the
-// older per-technician offer and needs updating to match.)
+// platform fee. The app works these out from the same numbers (poollogic-web-app
+// src/lib/partnerProgram.ts STANDARD_RATES, docs/partner-program.md): change both together.
 //
 // Switches to flip when the work behind them ships:
 //   perkLive       the audience offer: 10% off the first paid month with a partner's
 //                  code. While false the pages call it "coming soon".
-//   dashboardLive  the partner's private dashboard. While false the pages
-//                  promise a monthly email of your numbers instead.
+//   dashboardLive  the partner portal (partners.poolnautics.app, or app.poolnautics.app/partner,
+//                  which forwards there; they sign in with an emailed code; live since Dec 2026).
+//                  While false the pages promise a monthly email of
+//                  your numbers instead.
 // And one to flip after the lawyer has reviewed the terms:
 //   termsDraft     shows "Draft — pending legal review" on /partners/terms.
 
@@ -22,8 +24,8 @@ import { BRACKETS } from './pricingPlans.js';
 
 export const PARTNER = {
   // ── Terms ────────────────────────────────────────────────────────────────
-  termsVersion: '2026-10.2',
-  termsUpdated: 'November 7, 2026',
+  termsVersion: '2026-12.1',
+  termsUpdated: 'December 26, 2026',
   termsDraft: true,
 
   // ── Contact and apply ────────────────────────────────────────────────────
@@ -52,7 +54,8 @@ export const PARTNER = {
   payout: {
     minimum: 50, // dollars owed before a payout is sent
     byDay: '20th', // paid monthly, by this day of the month
-    methods: 'ACH or Zelle (PayPal on request)',
+    // Stripe Connect Express (2026-12-26): straight to their bank; Stripe takes their bank and tax details.
+    methods: 'direct deposit to your bank through Stripe',
   },
   country: 'the United States', // US only at launch
 
@@ -68,7 +71,9 @@ export const PARTNER = {
   perk: { percentOff: 10 },
 
   // ── Partner dashboard ────────────────────────────────────────────────────
-  dashboardLive: false,
+  dashboardLive: true,
+  // Where a partner gets their private dashboard link emailed to them again.
+  dashboardHref: 'https://app.poolnautics.app/partner',
 };
 
 // ── Derived lines (so pages never restate a number by hand) ────────────────

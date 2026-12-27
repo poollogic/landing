@@ -411,7 +411,7 @@ const WhatYouGet = () => {
 const FAQ_ITEMS = [
   {
     q: 'When am I paid?',
-    a: <>Monthly, by the {PARTNER.payout.byDay}, once you're owed at least {usd(PARTNER.payout.minimum)} and we have your W-9. A company's amount goes into the payout after its first paid month. We pay by {PARTNER.payout.methods}.</>,
+    a: <>Monthly, by the {PARTNER.payout.byDay}, once you're owed at least {usd(PARTNER.payout.minimum)} and you've set up payouts with Stripe (it takes a few minutes, and if you already use Stripe you can sign in and reuse your details). A company's amount goes into the payout after its first paid month. We pay by {PARTNER.payout.methods}.</>,
   },
   {
     q: 'What does my audience get?',
@@ -438,7 +438,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'What about taxes?',
-    a: 'You\'re an independent contractor. We need a W-9 before your first payout, and we send a 1099-NEC where the law requires one. Ask your own tax advisor how to report it.',
+    a: 'You\'re an independent contractor. Stripe collects your tax details when you set up payouts, and you get a 1099-NEC where the law requires one. Ask your own tax advisor how to report it.',
   },
   {
     q: 'Can I run ads?',
@@ -519,8 +519,9 @@ const Close = () => (
         </p>
         <ApplyButton />
         <p style={{ marginTop: 18, fontSize: 13.5, color: 'var(--eyebrow-on-light)' }}>
-          {PARTNER.dashboardLive ? 'Already a partner? Email us for your dashboard link: ' : 'Already a partner? '}
-          <Mail />
+          {PARTNER.dashboardLive
+            ? <>Already a partner? <a href={PARTNER.dashboardHref} style={{ color: 'var(--brand-blue-deep)', textDecoration: 'underline', textUnderlineOffset: 2 }}>Sign in to your partner dashboard</a> or email <Mail /></>
+            : <>Already a partner? <Mail /></>}
         </p>
       </div>
 

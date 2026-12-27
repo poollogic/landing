@@ -1,6 +1,7 @@
 import React, { useEffect, lazy, Suspense } from 'react';
 import { REVIEWS_ON } from './landing/reviews/config.js';
 import { installReviewLinks, isOAuthReturn } from './landing/reviews/openReview.js';
+import { installPartnerLinks } from './landing/partners/partnerRef.js';
 import { Nav, Footer } from './components/site-chrome.jsx';
 import SiteHeader from './landing/Nav.jsx';
 import { payoutRange } from './partnerProgram.js';
@@ -51,6 +52,7 @@ const PartnerTermsPage = lazy(() => import('./pages/partner-terms.jsx'));
 const TechnicianTermsPage = lazy(() => import('./pages/technician-terms.jsx'));
 const DeleteAccountPage = lazy(() => import('./pages/delete-account.jsx'));
 const PartnerKitPage = lazy(() => import('./pages/partner-kit.jsx'));
+const PartnerPage = lazy(() => import('./pages/partner-page.jsx'));
 const WorkflowPage = lazy(() => import('./pages/workflow.jsx'));
 const BillingPage = lazy(() => import('./pages/billing.jsx'));
 const RouteSoftwarePage = lazy(() => import('./pages/route-software.jsx'));
@@ -120,6 +122,8 @@ const isTechnicianTermsPath = (p) => p === '/technician-terms' || p === '/techni
 // Google Play's account deletion page: the URL is in the Play Console listing, so it stays exactly this.
 const isDeleteAccountPath = (p) => p === '/delete-account' || p === '/delete-account/';
 const isPartnerKitPath = (p) => p === '/partners/kit' || p === '/partners/kit/';
+// A partner's own page (pages/partner-page.jsx): rendered in the browser, public/_redirects' /with/* rule.
+const isPartnerPagePath = (p) => /^\/with\/[a-z0-9-]+\/?$/i.test(p);
 const isWorkflowPath = (p) => p === '/workflow' || p === '/workflow/';
 const isBillingPath = (p) => p === '/pool-service-billing' || p === '/pool-service-billing/'; // /billing 301s here (public/_redirects)
 const isRouteSoftwarePath = (p) => p === '/pool-route-software' || p === '/pool-route-software/';
@@ -226,6 +230,14 @@ export const ROUTE_META = {
     description: 'How Poolnautics collects, uses and protects information from pool service companies, their customers, and the technicians who use the Poolnautics app.',
     ...shareImage('privacy'),
     path: '/privacy',
+  },
+  // A partner's page: its title is set once the partner's name loads. Not for search: each is a copy of the same offer.
+  partnerPage: {
+    title: 'Poolnautics, recommended by a partner',
+    description: 'Pool service software for routes, the tech app, billing and repairs. 30 days free, no credit card.',
+    ...shareImage('partners'),
+    path: '/with',
+    robots: 'noindex,follow',
   },
   partners: {
     title: 'Partner Program — Poolnautics',
@@ -637,6 +649,8 @@ const App = ({ path: pathProp }) => {
   }, []);
 
   useEffect(() => { if (REVIEWS_ON) installReviewLinks(); }, []);
+  // A partner's page visited in the last 90 days: every link into the app carries their code.
+  useEffect(() => installPartnerLinks(), []);
 
   const path = pathProp ?? (typeof window !== 'undefined' ? window.location.pathname : '/');
 
@@ -655,6 +669,7 @@ const App = ({ path: pathProp }) => {
     else if (isTechnicianTermsPath(path)) meta = ROUTE_META.technicianTerms;
     else if (isDeleteAccountPath(path)) meta = ROUTE_META.deleteAccount;
     else if (isPartnerKitPath(path)) meta = ROUTE_META.partnerKit;
+    else if (isPartnerPagePath(path)) meta = { ...ROUTE_META.partnerPage, path };
     else if (isWorkflowPath(path)) meta = ROUTE_META.workflow;
     else if (isBillingPath(path)) meta = ROUTE_META.billing;
     else if (isRouteSoftwarePath(path)) meta = ROUTE_META.routeSoftware;
@@ -1112,6 +1127,20 @@ const App = ({ path: pathProp }) => {
           <GiveawayRulesPage />
         </Suspense>
       </ErrorBoundary>
+    );
+  }
+
+  if (isPartnerPagePath(path)) {
+    return (
+      <>
+        <SiteHeader tone="light" />
+        <ErrorBoundary>
+          <Suspense fallback={<RouteFallback />}>
+            <PartnerPage path={path} />
+          </Suspense>
+        </ErrorBoundary>
+        <Footer />
+      </>
     );
   }
 

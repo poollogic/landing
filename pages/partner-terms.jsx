@@ -15,7 +15,7 @@ const SECTIONS = [
   { id: 'earnings', title: 'Referral Payments & What You Earn' },
   { id: 'retention', title: 'Retention & Take-Backs' },
   { id: 'adjustments', title: 'Refunds & Adjustments' },
-  { id: 'payment', title: 'Payment & W-9' },
+  { id: 'payment', title: 'Payment & tax details' },
   { id: 'disclosure', title: 'Disclosure (FTC)' },
   { id: 'prohibited', title: 'What You May Not Do' },
   { id: 'content-review', title: 'Content Review' },
@@ -189,9 +189,10 @@ const PartnerTermsPage = () => {
               <p>We may reverse any credit or amount that we reasonably believe came from fraud, self-referral, a breach of these Partner Terms, or our error, and recover amounts already paid by deducting them from future payouts or, if none are due, by asking you to repay them within 30 days.</p>
             </Section>
 
-            <Section id="payment" title="9. Payment & W-9">
-              <p>We pay monthly, by the <strong>{PARTNER.payout.byDay}</strong>, once your payable balance is at least <strong>{usd(PARTNER.payout.minimum)}</strong>. Smaller balances, and negative balances from amounts taken back, carry forward. We pay by {PARTNER.payout.methods}, in U.S. dollars.</p>
-              <p>We need a completed <strong>Form W-9</strong> before your first payout. Until we have it, earnings accrue but are not paid. Changes to your payout details must be confirmed by email to the address we have on file, and may hold the next payout for 7 days.</p>
+            <Section id="payment" title="9. Payment & tax details">
+              <p>We pay monthly, by the <strong>{PARTNER.payout.byDay}</strong>, once your payable balance is at least <strong>{usd(PARTNER.payout.minimum)}</strong>. Smaller balances, and negative balances from amounts taken back, carry forward. We pay by {PARTNER.payout.methods}, our payments provider, in U.S. dollars, or another way we agree with you in writing.</p>
+              <p>To be paid through Stripe, you set up a Stripe account from your partner dashboard and keep it in good standing. Stripe collects your bank details and your tax information (what a <strong>Form W-9</strong> asks for) and verifies who you are; we never receive your bank account number. Until your Stripe account can receive payouts, or, if we pay you another way, until we have your completed Form W-9, earnings accrue but are not paid. If we pay you another way, changes to your payout details must be confirmed by email to the address we have on file, and may hold the next payout for 7 days.</p>
+              <p>Payment processing services for partners are provided by Stripe and are subject to the <a href="https://stripe.com/connect-account/legal" target="_blank" rel="noreferrer">Stripe Connected Account Agreement</a>, which includes the Stripe Terms of Service (together, the "Stripe Services Agreement"). By accepting these Partner Terms or continuing as a partner, you agree to be bound by the Stripe Services Agreement, as Stripe may modify it from time to time. As a condition of Poolnautics paying you through Stripe, you agree to give Poolnautics accurate and complete information about you and your business, and you authorize Poolnautics to share it, and information about your payouts, with Stripe.</p>
               <p>Tell us within 60 days if you think a payout is wrong; after that, the payout is final.</p>
             </Section>
 
@@ -250,7 +251,7 @@ const PartnerTermsPage = () => {
             </Section>
 
             <Section id="taxes" title="16. Taxes">
-              <p>You are responsible for all taxes on what you earn. We collect a Form W-9 before your first payout and issue a <strong>Form 1099-NEC</strong> where U.S. tax law requires one. If you don't provide a valid W-9, we may be required to withhold tax from your payouts. Nothing Poolnautics tells you is tax advice.</p>
+              <p>You are responsible for all taxes on what you earn. Stripe collects your tax information when you set up payouts (or, if we pay you another way, we collect a Form W-9 before your first payout), and a <strong>Form 1099-NEC</strong> is issued where U.S. tax law requires one, by Stripe for us or by us. If your tax information isn't valid, we may be required to withhold tax from your payouts. Nothing Poolnautics tells you is tax advice.</p>
             </Section>
 
             <Section id="confidentiality" title="17. Confidentiality & Data">

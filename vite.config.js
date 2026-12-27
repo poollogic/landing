@@ -162,7 +162,8 @@ function previewLikePages() {
       });
       server.middlewares.use((req, res, next) => {
         const [path, query] = (req.url || '/').split('?');
-        const to = rewrites.get(path);
+        // A splat rule (/with/*: partner pages) takes every address under it, as Cloudflare does.
+        const to = rewrites.get(path) ?? [...rewrites].find(([from]) => from.endsWith('/*') && path.startsWith(from.slice(0, -1)))?.[1];
         if (to) req.url = `${to}.html${query ? `?${query}` : ''}`;
         if (path.startsWith('/embed/')) {
           if (embedCsp) res.setHeader('Content-Security-Policy', embedCsp);
