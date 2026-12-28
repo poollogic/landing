@@ -14,7 +14,7 @@
 //   perkLive       the audience offer: 10% off the first paid month with a partner's
 //                  code. While false the pages call it "coming soon".
 //   dashboardLive  the partner portal (partners.poolnautics.app, or app.poolnautics.app/partner,
-//                  which forwards there; they sign in with an emailed code; live since Dec 2026).
+//                  which forwards there; they sign in with their password or an emailed code; live since Dec 2026).
 //                  While false the pages promise a monthly email of
 //                  your numbers instead.
 // And one to flip after the lawyer has reviewed the terms:
@@ -30,8 +30,9 @@ export const PARTNER = {
 
   // ── Contact and apply ────────────────────────────────────────────────────
   email: 'partners@getpoolnautics.com',
-  // The apply form is a later phase; until then Apply goes to the contact form.
-  applyHref: '/contact?topic=partner',
+  // The apply form, on the partner portal (owner, 2026-12-27): applications wait there for
+  // approval in the console. The contact form's partner topic still works for questions.
+  applyHref: 'https://partners.poolnautics.app/apply',
 
   // ── What the partner earns ───────────────────────────────────────────────
   // Flat amount per referred company, by plan, one per bracket in pricingPlans.js
