@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { PARTNER, usd, payoutRows, payoutCell, leftLine, perkLine, trialEveryone, TRIAL_ENDS } from '../partnerProgram.js';
+import { PARTNER, usd, payoutRows, payoutCell, perkLine, trialEveryone, TRIAL_ENDS } from '../partnerProgram.js';
 
 // Partner Program Terms — built like pages/terms.jsx (same TOC, Section and
 // .terms-* classes). Numbers come from partnerProgram.js. Draft: a lawyer
@@ -13,7 +13,7 @@ const SECTIONS = [
   { id: 'brand', title: 'Using the Poolnautics Brand' },
   { id: 'referrals', title: 'What Counts as a Referral' },
   { id: 'earnings', title: 'Referral Payments & What You Earn' },
-  { id: 'retention', title: 'Retention & Take-Backs' },
+  { id: 'retention', title: 'Take-Backs' },
   { id: 'adjustments', title: 'Refunds & Adjustments' },
   { id: 'payment', title: 'Payment & tax details' },
   { id: 'disclosure', title: 'Disclosure (FTC)' },
@@ -146,7 +146,7 @@ const PartnerTermsPage = () => {
             </Section>
 
             <Section id="earnings" title="6. Referral Payments & What You Earn">
-              <p>You earn a one-time <strong>Referral Payment</strong> for each Referred Company that becomes a paying customer. The amount is set by the Poolnautics plan the Referred Company is on and its number of active customers, both as of its <strong>First Paid Month</strong>: the first full monthly billing period after any free trial that the company has paid Poolnautics for (on yearly billing, the first month the yearly payment covers).</p>
+              <p>You earn a <strong>Referral Payment</strong> for each Referred Company that becomes a paying customer. The amount is set by the Poolnautics plan the Referred Company is on and its number of active customers, both as of its <strong>First Paid Month</strong>: the first full monthly billing period after any free trial that the company has paid Poolnautics for (on yearly billing, the first month the yearly payment covers). You earn it as the company pays, as described below.</p>
               <table className="terms-table" style={{ width: '100%', borderCollapse: 'collapse', margin: '8px 0 16px', fontSize: 15 }}>
                 <thead>
                   <tr>
@@ -166,26 +166,24 @@ const PartnerTermsPage = () => {
                 </tbody>
               </table>
               <ul>
-                <li><strong>When it counts.</strong> The Referral Payment is added to your payable balance for the next monthly payout after the First Paid Month has been paid.</li>
-                <li><strong>One per company.</strong> Each Referred Company earns one Referral Payment, once. Later changes to its plan, size or billing period don't change it or earn another.</li>
+                <li><strong>Earned as the company pays.</strong> Each payment the Referred Company makes to Poolnautics for its plan, starting with its First Paid Month, earns you a part of its Referral Payment: the amount of that payment, less any refund or credit of it, or the rest of the Referral Payment if that is less. Parts are earned in the order the payments are made, until the whole Referral Payment is earned. Because the amount is about two months' price, most companies earn it within two or three monthly payments, and a yearly payment usually earns it at once.</li>
+                <li><strong>When it counts.</strong> Each part is added to your payable balance for the next monthly payout after the payment it comes from.</li>
+                <li><strong>If a company stops paying.</strong> You keep the parts it has already earned you, and the rest of its Referral Payment is earned only from payments it makes later.</li>
+                <li><strong>One per company.</strong> Each Referred Company has one Referral Payment. Later changes to its plan, size or billing period don't change it or earn another.</li>
                 <li><strong>Only paid plans count.</strong> A company that never pays for a plan, or whose plan is free, waived or discounted to zero, earns nothing.</li>
-                <li><strong>Large companies.</strong> Companies with more than {PARTNER.customAbove} active customers are priced individually; no standard Referral Payment applies to them unless we agree an amount with you in writing first.</li>
+                <li><strong>Large companies.</strong> Companies with more than {PARTNER.customAbove} active customers are priced individually; no standard Referral Payment applies to them unless we agree an amount with you in writing first. An agreed amount is earned the same way, as the company pays.</li>
               </ul>
-              <p>There is no percentage or recurring commission on a Referred Company's payments. Poolnautics sets its own prices and may change them; any earnings figure we publish is an example, not a promise.</p>
+              <p>Apart from the parts above, there is no percentage or recurring commission on a Referred Company's payments. Poolnautics sets its own prices and may change them; any earnings figure we publish is an example, not a promise.</p>
             </Section>
 
-            <Section id="retention" title="7. Retention & Take-Backs">
-              <p>We take back a Referral Payment if, before <strong>day {PARTNER.clawbackBeforeDay}</strong> counted from the Referred Company's First Paid Month:</p>
-              <ul>
-                <li>the company leaves: {leftLine()}; or</li>
-                <li>the payment for its First Paid Month is refunded, credited or charged back; or</li>
-                <li>we reasonably determine the referral or the payment was fraudulent or broke these Partner Terms.</li>
-              </ul>
+            <Section id="retention" title="7. Take-Backs">
+              <p>We take back a part of a Referral Payment if, within <strong>{PARTNER.takeBackWithinDays} days</strong> after the payment it was earned from, that payment is refunded or credited, or charged back and the chargeback is not reversed in our favor. The part is reduced to what is left of the payment, or to nothing if the payment was charged back. What is taken back becomes part of the Referral Payment still to be earned, so the company's later payments may earn it again.</p>
+              <p>We also take back any amount we reasonably determine came from a referral or payment that was fraudulent or broke these Partner Terms. Nothing is taken back only because a Referred Company cancels, stops paying or closes its account.</p>
               <p>An amount taken back is deducted from your next payout. If it's more than you're owed, the negative balance carries into the next payout, and the one after, until it's cleared.</p>
             </Section>
 
             <Section id="adjustments" title="8. Refunds & Adjustments">
-              <p>If Poolnautics refunds or credits the payment for a Referred Company's First Paid Month, its Referral Payment is taken back as in Section 7.</p>
+              <p>If Poolnautics refunds or credits a payment that earned part of a Referral Payment, that part is taken back as in Section 7.</p>
               <p>We may reverse any credit or amount that we reasonably believe came from fraud, self-referral, a breach of these Partner Terms, or our error, and recover amounts already paid by deducting them from future payouts or, if none are due, by asking you to repay them within 30 days.</p>
             </Section>
 
@@ -240,7 +238,7 @@ const PartnerTermsPage = () => {
             <Section id="ending" title="14. Ending the Partnership">
               <p>Either of us may end the partnership at any time, for any reason, by notice to the other.</p>
               <h3>Without cause</h3>
-              <p>If either of us ends the partnership without cause, you're still paid the Referral Payment for each Referred Company credited to you before it ended, once its First Paid Month is paid, subject to Section 7 and these Partner Terms. Your link, codes and page stop working, and you must stop promoting Poolnautics as a partner.</p>
+              <p>If either of us ends the partnership without cause, you keep earning the Referral Payment for each Referred Company credited to you before it ended, as it pays (Section 6), subject to Section 7 and these Partner Terms. Your link, codes and page stop working, and you must stop promoting Poolnautics as a partner.</p>
               <h3>For breach</h3>
               <p>If we end the partnership because you broke these Partner Terms, you forfeit all unpaid amounts, and we may recover amounts already paid that relate to the breach.</p>
               <p>Sections that by their nature should survive ending (including payment of earned amounts, recovery, confidentiality, taxes and general provisions) will survive.</p>
@@ -256,7 +254,7 @@ const PartnerTermsPage = () => {
 
             <Section id="confidentiality" title="17. Confidentiality & Data">
               <p>"Confidential Information" means non-public information we share with you as a partner, including your statement details, which companies signed up with your link or code and their status, custom offer terms, and unreleased features. You'll use it only to take part in the program, won't disclose it, and will protect it with reasonable care. You won't say publicly that a particular company uses Poolnautics without that company's permission.</p>
-              <p>We show partners each Referred Company's status and the Referral Payment credited on it only, never its customers, the payments it collects from them, or its revenue. We handle your personal information as described in our <a href="/privacy" style={link}>Privacy Policy</a>.</p>
+              <p>We show partners each Referred Company's status and how much of its Referral Payment it has earned them only, never its customers, the payments it collects from them, or its revenue. We handle your personal information as described in our <a href="/privacy" style={link}>Privacy Policy</a>.</p>
             </Section>
 
             <Section id="general" title="18. General Provisions">

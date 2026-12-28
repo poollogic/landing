@@ -5,10 +5,13 @@
 // from pricingPlans.js (the same list /pricing uses).
 //
 // The offer (owner, 2026-10-22, for the active-customer pricing): a flat amount per
-// referred company, paid once, set by its plan and size (active customers) in its
-// first paid month. No percentages, no per-technician amounts, no free Core plan, no
-// platform fee. The app works these out from the same numbers (poollogic-web-app
-// src/lib/partnerProgram.ts STANDARD_RATES, docs/partner-program.md): change both together.
+// referred company, set by its plan and size (active customers) in its first paid
+// month. Earned as the company pays (owner, 2026-12-28): each payment it makes earns
+// up to what it paid, until the amount is reached, so a partner is never owed more
+// than the company has paid us. No percentages, no per-technician amounts, no free
+// Core plan, no platform fee. The app works these out from the same numbers
+// (poollogic-web-app src/lib/partnerProgram.ts STANDARD_RATES, docs/partner-program.md):
+// change both together.
 //
 // Switches to flip when the work behind them ships:
 //   perkLive       the audience offer: 10% off the first paid month with a partner's
@@ -24,8 +27,8 @@ import { BRACKETS } from './pricingPlans.js';
 
 export const PARTNER = {
   // ── Terms ────────────────────────────────────────────────────────────────
-  termsVersion: '2026-12.1',
-  termsUpdated: 'December 26, 2026',
+  termsVersion: '2026-12.2',
+  termsUpdated: 'December 28, 2026',
   termsDraft: true,
 
   // ── Contact and apply ────────────────────────────────────────────────────
@@ -46,10 +49,11 @@ export const PARTNER = {
   },
   customAbove: '2,500', // companies with more active customers are priced individually: custom terms
 
-  // ── Retention ────────────────────────────────────────────────────────────
-  // A company's amount is taken back if it leaves, or its first payment is
-  // refunded or charged back, before this day (counted from its first paid month).
-  clawbackBeforeDay: 180,
+  // ── Take-backs ───────────────────────────────────────────────────────────
+  // A payment refunded or charged back within this many days of being paid takes
+  // back what it earned (later payments earn it again). Leaving takes nothing back:
+  // a company that stops paying just earns no more (owner, 2026-12-28).
+  takeBackWithinDays: 180,
 
   // ── Payouts ──────────────────────────────────────────────────────────────
   payout: {
@@ -98,8 +102,21 @@ export const payoutRange = () => {
   return `${usd(Math.min(...all))}–${usd(Math.max(...all))}`;
 };
 
-// What makes a company count as having left.
-export const leftLine = () => 'it stops paying for its plan, cancels, or closes its Poolnautics account';
+// How a company's amount is earned, in words.
+export const earnedLine = () => 'each payment the company makes earns you up to what it paid, until its amount is reached';
+
+// A worked example from the real prices: how a plan size's amount is earned, payment by payment.
+// partsFor('Vision', 6) → { price: 2079, amount: 4500, parts: [2079, 2079, 342] }.
+export const partsFor = (plan, bracket) => {
+  const price = BRACKETS[bracket][plan === 'Insight' ? 1 : 2];
+  const amount = PARTNER.payouts[plan][bracket];
+  const parts = [];
+  for (let left = amount; left > 0; left = Math.round((left - Math.min(price, left)) * 100) / 100) parts.push(Math.min(price, left));
+  return { price, amount, parts };
+};
+
+// "$2,079, $2,079 and $342".
+export const listUsd = (xs) => (xs.length < 2 ? xs.map(usd).join('') : `${xs.slice(0, -1).map(usd).join(', ')} and ${usd(xs[xs.length - 1])}`);
 
 // The audience trial, in words.
 export const perkLine = () => `${PARTNER.perk.percentOff}% off their first paid month`;
