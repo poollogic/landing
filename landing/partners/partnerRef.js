@@ -1,5 +1,5 @@
 // A partner's referral on this site (Partner Program Terms §5): a visit to a partner's link
-// (getpoolnautics.com/with/<handle>, pages/partner-page.jsx, which then opens the homepage) is
+// (getpoolnautics.com/with/<handle>, PartnerLink.jsx, which shows the homepage) is
 // remembered on this browser for 90 days from the click, and every link from this site into the app (app.poolnautics.app) then
 // carries it as ?ref=<code>&rt=<when it was clicked>. The app remembers it on its side too and
 // sends it with the sign-up; the app decides who's credited (poollogic-web-app,
@@ -8,6 +8,9 @@
 
 // VITE_APP_ORIGIN points a local preview at a local app (scripts/csp.mjs allows it); live, the app.
 export const APP_ORIGIN = (typeof import.meta !== 'undefined' && import.meta.env?.VITE_APP_ORIGIN) || 'https://app.poolnautics.app';
+/** A partner's link: getpoolnautics.com/with/<handle> (PartnerLink.jsx). Pure. */
+export const isPartnerLinkPath = (p) => /^\/with\/[a-z0-9-]+\/?$/i.test(p || '');
+
 /** The app's sign-up page. */
 export const SIGNUP_URL = `${APP_ORIGIN}/signup`;
 const KEY = 'pn.partnerRef';

@@ -1,6 +1,7 @@
 import React from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import App from './app.jsx';
+import { isPartnerLinkPath } from './landing/partners/partnerRef.js';
 
 // If a page's code file fails to load (e.g. a deploy rolling out mid-visit),
 // reload once instead of showing the error screen. The flag stops a loop.
@@ -22,7 +23,9 @@ const app = (
   </React.StrictMode>
 );
 const path = window.location.pathname.replace(/\/+$/, '') || '/';
-if (root.hasChildNodes() && root.dataset.prerendered === path) hydrateRoot(root, app);
+// A partner's link (/with/<handle>) is served the homepage's page (public/_redirects): it hydrates as one.
+const servedAs = isPartnerLinkPath(path) ? '/' : path;
+if (root.hasChildNodes() && root.dataset.prerendered === servedAs) hydrateRoot(root, app);
 else {
   root.textContent = '';
   createRoot(root).render(app);

@@ -25,7 +25,7 @@ const ALLOW = {
   turnstile: 'https://challenges.cloudflare.com', // landing/Turnstile.jsx: the forms and the review popup
   analytics: 'https://static.cloudflareinsights.com', // Cloudflare Web Analytics, added by Cloudflare at the edge
   analyticsBeacon: 'https://cloudflareinsights.com',
-  app: 'https://app.poolnautics.app', // the review popup's sign-in (landing/reviews/config.js), and partner links' partner (pages/partner-page.jsx)
+  app: 'https://app.poolnautics.app', // the review popup's sign-in (landing/reviews/config.js), and partner links' partner (landing/partners/PartnerLink.jsx)
 };
 
 const origin = (url) => { try { return url ? new URL(url).origin : null; } catch { return null; } };

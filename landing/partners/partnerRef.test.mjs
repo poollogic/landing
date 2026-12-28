@@ -3,7 +3,7 @@
 // Run: npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { homeFor, readRef, withRef } from './partnerRef.js';
+import { homeFor, isPartnerLinkPath, readRef, withRef } from './partnerRef.js';
 
 const NOW = Date.parse('2027-03-15T12:00:00Z');
 const day = 86_400_000;
@@ -32,4 +32,12 @@ test('a partner\'s link opens the homepage, keeping its utm tags but not the cod
   assert.equal(homeFor('?code=chlorine'), '/');
   assert.equal(homeFor('?utm_source=youtube&code=chlorine&utm_campaign=jan'), '/?utm_source=youtube&utm_campaign=jan');
   assert.equal(homeFor(undefined), '/');
+});
+
+test('a partner\'s link is /with/<handle>, nothing deeper or emptier', () => {
+  assert.equal(isPartnerLinkPath('/with/jonathantimms'), true);
+  assert.equal(isPartnerLinkPath('/with/route-coach-1/'), true);
+  assert.equal(isPartnerLinkPath('/with/'), false);
+  assert.equal(isPartnerLinkPath('/with/a/b'), false);
+  assert.equal(isPartnerLinkPath('/partners'), false);
 });
