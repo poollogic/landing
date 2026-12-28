@@ -14,8 +14,9 @@
 // change both together.
 //
 // Switches to flip when the work behind them ships:
-//   perkLive       the audience offer: 10% off the first paid month with a partner's
-//                  code. While false the pages call it "coming soon".
+//   perkLive       the audience offer: perk.percentOff off the first paid month with a partner's
+//                  link or code. While false the pages call it "coming soon". Live since
+//                  2026-12-28 (the app's Checkout coupon, routes/hono/partners/audienceOffer.ts).
 //   dashboardLive  the partner portal (partners.poolnautics.app, or app.poolnautics.app/partner,
 //                  which forwards there; they sign in with their password or an emailed code; live since Dec 2026).
 //                  While false the pages promise a monthly email of
@@ -27,7 +28,7 @@ import { BRACKETS } from './pricingPlans.js';
 
 export const PARTNER = {
   // ── Terms ────────────────────────────────────────────────────────────────
-  termsVersion: '2026-12.2',
+  termsVersion: '2026-12.3',
   termsUpdated: 'December 28, 2026',
   termsDraft: true,
 
@@ -69,11 +70,12 @@ export const PARTNER = {
   pageBase: 'getpoolnautics.com/with/', // a partner's link: getpoolnautics.com/with/<handle> records them and opens the homepage
 
   // ── What the partner's audience gets ────────────────────────────────────
-  // Everyone gets the 30-day trial; a partner's code adds 10% off the first paid
-  // month (on yearly billing, 10% of one month's price). ≈1% on top of the payout.
-  perkLive: false,
+  // Everyone gets the 30-day trial; a partner's link or code adds 20% off the first paid
+  // month (on yearly billing, 20% of one month's price; owner, 2026-12-28). ≈2% on top of the payout.
+  // Must match the app's AUDIENCE_OFFER_PERCENT (src/lib/audienceOfferPercent.ts).
+  perkLive: true,
   trial: { everyoneDays: 30 }, // everyone: everything included, no card
-  perk: { percentOff: 10 },
+  perk: { percentOff: 20 },
 
   // ── Partner dashboard ────────────────────────────────────────────────────
   dashboardLive: true,

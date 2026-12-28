@@ -9,7 +9,7 @@ import { PARTNER, usd, payoutRows, payoutCell, perkLine, trialEveryone, TRIAL_EN
 const SECTIONS = [
   { id: 'about', title: 'About These Terms' },
   { id: 'joining', title: 'Joining & Approval' },
-  { id: 'link-code-page', title: 'Your Link, Code & Page' },
+  { id: 'link-code-page', title: 'Your Link & Codes' },
   { id: 'brand', title: 'Using the Poolnautics Brand' },
   { id: 'referrals', title: 'What Counts as a Referral' },
   { id: 'earnings', title: 'Referral Payments & What You Earn' },
@@ -123,9 +123,9 @@ const PartnerTermsPage = () => {
               <p>You agree that what you tell us when you apply (who you are, where you reach pool professionals, your audience and how you'll share Poolnautics) is true, and that you'll tell us if it materially changes. We may verify that you own or control the channels you list before your partner page names you.</p>
             </Section>
 
-            <Section id="link-code-page" title="3. Your Link, Code & Page">
-              <p>Once approved, you receive a referral link, a partner page at <strong>{PARTNER.pageBase}&lt;your handle&gt;</strong>, and one or more referral codes. We may also issue codes for individual videos or campaigns. Codes are 4–16 letters and numbers, may not include reserved words (such as "poolnautics," "free," "promo" or a competitor's name), and are never reissued once retired.</p>
-              <p>We host and control your partner page. We may edit it, pause it, or take it down at any time, including to correct an offer or a claim. Your link, codes and page are licensed to you only while you're an active partner.</p>
+            <Section id="link-code-page" title="3. Your Link & Codes">
+              <p>Once approved, you receive a referral link, <strong>{PARTNER.pageBase}&lt;your handle&gt;</strong>, which opens our website and records you as the partner who sent the visitor, and one or more referral codes. We may also issue codes for individual videos or campaigns. Codes are 4–16 letters and numbers, may not include reserved words (such as "poolnautics," "free," "promo" or a competitor's name), and are never reissued once retired.</p>
+              <p>We host and control what your link opens. We may change it, pause it, or turn it off at any time, including to correct an offer or a claim. Your link and codes are licensed to you only while you're an active partner.</p>
             </Section>
 
             <Section id="brand" title="4. Using the Poolnautics Brand">

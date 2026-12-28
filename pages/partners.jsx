@@ -113,7 +113,7 @@ const Hero = () => (
           For creators, trainers and industry people whose audience runs pool routes.
           You get <Strong>a flat {payoutRange()} for every company you refer</Strong>, set by its plan and size,
           and earned as the company pays us.
-          {PARTNER.perkLive && <> Your audience gets {PARTNER.perk.percentOff}% off their first month with your code.</>}
+          {PARTNER.perkLive && <> Your audience gets {PARTNER.perk.percentOff}% off their first month with your link or code.</>}
         </p>
         <div style={{ display: 'flex', gap: 10, marginTop: 30, justifyContent: 'center', flexWrap: 'wrap' }}>
           <ApplyButton />
@@ -136,9 +136,9 @@ const Deal = () => {
     {
       badge: 'For your audience',
       big: `${PARTNER.perk.percentOff}% off`,
-      sub: 'their first month, with your code',
+      sub: 'their first month, with your link or code',
       body: PARTNER.perkLive
-        ? <>After the {PARTNER.trial.everyoneDays}-day free trial everyone gets, your code takes {PARTNER.perk.percentOff}% off their first paid month.</>
+        ? <>After the {PARTNER.trial.everyoneDays}-day free trial everyone gets, your link or code takes {PARTNER.perk.percentOff}% off their first paid month.</>
         : <>On top of the {PARTNER.trial.everyoneDays}-day free trial everyone gets. It isn't live yet; we'll tell you before it is, so you can mention it once it's real.</>,
       soon: !PARTNER.perkLive,
     },
