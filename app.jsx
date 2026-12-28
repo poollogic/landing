@@ -205,7 +205,7 @@ export const ROUTE_META = {
   },
   techApp: {
     title: 'Pool Service Technician App | Poolnautics',
-    description: 'Pool service technician app from Poolnautics: routes, chemistry logging, GPS-verified service reports and equipment notes from the field.',
+    description: 'The pool service technician app for routes, water readings, required photos and work orders. GPS-stamped reports, and it keeps working with no signal.',
     ...shareImage('techApp'),
     path: '/tech-app',
   },

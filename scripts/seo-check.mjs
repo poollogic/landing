@@ -49,7 +49,8 @@ const ROUTES = [
   // The rest of the indexable pages, pre-rendered too. Contact's hero is the homepage kind (.hero); the
   // others' is their heading block.
   { path: '/contact', html: 'contact.html', strictStatic: true, stable: ['.ct-eyebrow', '#contact-heading', '.hero-sub'] },
-  { path: '/tech-app', html: 'tech-app.html', strictStatic: true, jsonLd: ['MobileApplication'], hero: 'main > section:first-of-type', stable: ['h1'] },
+  // The technician app (pages/tech-app.jsx, landing/tech-app/): a dark hero with three CSS phones (.tap-trio).
+  { path: '/tech-app', html: 'tech-app.html', strictStatic: true, jsonLd: ['MobileApplication', 'FAQPage'], hero: 'main > section:first-of-type', stable: ['h1', '.tap-sub', '.tap-actions', '.tap-fine', '.tap-trio'] },
   { path: '/partners', html: 'partners.html', strictStatic: true, hero: 'main > section:first-of-type', stable: ['h1'] },
   { path: '/partners/kit', html: 'partners/kit.html', strictStatic: true, hero: 'main header', stable: ['h1'] },
   { path: '/partners/terms', html: 'partners/terms.html', strictStatic: true, hero: 'main header', stable: ['h1'] },
@@ -129,7 +130,7 @@ const ROUTES = [
   { path: '/giveaway/rules', html: 'giveaway/rules.html', strictStatic: true, hero: 'main header', stable: ['h1'] },
   { path: '/workflow', html: 'workflow.html', strictStatic: true, jsonLd: ['BreadcrumbList', 'FAQPage'], hero: 'section.rf-hero', stable: ['.rf-hero-eyebrow', '.rf-hero-title', '.rf-hero-sub', '.rf-hero-checks', '.rf-hero-actions', '.rf-hero-visual'] },
 ];
-const SOURCE = ['landing/Hero.jsx', 'landing/hero.css', 'landing/HeroPhoneDash.jsx', 'landing/useHeroToastAnchor.js', 'landing/preview', 'pages/ai-integrations.jsx', 'landing/ai', 'pages/claude.jsx', 'landing/claude', 'pages/pricing.jsx', 'pages/workflow.jsx', 'landing/workflow', 'pages/billing.jsx', 'landing/billing-page', 'pages/route-software.jsx', 'landing/route-page', 'pages/mileage-tracking.jsx', 'landing/mileage-page', 'pages/fleet-management.jsx', 'landing/fleet-page', 'pages/price-increases.jsx', 'landing/price-page', 'pages/guides.jsx', 'pages/guide-raise-prices.jsx', 'pages/guide-start-business.jsx', 'pages/guide-choose-software.jsx', 'landing/guides', 'pages/switch-software.jsx', 'landing/switch-page', 'pages/giveaway.jsx', 'landing/giveaway', 'landing/feature-page', 'landing/AppStoreBadge.jsx']; // the heroes' own code (and the App Store badge, in /tech-app's)
+const SOURCE = ['landing/Hero.jsx', 'landing/hero.css', 'landing/HeroPhoneDash.jsx', 'landing/useHeroToastAnchor.js', 'landing/preview', 'pages/ai-integrations.jsx', 'landing/ai', 'pages/claude.jsx', 'landing/claude', 'pages/pricing.jsx', 'pages/workflow.jsx', 'landing/workflow', 'pages/billing.jsx', 'landing/billing-page', 'pages/route-software.jsx', 'landing/route-page', 'pages/mileage-tracking.jsx', 'landing/mileage-page', 'pages/fleet-management.jsx', 'landing/fleet-page', 'pages/price-increases.jsx', 'landing/price-page', 'pages/guides.jsx', 'pages/guide-raise-prices.jsx', 'pages/guide-start-business.jsx', 'pages/guide-choose-software.jsx', 'landing/guides', 'pages/switch-software.jsx', 'landing/switch-page', 'pages/giveaway.jsx', 'landing/giveaway', 'landing/feature-page', 'pages/tech-app.jsx', 'landing/tech-app', 'landing/AppStoreBadge.jsx']; // the heroes' own code (and the App Store badge, in /tech-app's)
 const IMAGE_BUDGET_KB = 150; // any image file imported by the hero code
 const STABLE_TOLERANCE_PX = 2;
 const CLS_BUDGET = 0.01; // we hold the new pages at zero; Google's "good" line is 0.1
