@@ -258,7 +258,7 @@ const HowItWorks = () => {
     },
     {
       t: 'Get paid monthly',
-      d: <>When a company's first month is paid, its flat amount goes into your next payout, by the {PARTNER.payout.byDay}, once you're owed {usd(PARTNER.payout.minimum)}.{' '}
+      d: <>Each payment a company makes earns you part of its amount, up to what it paid, and what you've earned goes into your next payout, by the {PARTNER.payout.byDay}, once you're owed {usd(PARTNER.payout.minimum)}.{' '}
         {PARTNER.dashboardLive ? 'Watch it all on your private dashboard.' : 'We email you your numbers each month.'}</>,
       icon: <I.billing />,
     },
