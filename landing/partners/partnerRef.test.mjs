@@ -3,7 +3,7 @@
 // Run: npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readRef, withRef } from './partnerRef.js';
+import { homeFor, readRef, withRef } from './partnerRef.js';
 
 const NOW = Date.parse('2027-03-15T12:00:00Z');
 const day = 86_400_000;
@@ -25,4 +25,11 @@ test('links into the app carry it; other links, the API and a link with its own 
   assert.equal(withRef('https://app.poolnautics.app/docs/api', ref), 'https://app.poolnautics.app/docs/api');
   assert.equal(withRef('https://app.poolnautics.app/signup?ref=other', ref), 'https://app.poolnautics.app/signup?ref=other');
   assert.equal(withRef('https://app.poolnautics.app/signup', null), 'https://app.poolnautics.app/signup');
+});
+
+test('a partner\'s link opens the homepage, keeping its utm tags but not the code it recorded', () => {
+  assert.equal(homeFor(''), '/');
+  assert.equal(homeFor('?code=chlorine'), '/');
+  assert.equal(homeFor('?utm_source=youtube&code=chlorine&utm_campaign=jan'), '/?utm_source=youtube&utm_campaign=jan');
+  assert.equal(homeFor(undefined), '/');
 });

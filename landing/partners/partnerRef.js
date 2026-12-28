@@ -1,6 +1,6 @@
-// A partner's referral on this site (Partner Program Terms §5): a visit to a partner's page
-// (getpoolnautics.com/with/<handle>, pages/partner-page.jsx) is remembered on this browser for 90
-// days from the click, and every link from this site into the app (app.poolnautics.app) then
+// A partner's referral on this site (Partner Program Terms §5): a visit to a partner's link
+// (getpoolnautics.com/with/<handle>, pages/partner-page.jsx, which then opens the homepage) is
+// remembered on this browser for 90 days from the click, and every link from this site into the app (app.poolnautics.app) then
 // carries it as ?ref=<code>&rt=<when it was clicked>. The app remembers it on its side too and
 // sends it with the sign-up; the app decides who's credited (poollogic-web-app,
 // routes/hono/partners/attribution.ts). A newer partner page replaces an older one. Storage
@@ -82,7 +82,18 @@ export function installPartnerLinks() {
   };
 }
 
-/** Whether this browser has counted a visit to this partner's page today (one a day, by the page). */
+/**
+ * Where a partner's link sends the visitor once it has recorded them: the homepage, with the link's
+ * own query (utm_… tags) but not its ?code=, which is the partner's and was recorded. Pure.
+ */
+export function homeFor(search) {
+  const q = new URLSearchParams(search || '');
+  q.delete('code');
+  const rest = q.toString();
+  return rest ? `/?${rest}` : '/';
+}
+
+/** Whether this browser has counted a visit to this partner's link today (one a day). */
 export function countedToday(handle, now = new Date()) {
   const key = `pn.partnerVisit.${handle}`;
   const day = now.toISOString().slice(0, 10);

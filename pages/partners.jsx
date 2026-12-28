@@ -247,8 +247,8 @@ const HowItWorks = () => {
       icon: <I.userPlus />,
     },
     {
-      t: 'Get your page and code',
-      d: <>Your own page at <span className="mono" style={{ fontSize: 13, color: 'var(--ink-2)' }}>{PARTNER.pageBase}yourname</span>, and a code your audience can say out loud, like <span className="mono" style={{ fontSize: 13, color: 'var(--ink-2)' }}>YOURNAME</span>.</>,
+      t: 'Get your link and code',
+      d: <>Your own link, <span className="mono" style={{ fontSize: 13, color: 'var(--ink-2)' }}>{PARTNER.pageBase}yourname</span>, which opens our site and records you as the one who sent them, and a code your audience can say out loud, like <span className="mono" style={{ fontSize: 13, color: 'var(--ink-2)' }}>YOURNAME</span>.</>,
       icon: <I.qr />,
     },
     {
@@ -381,10 +381,10 @@ const WhoFor = () => {
 
 const WhatYouGet = () => {
   const items = [
-    { t: 'Your own page', d: <>A page for your audience at <span className="mono" style={{ fontSize: 12.5 }}>{PARTNER.pageBase}yourname</span>, with your name and the offer on it.</>, icon: <I.dashboard /> },
+    { t: 'Your own link', d: <><span className="mono" style={{ fontSize: 12.5 }}>{PARTNER.pageBase}yourname</span> opens our site and remembers you for {PARTNER.linkDays} days, so a sign-up from anywhere on it is yours.</>, icon: <I.dashboard /> },
     { t: 'A code', d: 'One your audience can say out loud and type at sign-up, plus one per video if you want to see what each brings in.', icon: <I.qr /> },
     PARTNER.dashboardLive
-      ? { t: 'A private dashboard', d: 'Clicks, sign-ups, paying companies and what you\'ve earned, on a private link. No login.', icon: <I.chart /> }
+      ? { t: 'A private dashboard', d: 'Clicks, sign-ups, paying companies and what you\'ve earned, at partners.poolnautics.app with your own password.', icon: <I.chart /> }
       : { t: 'Your numbers', d: 'Sign-ups, paying companies and what you\'ve earned, by email each month. A private dashboard is coming.', icon: <I.chart /> },
     { t: 'A partner kit', d: 'Logo, screenshots and finished screen recordings, so you never need to film real customer data.', icon: <I.estimate /> },
     { t: 'A direct line to the founder', d: 'Questions from your audience, feature requests, a demo for a viewer: you talk to the person who builds it.', icon: <I.phone /> },

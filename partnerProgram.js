@@ -66,7 +66,7 @@ export const PARTNER = {
 
   // ── Links and codes ──────────────────────────────────────────────────────
   linkDays: 90, // how long a click on a partner's link is remembered
-  pageBase: 'getpoolnautics.com/with/', // a partner's own page: getpoolnautics.com/with/<handle>
+  pageBase: 'getpoolnautics.com/with/', // a partner's link: getpoolnautics.com/with/<handle> records them and opens the homepage
 
   // ── What the partner's audience gets ────────────────────────────────────
   // Everyone gets the 30-day trial; a partner's code adds 10% off the first paid

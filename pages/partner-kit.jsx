@@ -106,7 +106,7 @@ const PartnerKitPage = () => (
       {/* Description line */}
       <section style={{ padding: '56px 0 0' }}>
         <KitHead title="Your description line">
-          The first line of any description, caption or show notes, above the "more" cut-off. Swap in your own page and code.
+          The first line of any description, caption or show notes, above the "more" cut-off. Swap in your own link and code.
         </KitHead>
         <CopyLine text={DESCRIPTION_LINE} />
       </section>

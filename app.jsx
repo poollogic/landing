@@ -122,7 +122,7 @@ const isTechnicianTermsPath = (p) => p === '/technician-terms' || p === '/techni
 // Google Play's account deletion page: the URL is in the Play Console listing, so it stays exactly this.
 const isDeleteAccountPath = (p) => p === '/delete-account' || p === '/delete-account/';
 const isPartnerKitPath = (p) => p === '/partners/kit' || p === '/partners/kit/';
-// A partner's own page (pages/partner-page.jsx): rendered in the browser, public/_redirects' /with/* rule.
+// A partner's link (pages/partner-page.jsx): records the partner, then the homepage; public/_redirects' /with/* rule.
 const isPartnerPagePath = (p) => /^\/with\/[a-z0-9-]+\/?$/i.test(p);
 const isWorkflowPath = (p) => p === '/workflow' || p === '/workflow/';
 const isBillingPath = (p) => p === '/pool-service-billing' || p === '/pool-service-billing/'; // /billing 301s here (public/_redirects)

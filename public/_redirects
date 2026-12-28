@@ -4,7 +4,7 @@
 # dist/404.html with a 404 status: the homepage, marked noindex, which is also what the app shows
 # for an unknown address. Keep in step with the routes in app.jsx (npm run check:seo checks): a page
 # missing here would answer 404.
-# Partner pages (getpoolnautics.com/with/<handle>: pages/partner-page.jsx) are rendered in the browser too:
+# Partner links (getpoolnautics.com/with/<handle>: pages/partner-page.jsx, which records the partner and opens the homepage) run in the browser too:
 # the /with/* rule below. A splat, not /*: it only ever takes /with/ addresses.
 /reserve          /app-shell   200
 /reserve/         /app-shell   200
