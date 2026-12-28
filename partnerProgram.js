@@ -28,7 +28,7 @@ import { BRACKETS } from './pricingPlans.js';
 
 export const PARTNER = {
   // ── Terms ────────────────────────────────────────────────────────────────
-  termsVersion: '2026-12.3',
+  termsVersion: '2026-12.4',
   termsUpdated: 'December 28, 2026',
   termsDraft: true,
 
@@ -75,7 +75,8 @@ export const PARTNER = {
   // Must match the app's AUDIENCE_OFFER_PERCENT (src/lib/audienceOfferPercent.ts).
   perkLive: true,
   trial: { everyoneDays: 30 }, // everyone: everything included, no card
-  perk: { percentOff: 20 },
+  // The partner picks one (owner, 2026-12-28): percentOff off the first paid month, or a trialDays trial.
+  perk: { percentOff: 20, trialDays: 60 },
 
   // ── Partner dashboard ────────────────────────────────────────────────────
   dashboardLive: true,
@@ -122,6 +123,10 @@ export const listUsd = (xs) => (xs.length < 2 ? xs.map(usd).join('') : `${xs.sli
 
 // The audience trial, in words.
 export const perkLine = () => `${PARTNER.perk.percentOff}% off their first paid month`;
+// The other offer a partner can choose: a longer free trial.
+export const trialPerkLine = () => `a ${PARTNER.perk.trialDays}-day free trial instead of ${PARTNER.trial.everyoneDays}`;
+// The choice, in one phrase.
+export const perkChoiceLine = () => `2 months free, or ${PARTNER.perk.percentOff}% off their first paid month (your pick)`;
 export const trialEveryone = () =>
   `${PARTNER.trial.everyoneDays} days free, everything included (routes, the tech app, unlimited technicians)`;
 export const TRIAL_ENDS =

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { PARTNER, usd, payoutRows, payoutCell, perkLine, trialEveryone, TRIAL_ENDS } from '../partnerProgram.js';
+import { PARTNER, usd, payoutRows, payoutCell, perkLine, trialPerkLine, trialEveryone, TRIAL_ENDS } from '../partnerProgram.js';
 
 // Partner Program Terms — built like pages/terms.jsx (same TOC, Section and
 // .terms-* classes). Numbers come from partnerProgram.js. Draft: a lawyer
@@ -228,11 +228,18 @@ const PartnerTermsPage = () => {
 
             <Section id="audience-offer" title="13. The Audience Offer">
               {PARTNER.perkLive ? (
-                <p>Companies that sign up with your link or code get, after the {PARTNER.trial.everyoneDays}-day free trial everyone gets ({trialEveryone()}), <strong>{perkLine()}</strong> (the "audience offer"); on yearly billing, the discount is {PARTNER.perk.percentOff}% of one month's price. {TRIAL_ENDS}</p>
+                <>
+                  <p>Companies that sign up with your link or code get the offer you choose (the "audience offer"), one of:</p>
+                  <ul>
+                    <li><strong>{PARTNER.perk.percentOff}% off their first paid month</strong>, after the {PARTNER.trial.everyoneDays}-day free trial everyone gets ({trialEveryone()}); on yearly billing, the discount is {PARTNER.perk.percentOff}% of one month's price; or</li>
+                    <li><strong>{trialPerkLine()}</strong>.</li>
+                  </ul>
+                  <p>You choose when you set up your account and can change it on your partner dashboard at any time. A company gets the offer in force when it signed up; a later change of yours doesn't change it. Because you earn only as a Referred Company pays (Section 6), with the longer trial your first earnings from a company come later, after its trial ends and it pays. {TRIAL_ENDS}</p>
+                </>
               ) : (
                 <p>We intend to offer companies that sign up with your link or code {perkLine()}, after the standard {PARTNER.trial.everyoneDays}-day free trial (the "audience offer"). It is not available yet, and you may not promote it until we tell you it's live.</p>
               )}
-              <p>The audience offer is Poolnautics' to set, may have limits, and applies only to companies that are eligible under Section 5. You may only describe it as we publish it. We'll give you at least <strong>30 days' notice</strong> before changing or ending it; a change applies to new sign-ups only, not to companies that already have it.</p>
+              <p>The offers to choose from are Poolnautics' to set, may have limits, and apply only to companies that are eligible under Section 5. You may only describe the offer you chose, as we publish it. We'll give you at least <strong>30 days' notice</strong> before changing or ending either; a change applies to new sign-ups only, not to companies that already have it.</p>
             </Section>
 
             <Section id="ending" title="14. Ending the Partnership">

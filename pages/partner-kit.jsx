@@ -57,7 +57,8 @@ const NOT_ENOUGH = [
 // The code's offer appears only once it's live (PARTNER.perkLive).
 const OK_TO_SAY = [
   ...(PARTNER.perkLive ? [
-    `"${PARTNER.perk.percentOff}% off your first month with my link or code"`,
+    `"2 months free with my link or code" (if that's the offer you chose)`,
+    `"${PARTNER.perk.percentOff}% off your first month with my link or code" (if you chose the discount)`,
   ] : []),
   'Nothing is charged when the trial ends; you choose a plan to keep going',
   `A ${PARTNER.trial.everyoneDays}-day free trial, no credit card`,
