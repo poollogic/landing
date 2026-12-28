@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { I } from '../components/icons.jsx';
 import {
   PARTNER, usd, payoutRows, payoutCell, payoutFrom, payoutRange, earnedLine, partsFor, listUsd,
-  perkLine, trialEveryone, TRIAL_ENDS,
+  perkLine, trialPerkLine, trialEveryone, TRIAL_ENDS,
 } from '../partnerProgram.js';
 
 // /partners — the one link sent to a creator, coach or group admin.
@@ -113,7 +113,7 @@ const Hero = () => (
           For creators, trainers and industry people whose audience runs pool routes.
           You get <Strong>a flat {payoutRange()} for every company you refer</Strong>, set by its plan and size,
           and earned as the company pays us.
-          {PARTNER.perkLive && <> Your audience gets {PARTNER.perk.percentOff}% off their first month with your link or code.</>}
+          {PARTNER.perkLive && <> Your audience gets 2 months free or {PARTNER.perk.percentOff}% off their first month with your link or code: you pick.</>}
         </p>
         <div style={{ display: 'flex', gap: 10, marginTop: 30, justifyContent: 'center', flexWrap: 'wrap' }}>
           <ApplyButton />
@@ -135,10 +135,10 @@ const Deal = () => {
   const cards = [
     {
       badge: 'For your audience',
-      big: `${PARTNER.perk.percentOff}% off`,
-      sub: 'their first month, with your link or code',
+      big: `2 months free or ${PARTNER.perk.percentOff}% off`,
+      sub: 'with your link or code, your pick',
       body: PARTNER.perkLive
-        ? <>After the {PARTNER.trial.everyoneDays}-day free trial everyone gets, your link or code takes {PARTNER.perk.percentOff}% off their first paid month.</>
+        ? <>A {PARTNER.perk.trialDays}-day free trial instead of {PARTNER.trial.everyoneDays}, or {PARTNER.perk.percentOff}% off their first paid month. With the discount you're paid sooner; with 2 months free your first earnings come about a month later. Switch any time.</>
         : <>On top of the {PARTNER.trial.everyoneDays}-day free trial everyone gets. It isn't live yet; we'll tell you before it is, so you can mention it once it's real.</>,
       soon: !PARTNER.perkLive,
     },
@@ -417,7 +417,7 @@ const FAQ_ITEMS = [
   {
     q: 'What does my audience get?',
     a: PARTNER.perkLive
-      ? <>Everyone gets {trialEveryone()}. {TRIAL_ENDS} With your code, they also get {perkLine()}.</>
+      ? <>Everyone gets {trialEveryone()}. {TRIAL_ENDS} With your link or code they get the offer you choose: {trialPerkLine()}, or {perkLine()}. You earn as the company pays, so with the longer trial your first earnings from it come about a month later. You can switch on your dashboard; each company keeps the offer it signed up with.</>
       : <>Everyone gets {trialEveryone()}. With your code, they'll also get {perkLine()}. That's coming soon; we'll tell you before it's live so you only ever mention what's real.</>,
 
   },
