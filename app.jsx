@@ -1,6 +1,8 @@
 import React, { useEffect, lazy, Suspense } from 'react';
 import { REVIEWS_ON } from './landing/reviews/config.js';
 import { installReviewLinks, isOAuthReturn } from './landing/reviews/openReview.js';
+import { installPartnerLinks, isPartnerLinkPath } from './landing/partners/partnerRef.js';
+import { PartnerLink } from './landing/partners/PartnerLink.jsx';
 import { Nav, Footer } from './components/site-chrome.jsx';
 import SiteHeader from './landing/Nav.jsx';
 import { payoutRange } from './partnerProgram.js';
@@ -637,6 +639,8 @@ const App = ({ path: pathProp }) => {
   }, []);
 
   useEffect(() => { if (REVIEWS_ON) installReviewLinks(); }, []);
+  // A partner's page visited in the last 90 days: every link into the app carries their code.
+  useEffect(() => installPartnerLinks(), []);
 
   const path = pathProp ?? (typeof window !== 'undefined' ? window.location.pathname : '/');
 
@@ -1199,13 +1203,18 @@ const App = ({ path: pathProp }) => {
 
   // The homepage: its own design, nav and styles (pages/landing.jsx). Lazy, so
   // its Tailwind CSS only ever loads here, never on the site's other pages;
-  // the fallback holds the hero's colour so nothing flashes white.
+  // the fallback holds the hero's colour so nothing flashes white. A partner's
+  // link (/with/<handle>) is the homepage too, with PartnerLink recording them
+  // (it draws nothing, so the pre-rendered homepage hydrates as it is).
   return (
-    <ErrorBoundary>
-      <Suspense fallback={<div style={{ minHeight: '100vh', background: '#111318' }} />}>
-        <LandingPage />
-      </Suspense>
-    </ErrorBoundary>
+    <>
+      {isPartnerLinkPath(path) && <PartnerLink path={path} />}
+      <ErrorBoundary>
+        <Suspense fallback={<div style={{ minHeight: '100vh', background: '#111318' }} />}>
+          <LandingPage />
+        </Suspense>
+      </ErrorBoundary>
+    </>
   );
 };
 

@@ -25,7 +25,7 @@ const ALLOW = {
   turnstile: 'https://challenges.cloudflare.com', // landing/Turnstile.jsx: the forms and the review popup
   analytics: 'https://static.cloudflareinsights.com', // Cloudflare Web Analytics, added by Cloudflare at the edge
   analyticsBeacon: 'https://cloudflareinsights.com',
-  app: 'https://app.poolnautics.app', // the review popup's sign-in (landing/reviews/config.js)
+  app: 'https://app.poolnautics.app', // the review popup's sign-in (landing/reviews/config.js), and partner links' partner (landing/partners/PartnerLink.jsx)
 };
 
 const origin = (url) => { try { return url ? new URL(url).origin : null; } catch { return null; } };
@@ -65,8 +65,9 @@ export function inlineHandlerHashes(html) {
 }
 
 // frameAncestors: who may put the page in a frame. The site: only itself. The calculator widgets (/embed/*): anyone.
-export function buildPolicy({ hashes, handlers = new Set(), supabase, signin, reportOnly = false, frameAncestors = "'self'" }) {
-  const connect = new Set(["'self'", supabase, origin(signin) ?? ALLOW.app, ALLOW.turnstile, ALLOW.analyticsBeacon].filter(Boolean));
+export function buildPolicy({ hashes, handlers = new Set(), supabase, signin, app = null, reportOnly = false, frameAncestors = "'self'" }) {
+  // `app`: another app origin the partner pages call (VITE_APP_ORIGIN, a local preview).
+  const connect = new Set(["'self'", supabase, origin(signin), ALLOW.app, origin(app), ALLOW.turnstile, ALLOW.analyticsBeacon].filter(Boolean));
   const handlerPart = handlers.size ? `'unsafe-hashes' ${[...handlers].sort().join(' ')}` : '';
   return [
     "default-src 'self'",
@@ -107,6 +108,7 @@ function main() {
     handlers,
     supabase: origin(process.env.VITE_SUPABASE_URL),
     signin: process.env.VITE_REVIEWS_SIGNIN_URL,
+    app: process.env.VITE_APP_ORIGIN,
     reportOnly: process.env.CSP_MODE === 'report-only',
   };
   const policy = buildPolicy(base);

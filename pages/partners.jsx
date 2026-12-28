@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { I } from '../components/icons.jsx';
 import {
-  PARTNER, usd, payoutRows, payoutCell, payoutFrom, payoutRange, leftLine,
+  PARTNER, usd, payoutRows, payoutCell, payoutFrom, payoutRange, earnedLine, partsFor, listUsd,
   perkLine, trialEveryone, TRIAL_ENDS,
 } from '../partnerProgram.js';
 
@@ -112,8 +112,8 @@ const Hero = () => (
         <p style={{ marginTop: 18, fontSize: 17, color: 'var(--ink-4)', lineHeight: 1.55, maxWidth: 600, marginLeft: 'auto', marginRight: 'auto', textWrap: 'pretty' }}>
           For creators, trainers and industry people whose audience runs pool routes.
           You get <Strong>a flat {payoutRange()} for every company you refer</Strong>, set by its plan and size,
-          paid once its first month is paid.
-          {PARTNER.perkLive && <> Your audience gets {PARTNER.perk.percentOff}% off their first month with your code.</>}
+          and earned as the company pays us.
+          {PARTNER.perkLive && <> Your audience gets {PARTNER.perk.percentOff}% off their first month with your link or code.</>}
         </p>
         <div style={{ display: 'flex', gap: 10, marginTop: 30, justifyContent: 'center', flexWrap: 'wrap' }}>
           <ApplyButton />
@@ -136,23 +136,23 @@ const Deal = () => {
     {
       badge: 'For your audience',
       big: `${PARTNER.perk.percentOff}% off`,
-      sub: 'their first month, with your code',
+      sub: 'their first month, with your link or code',
       body: PARTNER.perkLive
-        ? <>After the {PARTNER.trial.everyoneDays}-day free trial everyone gets, your code takes {PARTNER.perk.percentOff}% off their first paid month.</>
+        ? <>After the {PARTNER.trial.everyoneDays}-day free trial everyone gets, your link or code takes {PARTNER.perk.percentOff}% off their first paid month.</>
         : <>On top of the {PARTNER.trial.everyoneDays}-day free trial everyone gets. It isn't live yet; we'll tell you before it is, so you can mention it once it's real.</>,
       soon: !PARTNER.perkLive,
     },
     {
       badge: 'Insight company',
       big: <><span style={{ fontSize: 18, fontWeight: 500, color: 'var(--ink-4)', letterSpacing: 0 }}>from </span>{payoutFrom('Insight')}</>,
-      sub: 'per company, paid once',
-      body: <>The amount depends on the company's size: its active customers in its first paid month. Paid in your next monthly payout once that month is paid.</>,
+      sub: 'per company, earned as it pays',
+      body: <>The amount depends on the company's size: its active customers in its first paid month. Each month it pays us, you earn up to what it paid, until it's all earned.</>,
       accent: true,
     },
     {
       badge: 'Vision company',
       big: <><span style={{ fontSize: 18, fontWeight: 500, color: 'var(--ink-4)', letterSpacing: 0 }}>from </span>{payoutFrom('Vision')}</>,
-      sub: 'per company, paid once',
+      sub: 'per company, earned as it pays',
       body: <>More for companies on Vision, up to {usd(Math.max(...PARTNER.payouts.Vision))} for the biggest. Companies above {PARTNER.customAbove} active customers are a custom deal.</>,
     },
   ];
@@ -193,7 +193,7 @@ const Earnings = () => {
       <div className="container">
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))', gap: '32px 60px', alignItems: 'start' }}>
           <div>
-            <SectionHead eyebrow="What you earn" title="One flat amount per company, paid once." center={false}>
+            <SectionHead eyebrow="What you earn" title="One flat amount per company, earned as it pays." center={false}>
               Find the company's plan and its active customers in its first paid month; that's what you earn.
               No percentages to work out, and nothing that depends on how much the company bills its customers.
             </SectionHead>
@@ -202,7 +202,7 @@ const Earnings = () => {
           <div style={{ ...card, padding: '24px 24px 18px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
               <Badge>Per referred company</Badge>
-              <span style={{ fontSize: 12.5, color: 'var(--ink-5)' }}>Paid once, after its first paid month</span>
+              <span style={{ fontSize: 12.5, color: 'var(--ink-5)' }}>Set in its first paid month</span>
             </div>
             <table style={{ width: '100%', marginTop: 16, borderCollapse: 'collapse' }}>
               <thead>
@@ -227,7 +227,8 @@ const Earnings = () => {
               </tbody>
             </table>
             <p style={{ marginTop: 12, fontSize: 13, color: 'var(--ink-5)', lineHeight: 1.55 }}>
-              Monthly or yearly billing, the amount is the same. It stays earned if the company keeps paying to day {PARTNER.clawbackBeforeDay}.
+              Monthly or yearly billing, the amount is the same, and {earnedLine()}. A Vision company with up to 2,500 active customers pays {usd(partsFor('Vision', 6).price)} a month,
+              so its {usd(partsFor('Vision', 6).amount)} is earned over {partsFor('Vision', 6).parts.length} payments: {listUsd(partsFor('Vision', 6).parts)}.
             </p>
           </div>
         </div>
@@ -246,8 +247,8 @@ const HowItWorks = () => {
       icon: <I.userPlus />,
     },
     {
-      t: 'Get your page and code',
-      d: <>Your own page at <span className="mono" style={{ fontSize: 13, color: 'var(--ink-2)' }}>{PARTNER.pageBase}yourname</span>, and a code your audience can say out loud, like <span className="mono" style={{ fontSize: 13, color: 'var(--ink-2)' }}>YOURNAME</span>.</>,
+      t: 'Get your link and code',
+      d: <>Your own link, <span className="mono" style={{ fontSize: 13, color: 'var(--ink-2)' }}>{PARTNER.pageBase}yourname</span>, which opens our site and records you as the one who sent them, and a code your audience can say out loud, like <span className="mono" style={{ fontSize: 13, color: 'var(--ink-2)' }}>YOURNAME</span>.</>,
       icon: <I.qr />,
     },
     {
@@ -257,7 +258,7 @@ const HowItWorks = () => {
     },
     {
       t: 'Get paid monthly',
-      d: <>When a company's first month is paid, its flat amount goes into your next payout, by the {PARTNER.payout.byDay}, once you're owed {usd(PARTNER.payout.minimum)}.{' '}
+      d: <>Each payment a company makes earns you part of its amount, up to what it paid, and what you've earned goes into your next payout, by the {PARTNER.payout.byDay}, once you're owed {usd(PARTNER.payout.minimum)}.{' '}
         {PARTNER.dashboardLive ? 'Watch it all on your private dashboard.' : 'We email you your numbers each month.'}</>,
       icon: <I.billing />,
     },
@@ -321,10 +322,10 @@ const WhatCounts = () => {
           ))}
         </div>
         <div style={{ marginTop: 16, ...card, padding: '20px 24px', background: 'var(--bg)' }}>
-          <div style={{ ...label, color: 'var(--ink-5)', marginBottom: 8 }}>The company has to stay</div>
+          <div style={{ ...label, color: 'var(--ink-5)', marginBottom: 8 }}>Earned as it pays</div>
           <p style={{ fontSize: 14, color: 'var(--ink-3)', lineHeight: 1.6 }}>
-            A company's amount is taken back if, before <Strong>day {PARTNER.clawbackBeforeDay}</Strong> from its first paid month,
-            {' '}{leftLine()}, or its first payment is refunded or charged back. Anything taken back comes off your next payout.
+            You earn a company's amount as it pays us: {earnedLine()}. If it stops paying, you keep what it earned you.
+            If a payment is refunded or reversed within <Strong>{PARTNER.takeBackWithinDays} days</Strong>, what it earned beyond what's left of it comes off your next payout, and the company's later payments can earn that again.
           </p>
         </div>
       </div>
@@ -380,10 +381,10 @@ const WhoFor = () => {
 
 const WhatYouGet = () => {
   const items = [
-    { t: 'Your own page', d: <>A page for your audience at <span className="mono" style={{ fontSize: 12.5 }}>{PARTNER.pageBase}yourname</span>, with your name and the offer on it.</>, icon: <I.dashboard /> },
+    { t: 'Your own link', d: <><span className="mono" style={{ fontSize: 12.5 }}>{PARTNER.pageBase}yourname</span> opens our site and remembers you for {PARTNER.linkDays} days, so a sign-up from anywhere on it is yours.</>, icon: <I.dashboard /> },
     { t: 'A code', d: 'One your audience can say out loud and type at sign-up, plus one per video if you want to see what each brings in.', icon: <I.qr /> },
     PARTNER.dashboardLive
-      ? { t: 'A private dashboard', d: 'Clicks, sign-ups, paying companies and what you\'ve earned, on a private link. No login.', icon: <I.chart /> }
+      ? { t: 'A private dashboard', d: 'Clicks, sign-ups, paying companies and what you\'ve earned, at partners.poolnautics.app with your own password.', icon: <I.chart /> }
       : { t: 'Your numbers', d: 'Sign-ups, paying companies and what you\'ve earned, by email each month. A private dashboard is coming.', icon: <I.chart /> },
     { t: 'A partner kit', d: 'Logo, screenshots and finished screen recordings, so you never need to film real customer data.', icon: <I.estimate /> },
     { t: 'A direct line to the founder', d: 'Questions from your audience, feature requests, a demo for a viewer: you talk to the person who builds it.', icon: <I.phone /> },
@@ -411,7 +412,7 @@ const WhatYouGet = () => {
 const FAQ_ITEMS = [
   {
     q: 'When am I paid?',
-    a: <>Monthly, by the {PARTNER.payout.byDay}, once you're owed at least {usd(PARTNER.payout.minimum)} and we have your W-9. A company's amount goes into the payout after its first paid month. We pay by {PARTNER.payout.methods}.</>,
+    a: <>Monthly, by the {PARTNER.payout.byDay}, once you're owed at least {usd(PARTNER.payout.minimum)} and you've set up payouts with Stripe (it takes a few minutes, and if you already use Stripe you can sign in and reuse your details). Each payment a company makes goes into the next month's payout, until its amount is earned. We pay by {PARTNER.payout.methods}.</>,
   },
   {
     q: 'What does my audience get?',
@@ -419,6 +420,10 @@ const FAQ_ITEMS = [
       ? <>Everyone gets {trialEveryone()}. {TRIAL_ENDS} With your code, they also get {perkLine()}.</>
       : <>Everyone gets {trialEveryone()}. With your code, they'll also get {perkLine()}. That's coming soon; we'll tell you before it's live so you only ever mention what's real.</>,
 
+  },
+  {
+    q: 'Why is a company\'s amount earned as it pays?',
+    a: <>So nobody is ever paid more than a company has paid us. Each amount is about two months of the company's price, so most companies earn theirs within two or three monthly payments, and a yearly plan usually earns it all at once.</>,
   },
   {
     q: 'What about very large companies?',
@@ -438,7 +443,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'What about taxes?',
-    a: 'You\'re an independent contractor. We need a W-9 before your first payout, and we send a 1099-NEC where the law requires one. Ask your own tax advisor how to report it.',
+    a: 'You\'re an independent contractor. Stripe collects your tax details when you set up payouts, and you get a 1099-NEC where the law requires one. Ask your own tax advisor how to report it.',
   },
   {
     q: 'Can I run ads?',
@@ -450,7 +455,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'What happens if I stop posting?',
-    a: <>Nothing changes for companies you've already referred: you're still paid for each one once its first month is paid, even if either of us ends the partnership without cause. Only a breach of the terms forfeits earnings.</>,
+    a: <>Nothing changes for companies you've already referred: each one keeps earning you its amount as it pays, even if either of us ends the partnership without cause. Only a breach of the terms forfeits earnings.</>,
   },
 ];
 
@@ -519,8 +524,9 @@ const Close = () => (
         </p>
         <ApplyButton />
         <p style={{ marginTop: 18, fontSize: 13.5, color: 'var(--eyebrow-on-light)' }}>
-          {PARTNER.dashboardLive ? 'Already a partner? Email us for your dashboard link: ' : 'Already a partner? '}
-          <Mail />
+          {PARTNER.dashboardLive
+            ? <>Already a partner? <a href={PARTNER.dashboardHref} style={{ color: 'var(--brand-blue-deep)', textDecoration: 'underline', textUnderlineOffset: 2 }}>Sign in to your partner dashboard</a> or email <Mail /></>
+            : <>Already a partner? <Mail /></>}
         </p>
       </div>
 

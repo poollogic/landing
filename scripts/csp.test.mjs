@@ -31,10 +31,11 @@ test('the policy: own scripts and the build\'s hashes only; handlers only with u
   assert.ok(!buildPolicy({ hashes: new Set() }).includes('unsafe-hashes'));
 });
 
-test('connections: the site, its Supabase, the app\'s sign-in, Turnstile and analytics, nothing else', () => {
+test('connections: the site, its Supabase, the app (sign-in, partner pages), Turnstile and analytics, nothing else', () => {
   const p = buildPolicy({ hashes: new Set(), supabase: 'https://ref.supabase.co', signin: 'https://app.example.com/api/auth/signin' });
+  // A sign-in address elsewhere (a preview) adds its own origin; the app's is always there for partner pages.
   assert.equal(directive(p, 'connect-src'),
-    "connect-src 'self' https://ref.supabase.co https://app.example.com https://challenges.cloudflare.com https://cloudflareinsights.com");
+    "connect-src 'self' https://ref.supabase.co https://app.example.com https://app.poolnautics.app https://challenges.cloudflare.com https://cloudflareinsights.com");
   // With no sign-in address given, the production app's.
   assert.match(directive(buildPolicy({ hashes: new Set() }), 'connect-src'), /https:\/\/app\.poolnautics\.app/);
 });
