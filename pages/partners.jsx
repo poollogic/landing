@@ -1,4 +1,8 @@
 import React, { useState } from 'react';
+import { ArrowRight } from 'lucide-react';
+import '../landing/landing.css';
+import '../landing/hero.css';
+import '../landing/partners/partners.css';
 import { I } from '../components/icons.jsx';
 import {
   PARTNER, usd, payoutRows, payoutCell, payoutFrom, payoutRange, earnedLine, partsFor, listUsd,
@@ -10,13 +14,11 @@ import {
 // promise. While PARTNER.perkLive is false (the code's 10% off isn't built
 // yet), the audience offer is "coming soon" and nothing says it's available today.
 
-// Same small uppercase label the pricing cards use.
-const label = { fontSize: 10.5, fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase' };
-const ACCENT_SOFT = 'color-mix(in oklab, var(--accent) 12%, transparent)';
-const ACCENT_INK = 'color-mix(in oklab, var(--accent) 75%, black)';
+// Drawn like the homepage: Satoshi, its type and spacing roles, slate colours and its two buttons
+// (landing/partners/partners.css, every rule under .pt-page).
 
 const PartnersPage = () => (
-  <main style={{ background: 'var(--bg)', color: 'var(--ink-2)', minHeight: '100vh' }}>
+  <main className="pt-page">
     <Hero />
     <Deal />
     <Earnings />
@@ -32,28 +34,21 @@ const PartnersPage = () => (
 // ───────── shared bits ─────────
 
 const SectionHead = ({ eyebrow, title, children, center = true }) => (
-  <div style={{ textAlign: center ? 'center' : 'left', maxWidth: 680, margin: center ? '0 auto 40px' : '0 0 40px' }}>
-    <div style={{ ...label, color: 'var(--brand-blue-deep)' }}>{eyebrow}</div>
-    <h2 style={{ marginTop: 12, fontSize: 'clamp(24px, 3vw, 34px)', letterSpacing: '-0.025em', lineHeight: 1.1, color: 'var(--ink)', textWrap: 'balance' }}>
+  <div className={center ? 'pt-head' : 'pt-head pt-head--left'}>
+    <div className="section-eyebrow">{eyebrow}</div>
+    <h2 className="section-title">
       {title}
     </h2>
     {children && (
-      <p style={{ marginTop: 14, fontSize: 15, color: 'var(--ink-4)', lineHeight: 1.55, maxWidth: 580, marginLeft: center ? 'auto' : 0, marginRight: center ? 'auto' : 0 }}>
+      <p className="section-sub">
         {children}
       </p>
     )}
   </div>
 );
 
-const Check = ({ size = 18, muted = false }) => (
-  <span style={{
-    display: 'inline-flex', flexShrink: 0,
-    width: size, height: size, borderRadius: '50%',
-    background: muted ? 'var(--bg-muted)' : ACCENT_SOFT,
-    color: muted ? 'var(--ink-5)' : 'var(--accent)',
-    alignItems: 'center', justifyContent: 'center',
-    marginTop: 1,
-  }}>
+const Check = ({ muted = false }) => (
+  <span className={muted ? 'pt-check pt-check--muted' : 'pt-check'}>
     {muted
       ? <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
       : <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>}
@@ -61,65 +56,48 @@ const Check = ({ size = 18, muted = false }) => (
 );
 
 const Badge = ({ children, tone = 'neutral' }) => (
-  <span style={{
-    ...label,
-    display: 'inline-block',
-    background: tone === 'accent' ? ACCENT_SOFT : 'var(--bg-muted)',
-    color: tone === 'accent' ? ACCENT_INK : 'var(--ink-4)',
-    padding: '4px 9px', borderRadius: 999,
-  }}>{children}</span>
+  <span className={tone === 'accent' ? 'pt-label pt-badge pt-badge--accent' : 'pt-label pt-badge'}>{children}</span>
 );
 
-const card = {
-  border: '1px solid var(--line)',
-  borderRadius: 16,
-  padding: '28px 24px',
-  background: 'var(--bg)',
-};
+// The columns of a card grid: as many as fit at `min` px each.
+const cols = (min) => ({ gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${min}px), 1fr))` });
 
-const grid = (min) => ({
-  display: 'grid',
-  gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${min}px), 1fr))`,
-  gap: 16,
-});
-
+// The homepage's primary button (.hero-cta with its arrow).
 const ApplyButton = ({ children = 'Apply to partner' }) => (
-  <a href={PARTNER.applyHref} className="btn btn-accent btn-lg" style={{ textDecoration: 'none' }}>
-    {children}<I.arrowR />
+  <a href={PARTNER.applyHref} className="hero-cta">
+    <span className="hero-cta-label">{children}</span>
+    <ArrowRight size={18} strokeWidth={1.8} aria-hidden="true" />
   </a>
 );
 
 const Mail = () => (
-  <a href={`mailto:${PARTNER.email}`} style={{ color: 'var(--brand-blue-deep)', textDecoration: 'underline', textUnderlineOffset: 2 }}>{PARTNER.email}</a>
+  <a href={`mailto:${PARTNER.email}`} className="pt-link">{PARTNER.email}</a>
 );
 
-const Strong = ({ children }) => <strong style={{ color: 'var(--ink-2)' }}>{children}</strong>;
+const Strong = ({ children }) => <strong>{children}</strong>;
 
 // ───────── 1. hero ─────────
 
 const Hero = () => (
-  <section style={{ position: 'relative', overflow: 'hidden', paddingTop: 'var(--page-top)', paddingBottom: 72 }}>
-    <div aria-hidden="true" style={{
-      position: 'absolute', inset: '0 0 auto 0', height: 480, zIndex: -1, pointerEvents: 'none',
-      background: 'radial-gradient(900px 360px at 50% 0%, color-mix(in oklab, var(--accent) 4%, transparent), transparent 70%)',
-    }} />
+  <section className="pt-hero">
+    <div aria-hidden="true" className="pt-hero-glow" />
     <div className="container">
-      <header style={{ textAlign: 'center', maxWidth: 760, margin: '0 auto' }}>
-        <div style={{ ...label, color: 'var(--brand-blue-deep)' }}>Poolnautics Partner Program</div>
-        <h1 style={{ marginTop: 16, fontSize: 'clamp(36px, 4.4vw, 56px)', letterSpacing: '-0.035em', lineHeight: 1.05, color: 'var(--ink)', textWrap: 'balance' }}>
+      <header className="pt-hero-head">
+        <div className="section-eyebrow">Poolnautics Partner Program</div>
+        <h1>
           Get paid when pool pros switch to Poolnautics.
         </h1>
-        <p style={{ marginTop: 18, fontSize: 17, color: 'var(--ink-4)', lineHeight: 1.55, maxWidth: 600, marginLeft: 'auto', marginRight: 'auto', textWrap: 'pretty' }}>
+        <p className="section-sub">
           For creators, trainers and industry people whose audience runs pool routes.
           You get <Strong>a flat {payoutRange()} for every company you refer</Strong>, set by its plan and size,
           and earned as the company pays us.
           {PARTNER.perkLive && <> Your audience gets 2 months free or {PARTNER.perk.percentOff}% off their first month with your link or code: you pick.</>}
         </p>
-        <div style={{ display: 'flex', gap: 10, marginTop: 30, justifyContent: 'center', flexWrap: 'wrap' }}>
+        <div className="pt-actions">
           <ApplyButton />
-          <a href="#how-it-works" className="btn btn-outline btn-lg" style={{ textDecoration: 'none' }}>How it works</a>
+          <a href="#how-it-works" className="cta-secondary pt-ghost">How it works</a>
         </div>
-        <div className="mono" style={{ marginTop: 24, display: 'flex', gap: '6px 18px', flexWrap: 'wrap', justifyContent: 'center', fontSize: 11.5, color: 'var(--ink-5)' }}>
+        <div className="pt-hero-notes">
           <span>Free to join</span>
           <span>· Paid monthly</span>
           <span>· US partners only, for now</span>
@@ -144,36 +122,32 @@ const Deal = () => {
     },
     {
       badge: 'Insight company',
-      big: <><span style={{ fontSize: 18, fontWeight: 500, color: 'var(--ink-4)', letterSpacing: 0 }}>from </span>{payoutFrom('Insight')}</>,
+      big: <><span className="pt-big-from">from </span>{payoutFrom('Insight')}</>,
       sub: 'per company, earned as it pays',
       body: <>The amount depends on the company's size: its active customers in its first paid month. Each month it pays us, you earn up to what it paid, until it's all earned.</>,
       accent: true,
     },
     {
       badge: 'Vision company',
-      big: <><span style={{ fontSize: 18, fontWeight: 500, color: 'var(--ink-4)', letterSpacing: 0 }}>from </span>{payoutFrom('Vision')}</>,
+      big: <><span className="pt-big-from">from </span>{payoutFrom('Vision')}</>,
       sub: 'per company, earned as it pays',
       body: <>More for companies on Vision, up to {usd(Math.max(...PARTNER.payouts.Vision))} for the biggest. Companies above {PARTNER.customAbove} active customers are a custom deal.</>,
     },
   ];
   return (
-    <section className="section" style={{ paddingTop: 24 }}>
+    <section>
       <div className="container">
         <SectionHead eyebrow="The deal" title="A flat amount per company. No math required." />
-        <div style={grid(260)}>
+        <div className="pt-grid" style={cols(260)}>
           {cards.map((c) => (
-            <div key={c.badge} style={{
-              ...card,
-              border: c.accent ? '1px solid var(--accent)' : card.border,
-              boxShadow: c.accent ? '0 12px 32px -12px rgba(59,130,246,.35)' : 'none',
-            }}>
-              <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+            <div key={c.badge} className={c.accent ? 'pt-card pt-deal--accent' : 'pt-card'}>
+              <div className="pt-badges">
                 <Badge>{c.badge}</Badge>
                 {c.soon && <Badge tone="accent">Coming soon</Badge>}
               </div>
-              <div style={{ marginTop: 18, fontSize: 40, fontWeight: 600, letterSpacing: '-0.03em', color: c.soon ? 'var(--ink-5)' : 'var(--ink)', lineHeight: 1 }}>{c.big}</div>
-              <div style={{ marginTop: 8, fontSize: 14, color: 'var(--ink-2)', fontWeight: 500 }}>{c.sub}</div>
-              <p style={{ marginTop: 14, paddingTop: 14, borderTop: '1px solid var(--line)', fontSize: 13.5, color: 'var(--ink-4)', lineHeight: 1.55 }}>{c.body}</p>
+              <div className={c.soon ? 'pt-big pt-num pt-big--soon' : 'pt-big pt-num'}>{c.big}</div>
+              <div className="pt-deal-sub">{c.sub}</div>
+              <p className="pt-body pt-deal-body">{c.body}</p>
             </div>
           ))}
         </div>
@@ -185,13 +159,10 @@ const Deal = () => {
 // ───────── 3. what you could earn ─────────
 
 const Earnings = () => {
-  const cell = { padding: '11px 0', borderTop: '1px solid var(--line)', fontSize: 14, color: 'var(--ink-3)' };
-  const num = { ...cell, fontWeight: 600, color: 'var(--ink)', textAlign: 'right', whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums' };
-  const head = { ...label, color: 'var(--ink-5)', paddingBottom: 10, textAlign: 'right' };
   return (
-    <section className="section" style={{ background: 'var(--bg-soft)' }}>
+    <section className="pt-grey">
       <div className="container">
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))', gap: '32px 60px', alignItems: 'start' }}>
+        <div className="pt-split" style={{ ...cols(340), alignItems: 'start' }}>
           <div>
             <SectionHead eyebrow="What you earn" title="One flat amount per company, earned as it pays." center={false}>
               Find the company's plan and its active customers in its first paid month; that's what you earn.
@@ -199,34 +170,34 @@ const Earnings = () => {
             </SectionHead>
           </div>
 
-          <div style={{ ...card, padding: '24px 24px 18px' }}>
+          <div className="pt-card" style={{ padding: '24px 24px 18px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
               <Badge>Per referred company</Badge>
-              <span style={{ fontSize: 12.5, color: 'var(--ink-5)' }}>Set in its first paid month</span>
+              <span className="pt-note">Set in its first paid month</span>
             </div>
-            <table style={{ width: '100%', marginTop: 16, borderCollapse: 'collapse' }}>
+            <table className="pt-table">
               <thead>
                 <tr>
-                  <th style={{ ...head, textAlign: 'left' }}>Active customers</th>
-                  <th style={head}>Insight</th>
-                  <th style={head}>Vision</th>
+                  <th className="pt-label">Active customers</th>
+                  <th className="pt-label">Insight</th>
+                  <th className="pt-label">Vision</th>
                 </tr>
               </thead>
               <tbody>
                 {payoutRows().map((r) => (
                   <tr key={r.customers}>
-                    <td style={cell}>{r.customers}</td>
-                    <td style={num}>{payoutCell(r.insight)}</td>
-                    <td style={num}>{payoutCell(r.vision)}</td>
+                    <td className="pt-num">{r.customers}</td>
+                    <td className="pt-num pt-money">{payoutCell(r.insight)}</td>
+                    <td className="pt-num pt-money">{payoutCell(r.vision)}</td>
                   </tr>
                 ))}
                 <tr>
-                  <td style={cell}>More than {PARTNER.customAbove}</td>
-                  <td colSpan={2} style={{ ...cell, textAlign: 'right', color: 'var(--ink-4)' }}>Custom deal</td>
+                  <td className="pt-num">More than {PARTNER.customAbove}</td>
+                  <td colSpan={2} className="pt-custom">Custom deal</td>
                 </tr>
               </tbody>
             </table>
-            <p style={{ marginTop: 12, fontSize: 13, color: 'var(--ink-5)', lineHeight: 1.55 }}>
+            <p className="pt-note" style={{ marginTop: 12 }}>
               Monthly or yearly billing, the amount is the same, and {earnedLine()}. A Vision company with up to 2,500 active customers pays {usd(partsFor('Vision', 6).price)} a month,
               so its {usd(partsFor('Vision', 6).amount)} is earned over {partsFor('Vision', 6).parts.length} payments: {listUsd(partsFor('Vision', 6).parts)}.
             </p>
@@ -248,12 +219,12 @@ const HowItWorks = () => {
     },
     {
       t: 'Get your link and code',
-      d: <>Your own link, <span className="mono" style={{ fontSize: 13, color: 'var(--ink-2)' }}>{PARTNER.pageBase}yourname</span>, which opens our site and records you as the one who sent them, and a code your audience can say out loud, like <span className="mono" style={{ fontSize: 13, color: 'var(--ink-2)' }}>YOURNAME</span>.</>,
+      d: <>Your own link, <span className="pt-code">{PARTNER.pageBase}yourname</span>, which opens our site and records you as the one who sent them, and a code your audience can say out loud, like <span className="pt-code">YOURNAME</span>.</>,
       icon: <I.qr />,
     },
     {
       t: 'Share it your way',
-      d: <>Videos, podcasts, groups, conversations at the supply house. Say you're paid at the start of every mention; the <a href="/partners/kit" style={{ color: 'var(--brand-blue-deep)', textDecoration: 'underline', textUnderlineOffset: 2 }}>partner kit</a> has the exact words.</>,
+      d: <>Videos, podcasts, groups, conversations at the supply house. Say you're paid at the start of every mention; the <a href="/partners/kit" className="pt-link">partner kit</a> has the exact words.</>,
       icon: <I.sparkle />,
     },
     {
@@ -264,28 +235,28 @@ const HowItWorks = () => {
     },
   ];
   return (
-    <section id="how-it-works" className="section" style={{ scrollMarginTop: 32 }}>
+    <section id="how-it-works">
       <div className="container">
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: '24px 60px' }}>
-          <div>
-            <div style={{ ...label, color: 'var(--brand-blue-deep)' }}>How it works</div>
-            <h2 style={{ marginTop: 12, fontSize: 'clamp(24px, 3vw, 34px)', letterSpacing: '-0.025em', lineHeight: 1.1, color: 'var(--ink)', textWrap: 'balance' }}>
+        <div className="pt-split" style={cols(320)}>
+          <div className="pt-head pt-head--left">
+            <div className="section-eyebrow">How it works</div>
+            <h2 className="section-title">
               Apply once. Share the way you already do.
             </h2>
-            <p style={{ marginTop: 14, fontSize: 15, lineHeight: 1.55, maxWidth: 420 }}>
+            <p className="section-sub" style={{ maxWidth: 460 }}>
               No quotas and no scripts. You talk to pool pros already; when one of them is fed up with their software, send them your link.
             </p>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
             {steps.map((s, i) => (
-              <div key={s.t} style={{ display: 'grid', gridTemplateColumns: '40px 1fr', gap: 16, padding: '22px 0', borderTop: '1px solid var(--line)' }}>
-                <span className="mono" style={{ fontSize: 12, color: 'var(--ink-5)', paddingTop: 6 }}>0{i + 1}</span>
+              <div key={s.t} className="pt-step">
+                <span className="pt-num pt-step-num">0{i + 1}</span>
                 <div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                    <span style={{ display: 'inline-flex', width: 28, height: 28, borderRadius: 7, background: ACCENT_SOFT, color: 'var(--accent)', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>{s.icon}</span>
-                    <h3 style={{ fontSize: 18, fontWeight: 600 }}>{s.t}</h3>
+                  <div className="pt-step-head">
+                    <span className="pt-icon" style={{ width: 28, height: 28, borderRadius: 7 }}>{s.icon}</span>
+                    <h3 className="pt-card-title">{s.t}</h3>
                   </div>
-                  <p style={{ marginTop: 8, fontSize: 14.5, lineHeight: 1.6 }}>{s.d}</p>
+                  <p className="pt-body" style={{ marginTop: 8 }}>{s.d}</p>
                 </div>
               </div>
             ))}
@@ -306,24 +277,24 @@ const WhatCounts = () => {
     ['First month paid', 'its flat amount in your next payout'],
   ];
   return (
-    <section id="what-counts" className="section" style={{ background: 'var(--bg-soft)', scrollMarginTop: 32 }}>
+    <section id="what-counts" className="pt-grey">
       <div className="container">
         <SectionHead eyebrow="What counts" title="A company that pays for a plan.">
           A company you referred counts once it has paid for its first month on a Poolnautics plan, after its trial.
           Its plan and active customers at that point set your amount. That's usually two to three months after sign-up.
         </SectionHead>
-        <div style={grid(220)}>
+        <div className="pt-grid" style={cols(220)}>
           {timeline.map(([big, sub], i) => (
-            <div key={big} style={{ ...card, background: 'var(--bg)', padding: '22px 22px' }}>
-              <span className="mono" style={{ fontSize: 12, color: 'var(--ink-5)' }}>0{i + 1}</span>
-              <div style={{ marginTop: 10, fontSize: 18, fontWeight: 600, letterSpacing: '-0.015em', color: 'var(--ink)' }}>{big}</div>
-              <div style={{ marginTop: 4, fontSize: 13, color: 'var(--ink-5)', lineHeight: 1.5 }}>{sub}</div>
+            <div key={big} className="pt-card" style={{ padding: '22px 22px' }}>
+              <span className="pt-num pt-step-num">0{i + 1}</span>
+              <div className="pt-card-title" style={{ marginTop: 10 }}>{big}</div>
+              <div className="pt-note" style={{ marginTop: 4 }}>{sub}</div>
             </div>
           ))}
         </div>
-        <div style={{ marginTop: 16, ...card, padding: '20px 24px', background: 'var(--bg)' }}>
-          <div style={{ ...label, color: 'var(--ink-5)', marginBottom: 8 }}>Earned as it pays</div>
-          <p style={{ fontSize: 14, color: 'var(--ink-3)', lineHeight: 1.6 }}>
+        <div className="pt-card" style={{ marginTop: 16, padding: '20px 24px' }}>
+          <div className="pt-label" style={{ color: 'var(--pt-muted)', marginBottom: 8 }}>Earned as it pays</div>
+          <p className="pt-body">
             You earn a company's amount as it pays us: {earnedLine()}. If it stops paying, you keep what it earned you.
             If a payment is refunded or reversed within <Strong>{PARTNER.takeBackWithinDays} days</Strong>, what it earned beyond what's left of it comes off your next payout, and the company's later payments can earn that again.
           </p>
@@ -350,25 +321,25 @@ const WhoFor = () => {
     'Audiences of homeowners rather than pool companies',
   ];
   const List = ({ items, muted }) => (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 11, marginTop: 16 }}>
+    <div className={muted ? 'pt-list pt-list--muted' : 'pt-list'}>
       {items.map((t) => (
-        <div key={t} style={{ display: 'flex', alignItems: 'flex-start', gap: 10, fontSize: 14.5, color: muted ? 'var(--ink-4)' : 'var(--ink-3)', lineHeight: 1.45 }}>
+        <div key={t}>
           <Check muted={muted} />{t}
         </div>
       ))}
     </div>
   );
   return (
-    <section className="section">
+    <section>
       <div className="container">
         <SectionHead eyebrow="Who it's for" title="People pool pros already listen to." />
-        <div style={grid(300)}>
-          <div style={card}>
-            <h3 style={{ fontSize: 18, fontWeight: 600 }}>A good fit</h3>
+        <div className="pt-grid" style={cols(300)}>
+          <div className="pt-card">
+            <h3 className="pt-card-title">A good fit</h3>
             <List items={yes} />
           </div>
-          <div style={{ ...card, background: 'var(--bg-soft)' }}>
-            <h3 style={{ fontSize: 18, fontWeight: 600 }}>Not a fit</h3>
+          <div className="pt-card" style={{ background: 'var(--pt-grey)' }}>
+            <h3 className="pt-card-title">Not a fit</h3>
             <List items={no} muted />
           </div>
         </div>
@@ -381,7 +352,7 @@ const WhoFor = () => {
 
 const WhatYouGet = () => {
   const items = [
-    { t: 'Your own link', d: <><span className="mono" style={{ fontSize: 12.5 }}>{PARTNER.pageBase}yourname</span> opens our site and remembers you for {PARTNER.linkDays} days, so a sign-up from anywhere on it is yours.</>, icon: <I.dashboard /> },
+    { t: 'Your own link', d: <><span className="pt-code">{PARTNER.pageBase}yourname</span> opens our site and remembers you for {PARTNER.linkDays} days, so a sign-up from anywhere on it is yours.</>, icon: <I.dashboard /> },
     { t: 'A code', d: 'One your audience can say out loud and type at sign-up, plus one per video if you want to see what each brings in.', icon: <I.qr /> },
     PARTNER.dashboardLive
       ? { t: 'A private dashboard', d: 'Clicks, sign-ups, paying companies and what you\'ve earned, at partners.poolnautics.app with your own password.', icon: <I.chart /> }
@@ -390,15 +361,15 @@ const WhatYouGet = () => {
     { t: 'A direct line to the founder', d: 'Questions from your audience, feature requests, a demo for a viewer: you talk to the person who builds it.', icon: <I.phone /> },
   ];
   return (
-    <section className="section" style={{ background: 'var(--bg-soft)' }}>
+    <section className="pt-grey">
       <div className="container">
         <SectionHead eyebrow="What you get" title="Everything you need to mention it well." />
-        <div style={grid(300)}>
+        <div className="pt-grid" style={cols(300)}>
           {items.map((it) => (
-            <div key={it.t} style={{ ...card, padding: '22px 22px', background: 'var(--bg)' }}>
-              <span style={{ display: 'inline-flex', width: 32, height: 32, borderRadius: 8, background: ACCENT_SOFT, color: 'var(--accent)', alignItems: 'center', justifyContent: 'center' }}>{it.icon}</span>
-              <h3 style={{ marginTop: 14, fontSize: 16, fontWeight: 600 }}>{it.t}</h3>
-              <p style={{ marginTop: 6, fontSize: 14, lineHeight: 1.55 }}>{it.d}</p>
+            <div key={it.t} className="pt-card" style={{ padding: '22px 22px' }}>
+              <span className="pt-icon" style={{ width: 32, height: 32, borderRadius: 8 }}>{it.icon}</span>
+              <h3 className="pt-card-title" style={{ marginTop: 14 }}>{it.t}</h3>
+              <p className="pt-body" style={{ marginTop: 6 }}>{it.d}</p>
             </div>
           ))}
         </div>
@@ -439,7 +410,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'Do I have to say I\'m paid?',
-    a: <>Yes, every time, at the start of the mention. It's the law (the FTC's Endorsement Guides) and it's in the terms. We give you the exact words for each platform in the <a href="/partners/kit" style={{ color: 'var(--brand-blue-deep)', textDecoration: 'underline', textUnderlineOffset: 2 }}>partner kit</a>.</>,
+    a: <>Yes, every time, at the start of the mention. It's the law (the FTC's Endorsement Guides) and it's in the terms. We give you the exact words for each platform in the <a href="/partners/kit" className="pt-link">partner kit</a>.</>,
   },
   {
     q: 'What about taxes?',
@@ -460,18 +431,18 @@ const FAQ_ITEMS = [
 ];
 
 const PartnerFAQ = () => (
-  <section className="section">
+  <section>
     <div className="container">
-    <div style={{ maxWidth: 760, marginInline: 'auto' }}>
-      <div style={{ textAlign: 'center', marginBottom: 40 }}>
-        <h2 style={{ fontSize: 'clamp(24px, 2.8vw, 32px)', letterSpacing: '-0.025em', lineHeight: 1.15, color: 'var(--ink)' }}>
+    <div className="pt-faq">
+      <div className="pt-head">
+        <h2 className="section-title">
           Partner questions, answered.
         </h2>
-        <p style={{ marginTop: 12, fontSize: 14.5, color: 'var(--ink-5)' }}>
-          The full rules are in the <a href="/partners/terms" style={{ color: 'var(--brand-blue-deep)', textDecoration: 'underline', textUnderlineOffset: 2 }}>program terms</a>. Anything else: <Mail />.
+        <p className="section-sub">
+          The full rules are in the <a href="/partners/terms" className="pt-link">program terms</a>. Anything else: <Mail />.
         </p>
       </div>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+      <div className="pt-faq-list">
         {FAQ_ITEMS.map((item, i) => <FAQItem key={item.q} item={item} defaultOpen={i === 0} />)}
       </div>
     </div>
@@ -479,30 +450,24 @@ const PartnerFAQ = () => (
   </section>
 );
 
-// Same accordion row as the /pricing FAQ.
+// An accordion row, drawn like the homepage's questions (faq.css).
 const FAQItem = ({ item, defaultOpen = false }) => {
   const [open, setOpen] = useState(defaultOpen);
   return (
-    <div style={{ borderBottom: '1px solid var(--line)' }}>
+    <div className={open ? 'pt-faq-item is-open' : 'pt-faq-item'}>
       <button
+        type="button"
+        className="pt-faq-q"
         onClick={() => setOpen((v) => !v)}
-        style={{
-          width: '100%', background: 'transparent', border: 'none', padding: '20px 0',
-          display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16,
-          fontSize: 16, fontWeight: 500, color: 'var(--ink)', textAlign: 'left', cursor: 'pointer', fontFamily: 'inherit',
-        }}
         aria-expanded={open}
       >
         <span>{item.q}</span>
-        <span style={{
-          display: 'inline-flex', width: 22, height: 22, alignItems: 'center', justifyContent: 'center',
-          color: 'var(--ink-5)', transform: open ? 'rotate(45deg)' : 'rotate(0deg)', transition: 'transform .18s ease', flexShrink: 0,
-        }}>
+        <span className="pt-faq-icon" aria-hidden="true">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>
         </span>
       </button>
       {open && (
-        <div style={{ padding: '0 0 22px 0', fontSize: 15, color: 'var(--ink-4)', lineHeight: 1.6, maxWidth: 680 }}>
+        <div className="pt-faq-a">
           {item.a}
         </div>
       )}
@@ -513,28 +478,30 @@ const FAQItem = ({ item, defaultOpen = false }) => {
 // ───────── 9. close ─────────
 
 const Close = () => (
-  <section className="section" style={{ paddingTop: 0 }}>
+  <section className="pt-close">
     <div className="container">
-      <div style={{ textAlign: 'center', padding: '40px 32px', border: '1px solid var(--line)', borderRadius: 16, background: 'var(--bg-muted, var(--bg))' }}>
-        <h2 style={{ fontSize: 'clamp(22px, 2.4vw, 28px)', letterSpacing: '-0.02em', color: 'var(--ink)', marginBottom: 10 }}>
+      <div className="pt-close-card">
+        <h2>
           Know pool pros who are fed up with their software?
         </h2>
-        <p style={{ fontSize: 15, color: 'var(--ink-4)', maxWidth: 480, margin: '0 auto 24px', lineHeight: 1.55 }}>
+        <p className="section-sub">
           Apply in five minutes. We reply within 3 business days.
         </p>
-        <ApplyButton />
-        <p style={{ marginTop: 18, fontSize: 13.5, color: 'var(--eyebrow-on-light)' }}>
+        <div className="pt-actions">
+          <ApplyButton />
+        </div>
+        <p className="pt-note">
           {PARTNER.dashboardLive
-            ? <>Already a partner? <a href={PARTNER.dashboardHref} style={{ color: 'var(--brand-blue-deep)', textDecoration: 'underline', textUnderlineOffset: 2 }}>Sign in to your partner dashboard</a> or email <Mail /></>
+            ? <>Already a partner? <a href={PARTNER.dashboardHref} className="pt-link">Sign in to your partner dashboard</a> or email <Mail /></>
             : <>Already a partner? <Mail /></>}
         </p>
       </div>
 
       {/* Disclosure */}
-      <p style={{ marginTop: 40, fontSize: 12.5, color: 'var(--ink-5)', lineHeight: 1.6, textAlign: 'center', maxWidth: 640, marginLeft: 'auto', marginRight: 'auto', textWrap: 'pretty' }}>
+      <p className="pt-disclosure">
         Poolnautics partners are independent: they aren't Poolnautics employees, and they earn a referral payment when a company they refer pays for a Poolnautics plan.
-        See the <a href="/partners/terms" style={{ color: 'var(--ink-3)', textDecoration: 'underline' }}>program terms</a> and the{' '}
-        <a href="/partners/kit" style={{ color: 'var(--ink-3)', textDecoration: 'underline' }}>disclosure kit</a>.
+        See the <a href="/partners/terms">program terms</a> and the{' '}
+        <a href="/partners/kit">disclosure kit</a>.
       </p>
     </div>
   </section>

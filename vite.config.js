@@ -29,7 +29,8 @@ const EARLY_FONTS = { '/': ['/fonts/Satoshi-Bold.woff2'] };
 const EARLY_FONTS_ONLY = new Set(['/']);
 const SITE_FONTS = ['/fonts/Geist.woff2']; // the rest of the site
 // Pre-rendered pages drawn in Geist (the site's own pages, not the marketing ones): they get Geist, not Satoshi.
-const GEIST_PAGES = new Set(['/partners', '/partners/kit', '/partners/terms', '/terms', '/privacy', '/technician-terms', '/delete-account']);
+// /partners left them on 2026-12-29: it's drawn like the homepage now (landing/partners/partners.css).
+const GEIST_PAGES = new Set(['/partners/kit', '/partners/terms', '/terms', '/privacy', '/technician-terms', '/delete-account']);
 
 // The SoftwareApplication JSON-LD (#software in index.html) lists every feature: the homepage feature
 // card's, from landing/featureGroups.js, so the two never drift. index.html leaves "featureList" empty

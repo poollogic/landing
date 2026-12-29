@@ -1,0 +1,261 @@
+/* /partners (pages/partners.jsx): the homepage's type, spacing, colours and buttons on the partner page
+   (owner, 2026-12-29: "the same font and standardized spacing as the homepage"). Wording and layout are the
+   page's own; only how it's drawn follows the homepage.
+   - Type: Satoshi (landing.css loads it, with the metric-matched fallbacks), sized by the homepage's role
+     tokens on :root (index.html: --hero-title-size, --section-title-size, --subhead-size, --eyebrow-size,
+     --card-title-size, --closing-size), so phones, tablets and desktop follow the homepage with no
+     breakpoints of their own.
+   - Spacing: as landing/home-roles.css: 112px above and below each section, 72px at 640px and below;
+     eyebrow to heading 14px, heading to sub-line 16px, heading block to content 48px. Neighbours on the same
+     white share one gap (the hero and the deal, the questions and the closing card), like #founder there.
+   - Colours: the homepage's light sections (slate), not the site's zinc --ink tokens.
+   - Buttons: the blue .hero-cta and an outlined secondary, 48px tall at every width (hero.css "Main
+     buttons" sizes them from 1024px; this file below it, CLAUDE.md "Buttons").
+   - Questions: the homepage's FAQ rows (faq.css).
+   Every rule is under .pt-page (the page's <main>), so it outranks the shared classes it reuses
+   (.section-eyebrow, .section-title, .section-sub, .hero-cta) and touches no other page. */
+
+/* landing.css paints the page dark (#111318, the ground behind the marketing pages' dark heroes). This
+   page is white, and its header (Nav tone="light", in the page's flow) has no ground of its own, so the
+   page stays white behind it, as it was before landing.css came in. */
+body:has(.pt-page) { background: #fff; }
+
+.pt-page {
+  --pt-ink: #0f172a;      /* headings and emphasis: the homepage's light-section headings */
+  --pt-ink-2: #334155;    /* list text a step above body copy */
+  --pt-text: #475569;     /* body copy: --subhead-on-light */
+  --pt-muted: #56657f;    /* labels and small print: --eyebrow-on-light */
+  --pt-line: #e3e8f0;
+  --pt-grey: #f8fafc;     /* the homepage's grey sections */
+  --pt-link: #256cd0;     /* the homepage's blue text link (faq.css .fq-sub a): 4.5:1 on the grey too */
+  --pt-accent-soft: color-mix(in oklab, var(--accent) 12%, transparent);
+  --pt-accent-ink: color-mix(in oklab, var(--accent) 75%, black);
+  min-height: 100vh;
+  background: #fff;
+  color: var(--pt-text);
+  /* font-family only, never the font: shorthand, which would turn off the body's ss01 (the homepage's "a"). */
+  font-family: Satoshi, 'Satoshi Fallback', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* ---------- Sections ---------- */
+.pt-page > section {
+  --pt-pad: 112px;
+  padding-block: var(--pt-pad);
+  /* A jump (#how-it-works) stops with the heading 88px down, clear of the 64px header (home-roles.css). */
+  scroll-margin-top: max(0px, calc(88px - var(--pt-pad)));
+}
+@media (max-width: 640px) {
+  .pt-page > section { --pt-pad: 72px; }
+}
+.pt-page > section.pt-grey { background: var(--pt-grey); }
+.pt-page > section.pt-hero { position: relative; overflow: hidden; padding: var(--page-top) 0 0; }
+.pt-page > section.pt-close { padding-top: 0; }
+
+/* ---------- Headings: the homepage's roles ---------- */
+.pt-page .pt-head { max-width: 680px; margin: 0 auto 48px; text-align: center; }
+.pt-page .pt-head--left { margin-left: 0; text-align: left; }
+.pt-page .section-eyebrow {
+  margin: 0 0 14px;
+  font-size: var(--eyebrow-size);
+  font-weight: var(--eyebrow-weight);
+  line-height: 1.4;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--eyebrow-on-light);
+}
+.pt-page .section-title {
+  margin: 0;
+  font-size: var(--section-title-size);
+  font-weight: var(--section-title-weight);
+  line-height: var(--section-title-leading);
+  letter-spacing: var(--section-title-tracking);
+  color: var(--pt-ink);
+  text-wrap: balance;
+}
+.pt-page .section-sub {
+  max-width: 672px;
+  margin: 16px auto 0;
+  font-size: var(--subhead-size);
+  font-weight: var(--subhead-weight);
+  line-height: var(--subhead-leading);
+  letter-spacing: var(--subhead-tracking);
+  color: var(--subhead-on-light);
+  text-wrap: pretty;
+}
+.pt-page .pt-head--left .section-sub { margin-left: 0; }
+/* Emphasis inside a subhead keeps its colour, at the subhead's weight (home-roles.css). */
+.pt-page .section-sub strong { font-weight: var(--subhead-weight); color: var(--pt-ink); }
+.pt-page .pt-card-title {
+  margin: 0;
+  font-size: var(--card-title-size);
+  font-weight: var(--card-title-weight);
+  line-height: var(--card-title-leading);
+  color: var(--pt-ink);
+}
+
+/* ---------- Text ---------- */
+.pt-page .pt-body { margin: 0; font-size: 15px; line-height: 1.6; color: var(--pt-text); }
+.pt-page .pt-note { margin: 0; font-size: 14px; line-height: 1.55; color: var(--pt-muted); }
+.pt-page strong { font-weight: 600; color: var(--pt-ink); }
+/* A link or code to type, set apart by weight (the homepage draws no monospace). */
+.pt-page .pt-code { font-weight: 600; color: var(--pt-ink); }
+.pt-page .pt-link { color: var(--pt-link); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.pt-page .pt-link:hover { color: var(--pt-ink); }
+/* Small caps labels: badges, table heads. The caps-matched fallback, as the eyebrows'. */
+.pt-page .pt-label {
+  font-family: Satoshi, 'Satoshi Caps Fallback', 'Satoshi Fallback', ui-sans-serif, system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+/* Step numbers and money: tabular figures with their digit-matched fallback (landing.css .font-tnum). */
+.pt-page .pt-num {
+  font-family: Satoshi, 'Satoshi Tnum Fallback', 'Satoshi Fallback', ui-sans-serif, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.pt-page .pt-step-num { font-size: 13px; font-weight: 600; color: var(--pt-muted); }
+
+/* ---------- Hero ---------- */
+.pt-page .pt-hero-glow {
+  position: absolute; inset: 0 0 auto 0; height: 480px; z-index: -1; pointer-events: none;
+  background: radial-gradient(900px 360px at 50% 0%, color-mix(in oklab, var(--accent) 4%, transparent), transparent 70%);
+}
+.pt-page .pt-hero-head { max-width: 760px; margin: 0 auto; text-align: center; }
+.pt-page .pt-hero h1 {
+  margin: 0;
+  font-size: var(--hero-title-size);
+  font-weight: var(--hero-title-weight);
+  line-height: var(--hero-title-leading);
+  letter-spacing: -0.035em;
+  color: var(--pt-ink);
+  text-wrap: balance;
+}
+.pt-page .pt-hero .section-sub { max-width: 600px; margin-top: 26px; }
+.pt-page .pt-hero-notes {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px;
+  margin: 28px 0 0; padding: 0; list-style: none;
+  font-size: 14px; line-height: 20px; color: var(--pt-muted);
+}
+@media (max-width: 767.98px) {
+  .pt-page .pt-hero h1 { letter-spacing: -.025em; } /* the homepage's below 768px (hero.css .hero-title) */
+}
+@media (max-width: 640px) {
+  .pt-page .pt-hero .section-sub { margin-top: 22px; }
+}
+
+/* ---------- Buttons: the homepage's two ---------- */
+.pt-page .pt-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 34px; }
+.pt-page .hero-cta { margin-top: 0; justify-content: center; text-decoration: none; }
+.pt-page .pt-ghost {
+  display: inline-flex; align-items: center; justify-content: center; white-space: nowrap;
+  border: 1px solid #d5dce8; background: #fff; color: var(--pt-ink); text-decoration: none;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.pt-page .pt-ghost:hover { border-color: #b9c3d3; background: #fbfcfe; }
+.pt-page :is(.hero-cta, .pt-ghost):focus-visible { outline: 2px solid #60a5fa; outline-offset: 4px; }
+/* Below desktop, the homepage's size at every width (from 1024px hero.css "Main buttons" sets it). */
+@media (max-width: 1023.98px) {
+  .pt-page :is(.hero-cta, .pt-ghost) {
+    height: 48px; min-height: 0; padding: 0 24px; border-radius: 10px;
+    font-size: 15px; font-weight: 600; line-height: 1.25;
+  }
+}
+/* Phones: one button per row, the width of the column (the homepage's hero buttons). */
+@media (max-width: 559.98px) {
+  .pt-page .pt-actions > * { width: 100%; max-width: 360px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pt-page .pt-ghost { transition: none; }
+}
+
+/* ---------- Cards ---------- */
+.pt-page .pt-card { border: 1px solid var(--pt-line); border-radius: 16px; padding: 28px 24px; background: #fff; }
+.pt-page .pt-grid { display: grid; gap: 16px; }
+/* Heading beside its content (what you earn, how it works). Stacked, the homepage's 48px from heading to
+   content is the row gap, so the heading block keeps no margin of its own. */
+.pt-page .pt-split { display: grid; gap: 48px 60px; }
+.pt-page .pt-split .pt-head { max-width: none; margin: 0; }
+.pt-page .pt-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+.pt-page .pt-badge { display: inline-block; padding: 4px 9px; border-radius: 999px; background: #f1f5f9; color: var(--pt-muted); }
+.pt-page .pt-badge--accent { background: var(--pt-accent-soft); color: var(--pt-accent-ink); }
+.pt-page .pt-icon {
+  display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center;
+  background: var(--pt-accent-soft); color: var(--accent);
+}
+
+/* The deal */
+.pt-page .pt-deal--accent { border-color: var(--accent); box-shadow: 0 12px 32px -12px rgba(59, 130, 246, .35); }
+.pt-page .pt-big { margin-top: 18px; font-size: 40px; font-weight: 600; line-height: 1; letter-spacing: -0.03em; color: var(--pt-ink); }
+.pt-page .pt-big--soon { color: var(--pt-muted); }
+.pt-page .pt-big-from { font-size: 18px; font-weight: 500; letter-spacing: 0; color: var(--pt-text); }
+.pt-page .pt-deal-sub { margin-top: 8px; font-size: 15px; font-weight: 500; line-height: 1.45; color: var(--pt-ink); }
+.pt-page .pt-deal-body { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--pt-line); }
+
+/* What you earn: the table */
+.pt-page .pt-table { width: 100%; margin-top: 16px; border-collapse: collapse; }
+.pt-page .pt-table th { padding-bottom: 10px; color: var(--pt-muted); text-align: right; }
+.pt-page .pt-table th:first-child { text-align: left; }
+.pt-page .pt-table td { padding: 11px 0; border-top: 1px solid var(--pt-line); font-size: 15px; color: var(--pt-ink-2); }
+.pt-page .pt-table td.pt-money { font-weight: 600; color: var(--pt-ink); text-align: right; white-space: nowrap; }
+.pt-page .pt-table td.pt-custom { color: var(--pt-text); text-align: right; }
+
+/* How it works: the steps */
+.pt-page .pt-step { display: grid; grid-template-columns: 40px 1fr; gap: 16px; padding: 22px 0; border-top: 1px solid var(--pt-line); }
+.pt-page .pt-step .pt-step-num { padding-top: 4px; }
+.pt-page .pt-step-head { display: flex; align-items: center; gap: 10px; }
+
+/* Who it's for: the two lists */
+.pt-page .pt-list { display: flex; flex-direction: column; gap: 11px; margin-top: 16px; }
+.pt-page .pt-list > div { display: flex; align-items: flex-start; gap: 10px; font-size: 15px; line-height: 1.45; color: var(--pt-ink-2); }
+.pt-page .pt-list--muted > div { color: var(--pt-text); }
+.pt-page .pt-check {
+  display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center;
+  width: 18px; height: 18px; margin-top: 2px; border-radius: 50%;
+  background: var(--pt-accent-soft); color: var(--accent);
+}
+.pt-page .pt-check--muted { background: #f1f5f9; color: var(--pt-muted); }
+
+/* ---------- Questions: the homepage's FAQ rows (faq.css) ---------- */
+.pt-page .pt-faq { max-width: 760px; margin-inline: auto; }
+.pt-page .pt-faq-list { border-top: 1px solid #e3e3e8; }
+.pt-page .pt-faq-item { border-bottom: 1px solid #e3e3e8; }
+.pt-page .pt-faq-q {
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  width: 100%; margin: 0; padding: 22px 0; border: 0; background: transparent;
+  font-family: inherit; font-size: 18px; font-weight: 600; line-height: 1.35; letter-spacing: -.01em;
+  color: #1d1d1f; text-align: left; cursor: pointer;
+}
+.pt-page .pt-faq-q:hover > span:first-child { color: #2e85ff; }
+.pt-page .pt-faq-q:focus-visible { outline: 2px solid #2e85ff; outline-offset: 4px; border-radius: 6px; }
+.pt-page .pt-faq-icon {
+  display: inline-flex; flex: none; align-items: center; justify-content: center; width: 22px; height: 22px;
+  color: #86868b; transition: transform .18s ease;
+}
+.pt-page .pt-faq-item.is-open .pt-faq-icon { transform: rotate(45deg); }
+.pt-page .pt-faq-a { margin: -6px 0 0; padding: 0 40px 24px 0; font-size: 16px; line-height: 1.65; color: var(--pt-text); }
+@media (max-width: 639.98px) {
+  .pt-page .pt-faq-q { font-size: 16.5px; padding: 18px 0; }
+  .pt-page .pt-faq-a { padding-right: 0; font-size: 15.5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pt-page .pt-faq-icon { transition: none; }
+}
+
+/* ---------- Close ---------- */
+.pt-page .pt-close-card { padding: 40px 32px; border: 1px solid var(--pt-line); border-radius: 16px; background: var(--pt-grey); text-align: center; }
+.pt-page .pt-close-card h2 {
+  margin: 0;
+  font-size: var(--closing-size);
+  font-weight: var(--closing-weight);
+  line-height: var(--closing-leading);
+  letter-spacing: var(--closing-tracking);
+  color: var(--pt-ink);
+  text-wrap: balance;
+}
+.pt-page .pt-close-card .section-sub { max-width: 480px; }
+.pt-page .pt-close-card .pt-actions { margin-top: 24px; }
+.pt-page .pt-close-card .pt-note { margin-top: 18px; }
+.pt-page .pt-disclosure { max-width: 640px; margin: 40px auto 0; font-size: 13px; line-height: 1.6; color: var(--pt-muted); text-align: center; text-wrap: pretty; }
+.pt-page .pt-disclosure a { color: var(--pt-ink-2); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
