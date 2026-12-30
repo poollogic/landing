@@ -21,8 +21,11 @@ const MARKETING_FONTS = ['/fonts/Satoshi-Regular.woff2', '/fonts/Satoshi-Medium.
 // Extra fonts a page's first screen uses: the homepage hero's dashboard preview is drawn in Inter
 // (preview/preview.css), which the browser would otherwise only find once that CSS applies.
 const PAGE_FONTS = { '/': ['/fonts/Inter-latin.woff2'], '/pool-service-billing': ['/fonts/Inter-latin.woff2'], '/pool-route-software': ['/fonts/Inter-latin.woff2'], '/switch-pool-service-software': ['/fonts/Inter-latin.woff2'] }; // /pool-service-billing: its month chips, settings and invoice; /pool-route-software: its route board; /switch-pool-service-software: its importer
-// Fonts a page starts downloading straight away, with the main script: the homepage's h1 (.hero-title, 700).
-const EARLY_FONTS = { '/': ['/fonts/Satoshi-Bold.woff2'] };
+// Fonts a page starts downloading straight away, with the main script: the homepage's h1 (.hero-title, 700),
+// and all of Satoshi on the partner pages, which take it with font-display: optional (scripts/prerender.mjs,
+// SATOSHI_OPTIONAL): only a file there by the first paint is used, so the sooner it starts the better.
+const PARTNER_FONTS = ['/fonts/Satoshi-Regular.woff2', '/fonts/Satoshi-Medium.woff2', '/fonts/Satoshi-Bold.woff2'];
+const EARLY_FONTS = { '/': ['/fonts/Satoshi-Bold.woff2'], '/partners': PARTNER_FONTS, '/partners/kit': PARTNER_FONTS, '/partners/terms': PARTNER_FONTS };
 // Pages that preload only their EARLY_FONTS: the homepage carries its first screen's CSS in the page, so
 // the browser finds Satoshi 400/500 and Inter at its first layout, before these later preloads were added
 // (performance pass, 2026-12-05).

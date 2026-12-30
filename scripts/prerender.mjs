@@ -50,6 +50,27 @@ function setTag(html, pattern, replacement, what) {
   return html.replace(pattern, replacement);
 }
 
+// The partner pages take Satoshi with font-display: optional, as the Geist pages take Geist (below). Some of
+// their lines wrap differently in Satoshi's metric-matched stand-in ('Satoshi Fallback', landing.css), so
+// with swap a Satoshi file landing just after the first paint re-wrapped them and moved the page: 0.11 on a
+// phone on 4G, where the deploy's check allows 0.01. With optional, a view where Satoshi isn't there in time
+// keeps the stand-in and nothing moves; the next visit has it cached. Their Satoshi files start downloading
+// at once (EARLY_FONTS in vite.config.js), so fast connections get it from the first paint. Every other page
+// keeps swap: this rewrites the faces in the page's own copy of the CSS, not the shared stylesheets.
+// (A script that dropped late weights at the first paint was tried instead: the files land within a few ms
+// of that paint, and it couldn't decide in time.)
+const SATOSHI_OPTIONAL = new Set(['/partners', '/partners/kit', '/partners/terms']);
+const SATOSHI_FILES = ['/fonts/Satoshi-Regular.woff2', '/fonts/Satoshi-Medium.woff2', '/fonts/Satoshi-Bold.woff2'];
+function satoshiOptional(html, route) {
+  const missing = SATOSHI_FILES.filter((f) => !(routeTable[route]?.early ?? []).includes(f));
+  if (missing.length) throw new Error(`prerender: ${route} takes Satoshi with font-display: optional, so it must start ${missing.join(', ')} at once (EARLY_FONTS in vite.config.js)`);
+  const face = /(@font-face\{font-family:Satoshi;src:url\(\/fonts\/Satoshi-[A-Za-z]+\.woff2\)[^}]*?font-display:)swap/g;
+  const out = html.replace(face, '$1optional');
+  if (out === html) throw new Error(`prerender: ${route} has no Satoshi @font-face to set to optional`);
+  if (/font-family:Satoshi;[^}]*font-display:swap/.test(out)) throw new Error(`prerender: ${route} still has a Satoshi @font-face on swap`);
+  return out;
+}
+
 for (const [route, { meta, jsonLd: data = [], headScript, headTags = [] }] of Object.entries(PRERENDERED)) {
   const url = ORIGIN + meta.path;
   const title = meta.ogTitle || meta.title;
@@ -96,6 +117,8 @@ for (const [route, { meta, jsonLd: data = [], headScript, headTags = [] }] of Ob
   const script = headScript ? [`<script>${headScript}</script>`] : [];
   // headTags: a page's own extra <meta> tags (/tech-app: the App Store banner).
   html = setTag(html, /<\/head>/, `${[...headTags, ...script, ...css, ...lazyCss, ...data.map(jsonLd)].join('\n')}\n</head>`, '</head>');
+  // After the page's own stylesheets are in, so their copies of Satoshi's faces change too.
+  if (SATOSHI_OPTIONAL.has(route)) html = satoshiOptional(html, route);
 
   const markup = await render(route);
   html = setTag(html, /<div id="root"><\/div>/, `<div id="root" data-prerendered="${route}">${markup}</div>`, 'empty #root');

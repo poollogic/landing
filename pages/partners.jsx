@@ -286,7 +286,7 @@ const HowItWorks = () => {
     },
     {
       t: 'Get your link and code',
-      d: <>Your own link, <span className="pt-code">{PARTNER.pageBase}yourname</span>, which opens our site and records you as the one who sent them, and a code your audience can say out loud, like <span className="pt-code">YOURNAME</span>.</>,
+      d: <>Your own link, <span className="pt-code">{PARTNER.pageBase}<span className="pt-wbr" />yourname</span>, which opens our site and records you as the one who sent them, and a code your audience can say out loud, like <span className="pt-code">YOURNAME</span>.</>,
       icon: <I.qr />,
     },
     {
