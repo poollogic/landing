@@ -37,6 +37,10 @@ export const PARTNER = {
   // The apply form, on the partner portal (owner, 2026-12-27): applications wait there for
   // approval in the console. The contact form's partner topic still works for questions.
   applyHref: 'https://partners.poolnautics.app/apply',
+  // How soon we answer an application (owner, 2026-12-29: 24 hours, was 3 business days). /partners, the
+  // partner tab of /contact (its note and its thank-you) and the application's confirmation email
+  // (server/requestForm.js) all read it.
+  replyTime: '24 hours',
 
   // ── What the partner earns ───────────────────────────────────────────────
   // Flat amount per referred company, by plan, one per bracket in pricingPlans.js

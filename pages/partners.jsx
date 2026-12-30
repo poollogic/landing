@@ -214,7 +214,7 @@ const HowItWorks = () => {
   const steps = [
     {
       t: 'Apply',
-      d: 'Five minutes. Tell us who you reach and how you\'d share Poolnautics. We reply within 3 business days.',
+      d: `Five minutes. Tell us who you reach and how you'd share Poolnautics. We reply within ${PARTNER.replyTime}.`,
       icon: <I.userPlus />,
     },
     {
@@ -497,7 +497,7 @@ const Close = () => (
           Know pool pros who are fed up with their software?
         </h2>
         <p className="section-sub">
-          Apply in five minutes. We reply within 3 business days.
+          Apply in five minutes. We reply within {PARTNER.replyTime}.
         </p>
         <div className="pt-actions">
           <ApplyButton />

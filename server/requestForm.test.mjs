@@ -184,6 +184,13 @@ test('demo and partner forms validate their own fields', () => {
   assert.ok(validate('partner', { ...good(), kind: 'partner', message: '' }).errors.message);
 });
 
+test('the partner confirmation email promises the reply time the site shows', async () => {
+  const { status } = await call(good({ kind: 'partner', message: 'I run a pool YouTube channel.' }), env());
+  assert.equal(status, 200);
+  const confirmation = sent.filter((s) => s.url.endsWith('/emails')).map((s) => s.body)[1];
+  assert.match(confirmation.text, /will reply within 24 hours\./);
+});
+
 test('question form: business optional, message required, the name in the subject without one', async () => {
   const q = (over = {}) => ({ kind: 'question', name: 'Mike Rivera', email: 'mike@example.com', message: 'Do you handle salt cells?', startedAt: NOW - 20_000, company_website: '', ...over });
   assert.ok(validate('question', q()).values);

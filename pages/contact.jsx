@@ -11,7 +11,7 @@ import { TURNSTILE_SITE_KEY } from '../landing/onboarding.js';
 import { CheckDot, FOCUS } from '../landing/ReserveSize.jsx';
 import { Footer } from '../components/site-chrome.jsx';
 import { CUSTOMER_OPTIONS } from '../formOptions.js';
-import { payoutRange } from '../partnerProgram.js';
+import { PARTNER, payoutRange } from '../partnerProgram.js';
 import { SupportPhoneRow, useSupportLine } from '../landing/contact/SupportLine.jsx';
 
 // /contact: a short heading, the form (a demo, a question or a Partner Program application, picked
@@ -32,8 +32,8 @@ const TOPICS = {
   partner: {
     tab: 'Partner program',
     submit: 'Apply',
-    fine: <>We reply to applications within 3 business days. <a href="/partners" className="ct-inline">How the program works</a></>,
-    done: 'We’ll reply within 3 business days.',
+    fine: <>We reply to applications within {PARTNER.replyTime}. <a href="/partners" className="ct-inline">How the program works</a></>,
+    done: `We’ll reply within ${PARTNER.replyTime}.`,
   },
 };
 const isTopic = (t) => Object.hasOwn(TOPICS, t);

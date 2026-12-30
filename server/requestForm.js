@@ -33,6 +33,7 @@
 //   MAIL_DRY_RUN          "1" for local testing: logs emails instead of sending them
 
 import { CUSTOMER_OPTIONS, SOFTWARE_OPTIONS, TIMING_OPTIONS, PLAN_OPTIONS } from '../formOptions.js';
+import { PARTNER } from '../partnerProgram.js';
 
 export const LIMITS = {
   maxBodyBytes: 10_000,
@@ -237,7 +238,7 @@ const CONFIRMATIONS = {
     subject: 'We got your Partner Program application',
     paragraphs: [
       `Hi ${firstName(v.name)},`,
-      `Thanks for applying to the Poolnautics Partner Program. I review every application myself and will reply within 3 business days.`,
+      `Thanks for applying to the Poolnautics Partner Program. I review every application myself and will reply within ${PARTNER.replyTime}.`,
       `If you have questions in the meantime, just reply to this email.`,
     ],
   }),
