@@ -1,6 +1,7 @@
 /* /partners (pages/partners.jsx): the homepage's type, spacing, colours and buttons on the partner page
    (owner, 2026-12-29: "the same font and standardized spacing as the homepage"). Wording and layout are the
-   page's own; only how it's drawn follows the homepage.
+   page's own; only how it's drawn follows the homepage. /partners/kit and /partners/terms followed the same
+   day ("do the kit and terms pages too"): their rules are at the end of this file.
    - Type: Satoshi (landing.css loads it, with the metric-matched fallbacks), sized by the homepage's role
      tokens on :root (index.html: --hero-title-size, --section-title-size, --subhead-size, --eyebrow-size,
      --card-title-size, --closing-size), so phones, tablets and desktop follow the homepage with no
@@ -123,7 +124,7 @@ body:has(.pt-page) { background: #fff; }
   background: radial-gradient(900px 360px at 50% 0%, color-mix(in oklab, var(--accent) 4%, transparent), transparent 70%);
 }
 .pt-page .pt-hero-head { max-width: 760px; margin: 0 auto; text-align: center; }
-.pt-page .pt-hero h1 {
+.pt-page :is(.pt-hero h1, .pt-title) {
   margin: 0;
   font-size: var(--hero-title-size);
   font-weight: var(--hero-title-weight);
@@ -139,7 +140,7 @@ body:has(.pt-page) { background: #fff; }
   font-size: 14px; line-height: 20px; color: var(--pt-muted);
 }
 @media (max-width: 767.98px) {
-  .pt-page .pt-hero h1 { letter-spacing: -.025em; } /* the homepage's below 768px (hero.css .hero-title) */
+  .pt-page :is(.pt-hero h1, .pt-title) { letter-spacing: -.025em; } /* the homepage's below 768px (hero.css .hero-title) */
 }
 @media (max-width: 640px) {
   .pt-page .pt-hero .section-sub { margin-top: 22px; }
@@ -259,3 +260,129 @@ body:has(.pt-page) { background: #fff; }
 .pt-page .pt-close-card .pt-note { margin-top: 18px; }
 .pt-page .pt-disclosure { max-width: 640px; margin: 40px auto 0; font-size: 13px; line-height: 1.6; color: var(--pt-muted); text-align: center; text-wrap: pretty; }
 .pt-page .pt-disclosure a { color: var(--pt-ink-2); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+
+/* ================= /partners/kit and /partners/terms ================= */
+/* One column of document under a left-aligned title: the homepage's type and colours, its 112px (72px on
+   phones) between headed blocks and 48px from a heading to its content. Tailwind's reset (landing.css)
+   takes bullets off lists, so the lists that had them get them back here. */
+.pt-page .pt-doc { padding-top: var(--page-top); padding-bottom: 112px; }
+.pt-page .pt-doc-head { max-width: 720px; margin-bottom: 48px; }
+.pt-page .pt-doc-head--wide { max-width: 880px; }
+.pt-page .pt-back {
+  display: inline-flex; align-items: center; gap: 6px; margin-bottom: 20px;
+  font-size: 14px; font-weight: 500; line-height: 1.4; color: var(--pt-muted); text-decoration: none;
+}
+.pt-page .pt-back:hover { color: var(--pt-ink); }
+.pt-page .pt-title { text-align: left; }
+.pt-page .pt-lead {
+  max-width: 640px; margin: 16px 0 0;
+  font-size: var(--subhead-size);
+  font-weight: var(--subhead-weight);
+  line-height: var(--subhead-leading);
+  letter-spacing: var(--subhead-tracking);
+  color: var(--subhead-on-light);
+  text-wrap: pretty;
+}
+/* padding 0: index.html's page-wide `section { padding: 96px 0 }` isn't for these. */
+.pt-page .pt-block { margin-top: 112px; padding: 0; }
+@media (max-width: 640px) {
+  .pt-page .pt-doc { padding-bottom: 72px; }
+  .pt-page .pt-block { margin-top: 72px; }
+}
+.pt-page .pt-label--accent { color: var(--pt-accent-ink); }
+.pt-page .pt-label--muted { color: var(--pt-muted); }
+.pt-page .pt-card--grey { background: var(--pt-grey); }
+.pt-page .pt-list--flush { margin-top: 0; }
+.pt-page .pt-label + .pt-list { margin-top: 14px; }
+.pt-page .pt-bullets { margin: 14px 0 0; padding-left: 18px; list-style: disc; font-size: 14px; line-height: 1.55; color: var(--pt-text); }
+.pt-page .pt-bullets li { margin-bottom: 4px; }
+.pt-page .pt-bullets li::marker { color: var(--pt-muted); }
+
+/* Kit: a line of wording with its Copy button */
+.pt-page .pt-copy {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin-top: 12px; padding: 10px 10px 10px 14px;
+  border: 1px solid var(--pt-line); border-radius: 10px; background: var(--pt-grey);
+}
+.pt-page .pt-copy--big { padding: 14px 14px 14px 18px; }
+.pt-page .pt-copy-text { font-size: 15px; font-weight: 500; line-height: 1.45; color: var(--pt-ink); overflow-wrap: anywhere; }
+.pt-page .pt-copy--big .pt-copy-text { font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
+.pt-page .pt-copy-btn {
+  display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center;
+  height: 34px; padding: 0 14px; border: 1px solid #d5dce8; border-radius: 8px; background: #fff;
+  font-family: inherit; font-size: 13px; font-weight: 600; color: var(--pt-ink); cursor: pointer;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.pt-page .pt-copy-btn:hover { border-color: #b9c3d3; background: #fbfcfe; }
+.pt-page .pt-copy-btn:focus-visible { outline: 2px solid #60a5fa; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .pt-page .pt-copy-btn { transition: none; }
+}
+
+/* Kit: the one rule, the "never film" line, the files */
+.pt-page .pt-rule { padding: 28px; }
+.pt-page .pt-rule-text { max-width: 640px; margin-top: 10px; }
+.pt-page .pt-rule-note { margin-top: 12px; }
+.pt-page .pt-never { display: flex; align-items: center; gap: 12px; margin-top: 16px; padding: 18px 24px; }
+.pt-page .pt-never-icon {
+  display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center;
+  width: 28px; height: 28px; border-radius: 7px; background: #f1f5f9; color: var(--pt-ink-2);
+}
+.pt-page .pt-never p { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.45; color: var(--pt-ink); }
+.pt-page .pt-never p span { font-weight: 400; color: var(--pt-text); }
+.pt-page .pt-file { padding: 28px 20px; border-style: dashed; background: var(--pt-grey); text-align: center; }
+.pt-page .pt-file-name { font-size: 15px; font-weight: 600; line-height: 1.4; color: var(--pt-ink-2); }
+.pt-page .pt-file-state { margin-top: 6px; font-size: 13px; line-height: 1.4; color: var(--pt-muted); }
+.pt-page .pt-ask { margin: 16px 0 0; font-size: 15px; line-height: 1.6; color: var(--pt-text); }
+.pt-page .pt-doc-foot {
+  margin: 56px 0 0; padding-top: 24px; border-top: 1px solid var(--pt-line);
+  font-size: 13px; line-height: 1.6; color: var(--pt-muted);
+}
+.pt-page .pt-doc-foot a { color: var(--pt-ink-2); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+
+/* Terms: the title block */
+.pt-page .pt-draft {
+  display: inline-flex; align-items: center; gap: 8px; margin-bottom: 20px; padding: 6px 12px;
+  border: 1px solid var(--pt-line); border-radius: 999px; background: var(--pt-grey);
+  font-size: 13px; font-weight: 600; line-height: 1.4; color: var(--pt-ink-2);
+}
+.pt-page .pt-draft-dot { width: 7px; height: 7px; border-radius: 50%; background: #94a3b8; }
+.pt-page .pt-meta { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 22px; font-size: 14px; line-height: 1.5; color: var(--pt-muted); }
+.pt-page .pt-meta strong { color: var(--pt-ink-2); }
+
+/* Terms: contents column and the text (index.html's .terms-grid / .terms-toc stack them at 880px and
+   below; .terms-body spaces the paragraphs and lists). */
+.pt-page .pt-terms-grid { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 720px); gap: 80px; align-items: start; }
+.pt-page .pt-toc { position: sticky; top: 96px; display: flex; flex-direction: column; gap: 2px; font-size: 13.5px; }
+.pt-page .pt-toc .pt-label { margin-bottom: 12px; color: var(--pt-muted); }
+.pt-page .pt-toc a {
+  margin-left: -12px; padding: 6px 0 6px 10px; border-left: 2px solid transparent;
+  line-height: 1.4; color: var(--pt-text); text-decoration: none;
+  /* One line each, in Satoshi and in its metric-matched fallback alike. The longest, "Referral Payments &
+     What You Earn", is 214px, and 227px in bold when it's the current one: 7px into the 80px gap, as it
+     was in Geist, so nothing wraps or jumps. */
+  white-space: nowrap;
+  transition: color .15s ease, border-color .15s ease;
+}
+.pt-page .pt-toc a:hover { color: var(--pt-ink); }
+.pt-page .pt-toc a.is-active { border-left-color: var(--pt-link); font-weight: 600; color: var(--pt-link); }
+.pt-page .pt-terms-body { font-size: 16px; line-height: 1.7; color: var(--pt-text); }
+.pt-page .pt-terms-body .terms-body { line-height: 1.7; }
+/* index.html colours every p zinc (--ink-4); these take the page's slate. */
+.pt-page .pt-terms-body p { color: var(--pt-text); }
+.pt-page .pt-terms-body ul { list-style: disc; }
+.pt-page .pt-terms-body li::marker { color: var(--pt-muted); }
+.pt-page .pt-terms-body h3 { font-size: 16px; line-height: 1.5; color: var(--pt-ink); }
+.pt-page .pt-terms-section { margin-bottom: 36px; scroll-margin-top: 96px; }
+.pt-page .pt-terms-section > h2 {
+  margin: 0 0 12px;
+  font-size: 22px; font-weight: 600; line-height: 1.3; letter-spacing: -0.015em;
+  color: var(--pt-ink);
+}
+.pt-page .pt-terms-body .pt-table { margin: 8px 0 16px; }
+@media (max-width: 880px) {
+  .pt-page .pt-toc { border-bottom-color: var(--pt-line); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pt-page .pt-toc a { transition: none; }
+}

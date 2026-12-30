@@ -1,8 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { PARTNER, usd, payoutRows, payoutCell, perkLine, trialPerkLine, trialEveryone, TRIAL_ENDS } from '../partnerProgram.js';
+import '../landing/landing.css';
+import '../landing/partners/partners.css';
 
 // Partner Program Terms — built like pages/terms.jsx (same TOC, Section and
-// .terms-* classes). Numbers come from partnerProgram.js. Draft: a lawyer
+// .terms-* classes), drawn like /partners and the homepage (landing/partners/partners.css,
+// "/partners/kit and /partners/terms"). Numbers come from partnerProgram.js. Draft: a lawyer
 // reviews it before the public apply form opens (PARTNER.termsDraft hides the
 // banner once that's done).
 
@@ -29,8 +32,8 @@ const SECTIONS = [
   { id: 'contact', title: 'Contact' },
 ];
 
-const link = { color: 'var(--brand-blue-deep)', textDecoration: 'underline', textUnderlineOffset: 2 }; // in-text links: underlined (WCAG, 2026-12-08)
-const Mail = () => <a href={`mailto:${PARTNER.email}`} style={link}>{PARTNER.email}</a>;
+// In-text links: underlined (WCAG, 2026-12-08), in the homepage's link blue (.pt-link).
+const Mail = () => <a href={`mailto:${PARTNER.email}`} className="pt-link">{PARTNER.email}</a>;
 
 const PartnerTermsPage = () => {
   const [activeId, setActiveId] = useState(SECTIONS[0].id);
@@ -53,69 +56,48 @@ const PartnerTermsPage = () => {
   }, []);
 
   return (
-    <main style={{ background: 'var(--bg)', color: 'var(--ink-2)', minHeight: '100vh' }}>
-      <div className="container" style={{ paddingTop: 'var(--page-top)', paddingBottom: 'var(--page-bottom)' }}>
+    <main className="pt-page">
+      <div className="container pt-doc">
         {/* Title block */}
-        <header style={{ maxWidth: 880, marginBottom: 40 }}>
+        <header className="pt-doc-head pt-doc-head--wide">
           {PARTNER.termsDraft && (
-            <div role="note" style={{
-              display: 'inline-flex', alignItems: 'center', gap: 8, marginBottom: 20,
-              padding: '6px 12px', border: '1px solid var(--line)', borderRadius: 999,
-              background: 'var(--bg-soft)', fontSize: 13, fontWeight: 600, color: 'var(--ink-3)',
-            }}>
-              <span style={{ width: 7, height: 7, borderRadius: '50%', background: 'var(--ink-6)' }} />
+            <div role="note" className="pt-draft">
+              <span className="pt-draft-dot" />
               Draft — pending legal review
             </div>
           )}
-          <h1 style={{ fontSize: 'clamp(36px, 4.4vw, 56px)', letterSpacing: '-0.035em', lineHeight: 1.05, color: 'var(--ink)' }}>
+          <h1 className="pt-title">
             Partner Program Terms
           </h1>
-          <p style={{ marginTop: 16, fontSize: 16, color: 'var(--ink-4)', lineHeight: 1.6, maxWidth: 640 }}>
-            These terms govern the Poolnautics Partner Program: how you refer pool service companies to Poolnautics, what you earn, how you're paid, and what you agree to do and not do. The plain-English overview is on the <a href="/partners" style={link}>Partner Program page</a>; where the two differ, these terms apply.
+          <p className="pt-lead">
+            These terms govern the Poolnautics Partner Program: how you refer pool service companies to Poolnautics, what you earn, how you're paid, and what you agree to do and not do. The plain-English overview is on the <a href="/partners" className="pt-link">Partner Program page</a>; where the two differ, these terms apply.
           </p>
-          <div style={{ marginTop: 22, display: 'flex', gap: 28, flexWrap: 'wrap', fontSize: 13.5, color: 'var(--ink-5)' }}>
-            <span><strong style={{ color: 'var(--ink-3)', fontWeight: 600 }}>Version:</strong> {PARTNER.termsVersion}</span>
-            <span><strong style={{ color: 'var(--ink-3)', fontWeight: 600 }}>Effective:</strong> when you accept them</span>
-            <span><strong style={{ color: 'var(--ink-3)', fontWeight: 600 }}>Updated:</strong> {PARTNER.termsUpdated}</span>
-            <span><strong style={{ color: 'var(--ink-3)', fontWeight: 600 }}>Provider:</strong> Poolnautics LLC</span>
+          <div className="pt-meta">
+            <span><strong>Version:</strong> {PARTNER.termsVersion}</span>
+            <span><strong>Effective:</strong> when you accept them</span>
+            <span><strong>Updated:</strong> {PARTNER.termsUpdated}</span>
+            <span><strong>Provider:</strong> Poolnautics LLC</span>
           </div>
         </header>
 
         {/* Two-column layout — sticky TOC on the left, body on the right */}
-        <div className="terms-grid" style={{
-          display: 'grid',
-          gridTemplateColumns: 'minmax(0, 220px) minmax(0, 720px)',
-          gap: 80,
-          alignItems: 'start',
-        }}>
+        <div className="terms-grid pt-terms-grid">
           {/* Sticky TOC */}
-          <nav className="terms-toc" style={{ position: 'sticky', top: 96, display: 'flex', flexDirection: 'column', gap: 2, fontSize: 13.5 }}>
-            <div style={{ fontSize: 11, fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--ink-5)', marginBottom: 12 }}>
+          <nav className="terms-toc pt-toc">
+            <div className="pt-label">
               On this page
             </div>
             {SECTIONS.map((s) => (
-              <a key={s.id} href={`#${s.id}`} style={{
-                padding: '6px 0',
-                color: activeId === s.id ? 'var(--brand-blue-deep)' : 'var(--ink-4)',
-                fontWeight: activeId === s.id ? 600 : 400,
-                borderLeft: activeId === s.id ? '2px solid var(--brand-blue-deep)' : '2px solid transparent',
-                paddingLeft: 10,
-                marginLeft: -12,
-                transition: 'color .15s ease, border-color .15s ease',
-                lineHeight: 1.4,
-                // One line each: in Geist every title fits the 220px column, but the fallback face wraps
-                // "Referral Payments & What You Earn", so the list jumped when Geist arrived.
-                whiteSpace: 'nowrap',
-              }}>{s.title}</a>
+              <a key={s.id} href={`#${s.id}`} className={activeId === s.id ? 'is-active' : undefined}>{s.title}</a>
             ))}
           </nav>
 
           {/* Body */}
-          <article style={{ fontSize: 16, lineHeight: 1.7, color: 'var(--ink-3)' }}>
+          <article className="pt-terms-body">
             <Section id="about" title="1. About These Terms">
               <p>These Partner Program Terms ("Partner Terms") form a binding agreement between you ("Partner," "you") and Poolnautics LLC ("Poolnautics," "we," "our," or "us"). You accept them when you click to accept them, sign them, or first share a Poolnautics partner link or code after we approve you. We record the version you accepted ({PARTNER.termsVersion} for this one) and when.</p>
               <p>If we agree different numbers with you in writing (a "custom offer"), the custom offer's numbers replace the standard ones below; everything else in these Partner Terms still applies.</p>
-              <p>These Partner Terms are separate from the Poolnautics <a href="/terms" style={link}>Terms of Service</a>. If you also run a pool company on Poolnautics, the Terms of Service govern that account.</p>
+              <p>These Partner Terms are separate from the Poolnautics <a href="/terms" className="pt-link">Terms of Service</a>. If you also run a pool company on Poolnautics, the Terms of Service govern that account.</p>
             </Section>
 
             <Section id="joining" title="2. Joining & Approval">
@@ -129,7 +111,7 @@ const PartnerTermsPage = () => {
             </Section>
 
             <Section id="brand" title="4. Using the Poolnautics Brand">
-              <p>While you're an active partner, we grant you a limited, non-exclusive, non-transferable, revocable license to use the Poolnautics name, logo and the materials in the <a href="/partners/kit" style={link}>partner kit</a> solely to promote Poolnautics under these Partner Terms. You may not alter the logo, or use the brand in a way that suggests you are Poolnautics, work for Poolnautics, or speak for it.</p>
+              <p>While you're an active partner, we grant you a limited, non-exclusive, non-transferable, revocable license to use the Poolnautics name, logo and the materials in the <a href="/partners/kit" className="pt-link">partner kit</a> solely to promote Poolnautics under these Partner Terms. You may not alter the logo, or use the brand in a way that suggests you are Poolnautics, work for Poolnautics, or speak for it.</p>
               <p>You may not register or use "Poolnautics," or anything confusingly similar, in a domain name, social media handle, username, page or group name, or app name.</p>
             </Section>
 
@@ -147,20 +129,20 @@ const PartnerTermsPage = () => {
 
             <Section id="earnings" title="6. Referral Payments & What You Earn">
               <p>You earn a <strong>Referral Payment</strong> for each Referred Company that becomes a paying customer. The amount is set by the Poolnautics plan the Referred Company is on and its number of active customers, both as of its <strong>First Paid Month</strong>: the first full monthly billing period after any free trial that the company has paid Poolnautics for (on yearly billing, the first month the yearly payment covers). You earn it as the company pays, as described below.</p>
-              <table className="terms-table" style={{ width: '100%', borderCollapse: 'collapse', margin: '8px 0 16px', fontSize: 15 }}>
+              <table className="terms-table pt-table">
                 <thead>
                   <tr>
-                    <th style={{ textAlign: 'left', padding: '8px 0', borderBottom: '1px solid var(--line)' }}>Active customers</th>
-                    <th style={{ textAlign: 'right', padding: '8px 0', borderBottom: '1px solid var(--line)' }}>Insight</th>
-                    <th style={{ textAlign: 'right', padding: '8px 0', borderBottom: '1px solid var(--line)' }}>Vision</th>
+                    <th className="pt-label">Active customers</th>
+                    <th className="pt-label">Insight</th>
+                    <th className="pt-label">Vision</th>
                   </tr>
                 </thead>
                 <tbody>
                   {payoutRows().map((r) => (
                     <tr key={r.customers}>
-                      <td style={{ padding: '7px 0', borderBottom: '1px solid var(--line)' }}>{r.customers}</td>
-                      <td style={{ padding: '7px 0', borderBottom: '1px solid var(--line)', textAlign: 'right' }}>{payoutCell(r.insight)}</td>
-                      <td style={{ padding: '7px 0', borderBottom: '1px solid var(--line)', textAlign: 'right' }}>{payoutCell(r.vision)}</td>
+                      <td className="pt-num">{r.customers}</td>
+                      <td className="pt-num pt-money">{payoutCell(r.insight)}</td>
+                      <td className="pt-num pt-money">{payoutCell(r.vision)}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -190,7 +172,7 @@ const PartnerTermsPage = () => {
             <Section id="payment" title="9. Payment & tax details">
               <p>We pay monthly, by the <strong>{PARTNER.payout.byDay}</strong>, once your payable balance is at least <strong>{usd(PARTNER.payout.minimum)}</strong>. Smaller balances, and negative balances from amounts taken back, carry forward. We pay by {PARTNER.payout.methods}, our payments provider, in U.S. dollars, or another way we agree with you in writing.</p>
               <p>To be paid through Stripe, you set up a Stripe account from your partner dashboard and keep it in good standing. Stripe collects your bank details and your tax information (what a <strong>Form W-9</strong> asks for) and verifies who you are; we never receive your bank account number. Until your Stripe account can receive payouts, or, if we pay you another way, until we have your completed Form W-9, earnings accrue but are not paid. If we pay you another way, changes to your payout details must be confirmed by email to the address we have on file, and may hold the next payout for 7 days.</p>
-              <p>Payment processing services for partners are provided by Stripe and are subject to the <a href="https://stripe.com/connect-account/legal" target="_blank" rel="noreferrer">Stripe Connected Account Agreement</a>, which includes the Stripe Terms of Service (together, the "Stripe Services Agreement"). By accepting these Partner Terms or continuing as a partner, you agree to be bound by the Stripe Services Agreement, as Stripe may modify it from time to time. As a condition of Poolnautics paying you through Stripe, you agree to give Poolnautics accurate and complete information about you and your business, and you authorize Poolnautics to share it, and information about your payouts, with Stripe.</p>
+              <p>Payment processing services for partners are provided by Stripe and are subject to the <a href="https://stripe.com/connect-account/legal" target="_blank" rel="noreferrer" className="pt-link">Stripe Connected Account Agreement</a>, which includes the Stripe Terms of Service (together, the "Stripe Services Agreement"). By accepting these Partner Terms or continuing as a partner, you agree to be bound by the Stripe Services Agreement, as Stripe may modify it from time to time. As a condition of Poolnautics paying you through Stripe, you agree to give Poolnautics accurate and complete information about you and your business, and you authorize Poolnautics to share it, and information about your payouts, with Stripe.</p>
               <p>Tell us within 60 days if you think a payout is wrong; after that, the payout is final.</p>
             </Section>
 
@@ -202,7 +184,7 @@ const PartnerTermsPage = () => {
                 <li>Use each platform's paid-partnership tools as well, but not instead: a platform label, "#affiliate," "#sp," "#partner," or a note only in comments is not enough on its own.</li>
                 <li>Only say you use Poolnautics if you actually do, and only share honest opinions.</li>
               </ul>
-              <p>The <a href="/partners/kit" style={link}>partner kit</a> has the exact wording for each platform. We monitor partner content and may require you to fix or remove anything that doesn't meet this Section.</p>
+              <p>The <a href="/partners/kit" className="pt-link">partner kit</a> has the exact wording for each platform. We monitor partner content and may require you to fix or remove anything that doesn't meet this Section.</p>
             </Section>
 
             <Section id="prohibited" title="11. What You May Not Do">
@@ -261,13 +243,13 @@ const PartnerTermsPage = () => {
 
             <Section id="confidentiality" title="17. Confidentiality & Data">
               <p>"Confidential Information" means non-public information we share with you as a partner, including your statement details, which companies signed up with your link or code and their status, custom offer terms, and unreleased features. You'll use it only to take part in the program, won't disclose it, and will protect it with reasonable care. You won't say publicly that a particular company uses Poolnautics without that company's permission.</p>
-              <p>We show partners each Referred Company's status and how much of its Referral Payment it has earned them only, never its customers, the payments it collects from them, or its revenue. We handle your personal information as described in our <a href="/privacy" style={link}>Privacy Policy</a>.</p>
+              <p>We show partners each Referred Company's status and how much of its Referral Payment it has earned them only, never its customers, the payments it collects from them, or its revenue. We handle your personal information as described in our <a href="/privacy" className="pt-link">Privacy Policy</a>.</p>
             </Section>
 
             <Section id="general" title="18. General Provisions">
               <p><strong>Limitation of liability.</strong> To the maximum extent permitted by law, Poolnautics' total liability arising out of or relating to these Partner Terms will not exceed the amounts we paid you under them in the twelve (12) months before the claim, and Poolnautics will not be liable for any indirect, incidental, special, consequential or punitive damages, including lost profits.</p>
               <p><strong>Indemnification.</strong> You will defend, indemnify and hold harmless Poolnautics from any claim, fine or loss (including reasonable attorneys' fees) arising from your content, your promotion of Poolnautics, or your breach of these Partner Terms or the law.</p>
-              <p><strong>Disputes and governing law.</strong> These Partner Terms are governed by the laws of the State of Florida, without regard to its conflict-of-laws principles. Disputes are resolved as set out in the Dispute Resolution &amp; Arbitration section of our <a href="/terms#disputes" style={link}>Terms of Service</a>, which applies to you as if you were a Subscriber.</p>
+              <p><strong>Disputes and governing law.</strong> These Partner Terms are governed by the laws of the State of Florida, without regard to its conflict-of-laws principles. Disputes are resolved as set out in the Dispute Resolution &amp; Arbitration section of our <a href="/terms#disputes" className="pt-link">Terms of Service</a>, which applies to you as if you were a Subscriber.</p>
               <p><strong>Entire agreement.</strong> These Partner Terms, any custom offer we agree in writing, and the policies they reference are the entire agreement about the program and replace any earlier discussions.</p>
               <p><strong>Assignment.</strong> You may not assign or transfer these Partner Terms, your earnings or your codes without our written consent. We may assign them in connection with a merger, acquisition or sale of assets.</p>
               <p><strong>Severability and waiver.</strong> If any provision is unenforceable, the rest stays in effect. Our not enforcing a provision is not a waiver of it.</p>
@@ -280,9 +262,9 @@ const PartnerTermsPage = () => {
             <Section id="contact" title="20. Contact">
               <p>For questions about the program or these Partner Terms:</p>
               <p style={{ marginTop: 12 }}>
-                <strong style={{ color: 'var(--ink-2)' }}>Poolnautics Partner Program</strong><br/>
+                <strong>Poolnautics Partner Program</strong><br/>
                 <Mail /><br/>
-                Legal notices: <a href="mailto:legal@getpoolnautics.com" style={link}>legal@getpoolnautics.com</a>
+                Legal notices: <a href="mailto:legal@getpoolnautics.com" className="pt-link">legal@getpoolnautics.com</a>
               </p>
             </Section>
           </article>
@@ -293,15 +275,8 @@ const PartnerTermsPage = () => {
 };
 
 const Section = ({ id, title, children }) => (
-  <section id={id} style={{ scrollMarginTop: 96, marginBottom: 36 }}>
-    <h2 style={{
-      fontSize: 22,
-      fontWeight: 700,
-      letterSpacing: '-0.015em',
-      color: 'var(--ink)',
-      marginBottom: 12,
-      lineHeight: 1.3,
-    }}>{title}</h2>
+  <section id={id} className="pt-terms-section">
+    <h2>{title}</h2>
     <div className="terms-body">{children}</div>
   </section>
 );
