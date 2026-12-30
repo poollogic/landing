@@ -5,7 +5,7 @@ import '../landing/hero.css';
 import '../landing/partners/partners.css';
 import { I } from '../components/icons.jsx';
 import {
-  PARTNER, usd, payoutRows, payoutCell, payoutFrom, payoutRange, earnedLine, partsFor, listUsd,
+  PARTNER, usd, payoutRows, payoutCell, payoutFrom, payoutRange, qualifyingLine, earnedLine, partsFor, listUsd,
   perkLine, trialPerkLine, trialEveryone, TRIAL_ENDS,
 } from '../partnerProgram.js';
 
@@ -89,7 +89,7 @@ const Hero = () => (
         </h1>
         <p className="section-sub">
           For creators, trainers and industry people whose audience runs pool routes.
-          You get <Strong>a flat {payoutRange()} for every company you refer</Strong>, set by its plan and size,
+          You get <Strong>a flat {payoutRange()} for {qualifyingLine()}</Strong>, set by its plan and size,
           and earned as the company pays us.
           {PARTNER.perkLive && <> Your audience gets 2 months free or {PARTNER.perk.percentOff}% off their first month with your link or code: you pick.</>}
         </p>
@@ -224,7 +224,8 @@ const HowItWorks = () => {
     },
     {
       t: 'Share it your way',
-      d: <>Videos, podcasts, groups, conversations at the supply house. Say you're paid at the start of every mention; the <a href="/partners/kit" className="pt-link">partner kit</a> has the exact words.</>,
+      d: <>Videos, podcasts, groups, conversations at the supply house. Say you're paid at the start of every mention; the <a href="/partners/kit" className="pt-link">partner kit</a> has the exact words.
+        Send us your first piece of content before it's published, and we'll check the disclosure and the claims.</>,
       icon: <I.sparkle />,
     },
     {
@@ -272,9 +273,12 @@ const HowItWorks = () => {
 const WhatCounts = () => {
   const timeline = [
     ['Signs up', 'with your link or code'],
-    [`${PARTNER.trial.everyoneDays}-day trial`, 'free, no credit card'],
+    PARTNER.perkLive
+      ? [`${PARTNER.trial.everyoneDays}- or ${PARTNER.perk.trialDays}-day trial`, `free, no credit card; ${PARTNER.perk.trialDays} days if you chose 2 months free`]
+      : [`${PARTNER.trial.everyoneDays}-day trial`, 'free, no credit card'],
     ['Chooses a plan', 'Insight or Vision, priced by active customers'],
-    ['First month paid', 'its flat amount in your next payout'],
+    // Not "its amount in your next payout": the amount is earned as the company pays (the box below).
+    ['First month paid', 'its plan and size set your amount'],
   ];
   return (
     <section id="what-counts" className="pt-grey">
@@ -297,6 +301,14 @@ const WhatCounts = () => {
           <p className="pt-body">
             You earn a company's amount as it pays us: {earnedLine()}. If it stops paying, you keep what it earned you.
             If a payment is refunded or reversed within <Strong>{PARTNER.takeBackWithinDays} days</Strong>, what it earned beyond what's left of it comes off your next payout, and the company's later payments can earn that again.
+          </p>
+        </div>
+        {/* Who a company is credited to (terms §5): the sales team's earlier claim first. */}
+        <div className="pt-card" style={{ marginTop: 16, padding: '20px 24px' }}>
+          <div className="pt-label" style={{ color: 'var(--pt-muted)', marginBottom: 8 }}>Who gets the credit</div>
+          <p className="pt-body">
+            Only new companies count, and each one is credited to one partner, ever. If someone on our sales team sent the company a link or confirmed a deal with it before your referral, it's theirs, not yours.
+            When claims conflict, we review them and decide; the <a href="/partners/terms#referrals" className="pt-link">program terms</a> have the rules.
           </p>
         </div>
       </div>
@@ -357,7 +369,7 @@ const WhatYouGet = () => {
     PARTNER.dashboardLive
       ? { t: 'A private dashboard', d: 'Clicks, sign-ups, paying companies and what you\'ve earned, at partners.poolnautics.app with your own password.', icon: <I.chart /> }
       : { t: 'Your numbers', d: 'Sign-ups, paying companies and what you\'ve earned, by email each month. A private dashboard is coming.', icon: <I.chart /> },
-    { t: 'A partner kit', d: 'Logo, screenshots and finished screen recordings, so you never need to film real customer data.', icon: <I.estimate /> },
+    { t: 'A partner kit', d: 'The logo and screenshots to download, and screen recordings on request, so you never need to film real customer data.', icon: <I.estimate /> },
     { t: 'A direct line to the founder', d: 'Questions from your audience, feature requests, a demo for a viewer: you talk to the person who builds it.', icon: <I.phone /> },
   ];
   return (

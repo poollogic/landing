@@ -45,6 +45,13 @@ const PLATFORMS = [
   },
 ];
 
+// The kit files (public/downloads, owner 2026-12-29): the logo from the brand files and the site's product
+// screenshots, all of the demo company. There are no screen recordings yet: those are on request.
+const FILES = [
+  { t: 'Logo', d: 'SVG and PNG, for light and dark backgrounds', href: '/downloads/poolnautics-logo.zip', size: '1.9 MB' },
+  { t: 'Screenshots', d: '10 PNGs of the app, all demo data', href: '/downloads/poolnautics-screenshots.zip', size: '3.2 MB' },
+];
+
 const DESCRIPTION_LINE = `Paid link: I earn a commission if you sign up → ${EXAMPLE_PAGE} (code ${EXAMPLE_CODE})`;
 
 const NOT_ENOUGH = [
@@ -159,7 +166,7 @@ const PartnerKitPage = () => (
           </span>
           <p>
             Never film real customer data.
-            <span> Use the screenshots and recordings in the kit.</span>
+            <span> Use the screenshots in the kit, or ask us for screen recordings.</span>
           </p>
         </div>
       </section>
@@ -168,15 +175,21 @@ const PartnerKitPage = () => (
       <section className="pt-block">
         <KitHead title="Logo, screenshots and recordings" />
         <div className="pt-grid" style={cols(220)}>
-          {['Logo', 'Screenshots', 'Screen recordings'].map((t) => (
-            <div key={t} className="pt-card pt-file">
-              <div className="pt-file-name">{t}</div>
-              <div className="pt-file-state">Not posted yet</div>
-            </div>
+          {FILES.map((f) => (
+            <a key={f.t} href={f.href} download className="pt-card pt-file pt-file--download">
+              <div className="pt-file-name">{f.t}</div>
+              <div className="pt-file-state">{f.d}</div>
+              <div className="pt-file-get">Download .zip <span className="pt-file-size">· {f.size}</span></div>
+            </a>
           ))}
+          <div className="pt-card pt-file">
+            <div className="pt-file-name">Screen recordings</div>
+            <div className="pt-file-state">On request</div>
+            <a href={`mailto:${PARTNER.email}`} className="pt-file-get pt-link">Email us</a>
+          </div>
         </div>
         <p className="pt-ask">
-          Ask <a href={`mailto:${PARTNER.email}`} className="pt-link">{PARTNER.email}</a> for the kit files. Send us your first piece of content before it goes live and we'll check the disclosure and the claims.
+          Ask <a href={`mailto:${PARTNER.email}`} className="pt-link">{PARTNER.email}</a> for screen recordings. Send us your first piece of content before it goes live and we'll check the disclosure and the claims.
         </p>
       </section>
 

@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { SHARE_IMAGES } from '../shareImages.js';
 import { BRACKETS } from '../pricingPlans.js';
-import { payoutRange } from '../partnerProgram.js';
+import { payoutRange, qualifyingMin } from '../partnerProgram.js';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 // A PNG's size, from its IHDR chunk.
@@ -37,4 +37,8 @@ test('the /pricing image shows the plan prices in pricingPlans.js', () => {
 test('the /partners image shows the payout range in partnerProgram.js', () => {
   const shown = SHARE_IMAGES.partners.card.find((p) => p.n).n;
   assert.equal(shown, payoutRange(), 'partner payouts changed: update shareImages.js partners and run npm run og');
+  // Companies below the first paying bracket earn nothing: the image says which ones qualify.
+  const sub = SHARE_IMAGES.partners.card.find((p) => p.sub).sub;
+  assert.ok(sub.startsWith(`${qualifyingMin()}+ active customers`), 'the smallest paying bracket changed: update shareImages.js partners and run npm run og');
+  assert.match(SHARE_IMAGES.partners.alt, new RegExp(`\\(${qualifyingMin()}\\+ active customers\\)`));
 });

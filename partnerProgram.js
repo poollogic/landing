@@ -22,7 +22,7 @@
 //                  While false the pages promise a monthly email of
 //                  your numbers instead.
 // And one to flip after the lawyer has reviewed the terms:
-//   termsDraft     shows "Draft — pending legal review" on /partners/terms.
+//   termsDraft     shows "Draft — pending legal review" on /partners/terms. Off since 2026-12-29 (the owner).
 
 import { BRACKETS } from './pricingPlans.js';
 
@@ -30,7 +30,7 @@ export const PARTNER = {
   // ── Terms ────────────────────────────────────────────────────────────────
   termsVersion: '2026-12.4',
   termsUpdated: 'December 28, 2026',
-  termsDraft: true,
+  termsDraft: false,
 
   // ── Contact and apply ────────────────────────────────────────────────────
   email: 'partners@getpoolnautics.com',
@@ -104,6 +104,12 @@ export const payoutRange = () => {
   const all = paid([...PARTNER.payouts.Insight, ...PARTNER.payouts.Vision]);
   return `${usd(Math.min(...all))}–${usd(Math.max(...all))}`;
 };
+
+// The smallest company that earns a payout ("51"): the first bracket with an amount. Companies below it
+// (the starter bracket) earn nothing, so the range is never "for every company you refer" (owner, 2026-12-29).
+export const qualifyingMin = () => BRACKETS[PARTNER.payouts.Insight.findIndex((a) => a != null)][0].split('–')[0];
+// "each qualifying company (51+ active customers)"
+export const qualifyingLine = () => `each qualifying company (${qualifyingMin()}+ active customers)`;
 
 // How a company's amount is earned, in words.
 export const earnedLine = () => 'each payment the company makes earns you up to what it paid, until its amount is reached';

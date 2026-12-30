@@ -5,7 +5,7 @@ import { installPartnerLinks, isPartnerLinkPath } from './landing/partners/partn
 import { PartnerLink } from './landing/partners/PartnerLink.jsx';
 import { Nav, Footer } from './components/site-chrome.jsx';
 import SiteHeader from './landing/Nav.jsx';
-import { payoutRange } from './partnerProgram.js';
+import { payoutRange, qualifyingLine } from './partnerProgram.js';
 import { BILLING_TITLE, BILLING_DESCRIPTION } from './landing/billing-page/billingMeta.js';
 import { ROUTE_TITLE, ROUTE_DESCRIPTION } from './landing/route-page/routeMeta.js';
 import { MILEAGE_TITLE, MILEAGE_DESCRIPTION } from './landing/mileage-page/mileageMeta.js';
@@ -231,7 +231,7 @@ export const ROUTE_META = {
   },
   partners: {
     title: 'Partner Program — Poolnautics',
-    description: `Get paid when pool pros switch to Poolnautics: a flat ${payoutRange()} for every company you refer, set by its plan and size.`,
+    description: `Get paid when pool pros switch to Poolnautics: a flat ${payoutRange()} for ${qualifyingLine()}, set by its plan and size.`,
     ...shareImage('partners'),
     path: '/partners',
   },

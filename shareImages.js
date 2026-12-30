@@ -150,11 +150,11 @@ export const SHARE_IMAGES = {
     headline: 'Get paid when pool pros switch.',
     sub: 'The Poolnautics Partner Program.',
     card: [
-      { k: 'For every company you refer' },
+      { k: 'For each qualifying company' },
       { n: '$200–$4,500', mid: true },
-      { sub: 'A flat amount per company, set by its plan and size.' },
+      { sub: '51+ active customers. A flat amount, set by its plan and size.' },
     ],
-    alt: 'Get paid when pool pros switch. The Poolnautics Partner Program. For every company you refer: $200 to $4,500, a flat amount per company, set by its plan and size.',
+    alt: 'Get paid when pool pros switch. The Poolnautics Partner Program. For each qualifying company (51+ active customers): $200 to $4,500, a flat amount set by its plan and size.',
   },
   contact: {
     file: 'contact',

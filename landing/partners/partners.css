@@ -333,6 +333,15 @@ body:has(.pt-page) { background: #fff; }
 .pt-page .pt-file { padding: 28px 20px; border-style: dashed; background: var(--pt-grey); text-align: center; }
 .pt-page .pt-file-name { font-size: 15px; font-weight: 600; line-height: 1.4; color: var(--pt-ink-2); }
 .pt-page .pt-file-state { margin-top: 6px; font-size: 13px; line-height: 1.4; color: var(--pt-muted); }
+/* A file to download: a white card, the whole card the link. */
+.pt-page .pt-file--download { display: block; border-style: solid; background: #fff; text-decoration: none; transition: border-color .15s ease, box-shadow .15s ease; }
+.pt-page .pt-file--download:hover { border-color: #b9c3d3; box-shadow: 0 8px 24px -14px rgba(15, 23, 42, .25); }
+.pt-page .pt-file--download:focus-visible { outline: 2px solid #60a5fa; outline-offset: 3px; }
+.pt-page .pt-file-get { display: inline-block; margin-top: 12px; font-size: 14px; font-weight: 600; line-height: 1.4; color: var(--pt-link); }
+.pt-page .pt-file-size { font-weight: 400; color: var(--pt-muted); }
+@media (prefers-reduced-motion: reduce) {
+  .pt-page .pt-file--download { transition: none; }
+}
 .pt-page .pt-ask { margin: 16px 0 0; font-size: 15px; line-height: 1.6; color: var(--pt-text); }
 .pt-page .pt-doc-foot {
   margin: 56px 0 0; padding-top: 24px; border-top: 1px solid var(--pt-line);
