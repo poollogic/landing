@@ -1,13 +1,14 @@
 import React, { useState } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Check as CheckIcon } from 'lucide-react';
 import '../landing/landing.css';
 import '../landing/hero.css';
 import '../landing/partners/partners.css';
 import { I } from '../components/icons.jsx';
 import {
-  PARTNER, usd, payoutRows, payoutCell, payoutFrom, payoutRange, qualifyingLine, earnedLine, partsFor, listUsd,
+  PARTNER, usd, payoutRows, payoutCell, payoutFrom, payoutRange, qualifyingMin, earnedLine, partsFor, listUsd,
   perkLine, trialPerkLine, trialEveryone, TRIAL_ENDS,
 } from '../partnerProgram.js';
+import { BRACKETS } from '../pricingPlans.js';
 
 // /partners — the one link sent to a creator, coach or group admin.
 // Every number comes from partnerProgram.js; earnings are examples, never a
@@ -77,34 +78,100 @@ const Mail = () => (
 const Strong = ({ children }) => <strong>{children}</strong>;
 
 // ───────── 1. hero ─────────
+// The owner's hero spec (2026-12-30): the pitch on the left, a picture of the partner portal on the right
+// (one column below 941px). Styles: landing/partners/partners.css, "Hero".
+
+const Tick = ({ size = 18 }) => <CheckIcon size={size} strokeWidth={2.5} aria-hidden="true" />;
 
 const Hero = () => (
   <section className="pt-hero">
-    <div aria-hidden="true" className="pt-hero-glow" />
     <div className="container">
-      <header className="pt-hero-head">
-        <div className="section-eyebrow">Poolnautics Partner Program</div>
-        <h1>
-          Get paid when pool pros switch to Poolnautics.
-        </h1>
-        <p className="section-sub">
-          For creators, trainers and industry people whose audience runs pool routes.
-          You get <Strong>a flat {payoutRange()} for {qualifyingLine()}</Strong>, set by its plan and size,
-          and earned as the company pays us.
-          {PARTNER.perkLive && <> Your audience gets 2 months free or {PARTNER.perk.percentOff}% off their first month with your link or code: you pick.</>}
-        </p>
-        <div className="pt-actions">
-          <ApplyButton />
-          <a href="#how-it-works" className="cta-secondary pt-ghost">How it works</a>
+      <div className="pt-hero-grid">
+        <div className="pt-hero-text">
+          <div className="section-eyebrow">Poolnautics Partner Program</div>
+          <h1>
+            Get paid when pool pros switch to Poolnautics.
+          </h1>
+          <p className="pt-hero-intro">
+            Earn <strong>a flat {payoutRange()}</strong> for each qualifying company you refer{' '}
+            <span className="pt-nowrap">({qualifyingMin()}+ active customers).</span>
+          </p>
+          <div className="pt-actions pt-hero-actions">
+            <ApplyButton />
+            <a href="#how-it-works" className="cta-secondary pt-ghost">How it works</a>
+          </div>
+          <ul className="pt-hero-checks">
+            {PARTNER.perkLive && <li><Tick />Your audience gets 2 months free or {PARTNER.perk.percentOff}% off their first paid month</li>}
+            <li><Tick />Free to join, paid monthly (US only for now)</li>
+          </ul>
         </div>
-        <div className="pt-hero-notes">
-          <span>Free to join</span>
-          <span>· Paid monthly</span>
-          <span>· US partners only, for now</span>
-        </div>
-      </header>
+        <PortalPicture />
+      </div>
     </div>
   </section>
+);
+
+// The partner portal (partners.poolnautics.app), simplified, with sample data. A picture: one image to
+// assistive tech, nothing in it focusable. Its amounts are the program's real Vision payouts for those
+// sizes (partnerProgram.js, pricingPlans.js), so it never shows a figure the program doesn't pay.
+const SAMPLE_PAYING = [
+  { name: 'Company A', bracket: 3 },
+  { name: 'Company B', bracket: 2 },
+].map((c) => ({ ...c, size: BRACKETS[c.bracket][0], amount: PARTNER.payouts.Vision[c.bracket] }));
+const SAMPLE_EARNED = SAMPLE_PAYING.reduce((sum, c) => sum + c.amount, 0);
+const SAMPLE_NEXT_PAYOUT = SAMPLE_PAYING[1].amount;
+
+const PortalPicture = () => (
+  <figure className="pt-portal-fig">
+    <div className="pt-portal" role="img" aria-label="Example partner dashboard with sample data">
+      <div className="pt-portal-bar" aria-hidden="true">
+        <span className="pt-portal-dots"><i /><i /><i /></span>
+        <span className="pt-portal-url">partners.poolnautics.app</span>
+      </div>
+      <div className="pt-portal-body" aria-hidden="true">
+        <div className="pt-portal-head">
+          <span className="pt-portal-hi">Hi Alex</span>
+          <span className="pt-portal-tag">Partner program</span>
+        </div>
+        <div className="pt-portal-card pt-portal-stats">
+          <div className="pt-portal-stat pt-portal-stat--visits"><span>Link visits</span><b>186</b></div>
+          <div className="pt-portal-stat"><span>Sign-ups</span><b>3</b></div>
+          <div className="pt-portal-stat"><span>Paying</span><b>{SAMPLE_PAYING.length}</b></div>
+          <div className="pt-portal-stat"><span>Earned</span><b>{usd(SAMPLE_EARNED)}</b></div>
+        </div>
+        <div className="pt-portal-row">
+          <div className="pt-portal-card pt-portal-payout">
+            <span className="pt-portal-label">Your next payout</span>
+            <span className="pt-portal-big">{usd(SAMPLE_NEXT_PAYOUT)}</span>
+            <span className="pt-portal-ok"><Tick size={15} />To your bank by the {PARTNER.payout.byDay}</span>
+          </div>
+          <div className="pt-portal-card pt-portal-link">
+            <span className="pt-portal-label">Your link and code</span>
+            <span className="pt-portal-fields">
+              <span className="pt-portal-field"><span className="pt-nowrap">{PARTNER.pageBase}</span><wbr />alex</span>
+              <span className="pt-portal-field">Code <b>ALEXPOOLS</b></span>
+            </span>
+          </div>
+        </div>
+        <div className="pt-portal-card pt-portal-list">
+          <span className="pt-portal-label">Your companies</span>
+          {SAMPLE_PAYING.map((c) => (
+            <div key={c.name} className="pt-portal-co">
+              <span className="pt-portal-co-who"><span className="pt-portal-co-name">{c.name}</span><span className="pt-portal-co-detail">Vision · {c.size}<span className="pt-portal-long"> customers</span></span></span>
+              <span className="pt-portal-pill pt-portal-pill--paying">Paying</span>
+              <span className="pt-portal-amount">{usd(c.amount)}</span>
+            </div>
+          ))}
+          <div className="pt-portal-co">
+            <span className="pt-portal-co-who"><span className="pt-portal-co-name">Company C</span><span className="pt-portal-co-detail">Used your code</span></span>
+            <span className="pt-portal-pill pt-portal-pill--trial">On trial</span>
+            <span className="pt-portal-amount pt-portal-amount--none">$0 so far</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <figcaption className="pt-portal-cap">Partner dashboard, shown with sample data</figcaption>
+  </figure>
 );
 
 // ───────── 2. the deal in three cards ─────────
