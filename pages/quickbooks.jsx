@@ -248,7 +248,7 @@ const SYNC_TABS = [
   {
     id: 'customers', name: 'Customers', intro: 'Sent when their first invoice goes.',
     rows: [
-      ['Already there', 'Matched by email, then by name and address, so nobody is doubled.'],
+      ['Already there', 'Matched by email, then by name and address, so nobody is doubled. Customers who share an email, like a property manager’s accounts, each stay their own.'],
       ['New', 'Created with their name, company, email, phone, billing address and service address.'],
       ['Details change', 'Changes you make in Poolnautics go across with their next invoice.'],
     ],
@@ -256,7 +256,7 @@ const SYNC_TABS = [
   {
     id: 'invoices', name: 'Invoices', intro: 'Every invoice, once it’s issued.',
     rows: [
-      ['What’s on it', 'Number, date, due date, every line with its quantity and price, discount, credits, late fee, any card processing fee the customer paid, and the same sales tax.'],
+      ['What’s on it', 'Number, date, due date, every line with its quantity and price, discount, credits, late fee, the card processing fee when the customer’s card paid that invoice, and the same sales tax.'],
       ['Edited later', 'The invoice is updated in QuickBooks to match.'],
       ['Paying it', 'QuickBooks’ own pay links are turned off on these invoices, so customers keep paying through Poolnautics.'],
     ],
@@ -266,6 +266,7 @@ const SYNC_TABS = [
     rows: [
       ['Applied for you', 'Each payment goes against its own invoice, so QuickBooks shows what’s paid and what’s still open.'],
       ['Where it waits', 'In Undeposited Funds, the QuickBooks account that holds money you’ve received until its payout is recorded.'],
+      ['Voided later', 'Removed in QuickBooks. If it’s already in a bank deposit there, QuickBooks won’t allow that, so it stays and Poolnautics tells you what to do.'],
     ],
   },
   {
@@ -273,7 +274,7 @@ const SYNC_TABS = [
     rows: [
       ['Sales tax', 'Each refund gives back its share of the tax.'],
       ['Partial refunds', 'They count too, and so does every refund when there are several.'],
-      ['Chargebacks', 'When a customer disputes a card payment and you lose, it’s recorded the same way. If you win, nothing changes.'],
+      ['Chargebacks', 'The payment stays in QuickBooks. With Stripe payouts turned on, the money the bank takes back (and returns, if you win) is a line on that payout’s deposit. Without them, a chargeback you lose becomes a refund receipt.'],
     ],
   },
   {
@@ -454,7 +455,7 @@ const SAFEGUARDS = [
   [Users, 'Customers are matched first', 'Before creating a customer, Poolnautics looks in QuickBooks by email, then by name and address. Each customer is created once.'],
   [CopyCheck, 'A repeated send is recognized', 'Every record is tracked, and QuickBooks recognizes a repeat, so a dropped connection doesn’t send anything twice.'],
   [RefreshCw, 'It keeps trying', 'If QuickBooks is down, Poolnautics retries on its own for about a week.'],
-  [Bell, 'You’re told what’s stuck', 'Anything that still can’t go is listed on the QuickBooks page with the reason, and the notification bell tells you.'],
+  [Bell, 'You’re told what’s stuck', 'Anything that still can’t go is listed on the QuickBooks page with the reason, shows at the top of your dashboard, and the notification bell tells you.'],
 ];
 
 const Safeguards = () => (
@@ -659,15 +660,15 @@ export const FAQ_GROUPS = [
   ['Avoiding duplicates', [
     ['I’ve been entering invoices in QuickBooks myself. Will they be doubled?', 'Pick a start date after the last one you entered and nothing earlier is touched. If QuickBooks already has an invoice with the same number, total and customer, it’s linked instead of sent again, and if QuickBooks shows it paid, its payment isn’t sent twice. If the number is the same but the total is different, it’s held and shown to you to sort out.'],
     ['Should I stop entering invoices in QuickBooks?', 'Yes, from your start date. Poolnautics sends them.'],
-    ['Will it create duplicate customers?', 'No. Before creating a customer it looks in QuickBooks by email, then by name. A customer with the same name only counts as the same person when their email and street don’t say otherwise. A different person with the same name gets their street added to their name in QuickBooks. Each customer is created once.'],
-    ['Can anything be sent twice if the internet drops or QuickBooks is down?', 'No. Every record is tracked, and QuickBooks recognizes a repeated send. If QuickBooks is down, Poolnautics keeps retrying on its own for about a week. Anything that still can’t go is listed on the QuickBooks page with the reason, and the notification bell tells you.'],
+    ['Will it create duplicate customers?', 'No. Before creating a customer it looks in QuickBooks by email, then by name. A customer with the same name only counts as the same person when their email and street don’t say otherwise. A different person with the same name gets their street added to their name in QuickBooks. Customers who share an email, like a property manager’s accounts, each stay their own. Each customer is created once.'],
+    ['Can anything be sent twice if the internet drops or QuickBooks is down?', 'No. Every record is tracked, and QuickBooks recognizes a repeated send. If QuickBooks is down, Poolnautics keeps retrying on its own for about a week. Anything that still can’t go is listed on the QuickBooks page with the reason, shows at the top of your dashboard, and the notification bell tells you.'],
   ]],
   ['Invoices and payments', [
     ['How often does it sync?', 'Every night, and any time you press Sync now.'],
     ['What if I edit an invoice after it’s been sent?', 'QuickBooks is updated to match, usually that night. Make your changes in Poolnautics: an edit made only in QuickBooks is replaced the next time that invoice changes in Poolnautics.'],
-    ['What happens when I cancel an invoice?', 'It’s voided in QuickBooks, after any payments on it are taken off. QuickBooks keeps it as a voided $0 invoice, so your records show what happened. The same goes for an invoice moved back to draft or folded into a monthly invoice.'],
-    ['How are refunds handled?', 'Each refund, full or partial, becomes a refund receipt in QuickBooks with its share of the sales tax given back. A chargeback you lose is recorded the same way. One you win changes nothing.'],
-    ['How do card processing fees show up?', 'If a customer paid a card fee, it’s a line on their QuickBooks invoice, so the invoice matches their receipt. Stripe’s own fees appear on each payout’s deposit as an expense, so the deposit equals what reached your bank.'],
+    ['What happens when I cancel an invoice?', 'It’s voided in QuickBooks, after any payments on it are taken off. QuickBooks keeps it as a voided $0 invoice, so your records show what happened. The same goes for an invoice moved back to draft or folded into a monthly invoice. If its payment is already in a bank deposit in QuickBooks, QuickBooks won’t let it be taken off, so Poolnautics leaves the invoice as it is and tells you what to do there.'],
+    ['How are refunds handled?', 'Each refund, full or partial, becomes a refund receipt in QuickBooks with its share of the sales tax given back. A chargeback doesn’t change the payment in QuickBooks: with Stripe payouts turned on, the money the bank takes back, and returns if you win, is a line on that payout’s deposit. Without them, a chargeback you lose becomes a refund receipt.'],
+    ['How do card processing fees show up?', 'When a customer’s card paid one invoice with a card fee, the fee is a line on that QuickBooks invoice, so it matches their receipt. With Stripe payouts turned on, a fee on a payment that covered several invoices is on the payout’s deposit instead, as card fees paid by customers. Stripe’s own fees appear on each payout’s deposit as an expense, so the deposit equals what reached your bank.'],
     ['What about a Stripe payout that includes payments from before my start date?', 'It’s held and shown to you. Record that one deposit in QuickBooks yourself, then mark it as recorded.'],
     ['Can my customers pay through QuickBooks?', 'Not on these invoices. QuickBooks’ pay links are turned off, so every payment comes through Poolnautics and nothing is split across two systems.'],
     ['Does it send mileage to QuickBooks?', 'No. QuickBooks doesn’t let other apps add mileage trips.'],

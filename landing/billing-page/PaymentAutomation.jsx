@@ -419,7 +419,7 @@ const QB_ROWS = [
   ['Customers', 'Matched to the ones already in QuickBooks by email or name, or added as new ones.'],
   ['Invoices', 'Same number, line items, discounts, sales tax and due date.'],
   ['Payments', 'Card, bank, check or cash, marked paid against the right invoice.'],
-  ['Refunds and voids', 'Refunds and lost disputes as refund receipts. An invoice you cancel is voided in QuickBooks.'],
+  ['Refunds and voids', 'Refunds as refund receipts, with their share of the sales tax. A chargeback goes on the payout’s deposit, or is a refund receipt if you don’t record payouts. An invoice you cancel is voided in QuickBooks.'],
   ['Stripe payouts', 'A bank deposit with Stripe’s fees as an expense, so it matches your bank statement.'],
   ['Services and parts', 'Booked to the QuickBooks product or service you choose, each line with its description.'],
 ];
