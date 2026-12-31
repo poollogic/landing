@@ -11,6 +11,10 @@ import { ctaHref, isReserving } from '../landing/onboarding.js';
 import { Footer } from '../components/site-chrome.jsx';
 import { BRACKETS } from '../pricingPlans.js';
 import { QUICKBOOKS_SYNC_SHOWN } from '../landing/quickbooksSync.js';
+// Intuit's approved QuickBooks Logo Icon (qb_logo_icon.zip, the web app's
+// sbseg-logo-qb-ball-50-50-gwp-wr-us.svg), unaltered. Intuit allows it only to show that
+// Poolnautics works with QuickBooks; never under 16px, with clear space of half its height.
+import quickbooksIcon from '../landing/brands/quickbooks-icon.svg';
 
 // /pricing: a dark top section (hero, then the pricing slab: the customer slider and billing switch
 // on a raised plate, the two plans as wells pressed into it), the comparison (white), "No hidden
@@ -25,13 +29,20 @@ const VISION = 'Vision';
 // src/lib/planFeatures.ts): card fees are on every plan; automatic pause, fleet, mileage,
 // automations, AI connections, bulk email and the API are Vision's. Everything else is in the
 // comparison table (COMPARE).
+// The QuickBooks row stands out (owner, 2026-12-31): Intuit's icon in place of the tick, and New.
+const QB_FEATURE = 'QuickBooks Online integration';
+const QuickBooksIcon = ({ size }) => (
+  <img className="pr-qb-icon" src={quickbooksIcon} width={size} height={size} alt="" aria-hidden="true" loading="lazy" decoding="async" />
+);
+const NewTag = () => <span className="pr-new">New</span>;
+
 const INSIGHT_FEATURES = [
   'Unlimited technicians & office staff',
   'Zero-click billing & autopay',
   'Card fees passed on to your customers',
   'Late fees & overdue reminders that run themselves',
   // Live since Intuit's approval (2026-12-31); landing/quickbooksSync.js.
-  ...(QUICKBOOKS_SYNC_SHOWN ? ['QuickBooks Online integration'] : []),
+  ...(QUICKBOOKS_SYNC_SHOWN ? [QB_FEATURE] : []),
   'Drag-and-drop routing & offline technician app',
   'Free white-glove migration', // on every plan, at any size (the owner, Nov 29, 2026)
 ];
@@ -84,7 +95,7 @@ const COMPARE = [
     ['Late fees applied automatically', true, true],
     ['Automatic overdue reminders', true, true],
     // Live since Intuit's approval (2026-12-31); landing/quickbooksSync.js.
-    ...(QUICKBOOKS_SYNC_SHOWN ? [['QuickBooks Online integration', true, true]] : []),
+    ...(QUICKBOOKS_SYNC_SHOWN ? [[QB_FEATURE, true, true]] : []),
     ['Automatic pause for customers who don’t pay', false, true],
     ['“Vanishing Discount” price adjuster', false, true],
   ]],
@@ -250,10 +261,17 @@ function PlanCard({ id, name, desc, price, yearly, featured, lead, features, hre
         <p className="pr-plan-lead">{lead}</p>
         <ul>
           {features.map((f) => (
-            <li key={f}>
-              <Check size={16} strokeWidth={2.5} className="pr-plan-check" aria-hidden="true" />
-              {f}
-            </li>
+            f === QB_FEATURE ? (
+              <li key={f} className="pr-plan-qb">
+                <QuickBooksIcon size={16} />
+                <span>{f} <NewTag /></span>
+              </li>
+            ) : (
+              <li key={f}>
+                <Check size={16} strokeWidth={2.5} className="pr-plan-check" aria-hidden="true" />
+                {f}
+              </li>
+            )
           ))}
         </ul>
       </div>
@@ -460,9 +478,9 @@ export default function PricingPage() {
                     <td className="pr-cmp-v" />
                   </tr>
                   {rows.map(([feature, inInsight, inVision, href], r) => (
-                    <tr key={feature} className={`pr-cmp-row${g === lastGroup && r === rows.length - 1 ? ' pr-cmp-last' : ''}`}>
+                    <tr key={feature} className={`pr-cmp-row${feature === QB_FEATURE ? ' pr-cmp-qb' : ''}${g === lastGroup && r === rows.length - 1 ? ' pr-cmp-last' : ''}`}>
                       <th scope="row">
-                        {href ? <a href={href} className={`underline decoration-slate-300 underline-offset-4 hover:text-blue-600 hover:decoration-blue-600 ${FOCUS}`}>{feature}</a> : feature}
+                        {feature === QB_FEATURE ? <span className="pr-cmp-qb-name"><QuickBooksIcon size={18} /><span>{feature} <NewTag /></span></span> : href ? <a href={href} className={`underline decoration-slate-300 underline-offset-4 hover:text-blue-600 hover:decoration-blue-600 ${FOCUS}`}>{feature}</a> : feature}
                       </th>
                       {[inInsight, inVision].map((on, i) => (
                         <td key={i} className={i ? 'pr-cmp-v' : undefined}>
