@@ -380,7 +380,7 @@
 /* The QuickBooks row (Insight card and comparison table): Intuit's icon, unaltered, never under
    16px, with clear space of half its height (the 10px gaps), and a New tag. */
 .mktg.pricing-page .pr-qb-icon { display: block; flex: none; }
-.mktg.pricing-page .pr-plan-qb .pr-qb-icon { margin-top: 2px; }
+.mktg.pricing-page .pr-plan-qb .pr-qb-icon { align-self: flex-start; margin-top: 2px; }
 .mktg.pricing-page .pr-plan-qb { color: #fff; font-weight: 500; }
 .mktg.pricing-page .pr-new {
   display: inline-block; margin-left: 6px; padding: 2px 7px; border-radius: 999px; vertical-align: 1px;

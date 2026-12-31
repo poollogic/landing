@@ -1,6 +1,7 @@
 import React, { useRef, useState, useSyncExternalStore } from 'react';
 import { ArrowRight, ChevronDown } from 'lucide-react';
 import { FEATURE_GROUPS } from './featureGroups.js';
+import QuickBooksIcon, { QUICKBOOKS_FEATURE } from './brands/QuickBooksIcon.jsx';
 import './feature-card.css';
 
 // Every feature, in eight groups (featureGroups.js, which also feeds the homepage's featureList JSON-LD),
@@ -125,7 +126,10 @@ export default function FeatureCard() {
                 <div className="fc-pname" aria-hidden="true">{g.name}</div>
                 <p className="fc-desc">{g.desc}</p>
                 <ul className="fc-list" role="list" style={{ '--rows': Math.ceil(g.features.length / 2) }}>
-                  {g.features.map((f) => <li key={f}><Check />{f}</li>)}
+                  {g.features.map((f) => (f === QUICKBOOKS_FEATURE
+                    // Stands out (owner, 2026-12-31): Intuit's icon in place of the tick, and New.
+                    ? <li key={f} className="fc-qb"><QuickBooksIcon size={20} /><span>{f} <span className="fc-new">New</span></span></li>
+                    : <li key={f}><Check />{f}</li>))}
                 </ul>
                 <GroupLink link={g.link} />
               </div>

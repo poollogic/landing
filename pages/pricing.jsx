@@ -11,10 +11,7 @@ import { ctaHref, isReserving } from '../landing/onboarding.js';
 import { Footer } from '../components/site-chrome.jsx';
 import { BRACKETS } from '../pricingPlans.js';
 import { QUICKBOOKS_SYNC_SHOWN } from '../landing/quickbooksSync.js';
-// Intuit's approved QuickBooks Logo Icon (qb_logo_icon.zip, the web app's
-// sbseg-logo-qb-ball-50-50-gwp-wr-us.svg), unaltered. Intuit allows it only to show that
-// Poolnautics works with QuickBooks; never under 16px, with clear space of half its height.
-import quickbooksIcon from '../landing/brands/quickbooks-icon.svg';
+import QuickBooksIcon, { QUICKBOOKS_FEATURE as QB_FEATURE } from '../landing/brands/QuickBooksIcon.jsx';
 
 // /pricing: a dark top section (hero, then the pricing slab: the customer slider and billing switch
 // on a raised plate, the two plans as wells pressed into it), the comparison (white), "No hidden
@@ -30,10 +27,6 @@ const VISION = 'Vision';
 // automations, AI connections, bulk email and the API are Vision's. Everything else is in the
 // comparison table (COMPARE).
 // The QuickBooks row stands out (owner, 2026-12-31): Intuit's icon in place of the tick, and New.
-const QB_FEATURE = 'QuickBooks Online integration';
-const QuickBooksIcon = ({ size }) => (
-  <img className="pr-qb-icon" src={quickbooksIcon} width={size} height={size} alt="" aria-hidden="true" loading="lazy" decoding="async" />
-);
 const NewTag = () => <span className="pr-new">New</span>;
 
 const INSIGHT_FEATURES = [
@@ -263,7 +256,7 @@ function PlanCard({ id, name, desc, price, yearly, featured, lead, features, hre
           {features.map((f) => (
             f === QB_FEATURE ? (
               <li key={f} className="pr-plan-qb">
-                <QuickBooksIcon size={16} />
+                <QuickBooksIcon size={16} className="pr-qb-icon" />
                 <span>{f} <NewTag /></span>
               </li>
             ) : (
@@ -480,7 +473,7 @@ export default function PricingPage() {
                   {rows.map(([feature, inInsight, inVision, href], r) => (
                     <tr key={feature} className={`pr-cmp-row${feature === QB_FEATURE ? ' pr-cmp-qb' : ''}${g === lastGroup && r === rows.length - 1 ? ' pr-cmp-last' : ''}`}>
                       <th scope="row">
-                        {feature === QB_FEATURE ? <span className="pr-cmp-qb-name"><QuickBooksIcon size={18} /><span>{feature} <NewTag /></span></span> : href ? <a href={href} className={`underline decoration-slate-300 underline-offset-4 hover:text-blue-600 hover:decoration-blue-600 ${FOCUS}`}>{feature}</a> : feature}
+                        {feature === QB_FEATURE ? <span className="pr-cmp-qb-name"><QuickBooksIcon size={18} className="pr-qb-icon" /><span>{feature} <NewTag /></span></span> : href ? <a href={href} className={`underline decoration-slate-300 underline-offset-4 hover:text-blue-600 hover:decoration-blue-600 ${FOCUS}`}>{feature}</a> : feature}
                       </th>
                       {[inInsight, inVision].map((on, i) => (
                         <td key={i} className={i ? 'pr-cmp-v' : undefined}>
