@@ -15,9 +15,9 @@ const ROWS = [
   ['Late fees applied automatically', true, true],
   ['Automatic overdue reminders', true, true],
   ['Chemicals on invoices', true, true],
-  // Not live yet: "Soon" in each plan's column, and the Coming soon pill after the name; hidden for
-  // now (landing/quickbooksSync.js). QuickBooks: flip to available when Intuit approves production keys (true, true)
-  ...(QUICKBOOKS_SYNC_SHOWN ? [['QuickBooks Online sync', 'soon', 'soon']] : []),
+  // Live since Intuit's approval (2026-12-31); landing/quickbooksSync.js. A row not live yet takes
+  // 'soon' in each plan's column, which also puts the Coming soon pill after its name.
+  ...(QUICKBOOKS_SYNC_SHOWN ? [['QuickBooks Online sync', true, true]] : []),
   ['Automatic pause for customers who don’t pay', false, true],
   ['Invoices emailed from your own domain', false, true],
   ['Invoicing when a job’s done', false, true],

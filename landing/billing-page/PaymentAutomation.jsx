@@ -14,7 +14,7 @@ import './payment-automation.css';
 //   D  BeyondRate        chemicals and repairs on the invoice too
 //   E  YourMoney         where the money goes (dark)
 //   F  ClosingCta        the page's last call to action (dark, after the FAQ)
-//   G  QuickBooksSync    the QuickBooks Online sync, coming soon (white, after E)
+//   G  QuickBooksSync    the QuickBooks Online sync (white, after E)
 // Every option's and every card's text is in the pre-rendered HTML; choosing only shows and hides.
 // Styles: payment-automation.css (.pa-*). Examples, not real data; the $145 rate comes from
 // billingDemo.js, as the settings card's does.
@@ -403,9 +403,9 @@ export function YourMoney() {
   );
 }
 
-/* ---------- G. QuickBooks sync (white, coming soon), after Your money ---------- */
+/* ---------- G. QuickBooks sync (white), after Your money ---------- */
 
-/** The "Coming soon" pill (payment-automation.css .pa-soon). Also PlansTable's QuickBooks row. */
+/** The "Coming soon" pill (payment-automation.css .pa-soon), for a feature not live yet. Unused since QuickBooks went live. */
 export const ComingSoon = () => <span className="pa-soon">Coming soon</span>;
 
 // What the sync sends, checked against the web app's sync (routes/hono/quickbooks): customers
@@ -420,8 +420,7 @@ const QB_ROWS = [
   ['Services and parts', 'Booked to the QuickBooks product or service you choose, each line with its description.'],
 ];
 
-// QuickBooks: flip to available when Intuit approves production keys (the Coming soon pill, the
-// "Soon you’ll" / "will" wording here, the table's caption and column, and the note below).
+// Live since Intuit approved production keys (2026-12-31).
 export function QuickBooksSync() {
   return (
     <section className="pa-section pa-white" aria-labelledby="pa-qb-title">
@@ -429,18 +428,18 @@ export function QuickBooksSync() {
         <Head
           id="pa-qb-title"
           center
-          eyebrow={<>Pool service software with QuickBooks sync <ComingSoon /></>}
+          eyebrow="Pool service software with QuickBooks sync"
           a="You keep working in Poolnautics."
           b="Your books fill themselves in."
-          sub="Soon you’ll connect QuickBooks Online once, and every customer, invoice, payment, refund and Stripe payout will show up in your books, already matched. Included in Insight and Vision."
+          sub="Connect QuickBooks Online once, and every customer, invoice, payment, refund and Stripe payout shows up in your books, already matched. Included in Insight and Vision."
         />
         <div className="pa-qb-card">
           <table className="pa-qb-table">
-            <caption className="sr-only">What the QuickBooks Online sync will send</caption>
+            <caption className="sr-only">What the QuickBooks Online sync sends</caption>
             <thead>
               <tr>
                 <th scope="col">In Poolnautics</th>
-                <th scope="col">Will show up in QuickBooks as</th>
+                <th scope="col">Shows up in QuickBooks as</th>
               </tr>
             </thead>
             <tbody>
@@ -458,7 +457,7 @@ export function QuickBooksSync() {
             </tbody>
           </table>
         </div>
-        <p className="pa-qb-note">Poolnautics stays the record. The sync will run one way, from Poolnautics into QuickBooks Online; changes made in QuickBooks don’t come back. QuickBooks Desktop isn’t supported. Expenses, payroll and bills stay in QuickBooks.</p>
+        <p className="pa-qb-note">Poolnautics stays the record. The sync runs one way, from Poolnautics into QuickBooks Online; changes made in QuickBooks don’t come back. QuickBooks Desktop isn’t supported. Expenses, payroll and bills stay in QuickBooks.</p>
       </div>
     </section>
   );

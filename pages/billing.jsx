@@ -84,16 +84,16 @@ export const FAQ = [
     more: <a href="/pricing">{PRICING_LINK}</a>,
     moreHtml: `<a href="${ORIGIN}/pricing">${PRICING_LINK}</a>`,
   },
-  // QuickBooks: flip to available when Intuit approves production keys. Both answers are about the
-  // sync, so they're left out while it's hidden (landing/quickbooksSync.js).
+  // Both answers are about the QuickBooks Online sync, live since Intuit's approval (2026-12-31);
+  // left out if it's ever hidden again (landing/quickbooksSync.js).
   ...(QUICKBOOKS_SYNC_SHOWN ? [
     {
       q: 'Does Poolnautics work with QuickBooks?',
-      a: 'A QuickBooks Online sync is coming soon, on both plans, Insight and Vision. QuickBooks Desktop isn’t supported. Connect it once and Poolnautics will send your customers, invoices (with sales tax), payments, refunds, and each Stripe payout as a bank deposit with its fees. It runs one way, from Poolnautics to QuickBooks. Today you can import your customer list from a QuickBooks export.',
+      a: 'Yes. Poolnautics syncs with QuickBooks Online, on both plans, Insight and Vision. QuickBooks Desktop isn’t supported. Connect it once and Poolnautics sends your customers, invoices (with sales tax), payments, refunds, and each Stripe payout as a bank deposit with its fees. It runs one way, from Poolnautics to QuickBooks. You can also import your customer list from a QuickBooks export.',
     },
     {
       q: 'Is Poolnautics pool service accounting software?',
-      a: 'It handles billing and payments. A QuickBooks Online sync is coming soon to keep your books up to date; expenses, payroll and tax filing stay in QuickBooks.',
+      a: 'It handles billing and payments, and its QuickBooks Online sync keeps your books up to date; expenses, payroll and tax filing stay in QuickBooks.',
     },
   ] : []),
 ];
@@ -199,7 +199,7 @@ export default function BillingPage() {
         <BeyondRate />
         <YourMoney />
 
-        {/* 9b. QuickBooks Online sync, coming soon (white): hidden for now (landing/quickbooksSync.js). */}
+        {/* 9b. QuickBooks Online sync (white): landing/quickbooksSync.js. */}
         {QUICKBOOKS_SYNC_SHOWN && <QuickBooksSync />}
 
         {/* 10. Plans (white): billing on Insight and Vision. */}

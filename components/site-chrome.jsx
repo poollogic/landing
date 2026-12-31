@@ -5,6 +5,7 @@ import BrandLogo, { Wordmark } from './brand-logo.jsx';
 import FeaturesMenu, { LINKS } from '../landing/FeaturesMenu.jsx';
 import { ctaHref, isReserving } from '../landing/onboarding.js';
 import { API_DOCS_URL } from '../aiFacts.js';
+import { INTUIT_TRADEMARK_NOTICE } from '../landing/quickbooksSync.js';
 import './site-nav.css';
 
 // The old site's nav (now only on /landing) and the footer used on every page. Kept apart from sections.jsx so the
@@ -109,6 +110,8 @@ const Footer = () => (
         <span suppressHydrationWarning>© {new Date().getFullYear()} Poolnautics. All rights reserved.</span>
         <span>Poolnautics LLC · St. Petersburg, Florida</span>
       </div>
+      {/* Intuit's required notice: the site names QuickBooks (landing/quickbooksSync.js). */}
+      <p className="site-footer-tm">{INTUIT_TRADEMARK_NOTICE}</p>
     </div>
   </footer>
 );

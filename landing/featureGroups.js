@@ -21,8 +21,8 @@ export const FEATURE_GROUPS = [
       'One-click invoices',
       'Chemicals added to invoices',
       'Invoices printed & mailed for you',
-      // QuickBooks: flip to available when Intuit approves production keys; hidden for now (quickbooksSync.js).
-      ...(QUICKBOOKS_SYNC_SHOWN ? ['QuickBooks Online integration (coming soon)'] : []),
+      // Live since Intuit's approval (2026-12-31); quickbooksSync.js.
+      ...(QUICKBOOKS_SYNC_SHOWN ? ['QuickBooks Online integration'] : []),
     ],
     link: [
       { label: 'See how billing works', href: '#billing' },

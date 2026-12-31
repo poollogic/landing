@@ -8,11 +8,13 @@ Poolnautics is priced by active customers, with unlimited technicians and office
 
 ## Plans
 
-- Insight: from $49/month for up to 50 active customers, up to $1,299/month for up to 2,500, billed monthly; 25% less billed yearly. Includes unlimited technicians and office staff, zero-click billing and autopay, card fees passed on to customers (where state law allows), late fees and overdue reminders that run themselves, chemicals on invoices and chemical cost per visit, quotes and work orders, drag-and-drop routing, an offline technician app, and free white-glove migration above 50 active customers.
+- Insight: from $49/month for up to 50 active customers, up to $1,299/month for up to 2,500, billed monthly; 25% less billed yearly. Includes unlimited technicians and office staff, zero-click billing and autopay, card fees passed on to customers (where state law allows), late fees and overdue reminders that run themselves, QuickBooks Online integration, chemicals on invoices and chemical cost per visit, quotes and work orders, drag-and-drop routing, an offline technician app, and free white-glove migration above 50 active customers.
 - Vision: from $79/month for up to 50 active customers, up to $2,079/month for up to 2,500, billed monthly; 25% less billed yearly. Everything in Insight, plus automatic pause for customers who don't pay, fleet (truck check-ins and oil change reminders), mileage tracking, connections to Claude, ChatGPT or Grok, automations such as invoicing when a job is done, texting through Quo, Twilio, Telnyx or Dialpad, bulk email from the company's own domain, an API and webhooks, a "Vanishing Discount" price adjuster and a route handover tool.
 - More than 2,500 active customers: custom pricing.
 
 Customers' payments go to the pool company's own Stripe account; Poolnautics takes no cut of them.
+
+QuickBooks Online: on both plans, Poolnautics syncs customers, invoices (with sales tax), payments, refunds and each Stripe payout (as a bank deposit with its fees) into QuickBooks Online, one way, from Poolnautics to QuickBooks. QuickBooks Desktop isn't supported.
 
 ## Pages
 
@@ -27,3 +29,5 @@ Customers' payments go to the pool company's own Stripe account; Poolnautics tak
 - [Technician app](https://getpoolnautics.com/tech-app): the phone app for routes, chemistry and service reports. Free on the App Store for iPhone (https://apps.apple.com/us/app/id6829012346); technicians sign in with an invite from their company.
 - [Partner program](https://getpoolnautics.com/partners)
 - [Contact](https://getpoolnautics.com/contact)
+
+Intuit and QuickBooks are registered trademarks of Intuit Inc. Used with permission.

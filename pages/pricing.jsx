@@ -21,7 +21,7 @@ import { QUICKBOOKS_SYNC_SHOWN } from '../landing/quickbooksSync.js';
 const INSIGHT = 'Insight';
 const VISION = 'Vision';
 
-// What each plan's card lists (seven each, six on Insight while QuickBooks is hidden), as the app gates them (poollogic-web-app
+// What each plan's card lists (seven each; six on Insight if QuickBooks is ever hidden), as the app gates them (poollogic-web-app
 // src/lib/planFeatures.ts): card fees are on every plan; automatic pause, fleet, mileage,
 // automations, AI connections, bulk email and the API are Vision's. Everything else is in the
 // comparison table (COMPARE).
@@ -30,8 +30,8 @@ const INSIGHT_FEATURES = [
   'Zero-click billing & autopay',
   'Card fees passed on to your customers',
   'Late fees & overdue reminders that run themselves',
-  // QuickBooks: flip to available when Intuit approves production keys; hidden for now (landing/quickbooksSync.js).
-  ...(QUICKBOOKS_SYNC_SHOWN ? ['QuickBooks Online integration (coming soon)'] : []),
+  // Live since Intuit's approval (2026-12-31); landing/quickbooksSync.js.
+  ...(QUICKBOOKS_SYNC_SHOWN ? ['QuickBooks Online integration'] : []),
   'Drag-and-drop routing & offline technician app',
   'Free white-glove migration', // on every plan, at any size (the owner, Nov 29, 2026)
 ];
@@ -83,8 +83,8 @@ const COMPARE = [
     ['Card fees passed on to customers, where state law allows', true, true],
     ['Late fees applied automatically', true, true],
     ['Automatic overdue reminders', true, true],
-    // QuickBooks: flip to available when Intuit approves production keys; hidden for now (landing/quickbooksSync.js).
-    ...(QUICKBOOKS_SYNC_SHOWN ? [['QuickBooks Online integration (coming soon)', true, true]] : []),
+    // Live since Intuit's approval (2026-12-31); landing/quickbooksSync.js.
+    ...(QUICKBOOKS_SYNC_SHOWN ? [['QuickBooks Online integration', true, true]] : []),
     ['Automatic pause for customers who don’t pay', false, true],
     ['“Vanishing Discount” price adjuster', false, true],
   ]],

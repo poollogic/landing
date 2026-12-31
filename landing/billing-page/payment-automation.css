@@ -275,8 +275,8 @@
 .ai-page.billing-page .pa-text-link:hover { color: #fff; text-decoration-color: rgba(255, 255, 255, .6); }
 .ai-page.billing-page .pa-close-fine { margin: 20px 0 0; font-size: 13.5px; line-height: 1.5; color: #94a3b8; }
 
-/* ---------- G. QuickBooks sync (coming soon) ---------- */
-/* The "Coming soon" pill: light blue, blue text (also the plans table's QuickBooks row). */
+/* ---------- G. QuickBooks sync ---------- */
+/* The "Coming soon" pill: light blue, blue text (for a feature not live yet; also the plans table's "soon" rows). */
 .ai-page.billing-page .pa-soon {
   display: inline-block; margin-left: 6px; padding: 3px 9px; border-radius: 999px; vertical-align: 1px;
   background: rgba(46, 133, 255, .12); color: rgb(29, 95, 232);
