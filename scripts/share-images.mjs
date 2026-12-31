@@ -46,6 +46,9 @@ html,body{margin:0;background:#08090c}
 .og-copy{position:absolute;left:76px;top:0;bottom:0;width:540px;display:flex;flex-direction:column;justify-content:center;padding-top:44px}
 .og-h{margin:0;font-size:66px;line-height:1.08;font-weight:700;letter-spacing:-.03em;text-wrap:balance;color:#fff}
 .og.is-long .og-h{font-size:54px;line-height:1.1}
+.og.is-lines .og-h,.og.is-lines .og-s{white-space:pre-line;text-wrap:wrap}
+.og.is-lines .og-h{font-size:52px;line-height:1.1}
+.og-card .og-fimg{display:block;flex:none}
 .og-s{margin:26px 0 0;font-size:30px;line-height:1.42;font-weight:400;color:#a5b1c2;text-wrap:balance}
 .og.is-text .og-copy{width:960px}
 .og.is-text .og-h{font-size:84px;line-height:1.05}
@@ -255,7 +258,8 @@ function row({ icon, text, small, ...rest }) {
   const lead = icon === 'tick' ? TICK : icon != null ? `<i class="og-chip">${esc(icon)}</i>` : '';
   return `<div class="og-row">${lead ? `<span class="og-l">${lead}${words}</span>` : words}${end(rest)}</div>`;
 }
-const footSide = (s) => (typeof s === 'string' ? `<span>${esc(s)}</span>` : end(s));
+// A footer side can be an image file instead (QUICKBOOKS_LOGO: Intuit's logo, unaltered, its own proportions).
+const footSide = (s) => (typeof s === 'string' ? `<span>${esc(s)}</span>` : s.img ? `<img class="og-fimg" src="${pathToFileURL(join(ROOT, s.img.file)).href}" width="${s.img.w}" height="${s.img.h}" alt="">` : end(s));
 function part(p) {
   if ('k' in p) return `<span class="og-k">${esc(p.k)}</span>`;
   if ('row' in p) return row(p.row);
@@ -343,7 +347,7 @@ function calcHtml({ gallons, stab, product }) {
 
 /** One image's markup: the reference's .og block. */
 export function imageHtml(img) {
-  const cls = ['og', img.label ? 'is-text' : '', img.long ? 'is-long' : '', img.kit || img.big || img.pool || img.calc || img.cpo ? 'is-big' : '', img.pool ? 'is-pool' : '', img.pool === 'cloudy' ? 'is-cloudy' : '', img.pool === 'mustard' ? 'is-mustard' : '', img.calc ? 'is-calc' : '', img.cpo ? 'is-cpo' : '', img.light ? 'is-light' : '', img.output ? 'is-out' : '', img.level ? 'is-lvl' : '', img.pools ? 'is-pools' : '', img.myth ? 'is-myth' : '', img.widget ? 'is-wg' : ''].filter(Boolean).join(' ');
+  const cls = ['og', img.label ? 'is-text' : '', img.long ? 'is-long' : '', img.kit || img.big || img.pool || img.calc || img.cpo ? 'is-big' : '', img.pool ? 'is-pool' : '', img.pool === 'cloudy' ? 'is-cloudy' : '', img.pool === 'mustard' ? 'is-mustard' : '', img.calc ? 'is-calc' : '', img.cpo ? 'is-cpo' : '', img.light ? 'is-light' : '', img.output ? 'is-out' : '', img.level ? 'is-lvl' : '', img.pools ? 'is-pools' : '', img.myth ? 'is-myth' : '', img.widget ? 'is-wg' : '', img.lines ? 'is-lines' : ''].filter(Boolean).join(' ');
   const copy = `${img.label ? `<p class="og-label">${esc(img.label)}</p>` : ''}<p class="og-h">${esc(img.headline)}</p>${img.sub ? `<p class="og-s">${esc(img.sub)}</p>` : ''}`;
   // The light layout's card (img.sample: label, number, unit and rows), or the dark layouts' (img.card).
   // The salt guide's output card (img.output: { k, n, of: [line, line], on, key: [on, off], rows: [[tone, when, what]] }).

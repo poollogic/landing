@@ -39,6 +39,7 @@ import { structuredData as toolChlorineData } from './pages/tool-chlorine.jsx';
 import { structuredData as toolChlorineLevelData } from './pages/tool-chlorine-level.jsx';
 import { structuredData as guidesData } from './pages/guides.jsx';
 import { structuredData as switchSoftwareData } from './pages/switch-software.jsx';
+import { structuredData as quickbooksData } from './pages/quickbooks.jsx';
 import { structuredData as giveawayData } from './pages/giveaway.jsx';
 import { structuredData as techAppData, appBanner, firstPaintScript as techAppFirstPaintScript } from './pages/tech-app.jsx';
 import { homeFirstPaintScript } from './landing/firstPaint.js';
@@ -155,6 +156,7 @@ export const PRERENDERED = {
   '/tools/pool-chlorine-level': { meta: ROUTE_META.toolChlorineLevel, jsonLd: toolChlorineLevelData },
   '/guides': { meta: ROUTE_META.guides, jsonLd: guidesData },
   '/switch-pool-service-software': { meta: ROUTE_META.switchSoftware, jsonLd: switchSoftwareData },
+  '/pool-service-software-quickbooks-integration': { meta: ROUTE_META.quickbooks, jsonLd: quickbooksData },
   '/free-pool-service-software': { meta: ROUTE_META.giveaway, jsonLd: giveawayData }, // was /giveaway (it 301s here)
   '/giveaway/rules': { meta: ROUTE_META.giveawayRules }, // a stub, noindex until the rules text is in
   // The rest of the indexable pages: their own <head> and text in the served HTML, not the empty page

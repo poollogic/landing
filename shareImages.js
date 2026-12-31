@@ -72,6 +72,21 @@ export const SHARE_IMAGES = {
     ],
     alt: 'Pool service billing that runs itself. Invoices, autopay and late payers, handled. A December invoice for $140.00, sent on the customer’s billing day and charged on autopay: Dana Whitfield, paid.',
   },
+  // The QuickBooks Online integration (owner's spec, 2026-12-31). The footer's logo is Intuit's (landing/brands/
+  // quickbooks-logo.webp), unaltered, 34px tall: smaller than the Poolnautics wordmark (44px) above it.
+  quickbooks: {
+    file: 'pool-service-software-quickbooks-integration',
+    lines: true,
+    headline: 'Pool service software\nthat works with\nQuickBooks Online.',
+    sub: 'Invoices, payments and payouts,\nin your books every night.',
+    card: [
+      { k: 'Sent to your books' },
+      { row: { text: 'Invoice 1042', small: 'With its sales tax', b: '$200.52' } },
+      { row: { text: 'Stripe payout', small: 'After Stripe’s fees', b: '$1,203.74' } },
+      { foot: [{ img: { file: 'landing/brands/quickbooks-logo.webp', w: 133, h: 34 } }, { pill: 'Sent' }] },
+    ],
+    alt: 'Pool service software that works with QuickBooks Online. Invoices, payments and payouts, in your books every night. Sent to your books: invoice 1042 for $200.52 and a Stripe payout of $1,203.74.',
+  },
   routeSoftware: {
     file: 'pool-route-software',
     headline: 'Routes that keep every stop on schedule.',

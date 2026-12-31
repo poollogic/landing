@@ -473,7 +473,7 @@ export default function PricingPage() {
                   {rows.map(([feature, inInsight, inVision, href], r) => (
                     <tr key={feature} className={`pr-cmp-row${feature === QB_FEATURE ? ' pr-cmp-qb' : ''}${g === lastGroup && r === rows.length - 1 ? ' pr-cmp-last' : ''}`}>
                       <th scope="row">
-                        {feature === QB_FEATURE ? <span className="pr-cmp-qb-name"><QuickBooksIcon size={18} className="pr-qb-icon" /><span>{feature} <NewTag /></span></span> : href ? <a href={href} className={`underline decoration-slate-300 underline-offset-4 hover:text-blue-600 hover:decoration-blue-600 ${FOCUS}`}>{feature}</a> : feature}
+                        {feature === QB_FEATURE ? <span className="pr-cmp-qb-name"><QuickBooksIcon size={18} className="pr-qb-icon" /><span><a href="/pool-service-software-quickbooks-integration" className={`underline decoration-slate-300 underline-offset-4 hover:text-blue-600 hover:decoration-blue-600 ${FOCUS}`}>{feature}</a> <NewTag /></span></span> : href ? <a href={href} className={`underline decoration-slate-300 underline-offset-4 hover:text-blue-600 hover:decoration-blue-600 ${FOCUS}`}>{feature}</a> : feature}
                       </th>
                       {[inInsight, inVision].map((on, i) => (
                         <td key={i} className={i ? 'pr-cmp-v' : undefined}>

@@ -9,7 +9,7 @@ import './payment-automation.css';
 // Intuit's own QuickBooks logo (their "preferred logo", quickbooks-brand-preferred-logo-50-50-black-external.png
 // from the QuickBooks Logo page the Intuit developer docs link to), only scaled to 60px tall and
 // saved as lossless WebP: never redraw, recolour or crop it.
-import quickbooksLogo from './quickbooks-logo.webp';
+import quickbooksLogo from '../brands/quickbooks-logo.webp';
 
 // /pool-service-billing's payment automation sections (pages/billing.jsx), on /ai-and-automations' type:
 //   A  HowCustomersPay   how a customer pays, as a "When / Then" card per option
@@ -467,6 +467,7 @@ export function QuickBooksSync() {
           </table>
         </div>
         <p className="pa-qb-note">Poolnautics stays the record. The sync runs one way, from Poolnautics into QuickBooks Online; changes made in QuickBooks don’t come back. QuickBooks Desktop isn’t supported. Expenses, payroll and bills stay in QuickBooks.</p>
+        <p className="pa-qb-more"><a href="/pool-service-software-quickbooks-integration">How the QuickBooks Online integration works<span aria-hidden="true"> →</span></a></p>
       </div>
     </section>
   );

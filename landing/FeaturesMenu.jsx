@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import {
-  ArrowLeftRight, ArrowRight, Bell, Calculator, ChevronDown, CreditCard, Gauge, Import, Route, Smartphone, Sparkle, TrendingUp, Truck, Wrench,
+  ArrowLeftRight, ArrowRight, Bell, BookCheck, Calculator, ChevronDown, CreditCard, Gauge, Import, Route, Smartphone, Sparkle, TrendingUp, Truck, Wrench,
 } from 'lucide-react';
 import { NAME, NAME_PATH, TM_PATH } from '../components/brandName.js';
 
@@ -15,6 +15,9 @@ export const FEATURE_GROUPS = [
     { label: 'Billing on autopilot', href: '/pool-service-billing', Icon: CreditCard },
     { label: 'Collections', href: '/#collections', Icon: Bell },
     { label: 'Price increases', href: '/pool-service-price-increases', Icon: TrendingUp },
+    // The QuickBooks Online integration's page (owner's spec, 2026-12-31). A Lucide icon like the rest:
+    // Intuit's logo isn't drawn in the header, beside the Poolnautics name.
+    { label: 'QuickBooks Online integration', href: '/pool-service-software-quickbooks-integration', Icon: BookCheck },
   ]],
   ['Routes & jobs', [
     { label: 'Routes & scheduling', href: '/pool-route-software', Icon: Route },

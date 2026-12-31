@@ -20,6 +20,7 @@ QuickBooks Online: on both plans, Poolnautics syncs customers, invoices (with sa
 
 - [Home](https://getpoolnautics.com/): what Poolnautics does, with a live preview of the dashboard and a day of automated billing, routes and fleet
 - [Pricing](https://getpoolnautics.com/pricing): plans, what each includes, prices by company size, and pricing questions
+- [QuickBooks Online integration](https://getpoolnautics.com/pool-service-software-quickbooks-integration): what syncs to QuickBooks Online every night (customers, invoices with sales tax, payments, refunds, Stripe payouts as deposits), one way, setup and questions
 - [Recurring billing](https://getpoolnautics.com/pool-service-billing): each customer's own rate, billing day and payment terms; invoices sent in the morning billing run (8:30 AM weekdays, 10:30 AM weekends) and autopay charged; what happens when an invoice goes unpaid (reminders, late fees, pausing); billing on each plan; billing questions
 - [Repair requests, diagnostics and work orders](https://getpoolnautics.com/workflow): how a repair goes from a request to a quote or invoice, a work order and a paid invoice, with one step for the office
 - [Mileage tracking](https://getpoolnautics.com/pool-service-mileage-tracking): Poolnautics measures the miles between every stop by GPS, leaves the commute out, and gives you a stop-by-stop mileage log to export for your accountant

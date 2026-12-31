@@ -35,6 +35,7 @@ import { TOOLS_INDEX_PATH, TOOLS_INDEX_TITLE, TOOLS_INDEX_DESCRIPTION, TOOLS_IND
 import { WIDGET_PATH, WIDGET_TITLE, WIDGET_DESCRIPTION, WIDGET_PAGES } from './landing/calc-widget/widgetMeta.js';
 import { GUIDES_PATH, GUIDES_TITLE, GUIDES_DESCRIPTION, GUIDES_OG_TITLE } from './landing/guides/guidesMeta.js';
 import { SWITCH_PATH, SWITCH_TITLE, SWITCH_DESCRIPTION, SWITCH_OG_TITLE, SWITCH_OG_DESCRIPTION } from './landing/switch-page/switchMeta.js';
+import { QUICKBOOKS_PATH, QUICKBOOKS_TITLE, QUICKBOOKS_DESCRIPTION } from './landing/quickbooks-page/quickbooksMeta.js';
 import { PRICE_TITLE, PRICE_DESCRIPTION, PRICE_OG_TITLE, PRICE_OG_IMAGE_ALT } from './landing/price-page/priceMeta.js';
 import { PAGE_PATH as GIVEAWAY_PAGE_PATH, GIVEAWAY_RULES_PATH, GIVEAWAY_TITLE, GIVEAWAY_DESCRIPTION, RULES_TITLE, RULES_DESCRIPTION } from './landing/giveaway/giveawayMeta.js';
 import { shareImage } from './shareImages.js';
@@ -87,6 +88,7 @@ const ToolChlorinePage = lazy(() => import('./pages/tool-chlorine.jsx'));
 const ToolChlorineLevelPage = lazy(() => import('./pages/tool-chlorine-level.jsx'));
 const GuidesPage = lazy(() => import('./pages/guides.jsx'));
 const SwitchSoftwarePage = lazy(() => import('./pages/switch-software.jsx'));
+const QuickBooksPage = lazy(() => import('./pages/quickbooks.jsx'));
 const GiveawayPage = lazy(() => import('./pages/giveaway.jsx'));
 const GiveawayRulesPage = lazy(() => import('./pages/giveaway-rules.jsx'));
 const LandingPage = lazy(() => import('./pages/landing.jsx'));
@@ -157,6 +159,7 @@ const isToolChlorinePath = (p) => p === CHLORINE_TOOL_PATH;
 const isToolChlorineLevelPath = (p) => p === LEVEL_TOOL_PATH;
 const isGuidesPath = (p) => p === GUIDES_PATH;
 const isSwitchPath = (p) => p === SWITCH_PATH;
+const isQuickBooksPath = (p) => p === QUICKBOOKS_PATH;
 // The giveaway page (/free-pool-service-software since 2026-12-22; /giveaway 301s to it, public/_redirects)
 // and its rules: exactly these addresses (Cloudflare 308s the trailing-slash and .html forms).
 const isGiveawayPath = (p) => p === GIVEAWAY_PAGE_PATH;
@@ -570,6 +573,14 @@ export const ROUTE_META = {
   },
   // Pre-rendered at build time (entry-server.jsx). Switching from other pool software, from Nov 25, 2026:
   // its own share title and description.
+  // Pre-rendered at build time (entry-server.jsx). The QuickBooks Online integration (owner's spec, Dec 31,
+  // 2026): its share title and description are the page's own.
+  quickbooks: {
+    title: QUICKBOOKS_TITLE, // landing/quickbooks-page/quickbooksMeta.js, shared with the page's WebPage JSON-LD
+    description: QUICKBOOKS_DESCRIPTION,
+    ...shareImage('quickbooks'),
+    path: QUICKBOOKS_PATH,
+  },
   switchSoftware: {
     title: SWITCH_TITLE, // landing/switch-page/switchMeta.js, shared with the page's WebPage JSON-LD
     description: SWITCH_DESCRIPTION,
@@ -693,6 +704,7 @@ const App = ({ path: pathProp }) => {
     else if (isToolChlorineLevelPath(path)) meta = ROUTE_META.toolChlorineLevel;
     else if (isGuidesPath(path)) meta = ROUTE_META.guides;
     else if (isSwitchPath(path)) meta = ROUTE_META.switchSoftware;
+    else if (isQuickBooksPath(path)) meta = ROUTE_META.quickbooks;
     else if (isGiveawayPath(path)) meta = ROUTE_META.giveaway;
     else if (isGiveawayRulesPath(path)) meta = ROUTE_META.giveawayRules;
     else if (isReviewsPath(path)) meta = ROUTE_META.reviews;
@@ -1116,6 +1128,21 @@ const App = ({ path: pathProp }) => {
           <GiveawayRulesPage />
         </Suspense>
       </ErrorBoundary>
+    );
+  }
+
+  // The QuickBooks Online integration: /partners' light page under the light header. Pre-rendered.
+  if (isQuickBooksPath(path)) {
+    return (
+      <>
+        <SiteHeader tone="light" />
+        <ErrorBoundary>
+          <Suspense fallback={<RouteFallback />}>
+            <QuickBooksPage />
+          </Suspense>
+        </ErrorBoundary>
+        <Footer />
+      </>
     );
   }
 

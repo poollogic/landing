@@ -67,6 +67,7 @@ const FooterLink = ({ label, href }) => (
 const FOOTER_COLUMNS = [
   ['Product', [
     ['Route software', '/pool-route-software'],
+    ['QuickBooks Online integration', '/pool-service-software-quickbooks-integration'],
     ['AI & automations', '/ai-and-automations'],
     ['Claude', '/claude'],
     // The API docs are on the app's domain (aiFacts.js): getpoolnautics.com/docs/api is a 404.

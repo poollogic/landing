@@ -46,6 +46,18 @@
 .ex-link:hover .ex-arrow { transform: translateX(3px); }
 .ex-link:focus-visible { outline: 2px solid #93c5fd; outline-offset: -2px; }
 
+/* A light version, on a grey section: a white panel, slate lines and type (the QuickBooks page's related
+   links, pages/quickbooks.jsx, 2026-12-31). */
+.ex-grid.ex-grid--light { border-color: #e3e8f0; background: #fff; }
+.ex-grid--light > li { box-shadow: 1px 0 0 #e3e8f0, 0 1px 0 #e3e8f0; }
+.ex-grid--light .ex-link,
+.ex-grid--light .ex-title { color: #0f172a; }
+.ex-grid--light .ex-arrow { color: #94a3b8; }
+.ex-grid--light .ex-line { color: #475569; }
+.ex-grid--light .ex-link:hover { background: #f8fafc; }
+.ex-grid--light .ex-link:hover :is(.ex-title, .ex-arrow) { color: #256cd0; }
+.ex-grid--light .ex-link:focus-visible { outline-color: #2e85ff; }
+
 @media (max-width: 900px) {
   .ex-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
