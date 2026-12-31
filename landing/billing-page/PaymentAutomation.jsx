@@ -6,6 +6,10 @@ import { PrimaryCta } from '../ai/shared.jsx';
 import { usePreviewTheme } from '../preview/previewTheme.js';
 import { RATE } from './billingDemo.js';
 import './payment-automation.css';
+// Intuit's own QuickBooks logo (their "preferred logo", quickbooks-brand-preferred-logo-50-50-black-external.png
+// from the QuickBooks Logo page the Intuit developer docs link to), only scaled to 60px tall and
+// saved as lossless WebP: never redraw, recolour or crop it.
+import quickbooksLogo from './quickbooks-logo.webp';
 
 // /pool-service-billing's payment automation sections (pages/billing.jsx), on /ai-and-automations' type:
 //   A  HowCustomersPay   how a customer pays, as a "When / Then" card per option
@@ -425,6 +429,11 @@ export function QuickBooksSync() {
   return (
     <section className="pa-section pa-white" aria-labelledby="pa-qb-title">
       <div className="container">
+        {/* Intuit's rules: shown only to say Poolnautics works with QuickBooks; unaltered (its own
+            proportions: the file's 234×60, drawn 72px wide); the symbol never under 16px (16.5px
+            here); clear space of half the symbol's height (the margins below); and smaller than the
+            Poolnautics name in the header (99.5×18.4px), so no taller than it. */}
+        <img className="pa-qb-logo" src={quickbooksLogo} width={234} height={60} alt="Intuit QuickBooks" loading="lazy" decoding="async" />
         <Head
           id="pa-qb-title"
           center
