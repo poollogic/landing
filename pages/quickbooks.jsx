@@ -183,7 +183,7 @@ const SyncWindow = () => {
 // ───────── 2. how it works ─────────
 
 const FACTS = [
-  ['Works with', 'QuickBooks Online', 'Simple Start, Essentials, Plus or Advanced, for US companies. Not QuickBooks Desktop.'],
+  ['Works with', 'QuickBooks Online', 'Simple Start, Essentials, Plus or Advanced. Built for US companies. Not QuickBooks Desktop.'],
   ['Direction', 'One way', 'From Poolnautics to QuickBooks. Poolnautics is the record.'],
   ['Timing', 'Every night', 'And any time you press Sync now.'],
   ['Cost', 'Included', 'On both plans, Insight and Vision. No add-on fee.'],
@@ -272,8 +272,8 @@ const SYNC_TABS = [
   {
     id: 'refunds', name: 'Refunds', intro: 'Sent as refund receipts, QuickBooks’ record of money you gave back.',
     rows: [
-      ['Sales tax', 'Each refund gives back its share of the tax.'],
-      ['Partial refunds', 'They count too, and so does every refund when there are several.'],
+      ['Sales tax', 'A refund gives back its share of the tax.'],
+      ['Partial refunds', 'A partial refund is sent too, for the amount given back.'],
       ['Chargebacks', 'The payment stays in QuickBooks. With Stripe payouts turned on, the money the bank takes back (and returns, if you win) is a line on that payout’s deposit. Without them, a chargeback you lose becomes a refund receipt.'],
     ],
   },
@@ -537,7 +537,7 @@ const Setup = () => (
         id="qb-setup"
         center={false}
         title="Connect QuickBooks Online in a few minutes"
-        sub="Works with Simple Start, Essentials, Plus and Advanced, for US companies."
+        sub="Works with Simple Start, Essentials, Plus and Advanced. Built for US companies."
       />
       <ol className="qb-steps" role="list">
         {SETUP.map(([title, text], i) => (
@@ -652,7 +652,7 @@ export const FAQ_GROUPS = [
   ['Getting started', [
     ['What does it cost?', 'It’s included on both plans, Insight and Vision.'],
     ['Does it work with QuickBooks Desktop?', 'No, only QuickBooks Online. Desktop would need software installed on a Windows computer.'],
-    ['Does it work outside the US?', 'Not yet. It’s for US QuickBooks Online companies, because other countries’ QuickBooks handles sales tax differently.'],
+    ['Does it work outside the US?', 'Not yet. It’s built for US QuickBooks Online, because other countries’ QuickBooks handles sales tax differently.'],
     ['Who can set it up?', 'An admin in Poolnautics, signing in with a QuickBooks login that’s an admin of the QuickBooks company. Office managers can see how it’s going.'],
     ['Can I connect more than one QuickBooks company?', 'One QuickBooks Online company per Poolnautics account, and each QuickBooks company connects to only one Poolnautics account.'],
     ['Can I bring my QuickBooks customer list over when I switch?', 'Yes, separately from the sync. Poolnautics’ customer import reads a QuickBooks customer export as it is.'],
@@ -667,7 +667,7 @@ export const FAQ_GROUPS = [
     ['How often does it sync?', 'Every night, and any time you press Sync now.'],
     ['What if I edit an invoice after it’s been sent?', 'QuickBooks is updated to match, usually that night. Make your changes in Poolnautics: an edit made only in QuickBooks is replaced the next time that invoice changes in Poolnautics.'],
     ['What happens when I cancel an invoice?', 'It’s voided in QuickBooks, after any payments on it are taken off. QuickBooks keeps it as a voided $0 invoice, so your records show what happened. The same goes for an invoice moved back to draft or folded into a monthly invoice. If its payment is already in a bank deposit in QuickBooks, QuickBooks won’t let it be taken off, so Poolnautics leaves the invoice as it is and tells you what to do there.'],
-    ['How are refunds handled?', 'Each refund, full or partial, becomes a refund receipt in QuickBooks with its share of the sales tax given back. A chargeback doesn’t change the payment in QuickBooks: with Stripe payouts turned on, the money the bank takes back, and returns if you win, is a line on that payout’s deposit. Without them, a chargeback you lose becomes a refund receipt.'],
+    ['How are refunds handled?', 'A refund, full or partial, becomes a refund receipt in QuickBooks with its share of the sales tax given back. A chargeback doesn’t change the payment in QuickBooks: with Stripe payouts turned on, the money the bank takes back, and returns if you win, is a line on that payout’s deposit. Without them, a chargeback you lose becomes a refund receipt.'],
     ['How do card processing fees show up?', 'When a customer’s card paid one invoice with a card fee, the fee is a line on that QuickBooks invoice, so it matches their receipt. With Stripe payouts turned on, a fee on a payment that covered several invoices is on the payout’s deposit instead, as card fees paid by customers. Stripe’s own fees appear on each payout’s deposit as an expense, so the deposit equals what reached your bank.'],
     ['What about a Stripe payout that includes payments from before my start date?', 'It’s held and shown to you. Record that one deposit in QuickBooks yourself, then mark it as recorded.'],
     ['Can my customers pay through QuickBooks?', 'Not on these invoices. QuickBooks’ pay links are turned off, so every payment comes through Poolnautics and nothing is split across two systems.'],
