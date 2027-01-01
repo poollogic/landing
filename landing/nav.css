@@ -211,6 +211,13 @@
 .dd-strip-more a:focus-visible svg,
 .dd-strip-more a[aria-current="page"] svg { color: #6ea8ff; opacity: 1; }
 
+/* The headings the Features menu jumps to: 32px of room above, so none lands against the top of the
+   screen (the header scrolls away on these pages). Lead capture's reveal wrapper starts 16px low
+   ([data-reveal], /ai-and-automations) and rises once on screen, so it takes 16px more. #handover and
+   #tour are sections, spaced by their own top padding. */
+:is(#bp-late-title, #quotes-heading, #texts-heading, #rp-cost-title) { scroll-margin-top: 32px; }
+#leads-heading { scroll-margin-top: 48px; }
+
 /* Opening: the four columns fade up one after another, 30ms apart. */
 @keyframes dd-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 .nav-dd.is-open .dd-col { animation: dd-in .32s cubic-bezier(.2, .7, .2, 1) both; }

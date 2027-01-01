@@ -1727,8 +1727,3 @@
   .ai-page .ai-toast p span { font-size: 13.5px; line-height: 19px; }
   .ai-page .ai-toast time { font-size: 12px; line-height: 17px; }
 }
-
-/* The header's Features menu links here (Lead capture). Its heading's reveal wrapper starts 16px low
-   ([data-reveal]) and rises once it's on screen, so a jump from this page landed with the heading's top
-   16px above the screen. */
-.ai-page #leads-heading { scroll-margin-top: 16px; }
