@@ -3,7 +3,7 @@ import { ArrowRight, ChevronDown, Menu, X } from 'lucide-react';
 import { usePreviewTheme } from './preview/previewTheme.js';
 import { ctaHref, isReserving } from './onboarding.js';
 import { Wordmark } from '../components/brand-logo.jsx';
-import FeaturesMenu, { FEATURE_GROUPS, ItemLabel, LINKS, NEWS } from './FeaturesMenu.jsx';
+import FeaturesMenu, { ItemLabel, LINKS, MENU_GROUPS, NEWS } from './FeaturesMenu.jsx';
 import './nav.css';
 
 // The site header. Dark, absolutely positioned over the hero, on the homepage, /pricing and /contact;
@@ -55,7 +55,7 @@ const Nav = ({ hideCta = false, current, tone = 'dark', overlay = false, autoHid
   useEffect(() => {
     if (!open) return undefined;
     setMenuFeaturesOpen(true);
-    setOpenGroups(new Set(FEATURE_GROUPS.flatMap(([, links], g) => (links.some((l) => l.href === current) ? [g] : []))));
+    setOpenGroups(new Set(MENU_GROUPS.flatMap(([, links], g) => (links.some((l) => l.href === current) ? [g] : []))));
     // Escape: focus goes back to the menu button, as the Features dropdown's does to its own.
     const onKey = (e) => {
       if (e.key !== 'Escape') return;
@@ -168,7 +168,8 @@ const Nav = ({ hideCta = false, current, tone = 'dark', overlay = false, autoHid
           <div id="lp-nav-menu-features" className={`menu-acc-panel${menuFeaturesOpen ? ' is-open' : ''}`}>
             <div className="menu-acc-inner">
               <div className="menu-features">
-                {FEATURE_GROUPS.map(([title, links], g) => {
+                {/* The dropdown's four groups, the last ending with Switching and Tools (the dropdown's strip). */}
+                {MENU_GROUPS.map(([title, links], g) => {
                   const groupOpen = openGroups.has(g);
                   return (
                     <div key={title} className="menu-group">

@@ -183,23 +183,33 @@
 .dd-col a:focus-visible svg,
 .dd-col a[aria-current="page"] svg { color: #6ea8ff; opacity: 1; }
 
-/* What's new, along the bottom, to /claude: a small blue "NEW" tag, the line in soft white, "Learn more"
-   and an arrow that nudges right on hover. */
+/* The bottom strip: on the left, what's new (a small blue "NEW" tag and the line in soft white, to
+   /claude); on the right, Switching and Tools with their icons. Three links, each the strip's full height
+   to click; its 40px sides (plus the panel's 6px) put the text in line with the columns' text above
+   (6 + 30 card + 10 link padding). Hover and focus: white text, a blue icon, as in the columns. */
 .nav-dd-news {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: stretch;
   gap: 20px;
-  padding: 13px 40px 12px;
+  padding: 0 40px;
   font-size: 14.5px;
   line-height: normal;
   color: #a5b1c2;
 }
+/* 8px sides, taken back by the margins: the text stays in line, and the focus ring clears it. */
+.nav-dd-news a { margin: 0 -8px; padding: 13px 8px 12px; white-space: nowrap; transition: color .18s ease; }
 .dd-strip { display: flex; align-items: center; gap: 12px; min-width: 0; color: rgba(255, 255, 255, .75); }
 .dd-strip b { flex: none; font-size: 11px; line-height: 22px; font-weight: 500; letter-spacing: 1.2px; text-transform: uppercase; color: #6ea8ff; }
-.dd-more { display: inline-flex; align-items: center; gap: 6px; flex: none; font-weight: 500; color: rgba(255, 255, 255, .9); white-space: nowrap; }
-.dd-more svg { display: block; width: 16px; height: 16px; transition: transform .15s ease; }
-.nav-dd-news:hover .dd-more svg { transform: translateX(3px); }
+.nav-dd-panel .dd-strip-more { display: flex; gap: 28px; flex: none; }
+.dd-strip-more a { display: flex; align-items: center; gap: 8px; height: 100%; box-sizing: border-box; color: rgba(255, 255, 255, .75); }
+.dd-strip-more a svg { display: block; flex: none; width: 16px; height: 16px; color: rgb(170, 181, 198); opacity: .9; transition: color .18s ease, opacity .18s ease; }
+.nav-dd-news a:hover,
+.nav-dd-news a:focus-visible,
+.nav-dd-news a[aria-current="page"] { color: #fff; }
+.dd-strip-more a:hover svg,
+.dd-strip-more a:focus-visible svg,
+.dd-strip-more a[aria-current="page"] svg { color: #6ea8ff; opacity: 1; }
 
 /* Opening: the four columns fade up one after another, 30ms apart. */
 @keyframes dd-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
@@ -233,7 +243,8 @@
   .nav-dd.is-open .nav-dd-panel,
   .dd-col a,
   .dd-col a svg,
-  .dd-more svg,
+  .nav-dd-news a,
+  .dd-strip-more a svg,
   .nav-veil,
   .nav-veil.is-open { transition: none; }
   .nav-dd.is-open .dd-col { animation: none; }
@@ -599,9 +610,16 @@ html.nav-locked { overflow: hidden; }
 .is-light .dd-col a:focus-visible svg,
 .is-light .dd-col a[aria-current="page"] svg { color: #2E85FF; }
 .is-light .nav-dd-news,
-.is-light .dd-strip { color: #71717A; }
+.is-light .dd-strip,
+.is-light .dd-strip-more a { color: #71717A; }
 .is-light .dd-strip b { color: #2E85FF; }
-.is-light .dd-more { color: #09090B; }
+.is-light .dd-strip-more a svg { color: #A1A1AA; }
+.is-light .nav-dd-news a:hover,
+.is-light .nav-dd-news a:focus-visible,
+.is-light .nav-dd-news a[aria-current="page"] { color: #09090B; }
+.is-light .dd-strip-more a:hover svg,
+.is-light .dd-strip-more a:focus-visible svg,
+.is-light .dd-strip-more a[aria-current="page"] svg { color: #2E85FF; }
 .nav-veil.is-light { background: rgba(9, 9, 11, .18); }
 
 .is-light .nav-signin { color: #3F3F46; }

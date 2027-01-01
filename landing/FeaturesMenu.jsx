@@ -1,45 +1,56 @@
 import React, { useEffect, useRef } from 'react';
 import {
-  ArrowLeftRight, ArrowRight, Bell, BookCheck, Calculator, ChevronDown, CreditCard, Gauge, Import, Route, Smartphone, Sparkle, TrendingUp, Truck, Wrench,
+  ArrowLeftRight, Bell, BookCheck, Calculator, Camera, ChartColumn, ChevronDown, CreditCard, FileText, Gauge, Import, MessageSquare, Route, Smartphone, Sparkle,
+  TrendingUp, Truck, UserPlus, Wrench,
 } from 'lucide-react';
 import { NAME, NAME_PATH, TM_PATH } from '../components/brandName.js';
 
 // The header's links, shared by the site header (landing/Nav.jsx, styled in landing/nav.css) and
 // the preserved old homepage's (components/site-chrome.jsx, styled in components/site-nav.css).
 
-// The Features menu: four groups of links, the same in the desktop dropdown and the phone and tablet menu
-// (Nav.jsx), each with its Lucide icon beside it. Homepage sections are rooted at / so
-// they work from every page.
+// The Features menu: four groups of four links, the same in the desktop dropdown and the phone and tablet
+// menu (Nav.jsx), each with its Lucide icon beside it. Links to a section go to its heading's id on its own
+// page. Owner's regroup, 2026-12-31: names, links and order as given; icons kept where a link had one.
 export const FEATURE_GROUPS = [
   ['Getting paid', [
-    { label: 'Billing on autopilot', href: '/pool-service-billing', Icon: CreditCard },
-    { label: 'Collections', href: '/#collections', Icon: Bell },
+    { label: 'Billing & autopay', href: '/pool-service-billing', Icon: CreditCard },
+    { label: 'Collections', href: '/pool-service-billing#bp-late-title', Icon: Bell },
     { label: 'Price increases', href: '/pool-service-price-increases', Icon: TrendingUp },
-    // The QuickBooks Online integration's page (owner's spec, 2026-12-31). A Lucide icon like the rest:
-    // Intuit's logo isn't drawn in the header, beside the Poolnautics name.
-    { label: 'QuickBooks Online integration', href: '/pool-service-software-quickbooks-integration', Icon: BookCheck },
+    // The QuickBooks Online integration's page. A Lucide icon like the rest: Intuit's logo isn't drawn in
+    // the header, beside the Poolnautics name.
+    { label: 'QuickBooks Online', href: '/pool-service-software-quickbooks-integration', Icon: BookCheck },
   ]],
   ['Routes & jobs', [
     { label: 'Routes & scheduling', href: '/pool-route-software', Icon: Route },
-    { label: 'Repairs on autopilot', href: '/workflow', Icon: Wrench },
-    // Buying, selling and handing over a route: /pool-route-software's handover section (the homepage's
-    // route section went in the owner's brief, 2026-12-05). The owner moved it back here from More
-    // (2026-11-29), with Tools in its old place.
+    { label: 'Repairs & work orders', href: '/workflow', Icon: Wrench },
+    { label: 'Quotes & estimates', href: '/workflow#quotes-heading', Icon: FileText },
+    // Buying, selling and handing over a route: /pool-route-software's handover section.
     { label: 'Selling a pool route', href: '/pool-route-software#handover', Icon: ArrowLeftRight },
   ]],
-  ['Technicians', [
+  ['Technicians & trucks', [
     { label: 'Technician app', href: '/tech-app', Icon: Smartphone },
+    { label: 'Service reports', href: '/tech-app#tour', Icon: Camera },
     { label: 'Mileage tracking', href: '/pool-service-mileage-tracking', Icon: Gauge },
     { label: 'Fleet management', href: '/pool-service-fleet-management', Icon: Truck },
   ]],
-  ['More', [
+  ['Customers & business', [
+    { label: 'Texting & email', href: '/ai-and-automations#texts-heading', Icon: MessageSquare },
+    { label: 'Lead capture', href: '/ai-and-automations#leads-heading', Icon: UserPlus },
+    { label: 'Cost per visit', href: '/pool-route-software#rp-cost-title', Icon: ChartColumn },
     { label: 'AI & automations', href: '/ai-and-automations', Icon: Sparkle },
-    // Its label is "Switching to" and the header's wordmark (ItemLabel); screen readers hear "Switching to Poolnautics".
-    { label: 'Switching to', wordmark: true, href: '/switch-pool-service-software', Icon: Import },
-    // The tools' index (/tools, pages/tools.jsx), from 2026-11-29; it's in the footer too, as is /guides.
-    { label: 'Tools', href: '/tools', Icon: Calculator },
   ]],
 ];
+
+// Two more links: on the right of the desktop dropdown's bottom strip, and at the end of the phone and
+// tablet menu's last group (MENU_GROUPS), not a row of their own, which would push "Start free trial"
+// off a phone's screen.
+export const MORE_LINKS = [
+  // Its label is "Switching to" and the header's wordmark (ItemLabel); screen readers hear "Switching to Poolnautics".
+  { label: 'Switching to', wordmark: true, href: '/switch-pool-service-software', Icon: Import },
+  // The tools' index (/tools, pages/tools.jsx); it's in the footer too, as is /guides.
+  { label: 'Tools', href: '/tools', Icon: Calculator },
+];
+export const MENU_GROUPS = FEATURE_GROUPS.map(([title, links], g) => [title, g === FEATURE_GROUPS.length - 1 ? [...links, ...MORE_LINKS] : links]);
 
 // A menu item's label, in the desktop dropdown and the phone and tablet menu. "Switching to" is followed on
 // the same line by the header logo's wordmark (components/brandName.js, its name and ™), in the link's own
@@ -71,10 +82,10 @@ export const ItemLabel = ({ label, wordmark }) => {
     </span>
   );
 };
-// What's new: the dropdown's bottom strip, and the phone menu's card (shorter).
+// What's new: the left of the dropdown's bottom strip, and the phone menu's card.
 export const NEWS = {
   href: '/claude',
-  text: 'Poolnautics now connects to Claude. Send quotes, chase late invoices and check routes.',
+  text: 'Poolnautics now connects to Claude',
   short: 'Connect Poolnautics to Claude',
 };
 
@@ -171,10 +182,23 @@ const FeaturesMenu = ({ open, setOpen, current }) => {
             ))}
           </div>
         </div>
-        <a href={NEWS.href} className="nav-dd-news" onClick={() => setOpen(false)}>
-          <span className="dd-strip"><b>New</b>{NEWS.text}</span>
-          <span className="dd-more">Learn more <ArrowRight size={16} strokeWidth={1.5} aria-hidden="true" /></span>
-        </a>
+        {/* The bottom strip: three links side by side (none inside another), its edges in line with the
+            columns' text above. */}
+        <div className="nav-dd-news">
+          <a href={NEWS.href} className="dd-strip" aria-current={NEWS.href === current ? 'page' : undefined} onClick={() => setOpen(false)}>
+            <b>New</b>{NEWS.text}
+          </a>
+          <ul className="dd-strip-more">
+            {MORE_LINKS.map(({ label, wordmark, href, Icon }) => (
+              <li key={href}>
+                <a href={href} aria-current={href === current ? 'page' : undefined} onClick={() => setOpen(false)}>
+                  <Icon size={16} strokeWidth={1.25} aria-hidden="true" />
+                  <ItemLabel label={label} wordmark={wordmark} />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </div>
   );
