@@ -10,7 +10,7 @@ import Nav from '../landing/Nav.jsx';
 import HeroHeading from '../landing/HeroHeading.jsx';
 import ClaudeChat from '../landing/claude/hero/ClaudeChat.jsx';
 import HeroFx from '../landing/claude/hero/HeroFx.jsx';
-import AddToClaudeDialog, { ADD_IN_CLAUDE } from '../landing/claude/AddToClaudeDialog.jsx';
+import AddToClaudeDialog from '../landing/claude/AddToClaudeDialog.jsx';
 import ProductShot from '../landing/claude/ProductShot.jsx';
 import FounderQuote from '../landing/FounderQuote.jsx';
 import PlanSlider, { VISION_FROM } from '../landing/claude/PlanSlider.jsx';
@@ -41,9 +41,10 @@ import { Footer } from '../components/site-chrome.jsx';
 // aiFacts.js's). Prices: pricingPlans.js, through PlanSlider.jsx, as /pricing reads them.
 
 // ---- Links ----
-// "Add to Claude" opens the popup (AddToClaudeDialog.jsx: the connector link to copy and paste in
-// Claude). Once Poolnautics is listed in Claude's connector directory (the web app's
-// docs/ai-connections.md), the popup can point there too.
+// "Add to Claude" goes to Poolnautics' listing in Claude's connector directory (a new tab). The popup
+// (AddToClaudeDialog.jsx: the connector link to copy and paste in Claude) is the manual way, opened by
+// every "Set it up manually" (ManualSetup).
+const CLAUDE_DIRECTORY_URL = 'https://claude.ai/directory/connectors/poolnautics';
 // The trial: wherever the AI page's "Start your 30-day trial" goes (landing/onboarding.js).
 const trialLink = (theme) => ctaHref(theme);
 const TRIAL_LABEL = isReserving ? 'Reserve your spot' : `Start your ${TRIAL_DAYS}-day trial`;
@@ -127,7 +128,8 @@ const QUESTIONS = [
 ];
 
 const STEPS = [
-  ['Add Poolnautics in Claude', ADD_IN_CLAUDE],
+  // Step 1 ends with "Or set it up manually", the button that opens the popup (extra.manual).
+  ['Add the Poolnautics connector', 'Open Poolnautics in the Claude connector directory and add it.', { manual: 'Or set it up manually' }],
   ['Sign in and pick an access level', 'An owner or admin chooses how far Claude can go: read only, make changes, or send to customers.'],
   ['Ask it something real', 'Start with “what needs me today?” on the web, desktop or your phone.'],
 ];
@@ -164,7 +166,8 @@ const FAQ = [
   },
   {
     q: 'Is there a Claude connector for pool service software?',
-    a: 'Yes. Poolnautics has its own Claude connector. Once it’s connected, Claude can look up customers, routes and invoices and take the actions you allow.',
+    a: 'Yes. Poolnautics has its own Claude connector. Once it’s connected, Claude can look up customers, routes and invoices and take the actions you allow. See it in the Claude connector directory.',
+    link: ['See it in the Claude connector directory', CLAUDE_DIRECTORY_URL],
   },
   {
     q: 'Do I need Poolnautics to use this?',
@@ -233,14 +236,33 @@ export const structuredData = [
 
 /* ---------- Buttons and links ---------- */
 
-/** Opens the "Add to Claude" popup (onOpen gets the button, for focus to come back to). size: the
- *  hero's own button class (ch-cta, claudeHero.css) or the shared one (ai-cta, the closing section). */
-function AddToClaudeCta({ onOpen, size = 'ai-cta' }) {
+/** "Add to Claude": Poolnautics' listing in Claude's connector directory, in a new tab. size: the hero's
+ *  own button class (ch-cta, claudeHero.css) or the shared one (ai-cta, the closing section). */
+function AddToClaudeCta({ size = 'ai-cta' }) {
   return (
-    <button type="button" aria-haspopup="dialog" onClick={(e) => onOpen(e.currentTarget)} className={`hero-cta ${size} ${FOCUS}`}>
+    <a href={CLAUDE_DIRECTORY_URL} target="_blank" rel="noopener" className={`hero-cta ${size} ${FOCUS}`}>
       <span className="hero-cta-label">Add to Claude</span>
       <ArrowRight size={18} strokeWidth={1.8} aria-hidden="true" />
+    </a>
+  );
+}
+
+/** "Set it up manually": an underlined button inside a sentence that opens the popup (onOpen gets the
+ *  button, for focus to come back to when it closes). claude.css (.claude-manual). */
+function ManualSetup({ onOpen, children = 'Set it up manually' }) {
+  return (
+    <button type="button" aria-haspopup="dialog" onClick={(e) => onOpen(e.currentTarget)} className={`claude-manual ${FOCUS}`}>
+      {children}
     </button>
+  );
+}
+
+/** Under both "Add to Claude" rows: where it's listed, and the manual way. */
+function ListedLine({ onOpen, className = '' }) {
+  return (
+    <p className={`hero-fine claude-listed ${className}`}>
+      Listed in the Claude connector directory. <ManualSetup onOpen={onOpen} />
+    </p>
   );
 }
 
@@ -264,12 +286,13 @@ function TrialCta({ theme, label = TRIAL_LABEL }) {
 /** A link inside a paragraph: the paragraph's colour, underlined in blue on hover (claude.css). */
 const InlineLink = ({ href, children }) => <a href={href} className={`claude-inline-link ${FOCUS}`}>{children}</a>;
 
-/** An answer, with its `link` words made a link. */
+/** An answer, with its `link` words made a link (another site's in a new tab). */
 function Answer({ a, link }) {
   if (!link) return a;
   const [words, href] = link;
   const at = a.indexOf(words);
-  return <>{a.slice(0, at)}<a href={href}>{words}</a>{a.slice(at + words.length)}</>;
+  const away = /^https?:/.test(href) ? { target: '_blank', rel: 'noopener' } : {};
+  return <>{a.slice(0, at)}<a href={href} {...away}>{words}</a>{a.slice(at + words.length)}</>;
 }
 
 /** Opens the FAQ row a link points at (#faq-phone), on load and when the hash changes. */
@@ -297,7 +320,7 @@ export default function ClaudePage() {
   const openDialog = (from) => dialogRef.current?.open(from);
   useReveal(pageRef);
   useOpenFaqFromHash();
-  // The hero's "See pricing": to "What it costs", smoothly (a jump with reduced motion), its heading 40px
+  // The hero's "Try Poolnautics": to "What it costs", smoothly (a jump with reduced motion), its heading 40px
   // under the header (#cost's scroll-margin-top, claude.css). Without scripts it's a plain #cost link.
   const toCost = (e) => {
     const cost = document.getElementById('cost');
@@ -324,12 +347,10 @@ export default function ClaudePage() {
                   and follow-ups. You never have to teach it how a pool business runs.
                 </HeroHeading>
                 <div className="ch-cta-row">
-                  <AddToClaudeCta onOpen={openDialog} size="ch-cta" />
-                  <a href="#cost" onClick={toCost} className={`ai-cta-ghost cta-secondary ${FOCUS}`}>See pricing</a>
+                  <AddToClaudeCta size="ch-cta" />
+                  <a href="#cost" onClick={toCost} className={`ai-cta-ghost cta-secondary ${FOCUS}`}>Try Poolnautics</a>
                 </div>
-                <p className="hero-fine claude-trial-line">
-                  New to Poolnautics? The trial is free for {TRIAL_DAYS} days, with no credit card.
-                </p>
+                <ListedLine onOpen={openDialog} />
               </div>
               <div className="ch-hero-visual animate-mktg-fade-up motion-reduce:animate-none [animation-delay:150ms]">
                 <ClaudeChat />
@@ -583,7 +604,7 @@ export default function ClaudePage() {
               })}
             </div>
             <ol className="ai-pillars claude-steps" data-reveal="">
-              {STEPS.map(([title, text], i) => (
+              {STEPS.map(([title, text, extra], i) => (
                 <li key={title}>
                   <div className="ai-pillar">
                     <span className="ai-pillar-top">
@@ -591,7 +612,7 @@ export default function ClaudePage() {
                       <span className="ai-pillar-tag">Step {i + 1}</span>
                     </span>
                     <h3>{title}</h3>
-                    <p>{text}</p>
+                    <p>{text}{extra?.manual && <> <ManualSetup onOpen={openDialog}>{extra.manual}</ManualSetup></>}</p>
                   </div>
                 </li>
               ))}
@@ -671,11 +692,12 @@ export default function ClaudePage() {
               className: 'mb-0',
             })}
             <div className="ai-cta-row ai-cta-row--center">
-              <AddToClaudeCta onOpen={openDialog} />
+              <AddToClaudeCta />
               <TrialCta theme={theme} />
             </div>
+            <ListedLine onOpen={openDialog} className="claude-listed--center" />
             <p className="claude-close-from">
-              With the Claude connection, plans start at {VISION_FROM} a month. Free for {TRIAL_DAYS} days, no credit card.
+              With the Claude connection, plans start at {VISION_FROM} a month, billed yearly. Free for {TRIAL_DAYS} days, no credit card.
             </p>
             <p className="hero-fine claude-close-fine">The trial includes everything, and your data exports as CSV any time.</p>
           </div>

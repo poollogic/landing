@@ -101,7 +101,7 @@
 }
 .ai-page .ch-hero-copy {
   text-align: left; }
-/* Phones: the copy centred (the logo line, headline, paragraph and trial line). */
+/* Phones: the copy centred (the logo line, headline, paragraph and the directory line). */
 @media (max-width: 767.98px) {
   .ai-page .ch-hero-copy { text-align: center; }
   .ai-page .ch-cta-row { justify-content: center; }

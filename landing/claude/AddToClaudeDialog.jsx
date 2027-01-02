@@ -2,8 +2,9 @@ import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useRef,
 import { X } from 'lucide-react';
 import { copyText, selectText } from '../copyText.js';
 
-// /claude's "Add to Claude" popup: the connector link to copy, then where to paste it in Claude.
-// Both "Add to Claude" buttons open it (ref.open(opener)). A native <dialog> opened with showModal(),
+// /claude's "Add to Claude" popup, the manual way: the connector link to copy, then where to paste it in
+// Claude. Every "Set it up manually" on the page opens it (ref.open(opener)); "Add to Claude" itself goes to
+// the connector directory listing. A native <dialog> opened with showModal(),
 // so the page underneath is inert; on top of that, Tab cycles inside it, focus goes back to the
 // button that opened it, and the page can't scroll (with the scrollbar's width kept as padding, so
 // nothing shifts). Closes on the ×, a click on the backdrop, or Escape. In the pre-rendered HTML
@@ -11,7 +12,7 @@ import { copyText, selectText } from '../copyText.js';
 // Styles: claude.css ("The Add to Claude popup").
 
 export const MCP_URL = 'https://app.poolnautics.app/api/mcp'; // the web app's AI connection (docs/ai-connections.md)
-// Where to add it in Claude: the popup’s step 2 and the page’s Step 1 (pages/claude.jsx).
+// Where to add it in Claude: the popup’s step 2.
 // Checked 2027-01-01: newer Claude layouts show Plugins in the sidebar (claude.ai/plugins), older ones
 // Customize › Connectors (claude.ai/customize/connectors, the only place Anthropic's help pages name); then
 // + Add › Add custom connector. On Team and Enterprise only an owner can add one, then each person connects it.

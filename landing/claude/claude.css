@@ -45,7 +45,7 @@
 .ai-page.claude-page #automations + .claude-block-mid { padding-block: 0; } /* the founder's quote */
 .ai-page.claude-page #day-to-day { padding-top: 0; }
 
-/* The hero's "See pricing" stops with "What it costs" 40px under the 64px header: the heading is the
+/* The hero's "Try Poolnautics" stops with "What it costs" 40px under the 64px header: the heading is the
    section's top padding below its top, so the margin is 104px less that padding. */
 .ai-page.claude-page #cost { scroll-margin-top: calc(104px - var(--section-pad-y)); }
 
@@ -53,6 +53,20 @@
 /* (ai.css's ".ai-page .section-sub a" makes them white and underlined: this outranks it.) */
 .ai-page.claude-page a.claude-inline-link { color: inherit; text-decoration: none; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
 .ai-page.claude-page a.claude-inline-link:hover { text-decoration: underline; text-decoration-color: var(--brand-blue); }
+
+/* "Set it up manually" (ManualSetup): a button that reads as underlined words of its sentence, in the
+   sentence's own type and colour; its underline turns blue on hover. Keyboard focus: the site's ring. */
+.ai-page.claude-page .claude-manual {
+  display: inline; margin: 0; padding: 0; border: 0; background: none; cursor: pointer;
+  font: inherit; font-feature-settings: inherit; letter-spacing: inherit; color: inherit; text-align: inherit;
+  text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px;
+  text-decoration-color: currentColor; border-radius: 2px;
+  transition: text-decoration-color .15s ease;
+}
+.ai-page.claude-page .claude-manual:hover { text-decoration-color: var(--brand-blue); }
+/* The line under both "Add to Claude" rows: 14px below the buttons; centred in the closing section. */
+.ai-page.claude-page .claude-listed { margin-top: 14px; }
+.ai-page.claude-page .claude-listed--center { text-align: center; }
 /* A quiet text link ("Or start a 30-day trial →", "Compare plans and every feature →"). */
 .ai-page .claude-quiet-link {
   display: inline-flex; align-items: center; gap: 6px; min-height: 44px;
