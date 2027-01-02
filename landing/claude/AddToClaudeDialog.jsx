@@ -12,9 +12,11 @@ import { copyText, selectText } from '../copyText.js';
 
 export const MCP_URL = 'https://app.poolnautics.app/api/mcp'; // the web app's AI connection (docs/ai-connections.md)
 // Where to add it in Claude: the popup’s step 2 and the page’s Step 1 (pages/claude.jsx).
-// Anthropic's help pages (checked 2027-01-01): the connectors page is claude.ai/customize/connectors, + Add ›
-// Add custom connector; on Team and Enterprise only an owner can add one, then each person connects it.
-export const ADD_IN_CLAUDE = `In Claude on the web or desktop, open Customize, then Connectors, choose Add, then Add custom connector, and paste the link: ${MCP_URL}. On a Team or Enterprise plan, an owner has to add it first; then each person connects it.`;
+// Checked 2027-01-01: newer Claude layouts show Plugins in the sidebar (claude.ai/plugins), older ones
+// Customize › Connectors (claude.ai/customize/connectors, the only place Anthropic's help pages name); then
+// + Add › Add custom connector. On Team and Enterprise only an owner can add one, then each person connects it.
+// Claude detects the sign-in (OAuth); the app takes both its client options (CIMD and DCR), so nothing to change.
+export const ADD_IN_CLAUDE = `In Claude on the web or desktop, open Plugins (on some accounts it’s Customize, then Connectors), choose Add, then Add custom connector, and paste the link: ${MCP_URL}. On a Team or Enterprise plan, an owner has to add it first; then each person connects it.`;
 
 const URL_HOST = new URL(MCP_URL).origin;
 const URL_PATH = MCP_URL.slice(URL_HOST.length);
