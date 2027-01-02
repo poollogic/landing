@@ -386,12 +386,28 @@
 @media (min-width: 900px) { .ai-page .ai-pillars.claude-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 600px) and (max-width: 899.98px) { .ai-page .ai-pillars.claude-steps { grid-template-columns: minmax(0, 1fr); } }
 .ai-page .claude-step-n { font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; }
+/* Step 1 carries the connector link: on a narrow card it breaks inside the link rather than overflowing. */
+.ai-page .claude-steps p { overflow-wrap: anywhere; }
+
+/* ---------- 11b. Setup help and troubleshooting: plain text, two columns from 1024px ---------- */
+.ai-page .claude-help { margin-top: var(--head-to-content); display: grid; gap: 40px; max-width: 1040px; }
+@media (min-width: 1024px) { .ai-page .claude-help { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 64px; } }
+.ai-page .claude-help h3 { font-size: 18px; line-height: 1.4; font-weight: 600; letter-spacing: -.01em; color: theme('colors.slate.900'); }
+.ai-page .claude-help ul { margin-top: 14px; display: grid; gap: 14px; }
+.ai-page .claude-help li { font-size: 16px; line-height: 1.6; color: #475569; text-wrap: pretty; }
+.ai-page .claude-help li strong { font-weight: 600; color: theme('colors.slate.900'); }
+.ai-page .claude-help-contact { grid-column: 1 / -1; padding-top: 24px; border-top: 1px solid #e2e8f0; font-size: 16px; line-height: 1.8; color: #475569; overflow-wrap: anywhere; }
+.ai-page .claude-help-contact a { color: theme('colors.slate.900'); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; text-decoration-color: #cbd5e1; }
+.ai-page .claude-help-contact a:hover { text-decoration-color: var(--brand-blue); }
+@media (max-width: 767.98px) { .ai-page .claude-help li, .ai-page .claude-help-contact { font-size: 15.5px; } }
 
 /* ---------- 10. The limits: the "can't" card beside four points ---------- */
 .ai-page .claude-guard { margin-top: var(--head-to-content); display: grid; gap: 40px; }
 @media (min-width: 1024px) { .ai-page .claude-guard { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 64px; align-items: start; } }
 .ai-page .claude-cant .ai-routine-list { margin-bottom: 0; }
 .ai-page .claude-cant .ai-routine-list svg { color: rgb(230, 0, 49); opacity: .85; }
+/* Under the list: when a customer's own agreement lets Poolnautics charge them. */
+.ai-page .claude-cant-note { margin-top: 20px; padding-top: 18px; border-top: 1px solid #e2e8f0; font-size: 15px; line-height: 1.6; color: #475569; text-wrap: pretty; }
 .ai-page .claude-guard-points { display: grid; gap: 28px; }
 .ai-page .claude-guard-points h3 { font-size: 18px; line-height: 1.4; font-weight: 600; letter-spacing: -.01em; color: theme('colors.slate.900'); }
 .ai-page .claude-guard-points p { margin-top: 6px; font-size: 16px; line-height: 1.6; color: #475569; text-wrap: pretty; }
@@ -460,7 +476,7 @@
 /* Step titles are <p>, not headings (#setup has its own "Sign in and pick an access level" heading);
    this outranks the description rule below. */
 .ai-page .claude-dialog-step .claude-dialog-step-t { margin-top: 0; padding-top: 3px; font-size: 16px; line-height: 1.4; font-weight: 600; color: #f8fafc; text-wrap: wrap; }
-.ai-page .claude-dialog-step p { margin-top: 4px; font-size: 14.5px; line-height: 1.55; color: #94a3b8; text-wrap: pretty; }
+.ai-page .claude-dialog-step p { margin-top: 4px; font-size: 14.5px; line-height: 1.55; color: #94a3b8; text-wrap: pretty; overflow-wrap: anywhere; }
 .ai-page .claude-dialog-copy { margin-top: 10px; display: flex; gap: 8px; }
 .ai-page .claude-dialog-copy { align-items: flex-start; }
 .ai-page .claude-dialog-url {

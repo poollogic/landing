@@ -10,7 +10,7 @@ import Nav from '../landing/Nav.jsx';
 import HeroHeading from '../landing/HeroHeading.jsx';
 import ClaudeChat from '../landing/claude/hero/ClaudeChat.jsx';
 import HeroFx from '../landing/claude/hero/HeroFx.jsx';
-import AddToClaudeDialog from '../landing/claude/AddToClaudeDialog.jsx';
+import AddToClaudeDialog, { ADD_IN_CLAUDE } from '../landing/claude/AddToClaudeDialog.jsx';
 import ProductShot from '../landing/claude/ProductShot.jsx';
 import FounderQuote from '../landing/FounderQuote.jsx';
 import PlanSlider, { VISION_FROM } from '../landing/claude/PlanSlider.jsx';
@@ -28,7 +28,8 @@ import { Footer } from '../components/site-chrome.jsx';
 //   1 hero (dark) · 2 actions Claude can take (grey) · 3 STOP! recurring invoices (white) · 4 what is
 //   Poolnautics, with the dashboard and the tech app (white) · 5 the MCP blueprint, 6 questions Claude
 //   can answer (one dark block) · 7 the limits (white) · 8 built-in automations, 9 the founder's quote,
-//   10 what it costs (one grey block) · 11 setup (dark) · 12 FAQ, an accordion (grey) · 13 closing (dark).
+//   10 what it costs (one grey block) · 11 setup (dark) · 11b setup help and troubleshooting (white, #setup-help,
+//   2027-01-01) · 12 FAQ, an accordion (grey) · 13 closing (dark).
 // The copy is the owner's, line by line. Built as /ai-and-automations is, on its design: the dark nav;
 // the hero, this page's own copy of that page's hero as it stood on 2026-11-23 (landing/claude/hero/,
 // classes ch-); bands, headers, ticks and buttons from ai.css (shared with /tech-app, billing and route);
@@ -126,12 +127,26 @@ const QUESTIONS = [
 ];
 
 const STEPS = [
-  ['Add Poolnautics in Claude', 'In Claude, open Customize, then Connectors, and add Poolnautics.'],
+  ['Add Poolnautics in Claude', ADD_IN_CLAUDE],
   ['Sign in and pick an access level', 'An owner or admin chooses how far Claude can go: read only, make changes, or send to customers.'],
   ['Ask it something real', 'Start with “what needs me today?” on the web, desktop or your phone.'],
 ];
 
-const CANT = ['Charge a card', 'Refund a payment', 'Change a price without your approval', 'Approve a quote on a customer’s behalf'];
+// Setup help and troubleshooting (#setup-help), the owner's words (2027-01-01).
+const HELP_EXAMPLES = [
+  ['Who owes us more than 30 days?', 'Lists each overdue customer, days late and amount.'],
+  ['Which pools are out of balance this week?', 'Lists pools with readings outside your ranges.'],
+  ['Add a lead for a caller who wants weekly service.', 'Creates the lead in Requests. Needs Make changes access.'],
+];
+const HELP_FIXES = [
+  ['Can’t connect', 'sign in as a Poolnautics owner or admin, on the Vision plan or in the free trial.'],
+  ['Claude can read but not change or send', 'the connection’s access level doesn’t allow it.'],
+  ['Claude says you’ve hit a limit', 'each company has a per-minute and daily allowance. Wait, then try again.'],
+  ['Connection stopped working', 'disconnect Poolnautics in Claude, then connect it again.'],
+  ['To remove access', 'an owner or admin can revoke the connection in Poolnautics under Connections.'],
+];
+
+const CANT = ['Charge a card directly', 'Refund a payment', 'Change a price without your approval', 'Approve a quote on a customer’s behalf'];
 
 const GUARDS = [
   ['Everything is logged', 'Every change and every customer email is kept in your AI activity, and anything Claude does on a request shows in that request’s history too.'],
@@ -165,7 +180,7 @@ const FAQ = [
   },
   {
     q: 'Can Claude charge my customers?',
-    a: 'No. Claude can never charge a card or refund a payment. It can draft and send invoices, which customers pay from the link (unless they agreed to an automatic charge when they approved the quote), and it can propose price changes for an owner or admin to approve.',
+    a: 'Not directly. Claude can’t charge a card itself or refund a payment. It can draft and send invoices, which customers pay from the link (unless they agreed to an automatic charge when they approved the quote), and it can propose price changes for an owner or admin to approve.',
   },
   {
     q: 'Can Claude send quotes on its own?',
@@ -197,7 +212,7 @@ export const structuredData = [
     name: 'Poolnautics for Claude',
     description: 'The Poolnautics connector for Claude. Send quotes, reassign requests, chase late invoices and check routes from Claude on your desk or your phone, inside limits you set.',
     inLanguage: 'en-US',
-    dateModified: '2026-12-04',
+    dateModified: '2027-01-01',
     isPartOf: { '@id': `${ORIGIN}/#website` },
     about: { '@id': `${ORIGIN}/#software` },
   },
@@ -478,6 +493,7 @@ export default function ClaudePage() {
                     <li key={t}><Ban size={18} strokeWidth={2} aria-hidden="true" /><span>{t}</span></li>
                   ))}
                 </ul>
+                <p className="claude-cant-note">If you send an invoice from a quote your customer approved, Poolnautics charges their saved card or bank account only if they agreed to that when approving.</p>
               </div>
               <div className="claude-guard-points">
                 {GUARDS.map(([title, text]) => (
@@ -580,6 +596,43 @@ export default function ClaudePage() {
                 </li>
               ))}
             </ol>
+          </div>
+        </section>
+
+        {/* 11b. Setup help and troubleshooting (white, plain text): the owner's, 2027-01-01. Examples and
+            fixes in two columns from 1024px, then support and the privacy policy. */}
+        <section id="setup-help" className="section ai-band ai-light bg-white" data-theme="light" aria-labelledby="setup-help-heading">
+          <div className="container">
+            <div data-reveal="">
+              {headerLight({
+                align: 'left',
+                id: 'setup-help-heading',
+                title: 'Setup help and troubleshooting',
+                className: 'mb-0',
+              })}
+            </div>
+            <div className="claude-help" data-reveal="">
+              <div>
+                <h3>Examples</h3>
+                <ul>
+                  {HELP_EXAMPLES.map(([ask, does]) => (
+                    <li key={ask}><strong>“{ask}”</strong> {does}</li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h3>Troubleshooting</h3>
+                <ul>
+                  {HELP_FIXES.map(([problem, fix]) => (
+                    <li key={problem}><strong>{problem}:</strong> {fix}</li>
+                  ))}
+                </ul>
+              </div>
+              <p className="claude-help-contact">
+                Support: <a href="mailto:support@getpoolnautics.com">support@getpoolnautics.com</a><br />
+                Privacy policy: <a href="/privacy">https://getpoolnautics.com/privacy</a>
+              </p>
+            </div>
           </div>
         </section>
 
